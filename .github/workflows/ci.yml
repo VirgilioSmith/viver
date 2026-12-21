@@ -19,8 +19,6 @@ jobs:
           node --test tests/logica/reglas.test.js tests/logica/red.test.js
           node tests/wrapped-unit.js
           node --check src/app.js
-          node --check src/ios-widgets/host.js
-          node --test tests/ios-widgets.test.js
       - name: Navegador
         run: |
           node tests/smoke.js
@@ -276,8 +274,6 @@ jobs:
         run: |
           sudo systemctl start postgresql
           sudo -u postgres psql -v ON_ERROR_STOP=1 -q -f supabase/tests/finance_apply_changes.sql
-          sudo -u postgres createdb viver_widgets_test
-          sudo -u postgres psql -d viver_widgets_test -v ON_ERROR_STOP=1 -q -f supabase/tests/ios_widgets.sql
 
   teclado-numerico-movil:
     runs-on: ubuntu-latest

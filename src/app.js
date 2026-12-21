@@ -1,6 +1,5 @@
 /* ==== script: main ==== */
 (()=>{'use strict';
-var vIOSWidgets;
 const KEY='finanzas360.v1'; // Mismo almacenamiento para conservar los registros anteriores
 /* Las implementaciones iniciales de estas funciones fueron sustituidas por reasignación posterior; solo se conserva el enlace. */
 var v40IncomeConfirmForm,v43RowsToData,v261OpenBill,v10ResolveConflict,v10PullRemote,v10LiveStart,f33LoadUser,f33FirstStart,f33Flush,v216BellItems;
@@ -1191,7 +1190,7 @@ const V985_ICO={
  layers:'<path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8 12 3.5Z"/><path d="m3.5 12 8.5 4.5L20.5 12M3.5 16l8.5 4.5L20.5 16"/>',
  chev:'<path d="m9 6 6 6-6 6"/>'
 };
-// Single source of truth for the position in Inicio / Matriz Jobs and iOS widgets.
+// Single source of truth for the position in Inicio / Matriz Jobs.
 function v985PatrimonyMetrics(){
  let liquid=null,debt=null,cert=null,recv=null;
  try{liquid=totalLiquid();debt=totalCardDebt()+totalLoanDebt()+personalTotals().payable;cert=totalCertificates();recv=personalTotals().receivable;}catch(e){console.warn('V985: posición no disponible',e);}
@@ -9468,7 +9467,6 @@ function f33Ready(){
  window.__f360CloudUid=f33User.id;window.__f360BaseStamp=f33Stamp;
  window.__f360CloudPersist=()=>{if(!f33Active)return;f33Dirty=true;if(f33Conflict){f33SetStatus('conflict','Versiones simultáneas protegidas');return;}f33SetStatus('saving','Confirmando directamente en Supabase…');clearTimeout(f33Timeout);if(!f33Saving)window.__f360LastPersistPromise=f33Flush();};
  f33Active=true;f33Phase='ready';f33BootStage('listo');gate?.remove();
- try{vIOSWidgets?.schedule()}catch(_){}
  if(v360ResumeScroll!==null){const y=v360ResumeScroll;v360ResumeScroll=null;setTimeout(()=>window.scrollTo(0,y),90)}
  try{f33SetStatus('ok','✓ Guardado en Supabase')}catch(err){console.warn('[viver] Indicador de sincronización:',err?.message||String(err))}
  // Estas integraciones no deben hacer fallar el acceso autenticado.
@@ -9839,7 +9837,6 @@ f33Flush=async function(){
  }
  finally{
   f33Saving=false;
-  try{vIOSWidgets?.schedule()}catch(_){}
   if(f33Dirty&&!f33Conflict&&navigator.onLine){
    // Evita el bucle anterior de escrituras cada 150 ms cuando hay HTTP 504.
    if(v714WriteRetryCount===0&&v1134ConflictStreak===0)v714NextWriteAt=Math.max(v714NextWriteAt,Date.now()+150);   /* no pisar el retroceso tras un conflicto */
@@ -17454,7 +17451,7 @@ let v242SettingsPane='home';
 const V242_PANES=[
  ['appearance','Apariencia','Tema, acento y fondo','sun','Visual'],
  ['profile','Perfil y sincronización','Tu cuenta, productos registrados y respaldo','wallet','Cuenta'],
- ['integrations','Integraciones','Apple Pay y widgets de iPhone','card','Servicios'],
+ ['integrations','Integraciones','Apple Pay','card','Servicios'],
  ['financial','Configuración financiera','Tasa de cambio, impuestos y cargos','chart','Finanzas']
 ];
 
@@ -17883,7 +17880,7 @@ function v242Settings(){
  const content={
   appearance:()=>`${v300AppearancePane()}`,
   profile:()=>`${v726ProfilePane()}`,
-  integrations:()=>`${v212SettingsPanel()}${vIOSWidgets?.panel()||''}`,
+  integrations:()=>`${v212SettingsPanel()}`,
   financial:()=>`<div class="settings-group-title" id="v176-setting-04"><div><span class="summary-tag">04 / REGLAS FINANCIERAS</span><h3>Tasas, transferencias y cargos</h3></div></div>
 ${f34FxPanel()}${vnLeadPanel()}<div class="panel settings-finance"><form id="settingsForm"><div class="form-grid">${formItem('fx','RD$ por cada US$1 · tasa de referencia',s.fx,'number','required min="0.001" step="0.0001"')}${formItem('transferTaxPct','Impuesto de transferencias y pagos bancarios (%)',num(s.transferTaxPct),'number','required min="0" max="100" step="0.001"')+formItem('lbtrFeeDOP','Cargo LBTR · cuenta en pesos (RD$)',lbtrFee('DOP'),'number','required min="0" step="0.01"')+formItem('lbtrFeeUSD','Cargo LBTR · cuenta en dólares (US$)',lbtrFee('USD'),'number','required min="0" step="0.01"')}</div><div class="settings-explain">El impuesto general a determinadas transferencias es <b>0.20% desde el 3 de julio de 2026</b> (era 0.15%); no todas las operaciones están gravadas. Las transferencias entre cuentas propias y los consumos con tarjeta pueden estar exentos. Para pagos de tarjeta desde cuenta bancaria, Internet Banking utiliza la tasa manual de este ajuste y Presencial no genera este impuesto en la aplicación; verifica posibles excepciones según el banco. No existe una comisión fija general. <b>LBTR</b> es una modalidad que puedes elegir en cada transferencia y agrega RD$100 solamente cuando la seleccionas. Ejemplo: una transferencia gravada de RD$10,000 con LBTR suma RD$20 de impuesto y RD$100 por esa modalidad, totalizando RD$10,120. La tasa USD/DOP se consulta automáticamente y solo se usa para valoración y nuevas conversiones. Los movimientos históricos conservan la tasa registrada en cada operación.</div><div class="form-foot"><button class="btn" type="submit">Guardar configuración financiera</button></div></form></div>
 `,
@@ -22215,62 +22212,6 @@ render=function(...args){
  return out;
 };
 
-
-/* iOS Widgets: solo una proyección del motor contable existente y de Intelligence.
-   No se exportan movimientos, identificadores de productos ni sesiones. */
-// Derive pending amounts from the existing agenda; never from total balances.
-function vIOSPaymentProjection(t,rows,rate){
- const kinds=new Set(['card','loan','recurring','personal']),week=addDays(t,6);
- let total=0,missing=false;
- const payments=[],seen=new Set();
- for(const u of rows){
-  if(!u||!kinds.has(u.kind)||!/^\d{4}-\d{2}-\d{2}$/.test(u.date)||u.date<t||u.date>week||!Number.isFinite(Number(u.amount))||Number(u.amount)<=0)continue;
-  const key=u.kind+'|'+String(u.id||u.ref)+'|'+u.date+'|'+(u.currency||'DOP');if(seen.has(key))continue;seen.add(key);
-  const ccy=u.currency||'DOP',value=ccy==='USD'&&!(rate>0)?null:rnd(fx(Number(u.amount),ccy));
-  if(value===null)missing=true;else total=rnd(total+value);
-  payments.push({name:String(u.name||'Pago').replace(/\s·\s(DOP|USD)$/,'').slice(0,80),date:u.date,amount:value,original:Number(u.amount),currency:ccy,kind:u.kind});
- }
- payments.sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name));
- return {total:missing?null:total,count:payments.length,items:payments.slice(0,12)};
-}
-async function vIOSWidgetSnapshot(){
- const t=today(),finite=v=>typeof v==='number'&&Number.isFinite(v)?v:null;
- const cards=v68WalletCards().filter(c=>!isHidden(c)),rows=cards.map(c=>({c,dop:cardStatus(c,'DOP'),usd:cardStatus(c,'USD')}));
- const sum=(ccy,key)=>rows.reduce((v,r)=>v+num(r[ccy][key]),0);
- const ld=cards.reduce((v,c)=>v+num(c.limitDOP),0),lu=cards.reduce((v,c)=>v+num(c.limitUSD),0);
- const hasFx=(!lu&&!sum('usd','debt')&&!sum('usd','available'))||num(db.settings.fx)>0;
- const limit=hasFx?vWalletPcEquivalent(ld,lu):null;
- const debt=hasFx?vWalletPcEquivalent(sum('dop','debt'),sum('usd','debt')):null;
- const available=hasFx?finite(vWalletPcEquivalent(sum('dop','available'),sum('usd','available'))):null;
- const util=limit>0&&debt!==null?finite(vWalletPcUsage(debt,limit)):null;
- await vIntelEnsure();
- if(!window.ViveIntelligence)throw Error('No se pudo cargar Intelligence');
- const result=vIntelRun();
- const intelligence=(result.findings||[]).filter(f=>f.title&&f.expiresAt>=t).slice(0,3).map(f=>({
-   title:String(f.title).slice(0,160),explanation:String(f.explanation||'').slice(0,260),
-   action:String(f.action?.label||'').slice(0,100),target:String(f.action?.target||'overview').slice(0,32),priority:String(f.priority),expires:String(f.expiresAt)
- }));
- const bank=window.__vivePhrases?.bank()?.presente;
- if(!Array.isArray(bank)||!bank.length)throw Error('No se pudo cargar Frases');
- const frases=Array.from({length:31},(_,i)=>{
-  const date=addDays(t,i),ordinal=Math.floor(Date.parse(date+'T12:00:00Z')/86400000);
-  return {date,text:String(bank[((ordinal%bank.length)+bank.length)%bank.length]).slice(0,220)};
- });
- const pending=(upcoming()||[]).filter(u=>{
-  const product=u.kind==='card'?card(u.ref):u.kind==='loan'?loan(u.ref):u.kind==='recurring'?(db.recurring||[]).find(x=>x.id===u.ref):u.kind==='personal'?personalLoan(u.ref):null;
-  return product&&!isHidden(product);
- });
- const paymentProjection=vIOSPaymentProjection(t,pending,num(db.settings.fx));
- return {date:t,theme:['black','light','dark'].includes(db.settings.theme)?db.settings.theme:'system',accent:v726AccentColor(),
-  wallet:{available,util,limit,debt},intelligence,frases,proximos_pagos:paymentProjection};
-}
-if(window.ViverIOSWidgets){
- vIOSWidgets=window.ViverIOSWidgets.create(()=>({uid:f33User?.id||null,client:f33Api,ready:f33Active,
-  clean:!f33Dirty&&!f33Saving&&!f33Conflict&&!f33Obsolete&&navigator.onLine,
-  revision:Number(f33Stamp),day:today(),theme:db.settings.theme,apiUrl:F33_URL,publicKey:F33_KEY}),vIOSWidgetSnapshot);
- const vIOSRender=render;
- render=function(...args){const out=vIOSRender.apply(this,args);try{vIOSWidgets.onRender()}catch(_){}return out;};
-}
 
 /* V994: los scripts posteriores (vistas previas de formularios, auditoría de Seguridad) usaban `db` y `today`, que solo existían dentro de este bloque → ReferenceError. Se exponen de forma segura (db como lectura viva). */
 try{if(typeof today==='function'&&typeof window.today!=='function')window.today=today;if(typeof toast==='function'&&typeof window.toast!=='function')window.toast=toast;if(typeof account==='function'&&typeof window.account!=='function')window.account=account;if(typeof getAccountBalance==='function'&&typeof window.getAccountBalance!=='function')window.getAccountBalance=getAccountBalance;if(typeof closeModal==='function'&&typeof window.closeModal!=='function')window.closeModal=closeModal;if(typeof persist==='function'&&typeof window.persist!=='function')window.persist=persist;if(typeof render==='function'&&typeof window.render!=='function')window.render=render;if(typeof cardStatus==='function'&&typeof window.cardStatus!=='function')window.cardStatus=cardStatus;if(typeof bankLogoMark==='function'&&typeof window.bankLogoMark!=='function')window.bankLogoMark=bankLogoMark;if(typeof certProjection==='function'&&typeof window.certProjection!=='function')window.certProjection=certProjection;if(typeof certificate==='function'&&typeof window.certificate!=='function')window.certificate=certificate;if(typeof bank==='function'&&typeof window.bank!=='function')window.bank=bank;if(typeof sanitize==='function'&&typeof window.sanitize!=='function')window.sanitize=sanitize;if(typeof personalLoan==='function'&&typeof window.personalLoan!=='function')window.personalLoan=personalLoan;if(typeof card==='function'&&typeof window.card!=='function')window.card=card;if(typeof money==='function'&&typeof window.money!=='function')window.money=money;if(typeof loan==='function'&&typeof window.loan!=='function')window.loan=loan;if(typeof prettyDate==='function'&&typeof window.prettyDate!=='function')window.prettyDate=prettyDate;if(typeof loanAccounting==='function'&&typeof window.loanAccounting!=='function')window.loanAccounting=loanAccounting;if(typeof icon==='function'&&typeof window.icon!=='function')window.icon=icon;if(typeof cardPaymentSettingsTaxPct==='function'&&typeof window.cardPaymentSettingsTaxPct!=='function')window.cardPaymentSettingsTaxPct=cardPaymentSettingsTaxPct;if(typeof isTaxableBankPayment==='function'&&typeof window.isTaxableBankPayment!=='function')window.isTaxableBankPayment=isTaxableBankPayment;if(typeof v105Config==='function'&&typeof window.v105Config!=='function')window.v105Config=v105Config;if(typeof v40IsFinancial==='function'&&typeof window.v40IsFinancial!=='function')window.v40IsFinancial=v40IsFinancial;if(typeof v359LoanRefresh==='function'&&typeof window.v359LoanRefresh!=='function')window.v359LoanRefresh=v359LoanRefresh;if(typeof studioShowStep==='function'&&typeof window.studioShowStep!=='function')window.studioShowStep=studioShowStep;if(typeof fx==='function'&&typeof window.fx!=='function')window.fx=fx;if(typeof num==='function'&&typeof window.num!=='function')window.num=num;if(typeof rnd==='function'&&typeof window.rnd!=='function')window.rnd=rnd;if(typeof dateObj==='function'&&typeof window.dateObj!=='function')window.dateObj=dateObj;if(typeof plusMonths==='function'&&typeof window.plusMonths!=='function')window.plusMonths=plusMonths;if(typeof diffDays==='function'&&typeof window.diffDays!=='function')window.diffDays=diffDays;if(typeof uuid==='function'&&typeof window.uuid!=='function')window.uuid=uuid;if(typeof bankOf==='function'&&typeof window.bankOf!=='function')window.bankOf=bankOf;if(!Object.getOwnPropertyDescriptor(window,'db'))Object.defineProperty(window,'db',{get:()=>db,configurable:true});}catch(_){}
