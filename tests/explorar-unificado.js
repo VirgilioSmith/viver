@@ -20,7 +20,7 @@ let n=0;const ok=(c,m)=>{assert.ok(c,m);n++},eq=(a,b,m)=>{assert.equal(a,b,m);n+
    await p.locator('.vive-mobile-dock-item[aria-label="Explorar"]').click();await p.waitForTimeout(700);
    eq(await p.locator('h1').first().innerText(),'Explorar',`${tag}: título`);
    const tiles=await p.locator('.vx2-card').evaluateAll(a=>a.map(x=>x.querySelector('strong').textContent));
-   ok(tiles.length>=7&&['Ingresos','Egresos','Presupuesto','Categorías','Suscripciones','Entre personas','Patrimonio'].every(x=>tiles.includes(x)),`${tag}: herramientas ${tiles.join('/')}`);
+   ok(tiles.length===8&&['Ingresos','Egresos','Neto','Presupuesto','Categorías','Suscripciones','Entre personas','Horizonte'].every(x=>tiles.includes(x))&&!tiles.includes('Patrimonio'),`${tag}: herramientas ${tiles.join('/')}`);
    ok(/RD\$/.test(await p.locator('.vx2-card[data-id="income"] .vx2-val').innerText()),`${tag}: indicador real de Ingresos`);
    ok(await p.locator('.vx2-card svg').count()>=7,`${tag}: ilustraciones de cristal`);
    eq(await p.locator('#v154-mobile-search-input').count(),1,`${tag}: un único campo de búsqueda`);

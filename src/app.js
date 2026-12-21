@@ -720,7 +720,7 @@ const NAV_FAMILIES=[
 const NAV_SECTIONS={
  register:{title:'Movimientos',hint:'Historial, conciliación y análisis financiero; usa Registrar para crear operaciones.',tabs:[['register','Movimientos','cycle'],['flow','Neto','analytics'],['budget','Presupuestos','chart'],['categories','Categorías','receipt']]},
 };
-function navFamilyForPage(page){if(page==='credit')return isMobileViewport()?'wallet':'banks';if(['flow','income','expenses'].includes(page))return 'register';if(['recurring','personal'].includes(page))return 'overview';if(['patrimony','pressure','horizon'].includes(page))return 'overview';if(['overview','analytics','kpis','advanced','projection','inbox'].includes(page))return 'overview';for(const g of NAV_FAMILIES)for(const item of g.items)if(item.id===page||item.children.some(c=>c[0]===page))return item.id;return page}
+function navFamilyForPage(page){if(page==='credit')return isMobileViewport()?'wallet':'banks';if(['flow','income','expenses'].includes(page))return 'register';if(['recurring','personal'].includes(page))return 'overview';if(['patrimony','pressure','horizon'].includes(page))return 'overview';if(['overview','analytics','kpis','advanced','projection'].includes(page))return 'overview';for(const g of NAV_FAMILIES)for(const item of g.items)if(item.id===page||item.children.some(c=>c[0]===page))return item.id;return page}
 /* Four clear navigation worlds; contextual horizontal switches remain unchanged. */
 const RAIL_DESTINATIONS=[
  ['overview','Resumen','home','Inicio, suscripciones y entre personas'],
@@ -1013,7 +1013,7 @@ document.addEventListener('click',e=>{
 });
 function mobileHeader(){
  if(ui.page!=='overview')return '';
- const pageName={horizon:'Horizonte financiero',inbox:'Bandeja de entrada',credit:'Evolución crediticia',pressure:'Presión financiera',overview:'Inicio',cards:'Tarjetas',mobilehub:'Explorar',settings:'Ajustes',banks:'Instituciones',accounts:'Cuentas',register:'Movimientos',payments:'Compromisos',income:'Ingresos',budget:'Presupuestos',recurring:'Suscripciones',personal:'Entre personas',loans:'Préstamos',certificates:'Certificados',benefits:'Beneficios',advanced:'Analítica',kpis:'Indicadores',patrimony:'Patrimonio',categories:'Categorías'};
+ const pageName={horizon:'Horizonte financiero',credit:'Evolución crediticia',pressure:'Presión financiera',overview:'Inicio',cards:'Tarjetas',mobilehub:'Explorar',settings:'Ajustes',banks:'Instituciones',accounts:'Cuentas',register:'Movimientos',payments:'Compromisos',income:'Ingresos',budget:'Presupuestos',recurring:'Suscripciones',personal:'Entre personas',loans:'Préstamos',certificates:'Certificados',benefits:'Beneficios',advanced:'Analítica',kpis:'Indicadores',patrimony:'Patrimonio',categories:'Categorías'};
  return `<header class="vive-mobile-top" aria-label="Encabezado móvil"><button class="vive-mobile-brand" type="button" aria-label="viver">${brandMark()}</button><span class="vive-mobile-location">${ui.page==='cards'?'Wallet':ui.page==='banks'?'Bancos':(ui.page==='wallet'?'Wallet':pageName[ui.page])||'Tus finanzas'}</span><div class="v65-header-tools v146-mobile-actions">${v402SyncButton()}${v36Bell()}${window.VIVE_ENABLED===false?'':`<button type="button" class="vive-mobile-head-access" data-vive-open="mobile" aria-label="Abrir viver" title="viver"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg></button>`}<button type="button" class="v65-settings-button v271-settings-access ${ui.page==='settings'?'active':''}" data-act="navigate" data-id="settings" aria-label="Abrir Configuración" title="Configuración"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-1.91 1.91-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.52V20h-3v-.08a1.65 1.65 0 0 0-1-1.52 1.65 1.65 0 0 0-1.82.33l-.06.06-1.91-1.91.06-.06A1.65 1.65 0 0 0 7.6 15a1.65 1.65 0 0 0-1.52-1H6v-3h.08A1.65 1.65 0 0 0 7.6 10a1.65 1.65 0 0 0-.33-1.82l-.06-.06 1.91-1.91.06.06A1.65 1.65 0 0 0 11 6.6a1.65 1.65 0 0 0 1-1.52V5h3v.08A1.65 1.65 0 0 0 16 6.6a1.65 1.65 0 0 0 1.82-.33l.06-.06 1.91 1.91-.06.06A1.65 1.65 0 0 0 19.4 10a1.65 1.65 0 0 0 1.52 1H21v3h-.08A1.65 1.65 0 0 0 19.4 15Z" transform="translate(-1.5 -0.5) scale(1.05)"/></svg></button></div></header>`;
 }
 /* Centro estratégico · adaptador: convierte el estado financiero ya cargado en un snapshot para el motor (sin red ni consultas). */
@@ -1119,7 +1119,7 @@ function mobileBottomNavigation(){
  if((window.scrollY||0)<24)vDockCompact=false;
  // Cada producto bancario pertenece al espacio Bancos; no debe marcar Explorar por error.
  const bankingPages=['banks','accounts','cards','loans','certificates','benefits'];
- const current=ui.page==='cards'||ui.page==='credit'?'wallet':bankingPages.includes(ui.page)?'banks':ui.page==='inbox'?'overview':(['overview','wallet','mobilehub'].includes(ui.page)?ui.page:'mobilehub');
+ const current=ui.page==='cards'||ui.page==='credit'?'wallet':bankingPages.includes(ui.page)?'banks':(['overview','wallet','mobilehub'].includes(ui.page)?ui.page:'mobilehub');
  const items=[['overview','Inicio','home'],['wallet','Wallet','card'],['banks','Bancos','landmark'],['mobilehub','Explorar','grid'],['mobilesearch','Buscar','search']];
  const explore=ui.page==='mobilehub'; // Explorar: la barra se transforma en Inicio · centro estratégico · Buscar (o campo de búsqueda)
  const hints=explore?vxExploreHints():[],vxHint=hints.length?hints[vxHintIndex%hints.length]:'Explora';
@@ -1421,7 +1421,6 @@ function mobileHome(){
  return `<div class="vive-mobile-home vive-mobile-home-essential" data-mobile-experience="${vis?'vision':'claridad'}">
    <div class="vive-mobile-greeting v51-executive-greeting"><div class="v732-heading-line v1302-home-controls"><label class="v732-period"><span>${sanitize(dateObj((ui.month||today().slice(0,7))+'-01').toLocaleDateString('es-DO',{month:'long',year:'numeric'}))}</span><input id="monthFilter" type="month" value="${sanitize(ui.month||today().slice(0,7))}" aria-label="Período de análisis"></label></div></div>
    ${v242BalancePanel}
-   ${homeInboxWidget()}
    ${v412PremiumMobileWidgets()}
    ${v105Config().visible.includes('applePayInbox')&&v5ApplePayPending().length?v7ApplePayMobileWidget():''}
    ${v105CapacityWidget(true)}
@@ -1456,7 +1455,6 @@ function mobileHub(){
    ['income','Ingresos','Recibes','up'],['expenses','Egresos','Gastas','down'],
    ['budget','Presupuesto','Ejecución','chart'],['categories','Categorías','Organización','grid']]},
   {eyebrow:'MÁS PERSPECTIVA',title:'Tu inteligencia financiera',subtitle:'Información con profundidad, cuando la necesites',entries:[
-   ['patrimony','Patrimonio','Activos y obligaciones','wallet'],
    ['advanced','Analítica avanzada','Tendencias y decisiones','chart']]}
  ];
  const link=([id,name,description,ic])=>`<button type="button" class="v205-explore-link" data-act="navigate" data-id="${id}" aria-label="Abrir ${name}"><span class="v205-explore-link-icon">${icon(ic)}</span><span class="v205-explore-link-copy"><strong>${name}</strong><small>${description}</small></span><span class="v205-explore-arrow" aria-hidden="true">${icon('arrow')}</span></button>`;
@@ -1969,14 +1967,14 @@ function main(){
  }
  if(isMobileViewport()&&ui.page==='kpis')ui.page='overview';
  if(ui.page==='personalize' && !isMobileViewport()){ui.page='settings';v242SettingsPane='home';}
- const heads={horizon:['Horizonte financiero','Cortes, capacidad de pago y faltante'],inbox:['Bandeja de entrada','Anota gastos al instante y clasifícalos después'],credit:['Evolución crediticia','Cómo has construido tu capacidad crediticia'],flow:['Neto','Ingresos, egresos y resultado neto'],pressure:['Presión financiera','El mismo calendario de Inicio, ampliado'],wallet:['Wallet','Tus tarjetas, sin distracciones'],mobilehub:['Explorar','Tus módulos financieros'],projection:['Proyección','Escenarios orientativos del patrimonio'],patrimony:['Patrimonio','Activos, obligaciones y posición neta'],register:['Movimientos','Registro, historial y conciliación de operaciones'],income:['Ingresos','Trabajo, emprendimiento, joseo y beneficios'],expenses:['Egresos','Categorías, Pareto, tendencias y gastos reales'],personal:['Entre personas','Préstamos y devoluciones de capital'],benefits:['Beneficios y cashback','Beneficios realmente registrados por tarjeta'],certificates:['Certificados','Capital, vencimientos y rendimientos'],advanced:['Analítica avanzada','Matriz anual, categorías y análisis'],banks:['Instituciones','Productos y balances por entidad'],categories:['Categorías','Organización de tus registros'],overview:['Resumen','Tu vida financiera, en claro'],accounts:['Cuentas bancarias','Saldo y disponibilidad'],cards:['Tarjetas','Crédito, cortes y beneficios registrados'],loans:['Préstamos bancarios','Contratos, pagos y amortizaciones'],transactions:['Actividad','Libro de operaciones'],recurring:['Suscripciones','Servicios y pagos recurrentes'],budget:['Presupuestos','Control de cumplimiento'],annual:['Resumen anual','Ingresos, egresos, neto y saldo'],kpis:['Indicadores avanzados','Métricas detalladas'],analytics:['Resumen detallado','Visión financiera completa'],settings:['Configuración','Privacidad y reglas'],personalize:['Personalización','Tu Resumen y Liquid Glass móvil']};
+ const heads={horizon:['Horizonte financiero','Cortes, capacidad de pago y faltante'],credit:['Evolución crediticia','Cómo has construido tu capacidad crediticia'],flow:['Neto','Ingresos, egresos y resultado neto'],pressure:['Presión financiera','El mismo calendario de Inicio, ampliado'],wallet:['Wallet','Tus tarjetas, sin distracciones'],mobilehub:['Explorar','Tus módulos financieros'],projection:['Proyección','Escenarios orientativos del patrimonio'],patrimony:['Patrimonio','Activos, obligaciones y posición neta'],register:['Movimientos','Registro, historial y conciliación de operaciones'],income:['Ingresos','Trabajo, emprendimiento, joseo y beneficios'],expenses:['Egresos','Categorías, Pareto, tendencias y gastos reales'],personal:['Entre personas','Préstamos y devoluciones de capital'],benefits:['Beneficios y cashback','Beneficios realmente registrados por tarjeta'],certificates:['Certificados','Capital, vencimientos y rendimientos'],advanced:['Analítica avanzada','Matriz anual, categorías y análisis'],banks:['Instituciones','Productos y balances por entidad'],categories:['Categorías','Organización de tus registros'],overview:['Resumen','Tu vida financiera, en claro'],accounts:['Cuentas bancarias','Saldo y disponibilidad'],cards:['Tarjetas','Crédito, cortes y beneficios registrados'],loans:['Préstamos bancarios','Contratos, pagos y amortizaciones'],transactions:['Actividad','Libro de operaciones'],recurring:['Suscripciones','Servicios y pagos recurrentes'],budget:['Presupuestos','Control de cumplimiento'],annual:['Resumen anual','Ingresos, egresos, neto y saldo'],kpis:['Indicadores avanzados','Métricas detalladas'],analytics:['Resumen detallado','Visión financiera completa'],settings:['Configuración','Privacidad y reglas'],personalize:['Personalización','Tu Resumen y Liquid Glass móvil']};
  let h=heads[ui.page]||heads.overview;
  // V363: marca unificada en la segunda línea del encabezado de cada sección.
  h=desktopBanks?['Bancos','']:[h[0],'viver'];   /* PC: el título es solo el nombre de la sección; debajo va la línea de viver Intelligence */
  return `${mobile?mobileHeader():''}<div class="shell">${mobile?'':nav()}<main class="main world-${ui.page}${desktopBanks?' vBanksPc-world':bankView?' vBanksMobile-world':''}">
   ${mobile?'':`<header class="topbar"><div class="topbar-intro"><h1 class="top-title" ${db.settings.theme==='black'?'style="color:#f5f7ff!important"':''}>${h[0]}</h1>${ui.page==='advanced'?'':'<p class="top-sub">'+h[1]+'</p>'}</div>${v164HeaderDock()}<div class="top-actions v146-header-actions"><div class="vhd-period" data-vhd-period></div>${window.VIVE_ENABLED===false?'':`<button type="button" class="v934-web-vive" data-vive-open="web" aria-label="Abrir viver" title="viver"><span class="v934-vive-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg></span></button>`}<button class="btn ff-header-new" data-act="newTransaction">${icon('plus')} Registrar</button></div></header>`}
 
- ${mobile||bankView||ui.page==='wallet'||ui.page==='credit'||ui.page==='pressure'||ui.page==='inbox'?'':['overview','recurring','personal','analytics','kpis','advanced','patrimony','projection','horizon'].includes(ui.page)?universeSwitch(ui.page):moduleSwitch(ui.page)}
+ ${mobile||bankView||ui.page==='wallet'||ui.page==='credit'||ui.page==='pressure'?'':['overview','recurring','personal','analytics','kpis','advanced','patrimony','projection','horizon'].includes(ui.page)?universeSwitch(ui.page):moduleSwitch(ui.page)}
  ${mobile&&ui.page==='overview'?mobileHome():''}<section id="page" aria-label="${sanitize(h[0])}">${v243ExploreReturn()}${ui.page==='mobilehub'?mobileHub():ui.page==='wallet'?(ui.walletCardDetail&&ui.cardId&&card(ui.cardId)?vCardsDetailPage():v68Wallet()):pages[ui.page]()}</section></main></div>${mobile&&ui.page!=='settings'?mobileBottomNavigation():''}`;
 }
 function shellKpi(title,v,foot,ico,tone=''){return `<div class="kpi"><div class="kpi-head">${sanitize(title)}<span class="kpi-icon">${icon(ico)}</span></div><div class="kpi-value ${tone}">${v}</div><div class="kpi-foot">${foot}</div></div>`}
@@ -4454,95 +4452,6 @@ function v1160Art(name){
  };
  return `<svg class="v1160-svg" viewBox="0 0 64 64" aria-hidden="true">${defs}${shapes[name]||''}</svg>`;
 }
-const inboxOperations=()=>db.pendingOperations.filter(op=>op.origin==='inbox').sort((a,b)=>b.created.localeCompare(a.created));
-const inboxSelection=new Set();
-/* Acceso a la Bandeja de entrada solo en Inicio móvil, después de la matriz: pendientes por clasificar y monto, o invitación a capturar. */
-function homeInboxWidget(){
- const entries=inboxOperations(),totals={};
- for(const op of entries)totals[op.values.currency]=(totals[op.values.currency]||0)+num(op.values.amount);
- const amount=Object.entries(totals).map(([c,v])=>money(v,c,2)).join(' · ');
- const n=entries.length;
- return `<section class="home-inbox" aria-label="Bandeja de entrada"><button type="button" class="home-inbox-btn" data-act="openMovementInbox"><span class="home-inbox-ico">${icon('receipt')}</span><span class="home-inbox-copy"><strong>Bandeja de entrada</strong><small>${n?`${n} por clasificar · ${amount}`:'Anota gastos y clasifícalos después'}</small></span>${n?`<b class="home-inbox-count" aria-label="${n} por clasificar">${n}</b>`:''}<span class="home-inbox-go" aria-hidden="true">${icon('arrow')}</span></button></section>`;
-}
-const inboxDescription=op=>op.values.note||'Gasto sin descripción';
-function movementInbox(){
- const entries=inboxOperations(),groups=new Map(),totals=new Map();
- const now=today(),yesterday=addDays(now,-1);
- for(const op of entries){
-  const {date,currency,amount}=op.values;
-  if(!groups.has(date))groups.set(date,[]);
-  groups.get(date).push(op);
-  totals.set(currency,(totals.get(currency)||0)+Math.round(amount*100));
- }
- const row=op=>`<li class="movement-inbox-row">
-  <button type="button" class="movement-inbox-item" data-act="pendingConfirm" data-id="${sanitize(op.id)}">
-   <span class="movement-inbox-icon">${icon('receipt')}</span>
-   <span class="movement-inbox-copy"><strong>${sanitize(inboxDescription(op))}</strong><small>Sin clasificar</small></span>
-   <b>${money(op.values.amount,op.values.currency,2)}</b>
-  </button>
-  <input type="checkbox" data-inbox-select="${sanitize(op.id)}" aria-label="Seleccionar ${sanitize(inboxDescription(op))}, ${money(op.values.amount,op.values.currency,2)}"${inboxSelection.has(op.id)?' checked':''}>
- </li>`;
- const amountHtml=['DOP','USD'].filter(currency=>totals.has(currency)||(!totals.size&&currency==='DOP'))
-  .map(currency=>`<span>${money((totals.get(currency)||0)/100,currency,2)}</span>`).join('');
- return `<section class="movement-inbox" aria-labelledby="inboxTitle">
-  <header class="movement-inbox-head"><button type="button" class="vcr-back" data-act="navigate" data-id="overview" aria-label="Volver a Inicio">${icon('arrow')}<span>Inicio</span></button><h1 id="inboxTitle">Bandeja de entrada</h1></header>
-  <dl class="movement-inbox-metrics" aria-live="polite">
-   <div class="panel"><dt>Por clasificar</dt><dd>${entries.length}</dd></div>
-   <div class="panel"><dt>Monto pendiente</dt><dd>${amountHtml}</dd></div>
-  </dl>
-  <section class="panel movement-inbox-content" aria-labelledby="inboxCaptureTitle">
-   <h2 id="inboxCaptureTitle">Captura rápida</h2>
-   <form id="movementInboxCapture">
-    <label class="movement-inbox-amount"><span>Monto</span><input type="text" name="amount" inputmode="decimal" placeholder="0.00" required maxlength="14" autocomplete="off"></label>
-    <fieldset class="movement-inbox-currency"><legend class="sr-only">Moneda</legend>
-     <label><input type="radio" name="currency" value="DOP" checked><span>DOP</span></label>
-     <label><input type="radio" name="currency" value="USD"><span>USD</span></label>
-    </fieldset>
-    <input class="field movement-inbox-note" type="text" name="note" aria-label="¿En qué gastaste? Opcional" placeholder="¿En qué gastaste?" maxlength="180" autocomplete="off">
-    <p data-inbox-error role="alert" hidden></p>
-    <button class="vx-btn is-primary" type="submit">${icon('plus')} Añadir a la bandeja</button>
-   </form>
-  </section>
-  <section class="panel movement-inbox-content" aria-labelledby="inboxPendingTitle">
-   <h2 id="inboxPendingTitle">Pendientes</h2>
-   ${[...groups].map(([date,items])=>`<section class="movement-inbox-group"><h3>${date===now?'Hoy':date===yesterday?'Ayer':prettyDate(date)}</h3><ul>${items.map(row).join('')}</ul></section>`).join('')||'<p class="movement-inbox-empty">No tienes movimientos por clasificar.</p>'}
-   <button type="button" class="btn soft movement-inbox-classify" data-act="classifyMovementInbox"${entries.some(op=>inboxSelection.has(op.id))?'':' disabled'}>Clasificar movimientos</button>
-  </section>
- </section>`;
-}
-function classifyMovementInbox(){
- const next=inboxOperations().find(op=>inboxSelection.has(op.id));
- if(next)openPendingOperation(next.id,true);
-}
-document.addEventListener('change',event=>{
- const checkbox=event.target;
- if(!checkbox.matches?.('[data-inbox-select]'))return;
- if(checkbox.checked)inboxSelection.add(checkbox.dataset.inboxSelect);
- else inboxSelection.delete(checkbox.dataset.inboxSelect);
- document.querySelector('.movement-inbox-classify').disabled=!inboxOperations().some(op=>inboxSelection.has(op.id));
-});
-document.addEventListener('submit',event=>{
- const form=event.target;
- if(form.id!=='movementInboxCapture')return;
- event.preventDefault();
- if(!form.isConnected||form.dataset.saving)return;
- const error=form.querySelector('[data-inbox-error]'),values=new FormData(form);
- const cents=vReconcileCents(values.get('amount')),currency=values.get('currency');
- if(cents===null||cents<=0||!['DOP','USD'].includes(currency)){
-  error.textContent='Introduce un monto mayor que cero con hasta dos decimales.';error.hidden=false;return;
- }
- form.dataset.saving='true';
- const id=uuid(),created=new Date().toISOString();
- db.pendingOperations.push({id,formId:'transactionForm',origin:'inbox',status:'unclassified',created,
-  values:{type:'expense',date:today(),currency,amount:cents/100,note:String(values.get('note')||'').trim().slice(0,180)}});
- if(!persist()){
-  db.pendingOperations=db.pendingOperations.filter(op=>op.id!==id);
-  v99Invalidate();delete form.dataset.saving;
-  error.textContent='No se pudo guardar. Revisa tu conexión y vuelve a intentar.';error.hidden=false;return;
- }
- render();document.querySelector('#movementInboxCapture [name="amount"]')?.focus({preventScroll:true});
- toast('Movimiento añadido a la bandeja.');
-});
 function moneyRegister(mode="page"){
  if(mode==='page')return transactions(true);
  const m=monthStats(),incomeOps=db.transactions.filter(t=>t.date.startsWith(ui.month)&&['income','bank_reward','card_reward'].includes(t.type)),expenseOps=db.transactions.filter(t=>t.date.startsWith(ui.month)&&['expense','card_charge','card_refund','loan_payment'].includes(t.type));
@@ -5273,7 +5182,7 @@ function v187OpenWealthDetail(kind){
 
 
 const vwmHead=t=>window.matchMedia&&window.matchMedia('(max-width:790px)').matches?`<header class="vwm-head"><h1>${t}</h1></header>`:'';
-const pages={horizon:vHorizonPage,pressure:v360PressurePage,wallet:v68Wallet,projection:patrimonyWorld,patrimony:v134WealthWorld,register:moneyRegister,inbox:movementInbox,income:()=>'',expenses:()=>'',banks,overview,benefits,personal,payments,advanced,transactions,annual:advanced,analytics,settings};
+const pages={horizon:vHorizonPage,pressure:v360PressurePage,wallet:v68Wallet,projection:patrimonyWorld,patrimony:v134WealthWorld,register:moneyRegister,income:()=>'',expenses:()=>'',banks,overview,benefits,personal,payments,advanced,transactions,annual:advanced,analytics,settings};
 const formItem=(name,label,value='',type='text',attrs='')=>`<label><span class="filter-label">${label}</span><input class="field" type="${type}" name="${name}" value="${sanitize(value)}" ${attrs}/></label>`;
 const formSelect=(name,label,opts,val='',attrs='')=>`<label><span class="filter-label">${label}</span><select class="field" name="${name}" ${attrs}>${opts.map(o=>{let [v,l]=Array.isArray(o)?o:[o,o];return `<option value="${sanitize(v)}" ${String(v)===String(val)?'selected':''}>${sanitize(l)}</option>`}).join('')}</select></label>`;
 const para=(s)=>`<p class="form-note form-full">${s}</p>`;
@@ -7399,9 +7308,9 @@ function vReconcileAccountForm(partial={},editId=null){
  });
  refresh();
 }
-function openPendingOperation(id,inboxBatch=false){const op=db.pendingOperations.find(p=>p.id===id);if(!op)return toast('No se encontró la operación pendiente.');
+function openPendingOperation(id){const op=db.pendingOperations.find(p=>p.id===id);if(!op)return toast('No se encontró la operación pendiente.');
  const fromInbox=op.origin==='inbox';
- if(fromInbox)ui.page='inbox';else{ui.page='register';ui.movementTab='all';ui.reviewFilter='drafts'}render();
+ ui.page='register';ui.movementTab='all';ui.reviewFilter='drafts';render();
  if(op.formId==='transactionForm'){transactionForm(fromInbox?{...op.values,inboxCurrency:op.values.currency}:op.values);}
  else if(op.formId==='recurringPaymentConfirmForm'){payRecurring(op.values.recurringId);}
  else if(op.formId==='personalPaymentForm'){personalPaymentForm(op.values.personalLoanId);}
@@ -7412,7 +7321,7 @@ function openPendingOperation(id,inboxBatch=false){const op=db.pendingOperations
  for(const [name,val] of Object.entries(op.values||{})){const field=form.elements.namedItem(name);if(field instanceof RadioNodeList){const item=Array.from(field).find(x=>x.value===String(val));if(item)item.checked=true;}else if(field&&field instanceof HTMLElement&&'value'in field){field.value=String(val??'');field.dispatchEvent(new Event('input',{bubbles:false}));}}
  const select=form.elements.namedItem('postingStatus');if(select)select.value='confirmed';form.dataset.pendingId=id;
  if(fromInbox){
-  form.dataset.inboxClassification='true';form.dataset.inboxBatch=String(inboxBatch);
+  form.dataset.inboxClassification='true';
   form.querySelector('.fastx-mode-tabs')?.remove();
   const category=form.elements.namedItem('category');
   if(category instanceof HTMLSelectElement){
@@ -7529,11 +7438,9 @@ if(v.recurringId||previous?.recurringId){
  base.scheduleKey=previous?.scheduleKey||(editId?'':`recurring:${linkedId}:${recurring.nextDue}`);
  if(!previous&&db.transactions.some(t=>t.scheduleKey&&t.scheduleKey===base.scheduleKey))throw Error('Este vencimiento ya está registrado como pagado. Actualiza Próximos pagos.');
 }
-db.transactions.push(base);if(v.recurringId&&!previous){let recurring=db.recurring.find(x=>x.id===v.recurringId);if(recurring)recurring.nextDue=nextRecurringDate(recurring);}if(previous){financeTxRevision(previous,base);}if(pendingId)db.pendingOperations=db.pendingOperations.filter(p=>p.id!==pendingId);const v156Saved=persist();if(!v156Saved)throw Error('No se pudo preparar el guardado seguro. El movimiento no se confirmó. Verifica tu sesión y almacenamiento antes de reintentarlo.');if(inboxDraft)inboxSelection.delete(pendingId);
+db.transactions.push(base);if(v.recurringId&&!previous){let recurring=db.recurring.find(x=>x.id===v.recurringId);if(recurring)recurring.nextDue=nextRecurringDate(recurring);}if(previous){financeTxRevision(previous,base);}if(pendingId)db.pendingOperations=db.pendingOperations.filter(p=>p.id!==pendingId);const v156Saved=persist();if(!v156Saved)throw Error('No se pudo preparar el guardado seguro. El movimiento no se confirmó. Verifica tu sesión y almacenamiento antes de reintentarlo.');
 closeModal();render();toast(inboxDraft?'Movimiento clasificado.':previous?'Movimiento corregido; balances recalculados.':'Movimiento registrado y balances actualizados.');
-if(inboxDraft){
- if(form.dataset.inboxBatch==='true')queueMicrotask(classifyMovementInbox);
-}else if(!previous)setTimeout(()=>window.v156TransactionFeedback?.(base),90);
+if(!inboxDraft&&!previous)setTimeout(()=>window.v156TransactionFeedback?.(base),90);
 return base}catch(error){db.transactions=v392Before.transactions;db.txRevisions=v392Before.txRevisions;db.pendingOperations=v392Before.pendingOperations;for(const state of v392Before.recurring){const r=(db.recurring||[]).find(x=>x.id===state.id);if(r)r.nextDue=state.nextDue;}v99Invalidate();throw error}}
 function nextRecurringDate(r){return v96NextRecurringDate(r.nextDue,r.frequency,r.billingDay||dateObj(r.nextDue).getDate())}
 function payRecurring(id){
@@ -7664,7 +7571,7 @@ document.addEventListener('focusout',ev=>{if(ev.target.closest?.('[data-chart-ti
 document.addEventListener('pointerleave',hideChartTip);
 
 /* V394 · Pila de navegación de interfaz, sin mutaciones financieras. */
-const V394_TITLES={horizon:'Horizonte financiero',inbox:'Bandeja de entrada',credit:'Evolución crediticia',flow:'Neto',overview:'Inicio',banks:'Instituciones',accounts:'Cuentas',cards:'Tarjetas',loans:'Préstamos',certificates:'Certificados',register:'Movimientos',income:'Ingresos',expenses:'Egresos',budget:'Presupuestos',categories:'Categorías',recurring:'Suscripciones',personal:'Entre personas',pressure:'Presión financiera',advanced:'Analítica',patrimony:'Patrimonio',settings:'Configuración',mobilehub:'Explorar',wallet:'Wallet',analytics:'Análisis',vision:'Visión global'};
+const V394_TITLES={horizon:'Horizonte financiero',credit:'Evolución crediticia',flow:'Neto',overview:'Inicio',banks:'Instituciones',accounts:'Cuentas',cards:'Tarjetas',loans:'Préstamos',certificates:'Certificados',register:'Movimientos',income:'Ingresos',expenses:'Egresos',budget:'Presupuestos',categories:'Categorías',recurring:'Suscripciones',personal:'Entre personas',pressure:'Presión financiera',advanced:'Analítica',patrimony:'Patrimonio',settings:'Configuración',mobilehub:'Explorar',wallet:'Wallet',analytics:'Análisis',vision:'Visión global'};
 let v394PreviousPage=null;
 let v394Stack=[];
 let v394SkipNext=false;
@@ -8055,8 +7962,6 @@ case 'backgroundTheme':if(['original','glacier','sunset'].includes(id)){db.setti
 case 'backgroundCustom':{const c=document.getElementById('viveBackgroundColor')?.value;if(/^#[0-9a-f]{6}$/i.test(c||'')){db.settings.backgroundHex=c;db.settings.backgroundChoice='custom';persist();render();toast('Fondo personalizado aplicado.')}break;}
 case 'incDetail':ui.incDetail=id==='informal'?'informal':'formal';try{history.pushState({incDetail:ui.incDetail},'')}catch(_){}render();try{document.getElementById('page')?.scrollTo?.(0,0);window.scrollTo(0,0)}catch(_){}break; case 'incBack':if(history.state&&history.state.incDetail){history.back()}else{ui.incDetail=null;render()}break; case 'expenseRange':ui.expenseRange=id==='year'?'year':id==='all'?'all':'month';render();break; case 'flowChart':ui.vFlowChart=id==='trend'?'trend':'amounts';render();break; case 'incChart':ui.vIncChart=['cum','yoy'].includes(id)?id:'monthly';render();break; case 'expKind':ui.vExpKind=['fixed','var'].includes(id)?id:'all';render();break; case 'movementTab':ui.movementTab=id==='pending'?'all':id;if(id==='pending')ui.reviewFilter='drafts';render();break;
 case 'pendingRemove':if(!confirm('¿Descartar esta operación pendiente?'))break;if(!v30SavePoint('Antes de descartar operación pendiente'))break;db.pendingOperations=db.pendingOperations.filter(q=>q.id!==id);persist();render();toast('Operación pendiente descartada; puedes recuperarla desde Configuración.');break;
-case 'openMovementInbox':if(document.querySelector('#modal-root .v235-register-dialog'))closeModal();ui.page='inbox';inboxSelection.clear();render();window.scrollTo(0,0);break;
-case 'classifyMovementInbox':classifyMovementInbox();break;
 case 'pendingConfirm':openPendingOperation(id);break;
  case 'navigate':{
    if(id==='mobilesearch'){vExploreOpenSearch();break}
@@ -16070,7 +15975,7 @@ const V154_MOBILE_CATEGORIES=[
  {id:'pagos',title:'Pagos',sub:'Cuotas y vencimientos',ico:'calendar',tone:'coral',pages:['pressure','loans','personal']},
  {id:'servicios',title:'Servicios',sub:'Suscripciones',ico:'cycle',tone:'amber',pages:['recurring']},
  {id:'movimientos',title:'Movimientos',sub:'Ingresos y egresos',ico:'chart',tone:'teal',pages:['register','income','expenses','categories']},
- {id:'analitica',title:'Analítica',sub:'Indicadores y evolución',ico:'analytics',tone:'blue',pages:['advanced','patrimony','budget','analytics']}
+ {id:'analitica',title:'Analítica',sub:'Indicadores y evolución',ico:'analytics',tone:'blue',pages:['advanced','budget','analytics']}
 ];
 let v154MobileSearchIndex=[],v154MobileSearchMatches=[],v154MobileCategory=null;
 function v154PrepareMobileIndex(){
@@ -19175,14 +19080,11 @@ const quickOriginChoiceKey=(id,currency)=>id+':'+currency;
     const cats=new Set((db.transactions||[]).filter(t=>String(t.date||'').startsWith(monthKey()) && t.category).map(t=>String(t.category)));
     const pending=Math.max(0,people.payable)+Math.max(0,people.receivable);
     const short=n=>{const x=Number(n)||0;return Math.abs(x)<10000?fmt(x):'RD$'+new Intl.NumberFormat('es-DO',{maximumFractionDigits:1}).format(x/1000)+'K'};
-    const snap=vsSnap();
     /* Ingresos y Egresos de Explorar usan las mismas funciones que las páginas Ingresos y Egresos (vIncMonth / vExpMonth), no monthlyTotals: así coinciden con lo que se ve al abrirlas. */
     const months=Array.from({length:6},(_,i)=>{const d=dateObj(monthKey()+'-01');d.setMonth(d.getMonth()-(5-i));const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');return {income:vIncMonth(k).total,expense:vExpMonth(k).total}});
     const delta=(cur,prev)=>Number.isFinite(cur)&&Number.isFinite(prev)&&Math.abs(prev)>.005?(cur-prev)/Math.abs(prev)*100:null;
     const chip=(p,goodUp)=>p===null||Math.abs(p)<.05?'':`<span class="vx2-chip ${(p>=0)===goodUp?'is-good':'is-bad'}">${p>=0?'+':'−'}${new Intl.NumberFormat('es-DO',{maximumFractionDigits:1}).format(Math.abs(p))}%</span>`;
-    const ser=(snap.position?.series||[]).map(x=>x.net).filter(Number.isFinite).slice(-8);
     const budgetPct=plan.percent===null||!Number.isFinite(plan.percent)?null:Math.max(0,Math.min(100,plan.percent));
-    const netChange=ser.length>=2?delta(ser[ser.length-1],ser[ser.length-2]):null;
     const card=({id,name,ic,val,unit,chipHtml,desc,viz})=>`<button type="button" class="vx2-card vx2-${id}" data-act="navigate" data-id="${id}" aria-label="Abrir ${esc(name)}. ${esc(val)}${unit?' '+esc(unit):''}"><span class="vx2-top">${ic?`<span class="vx2-ic" aria-hidden="true">${icon(ic)}</span>`:''}<strong>${esc(name)}</strong></span><span class="vx2-val">${esc(val)}${unit?`<small>${esc(unit)}</small>`:''}</span>${chipHtml||''}<span class="vx2-desc">${esc(desc)}</span>${viz||''}<span class="vx2-go" aria-hidden="true">${icon('arrow')}</span></button>`;
     const cards=[
       card({id:'income',name:'Ingresos',ic:'up',val:fmt(months[5].income),chipHtml:chip(delta(months[5].income,months[4].income),true),desc:'Entradas de dinero'}),
@@ -19194,13 +19096,6 @@ const quickOriginChoiceKey=(id,currency)=>id+':'+currency;
       card({id:'personal',name:'Entre personas',ic:'users',val:pending<=.005?'RD$0':short(pending),desc:'Pendiente'}),
       (()=>{const h=vHzDisplayModel(),t=h?[...h.totals.values()]:[],pay=t.reduce((n,x)=>n+x.cents,0),miss=t.reduce((n,x)=>n+x.missing,0);
        return card({id:'horizon',name:'Horizonte',ic:'calendar',val:h?money(pay/100,h.ccy,2):'—',desc:!h?'Configura la tasa':miss>0?'Faltan '+money(miss/100,h.ccy,2):'Todo cubierto'})})(),
-      (()=>{const all=(snap.position?.series||[]).map(x=>x.net).filter(Number.isFinite).slice(-12);
-       const spark=(()=>{if(all.length<2)return '';const lo=Math.min(...all),hi=Math.max(...all),rng=hi-lo||1,W=200,H=56,P=4;
-        const pts=all.map((v,k)=>[P+k*(W-2*P)/(all.length-1),H-P-(v-lo)/rng*(H-2*P)]);
-        const line=pts.map(([x,y],k)=>(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)).join('');
-        const [lx]=pts[pts.length-1];
-        return `<svg class="vx2-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${line}L${lx.toFixed(1)} ${H}L${P} ${H}Z" class="vx2-spark-area"/><path d="${line}" class="vx2-spark-line"/></svg>`})();
-       return card({id:'patrimony',name:'Patrimonio',ic:'landmark',val:all.length?fmt(all[all.length-1]):'Valor neto',chipHtml:chip(netChange,true),desc:'Tu evolución',viz:spark})})(),
     ];
     v154PrepareMobileIndex();
     return `<div class="v154-search-hub v711-search-shell v721-search-shell v410-explore v431-explore vx-explore" aria-label="Explorar módulos financieros">
@@ -22192,19 +22087,17 @@ render=function(...args){
  return vLegacyBanksRender.apply(this,args);
 };
 const vIntelOldRender=render;
-const vIntelInboxActive=()=>ui.page==='inbox';
 render=function(...args){
  const out=vIntelOldRender.apply(this,args);
- if(vIntelInboxActive())return out;
  try{
   if(window.ViveIntelUI)window.ViveIntelUI.mount();
   else if(!vIntelMountPending&&vIntelPages.has(ui.page)){
    vIntelMountPending=true;
    (window.requestIdleCallback||(f=>setTimeout(f,60)))(()=>{
-    if(!vIntelPages.has(ui.page)||vIntelInboxActive()){vIntelMountPending=false;return}
+    if(!vIntelPages.has(ui.page)){vIntelMountPending=false;return}
     vIntelEnsure().then(()=>{
      vIntelMountPending=false;
-     if(vIntelPages.has(ui.page)&&!vIntelInboxActive()&&document.querySelector('#app main'))window.ViveIntelUI?.mount();
+     if(vIntelPages.has(ui.page)&&document.querySelector('#app main'))window.ViveIntelUI?.mount();
     });
    });
   }

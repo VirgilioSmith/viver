@@ -16,7 +16,7 @@ html body #app#app main.world-mobilehub #page#page .vx2-grid{gap:10px!important}
 html body #app#app main.world-mobilehub #page#page .vx2-card:not(#vk-x){min-height:108px!important;padding:11px 12px 10px!important}
 html body #app#app main.world-mobilehub #page#page .vx-head h1{line-height:36px!important;height:36px}
 /* Explorar: todas las secciones como tarjetas de cristal del mismo estilo que Ingresos y Egresos (dos columnas, cifra, variación y flecha),
-   cada una con su color. Arriba las cifras del mes (Ingresos, Egresos, Neto, Saldo final); Patrimonio cierra a todo el ancho con su evolución. */
+   cada una con su color. Ocho tarjetas distribuidas en dos columnas. */
 @media (max-width:790px){
  html body #app#app main.world-mobilehub #page#page .vx2-grid{grid-auto-rows:auto!important;align-content:start;gap:10px!important;min-height:0!important}
  html body #app#app main.world-mobilehub #page#page .vx2-card:not(#vk-x){min-height:116px!important;padding:14px!important}
@@ -26,22 +26,14 @@ html body #app#app main.world-mobilehub #page#page .vx-head h1{line-height:36px!
  html body #app#app main.world-mobilehub #page#page .vx2-categories{background:linear-gradient(160deg,#e6f1fb,#f3f8fc)}
  html body #app#app main.world-mobilehub #page#page .vx2-recurring{background:linear-gradient(160deg,#e9f6ee,#f4faf6)}
  html body #app#app main.world-mobilehub #page#page .vx2-personal{background:linear-gradient(160deg,#fcefe2,#fbf7f1)}
- html body #app#app main.world-mobilehub #page#page .vx2-patrimony{background:linear-gradient(160deg,#efe9fd,#f7f4fd)}
  html body #app#app main.world-mobilehub #page#page .vx2-flow .vx2-ic{background:rgba(19,138,150,.16);color:#117b86}
  html body #app#app main.world-mobilehub #page#page .vx2-balance .vx2-ic{background:rgba(79,86,216,.15);color:#4a51d1}
  html body #app#app main.world-mobilehub #page#page .vx2-budget .vx2-ic{background:rgba(124,92,240,.16);color:#6a4de0}
  html body #app#app main.world-mobilehub #page#page .vx2-categories .vx2-ic{background:rgba(37,128,212,.15);color:#1f72c2}
  html body #app#app main.world-mobilehub #page#page .vx2-recurring .vx2-ic{background:rgba(24,150,95,.15);color:#13864f}
  html body #app#app main.world-mobilehub #page#page .vx2-personal .vx2-ic{background:rgba(222,128,28,.17);color:#c06a10}
- html body #app#app main.world-mobilehub #page#page .vx2-patrimony .vx2-ic{background:rgba(124,92,240,.16);color:#6a4de0}
  html body #app#app main.world-mobilehub #page#page .vx2-horizon{background:linear-gradient(160deg,#e6eefc,#f3f7fd)}
  html body #app#app main.world-mobilehub #page#page .vx2-horizon .vx2-ic{background:rgba(47,95,208,.15);color:#2f5fd0}
  html body:is(.theme-dark,.theme-black) #app#app main.world-mobilehub #page#page .vx2-card .vx2-ic{filter:brightness(1.35) saturate(1.1)}
 }
 
-/* Explorar: Patrimonio ocupa todo el ancho con su evolución dibujada; Horizonte sube junto a las demás tarjetas */
-html body #app#app main.world-mobilehub #page#page .vx2-grid>.vx2-patrimony:not(#x){grid-column:1/-1;position:relative;overflow:hidden;min-height:150px}
-html body #app#app main.world-mobilehub #page#page .vx2-patrimony .vx2-spark:not(#x){position:absolute;right:0;bottom:0;width:62%;height:78%;pointer-events:none;color:var(--vx-accent-strong,#4b46b5)}
-html body #app#app main.world-mobilehub #page#page .vx2-spark-area:not(#x){fill:currentColor;opacity:.14}
-html body #app#app main.world-mobilehub #page#page .vx2-spark-line:not(#x){fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-html body #app#app main.world-mobilehub #page#page .vx2-spark-dot:not(#x){fill:currentColor}
