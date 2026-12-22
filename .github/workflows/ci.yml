@@ -17,26 +17,26 @@ jobs:
         run: |
           node --test supabase/tests/ingest.test.mjs supabase/tests/link.test.mjs supabase/tests/shortcuts.test.mjs
           node --test tests/logica/reglas.test.js tests/logica/red.test.js
-          node tests/wrapped-unit.js
+          node tests/wrapped/wrapped-unit.js
           node --check src/app.js
       - name: Navegador
         run: |
-          node tests/smoke.js
-          node tests/movimientos-desktop-visual.js
-          node tests/csp.js
-          node tests/xss.js
-          node tests/adversarial.js
-          node tests/remediacion-03.js
-          node tests/experiencia-04.js
-          node tests/rendimiento.js
-          node tests/flujos-ingresos.js
+          node tests/arranque/smoke.js
+          node tests/movimientos/movimientos-desktop-visual.js
+          node tests/seguridad/csp.js
+          node tests/seguridad/xss.js
+          node tests/seguridad/adversarial.js
+          node tests/seguridad/remediacion-03.js
+          node tests/arranque/experiencia-04.js
+          node tests/rendimiento/rendimiento.js
+          node tests/finanzas/flujos-ingresos.js
           node tests/logica/run.js
-          node tests/sincronizacion-v1.js
-          node tests/liquid-glass.js
-          node tests/intelligence-linea.js
-          node tests/intelligence-profundidad-original.js
-          node tests/intelligence-search.js
-          node tests/bancos-patrimonio.js
+          node tests/seguridad/sincronizacion-v1.js
+          node tests/diseno/liquid-glass.js
+          node tests/intelligence/intelligence-linea.js
+          node tests/intelligence/intelligence-profundidad-original.js
+          node tests/intelligence/intelligence-search.js
+          node tests/finanzas/bancos-patrimonio.js
       - name: Evidencias Playwright de Movimientos PC
         if: always()
         uses: actions/upload-artifact@v4
@@ -61,7 +61,7 @@ jobs:
       - name: Preparar Playwright y Chromium
         run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - name: Auditoría de categorías y movimientos móviles
-        run: node tests/vive-mobile-auditoria.js
+        run: node tests/movil/vive-mobile-auditoria.js
       - name: Capturas de auditoría móvil
         if: always()
         uses: actions/upload-artifact@v4
@@ -81,7 +81,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps ${{ matrix.browser }}
-      - run: node tests/movimientos-mobile.js
+      - run: node tests/movimientos/movimientos-mobile.js
         env:
           MOVEMENTS_BROWSER: ${{ matrix.browser }}
       - if: always()
@@ -104,23 +104,23 @@ jobs:
       - name: Preparar Playwright y Chromium
         run: npm i --no-save playwright@1 && npx playwright install --with-deps ${{ matrix.browser }}
       - name: Horizonte financiero por vencimiento (PC y móvil)
-        run: node tests/horizonte.js
+        run: node tests/finanzas/horizonte.js
         env:
           ENGINE: ${{ matrix.browser }}
       - name: Auditar conciliación de cuentas
-        run: node tests/conciliacion-saldos.js
+        run: node tests/finanzas/conciliacion-saldos.js
         env:
           RECONCILIATION_BROWSER: ${{ matrix.browser }}
       - name: Certificación financiera (recálculo independiente y trazabilidad)
-        run: node tests/certificacion-financiera.js
+        run: node tests/finanzas/certificacion-financiera.js
         env:
           ARRANQUE_BROWSER: ${{ matrix.browser }}
       - name: Certificación de productos y patrimonio (tarjetas, préstamos, certificados)
-        run: node tests/certificacion-productos.js
+        run: node tests/finanzas/certificacion-productos.js
         env:
           ARRANQUE_BROWSER: ${{ matrix.browser }}
       - name: Utilización crediticia (recálculo independiente)
-        run: node tests/utilizacion-crediticia.js
+        run: node tests/finanzas/utilizacion-crediticia.js
         env:
           ARRANQUE_BROWSER: ${{ matrix.browser }}
       - name: Capturas y resultados de conciliación
@@ -143,61 +143,61 @@ jobs:
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps ${{ matrix.browser }}
       - name: Arranque con sesión, restos antiguos, Supabase caído y animaciones congeladas
-        run: node tests/arranque.js
+        run: node tests/arranque/arranque.js
         env:
           ARRANQUE_BROWSER: ${{ matrix.browser }}
       - name: Base responsive (26 vistas × 22 tamaños, 320–3840 px)
-        run: node tests/responsive-base.js
+        run: node tests/diseno/responsive-base.js
         env:
           RESP_BROWSER: ${{ matrix.browser }}
       - name: Cambio de mes y de año (30-nov → 1-dic, 31-dic → 1-ene, zona UTC-4)
-        run: node tests/transicion-mes.js
+        run: node tests/arranque/transicion-mes.js
         env:
           TRANSICION_BROWSER: ${{ matrix.browser }}
       - name: Escenarios extremos y propiedades matemáticas (datos aislados)
-        run: node tests/escenarios-extremos.js
+        run: node tests/finanzas/escenarios-extremos.js
         env:
           EXT_BROWSER: ${{ matrix.browser }}
       - name: Gráficos financieros (Wallet, Bancos y Analítica avanzada)
         run: |
-          node tests/wallet-evolucion.js
+          node tests/finanzas/wallet-evolucion.js
         env:
           EVO_BROWSER: ${{ matrix.browser }}
           BEV_BROWSER: ${{ matrix.browser }}
           RF_BROWSER: ${{ matrix.browser }}
       - name: Ingresos anticipados · Bonificación y Doble sueldo (cálculo, ciclo, idempotencia, balances)
-        run: node tests/bonificacion-doble-sueldo.js
+        run: node tests/finanzas/bonificacion-doble-sueldo.js
         env:
           XI_BROWSER: ${{ matrix.browser }}
       - name: Buscador inteligente
-        run: node tests/buscador-inteligente.js
+        run: node tests/intelligence/buscador-inteligente.js
         env:
           SRCH_BROWSER: ${{ matrix.browser }}
       - name: Coherencia cruzada de cálculos (oráculo independiente, leyes de conservación, misma cifra en todas las vistas)
-        run: node tests/coherencia-cruzada.js
+        run: node tests/finanzas/coherencia-cruzada.js
         env:
           CRUZ_BROWSER: ${{ matrix.browser }}
       - name: Escenario financiero controlado (resultados esperados calculados a mano, invariantes, multimoneda, períodos)
-        run: node tests/integridad-escenario.js
+        run: node tests/finanzas/integridad-escenario.js
         env:
           CRUZ_BROWSER: ${{ matrix.browser }}
       - name: Notificaciones inteligentes (ventana, etapas, resolución automática, fondos)
-        run: node tests/notificaciones-ventana.js
+        run: node tests/wrapped/notificaciones-ventana.js
         env:
           NOTIF_BROWSER: ${{ matrix.browser }}
       - name: Explorar unificado (Buscar integrado)
-        run: node tests/explorar-unificado.js
+        run: node tests/navegacion/explorar-unificado.js
         env:
           EXPL_BROWSER: ${{ matrix.browser }}
       - name: Borradores históricos sin Bandeja de entrada
-        run: node tests/borradores-historicos.js
+        run: node tests/movimientos/borradores-historicos.js
         env:
           DRAFT_BROWSER: ${{ matrix.browser }}
       - name: VIVE Wrapped móvil y PC
         run: |
-          node tests/wrapped-browser.js
-          node tests/wrapped-originals.js
-          node tests/notifications-center.js
+          node tests/wrapped/wrapped-browser.js
+          node tests/wrapped/wrapped-originals.js
+          node tests/wrapped/notifications-center.js
         env:
           WRAPPED_BROWSER: ${{ matrix.browser }}
   wallet-credit-global:
@@ -212,14 +212,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps ${{ matrix.browser }}
-      - run: node tests/wallet-credit-global.js
+      - run: node tests/finanzas/wallet-credit-global.js
         env:
           WALLET_BROWSER: ${{ matrix.browser }}
           WALLET_VISUAL_DIR: test-results/wallet-consumption
       - name: Verificar matemáticas de consumo histórico y mensual
         run: node --test tests/logica/wallet-consumo.test.js
       - name: Verificar encabezado compacto de Inicio móvil
-        run: node tests/home-mobile-header.js
+        run: node tests/movil/home-mobile-header.js
         env:
           HOME_BROWSER: ${{ matrix.browser }}
           HOME_VISUAL_DIR: test-results/wallet-consumption
@@ -242,7 +242,7 @@ jobs:
       - name: Preparar Playwright
         run: npm i --no-save playwright@1 && npx playwright install --with-deps ${{ matrix.browser }}
       - name: Auditar Wallet móvil a 320, 375, 390 y 430 px (Claro y Black)
-        run: node tests/wallet-mobile-fidelity.js
+        run: node tests/movil/wallet-mobile-fidelity.js
         env:
           WALLET_BROWSER: ${{ matrix.browser }}
       - name: Subir capturas y resultados aunque fallen pruebas
@@ -265,7 +265,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps ${{ matrix.browser }}
       - name: Préstamos móvil y PC
-        run: node tests/prestamos.js
+        run: node tests/prestamos/prestamos.js
         env:
           LOANS_BROWSER: ${{ matrix.browser }}
 
@@ -289,7 +289,7 @@ jobs:
       - name: Instalar navegador y Playwright
         run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - name: Playwright visible en pantalla virtual y grabación de trazas
-        run: xvfb-run -a env PW_VISIBLE=1 node tests/native-numeric-input.js
+        run: xvfb-run -a env PW_VISIBLE=1 node tests/movimientos/native-numeric-input.js
       - name: Evidencias interactivas Playwright Trace Viewer
         if: always()
         uses: actions/upload-artifact@v4

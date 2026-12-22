@@ -18,7 +18,8 @@ src/navigation/ · src/momentos/     navegación y momentos
 assets/icons/                       iconos de la app
 vendor/                             supabase-js (con su huella .sha384)
 supabase/                           migrations · rollback · functions (Apple Pay) · tests
-tests/                              Playwright y Node (arnés: tests/harness.js)
+tests/                              Playwright y Node por tema: arranque · seguridad · rendimiento · finanzas · prestamos · movimientos ·
+                                    intelligence · wrapped · movil · pc · navegacion · diseno · auditoria · logica (arnés: tests/harness.js)
 design-system.html · glass-catalog.html   catálogos de desarrollo
 ```
 
@@ -29,8 +30,8 @@ No hay compilación: `python3 -m http.server 8000` y abre `http://localhost:8000
 Todo cambio se prueba en **Chromium y WebKit** (Safari/iPhone), en móvil y PC:
 
 ```bash
-node tests/arranque.js                          # Chromium: 17 escenarios de arranque
-ARRANQUE_BROWSER=webkit node tests/arranque.js  # WebKit: los mismos 17
+node tests/arranque/arranque.js                          # Chromium: 17 escenarios de arranque
+ARRANQUE_BROWSER=webkit node tests/arranque/arranque.js  # WebKit: los mismos 17
 npx playwright install webkit && npx playwright install-deps webkit   # una sola vez
 ```
 

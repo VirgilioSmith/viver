@@ -74,7 +74,7 @@ body.theme-black,body.theme-dark{
 
 /* ============================================================================
    10 · GUARDAS DE CONTRASTE (compatibilidad). Cada regla corrige un texto de un módulo heredado que la medición WCAG
-   (tests/contraste-app.js) detectó ilegible. Se retiran cuando su módulo migre a los componentes .vx-* (Fase 03+).
+   (tests/diseno/contraste-app.js) detectó ilegible. Se retiran cuando su módulo migre a los componentes .vx-* (Fase 03+).
    ========================================================================== */
 html body.theme-black #app #page .movement-metric span,html body.theme-dark #app #page .movement-metric span,
 html body.theme-black #app #page .vinc-list span,html body.theme-dark #app #page .vinc-list span,
