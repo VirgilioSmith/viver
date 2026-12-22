@@ -47218,3 +47218,5 @@ html body #modal-root#modal-root .other-studio-amount input.field{font-size:clam
 html body #modal-root#modal-root .studio-panels label.v789-select-enhanced>span:first-child,html body #modal-root#modal-root .studio-panels label.v789-select-enhanced>.filter-label{display:block;margin:0 0 7px!important;line-height:1.25!important}
 html body #modal-root#modal-root#modal-root .studio-navigation{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
 html body #modal-root#modal-root#modal-root .studio-navigation>button.studio-next{width:100%!important;max-width:none!important;justify-self:stretch!important;min-height:52px;justify-content:center}
+/* Abono / pago entre personas: la fecha queda centrada verticalmente en PC */
+html body #modal-root#modal-root .vab-dialog input[type=date]{min-height:44px;line-height:1.2;padding-top:0!important;padding-bottom:0!important;display:flex;align-items:center}
