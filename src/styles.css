@@ -47151,3 +47151,4 @@ html body:is(.theme-dark,.theme-black) #app#app #page .vbm-card:not(#a) dt{opaci
  html body #modal-root .vr-operation.v29-other-action:last-child:nth-child(odd):not(#x){grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;min-height:96px;text-align:left}
  html body #modal-root .vr-operation.v29-other-action:last-child:nth-child(odd):not(#x) .vr-operation-icon{flex:none}
 }
+.vive-mobile-commitment-sub{display:block;margin:-4px 0 9px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mob-muted,#6b7a90)}
