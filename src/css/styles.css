@@ -47157,3 +47157,34 @@ html body #app#app button[data-hz-cell]{min-height:24px!important;min-width:24px
 html body #app#app#app#app#app #page .tx-actions button{min-width:28px!important}
 html body #app#app #page .matrix-expand{min-height:24px!important;padding:4px 0!important;box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){html body #app#app#app .vcm .vcm-row .v36-commitment-chevron{transition:none!important}}
+/* ==== Contraste WCAG AA en tema claro ====
+   Cristal translúcido sobre fondos de acento y textos secundarios/semánticos con poca luminancia de diferencia: se oscurecen los textos
+   (gris azulado, verde, ámbar, rojo y acento fuerte) y se asienta el cristal de los diálogos de detalle del día. Solo tema claro. */
+body:not(.theme-black):not(.theme-dark)[data-vive-bg] #v361-pressure-day-dialog#v361-pressure-day-dialog#v361-pressure-day-dialog .v361-pressure-sheet,
+body:not(.theme-black):not(.theme-dark) #v705-spent-dialog#v705-spent-dialog#v705-spent-dialog .v705-detail-sheet{background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(243,245,252,.95))!important;color:#16213a!important}
+body:not(.theme-black):not(.theme-dark) #v361-pressure-day-dialog#v361-pressure-day-dialog .v361-pressure-sheet :is(header small,.v361-pressure-main>strong,.v361-pressure-item b,header button),
+body:not(.theme-black):not(.theme-dark) #v705-spent-dialog#v705-spent-dialog .v705-detail-sheet :is(>header small,.v705-detail-total strong,.v705-detail-row b,>header button){color:var(--vx-accent-strong,#4f4cad)!important}
+body:not(.theme-black):not(.theme-dark) #v361-pressure-day-dialog#v361-pressure-day-dialog .v361-pressure-sheet :is(.v361-pressure-main>span,.v361-pressure-main>small,.v361-pressure-item span,.v361-pressure-item small){color:#3d4a66!important;opacity:1!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v187-graph-foot,.v134-disclaimer,.v187-chart-card>header p,.ff-balance-header p,.ff-obligation-total>span,.v291-budget-line>span,.v14-chart-legend>span,.v82-total-top small,.v1244-limits small,.ff-stat-footer button,.v439-mac-detail-head p,.v439-mac-sidehead small,.v439-mac-sidefoot,.v726-profile-copy small,.vive-palette-choice small,.v242-settings-row-copy small){color:#46566f!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page .v439-mac-item-arrow{color:#5a58b0!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.ff-activity-foot,.v726-profile-state,.v27-balance-payments>td:first-child){color:#3f3da0!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.vexp-var-abs,.vinc-pill.is-active,.vinc-pill:not(.is-none),.v82-burden strong,.v1170-chip,.v1170-pill,.v708-row-right small,.v919-pill,.positive,.vx-money.positive,.vWalletPc-due-label){--v-ok:#0b6b43}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.vexp-var-abs,.v82-burden strong,.v708-row-right small,.vBanksPc-bank b.positive,.vinc-act b.vx-money){color:#0b6b43!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v82-burden small){color:#1f5e47!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v1170-pill,.v919-pill){color:#8a4b00!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v1170-chip,.v919-pill[class*=ok]){color:#0b6b43!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page .vWalletPc-due-label{color:#a3243a!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page .vinc-pill{color:#0b6b43!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page .vinc-pill[class*=none],html body:not(.theme-black):not(.theme-dark) #app#app#app #page .vinc-big .vinc-pill:last-child{color:#44546e!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page .vi-strip .vi-more{color:#3f3da0!important}
+/* Tarjetas de cabecera sobre acento: se oscurece el degradado para que el texto blanco supere 4,5:1 */
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.analytic-hero,.v12-wealth-metric.hero,.vBanks-kpi){background-color:#9ea3cf!important;background-blend-mode:multiply}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v439-mac-item-arrow,.vBanksPc-product-filter em,.vPatrimony-position-part small,.vBanks-kpi dt,.vBanks-kpi small,.analytic-hero p,.analytic-hero small,.v1200-hero .v1200-kick,.v1200-hero em){opacity:1!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.analytic-hero,.v12-wealth-metric.hero,.vBanks-kpi){background-color:#8388c2!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.analytic-hero p,.analytic-hero small,.analytic-hero .hero-explainer,.vPatrimony-position-part small,.v1200-kick,.vBanks-kpi dt){color:#fff!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page .v1244-limits small,html body:not(.theme-black):not(.theme-dark) #app#app#app #page .v1244-limits :is(span,b)+small{color:#46566f!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v187-graph-foot,.v134-disclaimer,.v187-chart-card>header p,.ff-balance-header p,.ff-obligation-total>span,.v291-budget-line>span,.v14-chart-legend>span,.v82-total-top small,.v1244-limits small,.ff-stat-footer button,.v439-mac-detail-head p,.v439-mac-sidehead small,.v439-mac-sidefoot,.v726-profile-copy small,.vive-palette-choice small,.v242-settings-row-copy small,.v439-mac-item-arrow,.ff-activity-foot,.v726-profile-state,.v82-burden small,.v82-burden strong,.analytic-hero p,.analytic-hero small,.analytic-hero .hero-explainer,.vPatrimony-position-part small,.v1200-kick,.vBanks-kpi dt){-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v82-burden small,.vive-palette-choice small,.v242-settings-row-copy small){color:#46566f!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.analytic-hero .hero-explainer,.analytic-hero .hero-explainer *){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.vBanksPc-metric strong.vx-money i,.wallet-mobile-summary strong.vx-money i,.v439-mac-detail h3,.v242-settings-rows h3,.hstack strong.year-label){color:#46566f!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html body #app#app#app #page .v1170-hero button.v1170-kpi{color:#fff!important;-webkit-text-fill-color:#fff!important}

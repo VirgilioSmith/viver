@@ -13,7 +13,7 @@ async function medir(page,{root='body',max=400,frame=null}={}){
    const rg=document.createRange();const rs=[];for(const n of e.childNodes)if(n.nodeType===3&&n.textContent.trim()){rg.selectNodeContents(n);rs.push(...rg.getClientRects())}if(!rs.length)continue;const L=Math.min(...rs.map(r=>r.left)),T=Math.min(...rs.map(r=>r.top)),R=Math.max(...rs.map(r=>r.right)),B=Math.max(...rs.map(r=>r.bottom));const b={left:L,top:T,right:R,bottom:B,width:R-L,height:B-T};if(b.width<4||b.height<4||b.bottom<0||b.top>vh||b.right<0||b.left>vw)continue;{const cx=Math.min(vw-1,Math.max(0,(b.left+b.right)/2)),cy=Math.min(vh-1,Math.max(0,(b.top+b.bottom)/2));const hit=document.elementFromPoint(cx,cy);if(!hit||!(e===hit||e.contains(hit)||hit.contains(e)&&false))continue}
    let op=1,q=e;while(q&&q!==document.body){op*=+getComputedStyle(q).opacity;q=q.parentElement}
    const m=s.color.match(/rgba?\(([^)]+)\)/);if(!m)continue;const [r,g,bb,a=1]=m[1].split(',').map(Number);
-   out.push({sel:e.tagName.toLowerCase()+(e.className&&typeof e.className==='string'?'.'+e.className.split(' ')[0]:''),text:e.textContent.trim().slice(0,28),
+   out.push({sel:(n=>n.tagName.toLowerCase()+(n.className&&typeof n.className==='string'?'.'+n.className.split(' ')[0]:''))(e)+(e.parentElement?'<'+(n=>n.tagName.toLowerCase()+(n.className&&typeof n.className==='string'?'.'+n.className.split(' ')[0]:''))(e.parentElement):''),text:e.textContent.trim().slice(0,28),
     x:Math.max(0,b.left),y:Math.max(0,b.top),w:Math.min(vw,b.right)-Math.max(0,b.left),h:Math.min(vh,b.bottom)-Math.max(0,b.top),fg:[r,g,bb],a:a*op,size:parseFloat(s.fontSize),weight:parseInt(s.fontWeight)||400});
    if(out.length>=max)break}
   return out},{root,max});
