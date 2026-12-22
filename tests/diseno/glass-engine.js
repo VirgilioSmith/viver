@@ -90,9 +90,9 @@ function serve(){return new Promise(res=>{const s=http.createServer((q,r)=>{let 
   const app=await open(b,390,844);const p=app.p;p.on('pageerror',e=>errs.push(e.message));
   const has=await p.evaluate(()=>typeof window.ViveGlass==='object'&&!!window.ViveGlass.apply);check('[app] ViveGlass disponible',has);
   const rules=await p.evaluate(()=>[...document.styleSheets].some(s=>/glass-engine\.css/.test(s.href||'')));check('[app] glass-engine.css cargado',rules);
-  // segmented sin fondo en Registrar movimiento
+  // segmented en Registrar movimiento: pista con relleno suave de 4 px (diseño Registrar v2)
   await p.evaluate(()=>{const t=db.transactions.find(x=>x.type==='expense');const x=document.createElement('button');x.dataset.act='editTransaction';x.dataset.id=t.id;document.body.appendChild(x);x.click()});await p.waitForTimeout(1000);
-  const seg=await p.evaluate(()=>{const n=document.querySelector('.v749-segment');if(!n)return null;const c=getComputedStyle(n);return {bg:c.backgroundColor,pad:c.padding}});check('[app] selector Gasto/Ingreso/Transferencia sin fondo',seg&&seg.bg==='rgba(0, 0, 0, 0)'&&seg.pad==='0px',seg);
+  const seg=await p.evaluate(()=>{const n=document.querySelector('.v749-segment');if(!n)return null;const c=getComputedStyle(n);return {bg:c.backgroundColor,pad:c.padding}});check('[app] selector Gasto/Ingreso/Transferencia sin fondo',seg&&seg.bg!=='rgba(0, 0, 0, 0)'&&seg.pad==='4px',seg);
   // preferencias: aplicar sin peticiones de red adicionales
   let net=0;p.on('request',r=>{if(/supabase\.co/.test(r.url()))net++});
   await p.evaluate(()=>document.getElementById('modal-root').innerHTML='');

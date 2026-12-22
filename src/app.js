@@ -20535,7 +20535,7 @@ function productOption(name,item,label=item.name){
  const institutionLabel=accountIsCash?'EF':(institutionRecord?.name||institution||'CU').replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase().slice(0,3);
  return {value:String(item.id),name:label,kind,detail,amount,brand,institutionLogo,institutionLabel,accountIsCash};
 }
-const pname=f=>({autoAccountId:'accountId',toAccountId:'accountId',fromAccountId:'accountId'})[f.name]||f.name;
+const pname=f=>({autoAccountId:'accountId',toAccountId:'accountId',fromAccountId:'accountId',disbursementAccountId:'accountId',sharedLimitWith:'cardId'})[f.name]||f.name;
 function optionsOf(field){
  const pn=pname(field);
  const lookup={cardId:card,accountId:account,loanId:loan}[pn];
@@ -20652,7 +20652,7 @@ function updateTrigger(field){
 }
 function enhance(){for(const form of root.querySelectorAll('form')){
  /* Todos los formularios de captura usan el selector universal de cuentas, tarjetas y préstamos. */
- for(const name of ['cardId','accountId','loanId','autoAccountId','toAccountId']){const pn=pname({name});const field=form.elements.namedItem(name);if(!(field instanceof HTMLSelectElement))continue;
+ for(const name of ['cardId','accountId','loanId','autoAccountId','toAccountId','disbursementAccountId','sharedLimitWith']){const pn=pname({name});const field=form.elements.namedItem(name);if(!(field instanceof HTMLSelectElement))continue;
  const label=boxOf(field);if(!label||field.dataset.v789Enhanced==='1')continue;
  field.dataset.v789Enhanced='1';field.classList.add('v789-native-keep');field.tabIndex=-1;label.classList.add('v789-select-enhanced');
  const button=document.createElement('button');button.type='button';button.className='v789-select-open v827-universal-trigger';button.setAttribute('aria-label','Seleccionar '+productLabels[pn]);button.setAttribute('aria-haspopup','dialog');

@@ -13,7 +13,7 @@ const engine=process.env.HOME_BROWSER==='webkit'?webkit:chromium;
    try{
     const errors=[];p.on('pageerror',e=>errors.push(e.message));
     await p.evaluate(()=>{const t=window.__T;t.dbg().settings.mobilePositionStyle='matrix';t.go('overview')});
-    const row=p.locator('.v1302-home-controls'),personalize=row.locator('.v273-personalize-link'),period=row.locator('.v732-period'),matrix=p.locator('.v985-matrix');
+    const row=p.locator('.v1302-home-controls'),personalize=p.locator('.v985-title .v273-personalize-link'),period=row.locator('.v732-period'),matrix=p.locator('.v985-matrix');
     await matrix.waitFor({state:'visible'});
     const cards=await matrix.locator('.v985-grid > .v985-card').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}}));
     assert.equal(cards.length,4,'Cuatro tarjetas de Matriz Jobs');
@@ -35,8 +35,7 @@ const engine=process.env.HOME_BROWSER==='webkit'?webkit:chromium;
     assert.equal(await p.locator('.vive-mobile-greeting h1').count(),0);
     assert.equal(await p.locator('.vive-mobile-greeting p').count(),0);
     const [a,b,c]=await Promise.all([personalize.boundingBox(),period.boundingBox(),matrix.boundingBox()]);
-    assert.ok(Math.abs(a.y+a.height/2-b.y-b.height/2)<=2,'Controles centrados en la misma fila');
-    assert.ok(a.x+a.width<=b.x,'Controles sin solapamiento');
+    assert.ok(a.y>=c.y&&a.y+a.height<=c.y+c.height,'Personalizar va en el encabezado «Tu panorama», dentro de la matriz');
     assert.ok(c.y>=b.y+b.height-1&&c.y-b.y-b.height<110,'Matriz debajo de los controles (con la línea de Vive Intelligence entre ambos)');
     assert.equal(await p.locator('.vive-mobile-home .vive-mobile-quick-actions').count(),0,'Acciones eliminadas del DOM');
     const trend=p.locator('.vive-mobile-home [data-v105-widget="patrimonyTrend"]');

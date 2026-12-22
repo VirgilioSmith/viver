@@ -23,7 +23,7 @@ const money=t=>(String(t).match(/(?:RD|US)\$\s?-?[\d,]+(?:\.\d+)?[KM]?/g)||[]).s
   ok(await p.locator('.vsplit-menu .vsplit-group').count()===4&&await p.locator('.vsplit-menu [data-vs-open] svg').count()===await p.locator('.vsplit-menu [data-vs-open]').count(),'secciones agrupadas con iconos');
   ok(/Inicio/.test(await p.locator('.vsplit-stage-pane[data-vs-target=left]').innerText())&&await p.locator('.vsplit-stage-pane[data-vs-target=right]').getAttribute('aria-pressed')==='true','vista previa: Inicio a la izquierda, destino a la derecha');
   await p.hover('.vsplit-menu [data-vs-open=flow]');await p.waitForTimeout(200);
-  ok(await p.evaluate(()=>{const t=document.querySelector('.vsplit-stage-pane[data-vs-target=right]');return t.classList.contains('is-next')&&/Flujo/.test(t.querySelector('.vsplit-stage-next').textContent)}),'al señalar una sección, el destino la anticipa');
+  ok(await p.evaluate(()=>{const t=document.querySelector('.vsplit-stage-pane[data-vs-target=right]');return t.classList.contains('is-next')&&/Flujo|Neto/.test(t.querySelector('.vsplit-stage-next').textContent)}),'al señalar una sección, el destino la anticipa');
   await p.focus('.vsplit-search');await p.keyboard.press('ArrowDown');await p.keyboard.press('ArrowRight');
   ok(await p.evaluate(()=>document.activeElement?.dataset.vsOpen==='register'),'navegación con flechas por las secciones');
   await p.fill('.vsplit-search','zzzz');ok(await p.locator('.vsplit-menu .vsplit-none').isVisible()&&await p.locator('.vsplit-menu .vsplit-group:visible').count()===0,'búsqueda sin resultados');

@@ -41,7 +41,7 @@ async function historicalDrafts(browser,{width,theme}){
   assert.equal(await p.locator('.home-inbox,[data-act="openMovementInbox"],#movementInboxCapture').count(),0,'Inicio sin Bandeja');
   await p.evaluate(()=>{const t=window.__T;Object.assign(t.ui(),{reviewFilter:'drafts',txPeriod:'all',bankScope:'all',transType:'all',v361Category:'all',search:'',ledgerProducts:[],ledgerCurrency:'all'});t.go('register')});
   assert.equal(await p.locator('#page [data-act="openMovementInbox"]').count(),0,'Movimientos sin Bandeja');
-  await p.locator('.v221-draft-row:visible').filter({hasText:'Ayer de prueba'}).locator('[data-act="pendingConfirm"]').click();
+  await p.locator('.v221-draft-row:visible,.v708-draft-row:visible').filter({hasText:'Ayer de prueba'}).locator('[data-act="pendingConfirm"]').click();
   assert.equal(await p.evaluate(()=>window.__T.ui().page),'register','clasificar desde Movimientos');
   const form=p.locator('#transactionForm');
   await p.waitForFunction(()=>document.querySelector('#transactionForm [name="note"]')?.value==='Ayer de prueba');

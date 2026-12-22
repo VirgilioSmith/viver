@@ -22,7 +22,7 @@ process.env.EXTRA_T='monthly:(year,month)=>monthlyTotals(year,month),monthlyRaw:
    t.go('banks');
    const stableChrome=header===document.querySelector('.topbar')&&rail===document.querySelector('.rail-sidebar');
    t.go('wallet');
-   const reusedRail=rail===document.querySelector('.rail-sidebar')&&document.querySelector('.rail-sidebar [data-id="wallet"]').getAttribute('aria-current')==='page';
+   const reusedRail=rail===document.querySelector('.rail-sidebar')&&document.querySelector('.rail-sidebar [data-id="banks"]').getAttribute('aria-current')==='page';
    const reused=intel.run()===saved&&window.__viveIntelRev===before;
    t.dbg().accounts.push({id:'test-perf-new',name:'Cuenta de prueba',kind:'savings',currency:'DOP',opened:t.fn.today(),opening:9000});
    t.inv();

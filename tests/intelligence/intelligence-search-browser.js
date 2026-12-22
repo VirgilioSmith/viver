@@ -60,9 +60,9 @@ const open=require('../harness');
     await panel.getByRole('heading',{name:'Patrimonio neto'}).waitFor({timeout:8000});
     assert.doesNotMatch(await panel.innerText(),/Consultando|Resultado neto/);
     await input.fill('gastos');
-    await p.getByRole('button',{name:'¿Cuánto gasté este mes?'}).click();
+    await p.getByRole('button',{name:/^¿Cuánto he gastado este mes\?/}).first().click();  /* la sugerencia muestra además la cifra */
     await panel.getByRole('heading',{name:'Gastos',exact:true}).waitFor({timeout:8000});
-    assert.equal(await input.inputValue(),'¿Cuánto gasté este mes?');
+    assert.match(await input.inputValue(),/^¿Cuánto he gastado este mes\?/);
     await input.fill('Wallet');
     await panel.waitFor({state:'detached'});
     const before=await p.evaluate(()=>window.__T.dbg().transactions.length);
