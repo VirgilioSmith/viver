@@ -53,12 +53,12 @@ async function checkSharedGlass(page,width,mode){
   ['expenses','.vexp-panel'],
   ['pressure','.v360-pressure-calendar'],
   ['register',mobile?'.v708-movements :is(.v708-row-stack,.v708-empty)':'.ledger-card'],
-  mobile?['mobilehub','.vxm-tile']:['overview','.ff-balance']
+  mobile?['mobilehub','.vx2-card']:['overview','.ff-balance']
  ];
  for(const [route,selector] of surfaces){
   await go(page,route);
-  const bf=await style(page,selector,'backdropFilter'),bg=await style(page,selector,'backgroundColor');
-  assert.ok(mode==='black'||/blur\(\d+(\.\d+)?px\)/.test(bf)||/rgba\(.*,\s*0?\.\d+\)|transparent/.test(bg),`${route}: shared glass (desenfoque o fondo translúcido del motor Liquid Glass): ${bf} / ${bg}`);
+  const bf=await style(page,selector,'backdropFilter'),bg=await style(page,selector,'backgroundColor'),bgi=await style(page,selector,'backgroundImage');
+  assert.ok(mode==='black'||/blur\(\d+(\.\d+)?px\)/.test(bf)||/rgba\(.*,\s*0?\.\d+\)|transparent/.test(bg)||/gradient/.test(bgi),`${route}: shared glass (desenfoque o fondo translúcido del motor Liquid Glass): ${bf} / ${bg}`);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`${route}: page fits the viewport`);
   if(evidence)await page.screenshot({path:path.join(evidence,`glass-${route}-${width}-${mode}.png`),animations:'disabled'});
  }

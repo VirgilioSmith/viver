@@ -247,9 +247,9 @@
 /* 320–340 px: último recurso, el importe puede partirse en lugar de salirse de la tarjeta */
 @media (max-width:340px){html body #app#app#app #page#page .vBanks-mobile:has(>.vBanks-mobile-hero) :is(.vBanks-mobile-hero dd,.vBanks-mobile-hero .vBanks-limit-split,.vBanks-mobile-tiles>button>strong,.vBanks-mobile-hero dl .vx-money,.vBanks-mobile-tiles .vx-money){white-space:normal!important;overflow-wrap:anywhere!important}}
 /* Importes de Mis productos y límite: tamaño ajustado al ancho real de la subtarjeta (gana a reglas .vx-money previas) */
-html body #app#app#app #page#page .vBanks-mobile:has(>.vBanks-mobile-hero) .vBanks-mobile-tiles>button>strong{font-size:clamp(9px,calc((50vw - 91px) / (max(12, var(--bank-chars,12)) * .68)),15px)!important}
+html body #app#app#app #page#page .vBanks-mobile:has(>.vBanks-mobile-hero) .vBanks-mobile-tiles>button>strong{font-size:clamp(11px,calc((50vw - 91px) / (max(12, var(--bank-chars,12)) * .68)),15px)!important}
 html body #app#app#app #page#page .vBanks-mobile:has(>.vBanks-mobile-hero) :is(.vBanks-mobile-tiles>button>strong,.vBanks-mobile-hero dl dd:not(.vBanks-icon-definition,.vBanks-limit-definition)) .vx-money{font-size:inherit!important}
-html body #app#app#app #page#page .vBanks-mobile:has(>.vBanks-mobile-hero) .vBanks-mobile-hero dl dd:not(.vBanks-icon-definition,.vBanks-limit-definition){font-size:clamp(9px,calc((50vw - 91px) / (max(12, var(--bank-chars,12)) * .68)),15px)!important}
+html body #app#app#app #page#page .vBanks-mobile:has(>.vBanks-mobile-hero) .vBanks-mobile-hero dl dd:not(.vBanks-icon-definition,.vBanks-limit-definition){font-size:clamp(11px,calc((50vw - 91px) / (max(12, var(--bank-chars,12)) * .68)),15px)!important}
 html body #app#app#app #page#page .vBanks-mobile:has(>.vBanks-mobile-hero) .vBanks-mobile-hero .vBanks-limit-split{font-size:12px!important;white-space:normal!important;overflow-wrap:anywhere!important;min-width:0}
 html body #app#app#app#app #page#page .vBanks-mobile:has(>.vBanks-mobile-hero) .vBanks-mobile-hero dl .vBanks-limit-split.vx-money{white-space:normal!important;overflow-wrap:anywhere!important}
 /* Pantalla individual de institución (móvil) */

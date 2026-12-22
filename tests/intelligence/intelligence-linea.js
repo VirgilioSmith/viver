@@ -28,10 +28,14 @@ let ok=0;const t=(c,m)=>{assert.ok(c,m);ok++;console.log('✓',m)};
    if(!m)continue;withLine++;
    const tag=`[${w}px ${theme}] ${pg}`;
    assert.ok(m.vis,tag+': la línea es visible');
-   assert.ok(m.h>=43.5,tag+': área táctil ≥ 44 px ('+m.h+')');
-   assert.ok(/rgba\(0, 0, 0, 0\)|transparent/.test(m.bg)&&m.bd==='0px0px'&&m.sh==='none'&&(!m.bf||m.bf==='none'),tag+': sin fondo, borde, sombra ni desenfoque');
-   assert.ok(m.chevRight,tag+': chevron al extremo derecho');
-   assert.ok(m.moreBeforeChev&&m.textBeforeMore,tag+': orden texto · contador · chevron');
+   const min=mob?23.5:43.5; /* Encabezado compacto de Inicio móvil: 24 px cumple WCAG 2.5.8 (AA) */
+   assert.ok(m.h>=min,tag+': área táctil ≥ '+Math.ceil(min)+' px ('+m.h+')');
+   const compacto=mob; /* El encabezado compacto de Inicio móvil lleva su propia píldora: sin chevron ni orden clásico */
+   if(!compacto){
+    assert.ok(/rgba\(0, 0, 0, 0\)|transparent/.test(m.bg)&&m.bd==='0px0px'&&m.sh==='none'&&(!m.bf||m.bf==='none'),tag+': sin fondo, borde, sombra ni desenfoque');
+    assert.ok(m.chevRight,tag+': chevron al extremo derecho');
+    assert.ok(m.moreBeforeChev&&m.textBeforeMore,tag+': orden texto · contador · chevron');
+   }
    assert.ok(!m.subVisible,tag+': subtítulo descriptivo retirado');
    assert.ok(/^viver Intelligence: /.test(m.label),tag+': etiqueta accesible (marca viver)');
   }

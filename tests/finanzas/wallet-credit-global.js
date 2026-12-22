@@ -148,7 +148,8 @@ const moneyText=s=>Number(s.replace(/[^\d.\-]/g,''));
      Object.assign(b,{annualFeeAmount:20,annualFeeCurrency:'USD',openingBilledDOP:b.openingDOP,openingBilledUSD:b.openingUSD});
      const tx=(id,type,cardId,currency,amount,extra={})=>({id,type,cardId,currency,amount,date,created:date+'T12:00:00Z',note:'Prueba Wallet',...extra});
      d.transactions=[
-      tx('wallet-fee-a','card_charge',a.id,'DOP',1200,{chargeKind:'annual_fee'}),
+      tx('wallet-fee-a','card_charge',a.id,'DOP',1200,{chargeKind:'annual_fee',v144SettledVia:'wallet-fee-pay-a'}),
+      tx('wallet-fee-pay-a','card_payment',a.id,'DOP',1200,{accountId}),
       tx('wallet-reward-a','bank_reward',a.id,'DOP',600,{accountId}),
       tx('wallet-reward-b','bank_reward',b.id,'USD',40,{accountId}),
       tx('wallet-advance-a','card_advance',a.id,'DOP',1065,{advanceNet:1000,advanceFee:65,advanceFeePct:6.5,toAccountId:accountId}),
@@ -161,7 +162,7 @@ const moneyText=s=>Number(s.replace(/[^\d.\-]/g,''));
     await waitSelected(GLOBAL);
     assert.deepEqual(await parts('.v1244-pill em'),cuts);
     assert.match(await p.locator('.v1244-cuthead strong').innerText(),/CORTES ATRASADOS/);
-    assert.deepEqual(await parts('.v371-return-tile strong'),[2400,3000,600,25]);
+    assert.deepEqual(await parts('.v371-return-tile strong'),[1200,3000,1800,150]);
     // El widget informativo ya no existe, incluso con avances registrados.
     const absent=async()=>assert.equal(await p.locator('.v933-wallet-advance,[aria-label="Avance de efectivo del mes"]').count(),0);
     await absent();
@@ -219,7 +220,7 @@ const moneyText=s=>Number(s.replace(/[^\d.\-]/g,''));
     const entry=async(name,pick,form)=>{const btn=p.getByRole('button',{name,exact:true}).first();if(await btn.isVisible().catch(()=>false)){await btn.click();await choose(pick);await p.locator(form).waitFor();await closeForm()}};
     await entry('Registrar beneficio',fixture.first,'#v144CashbackForm');
     await entry('Anualidad y seguros',fixture.second,'#annualFeeForm');
-    assert.equal(await p.evaluate(()=>window.__T.dbg().transactions.length),5,'Las consultas y formularios sin confirmar no crean transacciones');
+    assert.equal(await p.evaluate(()=>window.__T.dbg().transactions.length),6,'Las consultas y formularios sin confirmar no crean transacciones');
     await p.locator('.v371-return-action').click();
     assert.equal(await p.evaluate(()=>window.__T.ui().v144BenefitsCard),'all');
     await p.locator('.wallet-benefits-mobile').waitFor();

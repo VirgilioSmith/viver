@@ -5,7 +5,7 @@ const open=require('../harness');
 
 const operations=[
  ['income','income','rgb(23, 115, 69)'],
- ['expense','spend','rgb(172, 36, 56)'],
+ ['expense','spend','ACENTO'], /* Gasto usa el acento elegido (igual que movimientos-mobile.js); ingreso y transferencia, su color de operación */
  ['transfer','transfer','rgb(36, 92, 168)']
 ];
 const openTransaction=(page,type)=>page.evaluate(type=>{
@@ -20,8 +20,11 @@ const openTransaction=(page,type)=>page.evaluate(type=>{
 async function checkPrimary(page,selector,color){
  const button=page.locator(selector);
  await button.waitFor({state:'visible'});
- const background=await button.evaluate(el=>getComputedStyle(el).background);
- assert.ok(background.includes(color),`Color de ${selector}: ${background}`);
+ if(color==='ACENTO')color=await page.evaluate(()=>{const e=document.createElement('i');e.style.color=getComputedStyle(document.querySelector('#modal-root')).getPropertyValue('--vx-accent-strong');document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c});
+ /* El botón anima su color (transición): se espera a que termine antes de medir. */
+ let background='';
+ for(let i=0;i<20;i++){background=await button.evaluate(el=>getComputedStyle(el).background);if(background.includes(color))break;await page.waitForTimeout(100)}
+ assert.ok(background.includes(color),`Color de ${selector}: ${background} (esperado ${color}, tema ${process.env.THEME})`);
 }
 
 async function checkAccent(page,selector,redColor){

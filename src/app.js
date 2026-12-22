@@ -1791,7 +1791,7 @@ function vCeDraw(el){
  let data;try{data=JSON.parse(el.dataset.vce||'null')}catch(_){return}
  if(!data||!Array.isArray(data.p)||data.p.length<2)return;
  const W=el.clientWidth,H=el.clientHeight;if(W<80||H<80)return;
- const small=W<420,fs=small?10.5:11.5,pts=data.p.map(([d,v,dop,usd])=>({d,v,dop,usd,t:dateObj(d).getTime()}));
+ const small=W<420,fs=small?11:11.5,pts=data.p.map(([d,v,dop,usd])=>({d,v,dop,usd,t:dateObj(d).getTime()}));
  const ticks=H<170?3:4,max=Math.max(...pts.map(x=>x.v)),{step,top}=vCeNice(max,ticks),digits=step<1?2:0;
  const labs=Array.from({length:ticks},(_,i)=>money(step*i,'DOP',digits));
  const L=Math.min(W*.42,Math.max(...labs.map(x=>x.length))*fs*.62+12),R=small?10:16,T=10,B=24,pw=W-L-R,ph=H-T-B;
@@ -4836,7 +4836,7 @@ function v14MonthlyScenario(model,scenario='base'){
 }
 
 function v14ChartSvg(rows,defs,dim){
- const W=dim?dim.w:960,H=dim?dim.h:320,L=dim?(dim.w<420?52:62):103,R=dim?14:25,T=dim?30:26,B=dim?32:53,plotH=H-T-B,fs=dim&&dim.w<420?10.5:12;
+ const W=dim?dim.w:960,H=dim?dim.h:320,L=dim?(dim.w<420?52:62):103,R=dim?14:25,T=dim?30:26,B=dim?32:53,plotH=H-T-B,fs=dim&&dim.w<420?11:12;
  const x=i=>L+i*(W-L-R)/Math.max(1,rows.length-1);
  const all=defs.flatMap(line=>line.values.filter(v=>v!==null&&Number.isFinite(v)));
  if(!all.length)return `<div class="empty">No hay historial suficiente para dibujar esta evolución.</div>`;

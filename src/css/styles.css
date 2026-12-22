@@ -5643,7 +5643,6 @@ body.theme-dark #page .v27-budget-last strong{color:#8fe0c6!important}
  body.theme-dark .v36-commitment-group{background:rgba(89,122,165,.12);border-color:rgba(137,162,201,.2)}
  body.theme-dark .v36-commitment-detail{border-color:rgba(141,172,207,.16)}
 }
-@media(prefers-reduced-motion:reduce){.v36-commitment-chevron{transition:none}}
 
 /* V59 · Tarjetas móviles estilo wallet */
 
@@ -47152,3 +47151,9 @@ html body:is(.theme-dark,.theme-black) #app#app #page .vbm-card:not(#a) dt{opaci
  html body #modal-root .vr-operation.v29-other-action:last-child:nth-child(odd):not(#x) .vr-operation-icon{flex:none}
 }
 .vive-mobile-commitment-sub{display:block;margin:-4px 0 9px;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mob-muted,#6b7a90)}
+/* Áreas táctiles mínimas de 24×24 px (WCAG 2.5.8) sin cambiar el aspecto de los controles. */
+html body #app#app#app .vcm .vcm-row .v36-commitment-detail-copy button{min-height:24px!important;padding:5px 0!important}
+html body #app#app button[data-hz-cell]{min-height:24px!important;min-width:24px!important;box-sizing:border-box}
+html body #app#app#app#app#app #page .tx-actions button{min-width:28px!important}
+html body #app#app #page .matrix-expand{min-height:24px!important;padding:4px 0!important;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){html body #app#app#app .vcm .vcm-row .v36-commitment-chevron{transition:none!important}}
