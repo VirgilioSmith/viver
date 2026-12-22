@@ -21153,17 +21153,13 @@ function v917BillDetail(id){
 function v923ServiceChooser(){
  const all=v261PendingServices();
  const ranked=all.slice().sort((a,b)=>String(a.x.date).localeCompare(String(b.x.date)));
- /* Navegación por periodicidad del compromiso: Semanal, Mensual (incluye bimestral y trimestral) y Anual (incluye semestral). Una lista a la vez, con conteo y total. */
+ /* Todos los pagos pendientes de un vistazo, agrupados por periodicidad (Semanal, Mensual incluye bimestral y trimestral, Anual incluye semestral), cada grupo con su conteo y total. */
  const grp=({r})=>{const f=String(r?.frequency||'monthly').toLowerCase();return /week|seman|biweek|quinc/.test(f)?'week':/year|annual|anual|semi|half/.test(f)?'year':'month'};
- const tabs=[['week','Semanal','Cobros cada semana o quincena',ranked.filter(r=>grp(r)==='week')],['month','Mensual','Cobros mensuales, bimestrales y trimestrales',ranked.filter(r=>grp(r)==='month')],['year','Anual','Membresías y pagos anuales o semestrales',ranked.filter(r=>grp(r)==='year')]];
- let cur=ui.v923Horizon;if(!tabs.some(t=>t[0]===cur&&t[3].length)){const first=ranked[0];cur=first?grp(first):'month'}
- const active=tabs.find(t=>t[0]===cur),items=active[3];
- const totals=['DOP','USD'].map(c=>[c,items.filter(({x})=>(x.currency||'DOP')===c).reduce((n,{x})=>n+num(x.amount),0)]).filter(([,v])=>v>0).map(([c,v])=>money(v,c,2)).join(' · ');
- const nav=`<div class="v923-horizon" role="tablist" aria-label="Periodicidad de pagos">${tabs.map(([k,name,,list])=>`<button type="button" role="tab" class="${k===cur?'is-on':''}" aria-selected="${k===cur}" data-v923-h="${k}"><strong>${name}</strong><span>${list.length}</span></button>`).join('')}</div>`;
- const body=`${nav}<section class="v261-group v923-service-group"><div class="v261-group-head"><div><h3>${active[1]}</h3><small>${active[2]}${totals?' · Total '+totals:''}</small></div><span class="v261-number">${items.length}</span></div><div class="v261-bill-list">${items.length?items.map(({r,x})=>v261BillRow(r,x)).join(''):'<div class="v261-none"><strong>Sin pagos en este grupo</strong><small>Los vencimientos se mostrarán cuando estén pendientes.</small></div>'}</div></section>`;
+ const groups=[['week','Semanal','Cada semana o quincena'],['month','Mensual','Mensuales, bimestrales y trimestrales'],['year','Anual','Anuales y semestrales']].map(([k,name,note])=>[k,name,note,ranked.filter(r=>grp(r)===k)]).filter(g=>g[3].length);
+ const total=items=>['DOP','USD'].map(c=>[c,items.filter(({x})=>(x.currency||'DOP')===c).reduce((n,{x})=>n+num(x.amount),0)]).filter(([,v])=>v>0).map(([c,v])=>money(v,c,2)).join(' · ');
+ const body=groups.length?groups.map(([k,name,note,items])=>`<section class="v261-group v923-service-group" data-v923-group="${k}"><div class="v261-group-head"><div><h3>${name}</h3><small>${note}</small></div><div class="v923-group-sum"><span class="v261-number">${items.length}</span><b>${total(items)}</b></div></div><div class="v261-bill-list">${items.map(({r,x})=>v261BillRow(r,x)).join('')}</div></section>`).join(''):'<section class="v261-group v923-service-group"><div class="v261-none"><strong>Sin pagos pendientes</strong><small>Los vencimientos se mostrarán cuando estén pendientes.</small></div></section>';
  v261ServiceFrame('Pagar servicios','Selecciona un compromiso pendiente para confirmar el pago',body);
 };
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-v923-h]');if(!b)return;e.preventDefault();ui.v923Horizon=b.dataset.v923H;v923ServiceChooser();document.querySelector('#modal-root .v923-horizon')?.scrollIntoView({block:'start'})},true);
 v261OpenBill=v917BillDetail;
 payRecurring=function(id){return v917BillDetail(id)};
 document.addEventListener('submit',function(e){

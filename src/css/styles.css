@@ -46717,11 +46717,6 @@ html body #app#app #page .vpat-pc .v1170-kpis{align-content:center}
 /* Registrar: «Otras categorías» (Tipo de ingreso/gasto) queda justo bajo las categorías y antes de Subcategoría, no al final. */
 html body #modal-root .fastx-form .fastx-category-section>.v134-category-more{order:0!important}
 /* Pagar servicios: horizonte Semana · Mes · Año (control segmentado con conteo). */
-html body #modal-root .v923-horizon{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin:0 0 12px;border-radius:16px;background:rgba(255,255,255,.08);background-image:var(--lg-shine),var(--lg-glass);border:1px solid rgba(255,255,255,.9);position:sticky;top:0;z-index:2;backdrop-filter:blur(22px) saturate(150%)}
-html body #modal-root .v923-horizon button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border:0;border-radius:12px;background:transparent;color:inherit;font:700 14px inherit;cursor:pointer}
-html body #modal-root .v923-horizon button span{min-width:22px;padding:1px 7px;border-radius:99px;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--vx-accent-strong,#8e3b54) 14%,transparent);color:var(--vx-accent-strong,#8e3b54)}
-html body #modal-root .v923-horizon button.is-on{background:var(--vx-accent-strong,#8e3b54);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--vx-accent-strong,#8e3b54) 30%,transparent)}
-html body #modal-root .v923-horizon button.is-on span{background:rgba(255,255,255,.25);color:#fff}
 
 /* Movimientos · Por producto: tarjetas con el logo de su red (Visa/Mastercard) y cuentas, préstamos y certificados con el logo del banco, siempre sin fondo. */
 html body #app#app .v708-product-badge{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;width:48px;height:36px;min-width:48px;color:var(--vive-theme-color,#4f4aa8)}
@@ -47188,3 +47183,28 @@ html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v82-burden 
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.analytic-hero .hero-explainer,.analytic-hero .hero-explainer *){color:#fff!important;-webkit-text-fill-color:#fff!important}
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.vBanksPc-metric strong.vx-money i,.wallet-mobile-summary strong.vx-money i,.v439-mac-detail h3,.v242-settings-rows h3,.hstack strong.year-label){color:#46566f!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
 html body #app#app#app #page .v1170-hero button.v1170-kpi{color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* Pagar servicios: todos los grupos (Semanal, Mensual, Anual) en una sola vista, sin pestañas; cabecera con conteo y total, filas a ancho completo */
+html body #modal-root .v923-service-group{margin-bottom:12px!important;padding:12px 12px 10px!important}
+html body #modal-root .v923-service-group:last-child{margin-bottom:0!important}
+html body #modal-root .v923-service-group .v261-group-head{margin-bottom:9px!important;align-items:flex-start!important}
+html body #modal-root .v923-service-group .v261-group-head h3{font-size:16px!important}
+html body #modal-root .v923-service-group .v261-group-head small{display:block;margin-top:2px;font-size:12px!important;line-height:1.3}
+html body #modal-root .v923-group-sum{display:grid;justify-items:end;gap:4px;flex:0 0 auto;max-width:56%;text-align:right}
+html body #modal-root .v923-group-sum b{font-size:13px;font-weight:800;line-height:1.25;color:var(--vx-accent-strong,#4f4cad);overflow-wrap:anywhere}
+html body:is(.theme-black,.theme-dark) #modal-root .v923-group-sum b{color:#cfd3ff}
+@media(max-width:420px){html body #modal-root .v923-service-group{padding:10px 9px 8px!important;border-radius:18px!important}html body #modal-root .v923-service-group .v261-bill-row{padding:10px!important;gap:9px!important}}
+/* Pagar servicios · Confirmar pago: hoja opaca (ya no deja ver la pantalla de atrás), cabecera sin solapes, origen sin doble marco y ancho contenido en PC */
+html body:not(.theme-black):not(.theme-dark) #modal-root#modal-root#modal-root#modal-root .v261-service-layer>.v261-service-dialog{background:#f6f7fc!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body:not(.theme-black):not(.theme-dark) #modal-root#modal-root#modal-root#modal-root .v261-service-dialog .v261-dialog-footer{background:#f6f7fc!important}
+html body #modal-root#modal-root .v261-service-layer>.v261-service-dialog{width:min(100%,560px)!important;max-width:560px!important}
+html body #modal-root#modal-root .v917-confirm-form{gap:14px!important;padding:2px 0 4px!important}
+html body #modal-root#modal-root .v917-confirm-form .v917-service-identity{padding-top:6px!important;column-gap:12px}
+html body #modal-root#modal-root#modal-root .v917-source-fields label.v789-select-enhanced,html body #modal-root#modal-root#modal-root .v917-source-fields label{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:7px;height:auto!important}
+html body #modal-root#modal-root#modal-root .v917-confirm-form .v261-detail-identity{align-items:center!important;align-content:center!important;grid-template-rows:auto auto!important;row-gap:2px!important}
+html body #modal-root#modal-root#modal-root .v917-confirm-form .v261-detail-identity :is(h3,p){margin:0!important;padding:0!important;line-height:1.25!important}
+html body #modal-root#modal-root .v917-source-fields label>span{font-size:13px;font-weight:700;color:var(--v816-muted,#5b6a82)}
+html body #modal-root#modal-root .v917-source h3{margin:0 0 8px}
+html body #modal-root#modal-root .v917-payment-breakdown,html body #modal-root#modal-root .v918-payment-breakdown{display:grid;gap:6px;padding:2px 2px 0}
+html body #modal-root#modal-root .v918-payment-breakdown>div{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+@media(max-width:420px){html body #modal-root#modal-root .v917-confirm-form{gap:12px!important}html body #modal-root#modal-root .v917-service-total{padding:12px 14px!important}}
+body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root .v923-service-group .v261-group-head{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
