@@ -47208,3 +47208,13 @@ html body #modal-root#modal-root .v917-payment-breakdown,html body #modal-root#m
 html body #modal-root#modal-root .v918-payment-breakdown>div{display:flex;justify-content:space-between;gap:12px;font-size:14px}
 @media(max-width:420px){html body #modal-root#modal-root .v917-confirm-form{gap:12px!important}html body #modal-root#modal-root .v917-service-total{padding:12px 14px!important}}
 body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root .v923-service-group .v261-group-head{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+/* Pantallas de pago (Abonar a un préstamo, Pagar tarjeta): respiro entre campos, importe que no domina la pantalla y botón principal a todo el ancho */
+html body #modal-root#modal-root .f837-flow{display:grid!important;gap:12px!important;padding:12px 10px!important;box-sizing:border-box}
+html body #modal-root#modal-root .f837-flow>label{margin:0!important;min-width:0}
+html body #modal-root#modal-root .f837-flow .f834-loan-choices{gap:8px!important}
+html body #modal-root#modal-root .f837-flow .f834-loan-choices>button{min-width:0!important;flex:1 1 0!important;white-space:normal;line-height:1.15}
+html body #modal-root#modal-root .f844-paybox{margin:0!important}
+html body #modal-root#modal-root .other-studio-amount input.field{font-size:clamp(24px,7.2vw,32px)!important;min-width:0}
+html body #modal-root#modal-root .studio-panels label.v789-select-enhanced>span:first-child,html body #modal-root#modal-root .studio-panels label.v789-select-enhanced>.filter-label{display:block;margin:0 0 7px!important;line-height:1.25!important}
+html body #modal-root#modal-root#modal-root .studio-navigation{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+html body #modal-root#modal-root#modal-root .studio-navigation>button.studio-next{width:100%!important;max-width:none!important;justify-self:stretch!important;min-height:52px;justify-content:center}
