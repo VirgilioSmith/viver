@@ -47262,3 +47262,8 @@ html body #app#app#app main.world-advanced #page .v12-split-table tr.v12-split-s
 html body #app#app#app main.world-advanced #page .v12-split-table tr.v12-split-sub td.v12-sticky{padding-left:25px!important}
 html body #app#app#app main.world-advanced #page .v12-split-table .matrix-subdot{width:6px;height:6px;margin-right:10px}
 html body:is(.theme-black,.theme-dark) #app#app#app main.world-advanced #page .v12-split-table tr.v12-split-sub td{color:#aeb8cc!important}
+/* Analítica avanzada · columnas fijas (Categoría, Total, Prom.) con fondo opaco: al desplazar la tabla los meses pasan por debajo sin mezclarse */
+html body #app#app#app #page#page table.v12-year-table :is(th,td).v12-sticky{background-color:#fbfcff!important}
+html body #app#app#app #page#page table.v12-year-table :is(th,td).v12-total,html body #app#app#app #page#page table.v12-year-table :is(th,td).v12-total+:is(th,td).num{background-color:#f3f5fc!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page#page table.v12-year-table :is(th,td).v12-sticky{background-color:#0d0f14!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page#page table.v12-year-table :is(th,td).v12-total,html body:is(.theme-black,.theme-dark) #app#app#app #page#page table.v12-year-table :is(th,td).v12-total+:is(th,td).num{background-color:#15181f!important}
