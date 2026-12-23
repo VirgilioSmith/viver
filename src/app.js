@@ -2829,7 +2829,9 @@ function personalPaymentForm(id){let l=personalLoan(id);if(!l)return;
  /* Rediseño total (hoja inferior): flecha atrás, tarjeta de capital, selector universal de productos,
     capital/interés, fecha, impacto y botón fijo. Todo abono entra confirmado. */
  const lent=l.direction==='lent';
- let selected=l.cardId?'card:'+l.cardId:l.accountId?'account:'+l.accountId:'';
+ /* Cuenta sugerida: la del acuerdo solo si sigue activa y está en la moneda del préstamo; si no, la primera cuenta activa en esa moneda (nunca una en otra moneda). */
+ const sameCcy=a=>a&&a.currency===l.currency&&!isHidden(a);
+ let selected=l.cardId&&card(l.cardId)&&!isHidden(card(l.cardId))?'card:'+l.cardId:sameCcy(account(l.accountId))?'account:'+l.accountId:(()=>{const a=db.accounts.find(sameCcy);return a?'account:'+a.id:''})();
  const root=document.getElementById('modal-root');
  root.innerHTML=`<div class="modal-layer v-reconcile-layer vab-layer" data-backdrop="true"><section class="v-reconcile-dialog vab-dialog" role="dialog" aria-modal="true" aria-label="${lent?'Registrar abono':'Registrar pago'}">
  <form id="personalPaymentForm" novalidate><div class="v-reconcile-scroll">
@@ -4939,7 +4941,7 @@ function quickPaymentPicker(){
  if(!choices.length){toast('Registra primero una tarjeta, préstamo, suscripción o préstamo personal.');return}
  modal('¿Qué obligación vas a pagar?',`<div class="v12-modal-choices">${choices.map(x=>`<button type="button" data-act="quickPaySpecific" data-kind="${x.action}" data-id="${x.id}"><span>${icon(x.ico)}</span><strong>${sanitize(x.name)}</strong><small>${sanitize(x.group)}</small>${icon('arrow')}</button>`).join('')}</div>`,'v12Picker',true);
 }
-function quickPaySpecific(kind,id){closeModal();if(kind==='payPersonal'){personalPaymentForm(id);return}if(kind==='payRecurring'){payRecurring(id);return}if(kind==='payLoan'){let l=loan(id),a=db.accounts.find(a=>a.currency===l?.currency);transactionForm({type:'loan_payment',loanId:id,accountId:a?.id||'',amount:'',principal:'',interest:'',insurance:'',fee:'',paymentKind:'regular'});return}if(kind==='payCard'){let a=db.accounts.find(x=>!x.archived&&x.kind!=='cash')||db.accounts.find(x=>!x.archived)||db.accounts[0];transactionForm({type:'card_payment',cardId:id,currency:'DOP',accountId:a?.id||'',paymentChannel:a?.kind==='cash'?'presencial':'internet_banking'});}}
+function quickPaySpecific(kind,id){closeModal();if(kind==='payPersonal'){personalPaymentForm(id);return}if(kind==='payRecurring'){payRecurring(id);return}if(kind==='payLoan'){let l=loan(id),a=db.accounts.find(a=>!a.archived&&a.currency===l?.currency)||db.accounts.find(a=>a.currency===l?.currency);transactionForm({type:'loan_payment',loanId:id,accountId:a?.id||'',amount:'',principal:'',interest:'',insurance:'',fee:'',paymentKind:'regular'});return}if(kind==='payCard'){let a=db.accounts.find(x=>!x.archived&&x.kind!=='cash')||db.accounts.find(x=>!x.archived)||db.accounts[0];transactionForm({type:'card_payment',cardId:id,currency:'DOP',accountId:a?.id||'',paymentChannel:a?.kind==='cash'?'presencial':'internet_banking'});}}
 function refreshTransferFee(){
  const node=document.getElementById('transferLiveFee'),f=document.getElementById('transactionForm');if(!node||!f)return;
  const a=account(f.elements.accountId?.value),b=account(f.elements.toAccountId?.value),amount=Math.max(0,num(f.elements.amount?.value)),cur=a?.currency||'DOP';
@@ -8108,12 +8110,12 @@ case 'cardHistoryCurrency':ui.cardHistoryCurrency=id==='USD'?'USD':'DOP';render(
 case 'cardHistoryYearPrev':ui.cardHistoryYear=Math.max(2015,Number(ui.cardHistoryYear||nowYear())-1);render();break;
 case 'cardHistoryYearNext':ui.cardHistoryYear=Math.min(nowYear(),Number(ui.cardHistoryYear||nowYear())+1);render();break;
 case 'closeCardDetails':ui.cardId=null;ui.cardDetailTab='status';ui.walletCardDetail=false;ui.page='wallet';v8SearchDestination=null;render();window.scrollTo(0,0);break;
-case 'payCard':{let c=card(id),a=db.accounts.find(x=>!x.archived&&x.kind!=='cash')||db.accounts.find(x=>!x.archived)||db.accounts[0];const d1015=v1015CardPayDefaults(c,ccy||'DOP','cut');transactionForm({type:'card_payment',cardId:id,currency:d1015.ccy,accountId:a?.id||'',paymentChannel:a?.kind==='cash'?'presencial':'internet_banking',amount:'',cardPaymentMode:d1015.mode,category:''});if(d1015.note)toast(d1015.note);break}
+case 'payCard':{let c=card(id);const d1015=v1015CardPayDefaults(c,ccy||'DOP','cut');/* Cuenta sugerida: bancaria activa en la moneda de la deuda; si no hay, cualquier activa (el pago admite conversión). */let a=db.accounts.find(x=>!x.archived&&x.kind!=='cash'&&x.currency===d1015.ccy)||db.accounts.find(x=>!x.archived&&x.currency===d1015.ccy)||db.accounts.find(x=>!x.archived&&x.kind!=='cash')||db.accounts.find(x=>!x.archived)||db.accounts[0];transactionForm({type:'card_payment',cardId:id,currency:d1015.ccy,accountId:a?.id||'',paymentChannel:a?.kind==='cash'?'presencial':'internet_banking',amount:'',cardPaymentMode:d1015.mode,category:''});if(d1015.note)toast(d1015.note);break}
 case 'addLoan':loanForm(null,id);break;
 case 'editLoan':loanForm(id);break;
 case 'loanDetails':if(!isMobileViewport()&&ui.page==='banks'){vBanksOpenDesktopProduct('loans',id);break;}ui.loanId=id;ui.innerViews.loans='overview';loanWorkspace.tab='vision';render();setTimeout(()=>document.getElementById('loan-workspace')?.scrollIntoView({behavior:'smooth',block:'start'}),40);break;
 case 'closeLoanDetails':ui.loanId=null;render();break;
-case 'payLoan':{let l=loan(id),a=db.accounts.find(a=>a.currency===l?.currency)||db.accounts[0];transactionForm({type:'loan_payment',loanId:id,accountId:a?.id||'',amount:'',principal:'',interest:'',insurance:'',fee:'',paymentKind:'regular'});break}
+case 'payLoan':{let l=loan(id),a=db.accounts.find(a=>!a.archived&&a.currency===l?.currency)||db.accounts.find(a=>a.currency===l?.currency);transactionForm({type:'loan_payment',loanId:id,accountId:a?.id||'',amount:'',principal:'',interest:'',insurance:'',fee:'',paymentKind:'regular'});break}
  case 'extraLoan':{let l=loan(id),a=db.accounts.find(a=>a.currency===l?.currency)||db.accounts[0];transactionForm({type:'loan_payment',loanId:id,accountId:a?.id||'',amount:'',principal:'',interest:0,insurance:0,fee:0,paymentKind:'extra',note:'Abono extraordinario a capital'});break}
  case 'loanTab':{
   if(!['vision','amort','payments','simulate'].includes(id))break;
