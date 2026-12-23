@@ -47228,3 +47228,19 @@ html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root #annual
 }
 html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root #annualFeeForm .v1290-modeseg-opts button[aria-pressed=true] :is(strong,small),html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root #annualFeeForm .v1290-modeseg-opts button.is-on :is(strong,small){color:#cfd3ff!important}
 html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root #annualFeeForm button[data-v1290-mode][aria-pressed=true],html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root #annualFeeForm button[data-v1290-mode][aria-pressed=true] :is(strong,small){color:#d5d8ff!important;-webkit-text-fill-color:#d5d8ff!important}
+/* ==== Ajustes · Web PC: menú lateral siempre a la vista, ancho contenido en pantallas grandes, Integraciones coherente y legible ==== */
+@media(min-width:791px){
+ html body #app#app#app main.world-settings:not(#vk-x) .v439-mac-sidebar{position:sticky!important;top:92px!important;align-self:start!important;max-height:calc(100dvh - 112px)!important;overflow:auto!important}
+ html body #app#app#app main.world-settings:not(#vk-x) .v439-mac-workspace{max-width:1360px!important}
+ html body #app#app#app main.world-settings:not(#vk-x) .v212-setup select.field:not(.v1233-hidden){min-height:52px!important;border-radius:16px!important;border:1px solid rgba(120,140,170,.3)!important;background-color:#fff!important;font-weight:700!important}
+ html body #app#app#app main.world-settings:not(#vk-x) .v212-setup>button.btn{min-height:52px!important;border-radius:16px!important}
+ html body #app#app#app main.world-settings:not(#vk-x) .v212-guide>summary{cursor:pointer;list-style:none}
+ html body #app#app#app main.world-settings:not(#vk-x) .v212-guide>summary::-webkit-details-marker{display:none}
+ html body #app#app#app main.world-settings:not(#vk-x) .v212-guide>summary::before{content:"›";display:inline-block;width:14px;margin-right:4px;transition:transform .2s}
+ html body #app#app#app main.world-settings:not(#vk-x) .v212-guide[open]>summary::before{transform:rotate(90deg)}
+}
+html body:is(.theme-black,.theme-dark) #app#app#app main.world-settings:not(#vk-x) .v212-setup select.field:not(.v1233-hidden){background-color:#101114!important;border-color:rgba(255,255,255,.16)!important;color:#f4f5f8!important}
+html body:is(.theme-black,.theme-dark) #app#app#app main.world-settings:not(#vk-x) .v212-panel{background:#14161c!important;border:1px solid #2a2e38!important;color:#eef0f6}
+html body:is(.theme-black,.theme-dark) #app#app#app main.world-settings:not(#vk-x) .v212-panel :is(.v212-muted,.v212-guide p,.v212-guide li,.v212-title span,.v274-apple-health p){color:#c3cad8!important}
+html body:is(.theme-black,.theme-dark) #app#app#app main.world-settings:not(#vk-x) .v212-panel :is(.v212-guide,.v274-apple-health){background:#1b1e26!important;color:#e6e9f2}
+html body:is(.theme-black,.theme-dark) #app#app#app main.world-settings:not(#vk-x) .v212-panel :is(.v212-guide>summary,.v212-head h3,.v212-title strong,.v274-apple-health strong){color:#e6e9ff!important}
