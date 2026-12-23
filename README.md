@@ -49,7 +49,7 @@ GitHub Pages desde `main`. Cada cambio de un archivo servido sube su `?v=` en `i
 
 * Escritura **solo** por la RPC `finance_apply_changes(p_expected_revision, p_changes, p_client_version)`: control de revisión, límites de tamaño/importe y **versión mínima** (`app_policy.min_client_version`). Un cliente por debajo recibe el error terminal `VI001`: no guarda y no reintenta.
 * RLS en todas las tablas; el cliente nunca recibe permisos de escritura directa.
-* Versión del cliente: **2** (mínima vigente en producción: **1** hasta aprobar la subida a 2). Para exigir una nueva: `update public.app_policy set min_client_version = N;` (volver a 0 la revierte).
+* Versión mínima vigente: **2** (el cliente actual envía 2). Para exigir una nueva: `update public.app_policy set min_client_version = N;` (volver a 0 la revierte).
 * Cada migración tiene su `*.down.sql` en `supabase/rollback`. Sin *branches* ni servicios de pago.
 
 ## Recuperación
