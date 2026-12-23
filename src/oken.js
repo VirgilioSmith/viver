@@ -3,6 +3,10 @@
    Solo AÑADE movimientos en viver (nunca edita ni borra) y solo desde las cuentas que el titular enlaza. */
 (()=>{
 const REGISTRO='oken_negocios_v1';
+/* «Puente»: öken abre viver oculto para que lo registrado pase al momento. Si hay un viver a la vista, lo hace ese. */
+const PUENTE=window.top!==window.self&&/[?&]puente=1/.test(location.search);
+if(!PUENTE&&navigator.locks)navigator.locks.request('viver-abierto',{mode:'shared'},()=>new Promise(()=>{}));
+const hayOtro=async()=>PUENTE&&!!navigator.locks&&(await navigator.locks.query()).held.some(l=>l.name==='viver-abierto');
 const leer=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(_){return null;}};
 /* viver ya cargó la cuenta del titular y puede guardar. */
 const listo=()=>typeof db==='object'&&!!db&&!!window.__f360CloudUid&&typeof window.__f360CloudPersist==='function';
@@ -47,9 +51,9 @@ function pendientes(){
     const a=ajuste(),o=origen();
     if(!a?.activo||!o||o.id!==a.negocio)return [];
     const nuevos=[],usados=new Set(),destinoCuenta=c=>destino('cuenta',c,o,a);
-    const poner=(clave,fecha,tx)=>{
+    const poner=(clave,fecha,tx,otros=[])=>{
         if(!(fecha>=a.desde&&fecha<=today())||!(Math.abs(tx.amount)>0))return;
-        nuevos.push({clave:o.id+':'+clave,tx:{...tx,amount:rnd(tx.amount),date:fecha}});
+        nuevos.push({clave:o.id+':'+clave,cubre:[clave,...otros],tx:{...tx,amount:rnd(tx.amount),date:fecha}});
     };
     const valor=(m,cur)=>cur==='USD'?num(m.usd):num(m.monto??m.capital);
     const tasa=(m,cur)=>cur==='USD'&&num(m.tasaCambio)>0?{fxRateSnapshot:num(m.tasaCambio)}:{};
@@ -69,7 +73,7 @@ function pendientes(){
                 usados.add(salida.id);
                 const monto=cur==='USD'?num(m.usd):num(salida.monto),sale=valor(salida,moneda(c));
                 poner(m.id,m.fecha,{type:'card_payment',cardId:tarjeta.id,accountId:d.id,currency:cur,amount:monto,sourceAmount:rnd(sale),cardPaymentMode:'custom',
-                    paymentFxRate:cur!==moneda(c)&&num(m.tasaCambio)>0?num(m.tasaCambio):null,paymentTax:0,paymentFee:0,category:'Pago de tarjeta',subcategory:'',note:nota(salida),...tasa(m,cur)});
+                    paymentFxRate:cur!==moneda(c)&&num(m.tasaCambio)>0?num(m.tasaCambio):null,paymentTax:0,paymentFee:0,category:'Pago de tarjeta',subcategory:'',note:nota(salida),...tasa(m,cur)},[salida.id]);
             }
         }
     }
@@ -83,7 +87,7 @@ function pendientes(){
             if(!par||moneda(par.c)!==moneda(c))continue;
             usados.add(m.id);usados.add(par.m.id);
             const dest=destinoCuenta(par.c);
-            if(dest.id!==d.id)poner(m.id,m.fecha,{type:'transfer',accountId:d.id,toAccountId:dest.id,currency:moneda(c),amount:valor(m,moneda(c)),targetAmount:rnd(valor(m,moneda(c))),category:'Transferencia',subcategory:'',transferTaxPct:0,note:nota(m)});
+            if(dest.id!==d.id)poner(m.id,m.fecha,{type:'transfer',accountId:d.id,toAccountId:dest.id,currency:moneda(c),amount:valor(m,moneda(c)),targetAmount:rnd(valor(m,moneda(c))),category:'Transferencia',subcategory:'',transferTaxPct:0,note:nota(m)},[par.m.id]);
         }
     }
     for(const c of o.cuentas){
@@ -103,12 +107,12 @@ function traer(avisar){
     const a=ajuste();if(!a?.activo)return 0;
     const vistos=new Set(a.vistos||[]),ya=new Set((db.transactions||[]).map(t=>t.okenId).filter(Boolean));
     const lote=pendientes().filter(x=>!vistos.has(x.clave)&&!ya.has(x.clave));
-    if(!lote.length){if(avisar)toast('viver ya está al día con öken.');return 0;}
+    if(!lote.length){estado();if(avisar)toast('viver ya está al día con öken.');return 0;}
     const largo=db.transactions.length,antes=a.vistos;
-    for(const x of lote)db.transactions.push({id:uuid(),created:new Date().toISOString(),...x.tx,okenId:x.clave});
+    for(const x of lote)db.transactions.push({id:'oken-'+x.clave,created:new Date().toISOString(),...x.tx,okenId:x.clave});
     a.vistos=[...vistos,...lote.map(x=>x.clave)];a.ultima=new Date().toISOString();
     if(!persist()){db.transactions.length=largo;a.vistos=antes;return 0;}
-    render();toast(lote.length===1?'1 movimiento traído de öken.':lote.length+' movimientos traídos de öken.');
+    estado(lote.length);render();toast(lote.length===1?'1 movimiento traído de öken.':lote.length+' movimientos traídos de öken.');
     return lote.length;
 }
 /* Un bloque por banco de öken (el efectivo va en «Sin banco»). */
@@ -122,6 +126,17 @@ function grupos(o){
     return [...m.values()].sort((p,q)=>(!p.clave)-(!q.clave)||p.nombre.localeCompare(q.nombre));
 }
 const textoAuto=(tipo,x,o,banco)=>{if(!banco)return 'No pasar';const d=equivalente(tipo,x,o,banco);return d?'Automático: '+d.name:'Sin equivalente: elige uno';};
+/* Resumen para que öken muestre si está conectado y qué falta. Sin importes. */
+function estado(pasaron=0){
+    try{
+        const a=ajuste(),o=origen();
+        if(!a?.activo||!o){localStorage.setItem('viver_oken',JSON.stringify({activo:false,en:Date.now()}));return;}
+        const vistos=new Set(a.vistos||[]),antes=leer('viver_oken');
+        const enlazados=[...o.cuentas.filter(c=>destino('cuenta',c,o,a)),...o.tarjetas.filter(t=>destino('tarjeta',t,o,a))].map(x=>x.id);
+        localStorage.setItem('viver_oken',JSON.stringify({activo:true,negocio:a.negocio,desde:a.desde,enlazados,cubiertos:pendientes().filter(x=>vistos.has(x.clave)).flatMap(x=>x.cubre),
+            ultima:a.ultima||'',pasaron:pasaron||antes?.pasaron||0,serie:(antes?.serie||0)+(pasaron?1:0),en:Date.now()}));
+    }catch(e){console.warn('[viver] öken:',e?.message);}
+}
 const opcion=(v,t,elegida)=>'<option value="'+sanitize(v)+'"'+(v===elegida?' selected':'')+'>'+sanitize(t)+'</option>';
 function bloque(g,o,a){
     const banco=a.bancos?.[g.clave]||'';
@@ -151,7 +166,7 @@ function guardar(caja){
     const antes=db.settings.oken;
     db.settings.oken={activo:true,negocio:o.id,desde,bancos,cuentas,tarjetas,vistos:antes?.vistos||[],ultima:antes?.ultima||''};
     if(!persist()){db.settings.oken=antes;return;}
-    if(!traer(false)){render();toast('Conectado. Lo que registres en öken aparecerá aquí.');}
+    if(!traer(false)){estado();render();toast('Conectado. Lo que registres en öken aparecerá aquí.');}
 }
 /* Al enlazar un banco completo se ve enseguida a dónde irá cada producto. */
 document.addEventListener('change',e=>{
@@ -165,11 +180,11 @@ document.addEventListener('change',e=>{
 document.addEventListener('click',e=>{
     const b=e.target.closest('[data-oken]');if(!b)return;
     if(b.dataset.oken==='guardar')guardar(b.closest('[data-oken-panel]'));
-    else if(listo()&&ajuste()){ajuste().activo=false;persist();render();toast('Desconectado. Lo ya traído se queda.');}
+    else if(listo()&&ajuste()){ajuste().activo=false;persist();estado();render();toast('Desconectado. Lo ya traído se queda.');}
 });
 window.VivOken={panel,pendientes,traer};
 /* Al abrir viver, al volver a la pestaña y cuando öken guarda en otra pestaña. */
-let espera=0;const pronto=()=>{clearTimeout(espera);espera=setTimeout(()=>{try{traer(false);}catch(e){console.warn('[viver] öken:',e?.message);}},1500);};
+let espera=0;const pronto=()=>{clearTimeout(espera);espera=setTimeout(async()=>{try{if(!await hayOtro())traer(false);}catch(e){console.warn('[viver] öken:',e?.message);}},PUENTE?600:1500);};
 window.addEventListener('storage',e=>{if(e.key&&/^(oken_|elbien_|empeiria_)/.test(e.key))pronto();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pronto();});
 let intentos=0;const arranque=setInterval(()=>{if(listo()){clearInterval(arranque);pronto();}else if(++intentos>120)clearInterval(arranque);},1000);
