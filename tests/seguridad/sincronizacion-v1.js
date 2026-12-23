@@ -47,17 +47,17 @@ const editar = (p, nota) => p.evaluate(nota => { const d = window.__T.dbg(); d.t
     check('S1', 'Servidor ANTERIOR a la política (no conoce p_client_version): UNA sola llamada con versión rechazada, luego guarda con la firma antigua', st.db.commits >= 1 && llamadas.filter(c => c.v !== undefined).length === 1 && llamadas.filter(c => c.v === undefined).length >= 1, `commits=${st.db.commits} con-versión=${llamadas.filter(c => c.v !== undefined).length} sin-versión=${llamadas.filter(c => c.v === undefined).length}`);
     check('S1b', 'Sin errores de página', errs.length === 0, errs.join('|')); await ctx.close(); }
   /* S2 · servidor con política: el cliente envía su versión (1) y escribe con normalidad */
-  { const st = servidor({ minClientVersion: 1 }); const { p, ctx } = await abrir(b, st);
-    await editar(p, 'b'); await wait(4000);
-    check('S2', 'Con versión mínima 1 el cliente actual (versión 1) guarda y envía p_client_version=1', st.db.commits >= 1 && st.db.calls.every(c => c.v === 1), JSON.stringify(st.db.calls.map(c => c.v))); await ctx.close(); }
-  /* S3 · versión obsoleta: error terminal, CERO reintentos y datos locales protegidos */
   { const st = servidor({ minClientVersion: 2 }); const { p, ctx } = await abrir(b, st);
+    await editar(p, 'b'); await wait(4000);
+    check('S2', 'Con la versión mínima vigente (2) el cliente actual (versión 2) guarda y envía p_client_version=2', st.db.commits >= 1 && st.db.calls.every(c => c.v === 2), JSON.stringify(st.db.calls.map(c => c.v))); await ctx.close(); }
+  /* S3 · versión obsoleta: error terminal, CERO reintentos y datos locales protegidos */
+  { const st = servidor({ minClientVersion: 3 }); const { p, ctx } = await abrir(b, st);
     const antes = await p.evaluate(() => JSON.stringify(window.__T.dbg().transactions || []));
     await editar(p, 'c'); await wait(3000);
     const n1 = st.db.calls.length; await editar(p, 'd'); await wait(3000); await p.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('online')) }); await wait(12000);
     const n2 = st.db.calls.length;
     const estado = await p.evaluate(() => (document.getElementById('f33-cloud-badge')?.innerText || '') + '|' + (document.body.innerText.match(/ya no puede guardar[^.]*\./) || [''])[0]);
-    check('S3', 'Versión obsoleta (mínima 2 > 1): una sola llamada rechazada y NINGUNA más durante 18 s (cero reintentos)', n1 === 1 && n2 === 1 && st.db.commits === 0, `llamadas tras 1.ª edición=${n1}, tras 18 s=${n2}, commits=${st.db.commits}`);
+    check('S3', 'Versión obsoleta (mínima 3 > 2): una sola llamada rechazada y NINGUNA más durante 18 s (cero reintentos)', n1 === 1 && n2 === 1 && st.db.commits === 0, `llamadas tras 1.ª edición=${n1}, tras 18 s=${n2}, commits=${st.db.commits}`);
     check('S3b', 'El cliente informa que debe actualizarse y conserva los datos locales', /ya no puede guardar/.test(estado) && antes === await p.evaluate(() => JSON.stringify(window.__T.dbg().transactions || [])), estado); await ctx.close(); }
   /* S4 · conflicto permanente (revisión obsoleta): llamadas ACOTADAS, nunca un bucle por segundo */
   { const st = servidor(); const { p, ctx } = await abrir(b, st);
