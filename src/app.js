@@ -1991,6 +1991,7 @@ const v357CompactFormatters=[0,1,2].map(maximumFractionDigits=>new Intl.NumberFo
 function v357AdvancedNumber(value){
  const n=Number(value)||0, a=Math.abs(n), fmt=(x,d)=>v357CompactFormatters[d].format(x);
  let short=a>=1e9?fmt(a/1e9,1)+'B':a>=1e6?fmt(a/1e6,1)+'M':a>=1e3?fmt(a/1e3,1)+'K':fmt(a,a<100?2:0);
+ short='$'+short;/* símbolo de peso en cada cifra de Analítica avanzada; la moneda de la tabla es RD$ */
  if(n<0&&a>0)short='−'+short;
  const full=money(n,'DOP',2);
  return `<span class="v357-compact-num" title="${sanitize(full)}" aria-label="${sanitize(full)}">${short}</span>`;
