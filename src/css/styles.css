@@ -47338,3 +47338,17 @@ html body #app#app#app main.world-settings:not(#vk-x) .v212-sections>div:only-ch
  html body #app#app#app main.world-settings:not(#vk-x) .v726-backup>.form-note{grid-column:1;grid-row:2;margin:2px 0 0!important}
  html body #app#app#app main.world-settings:not(#vk-x) .v726-backup>.hstack{grid-column:2;grid-row:1/3;margin:0!important;flex-wrap:nowrap}
 }
+/* Configuración financiera · Cargos: explicación plegable con el estilo de las guías de Integraciones */
+html body #app#app#app main.world-settings:not(#vk-x) .settings-finance>.panel-head{margin:0 0 12px}
+html body #app#app#app main.world-settings:not(#vk-x) .settings-explain-more{margin-top:14px;border-radius:14px;background:rgba(120,130,200,.08)}
+html body #app#app#app main.world-settings:not(#vk-x) .settings-explain-more>summary{cursor:pointer;padding:12px 14px;font-size:13px;font-weight:700;color:var(--v726-accent,#5b5bd6);list-style:none}
+html body #app#app#app main.world-settings:not(#vk-x) .settings-explain-more>summary::-webkit-details-marker{display:none}
+html body #app#app#app main.world-settings:not(#vk-x) .settings-explain-more>summary::after{content:"⌄";float:right;transition:transform .15s}
+html body #app#app#app main.world-settings:not(#vk-x) .settings-explain-more[open]>summary::after{transform:rotate(180deg)}
+html body #app#app#app main.world-settings:not(#vk-x) .settings-explain-more>.settings-explain{margin:0!important;padding:0 14px 14px!important;background:none!important}
+html body #app#app#app main.world-settings:not(#vk-x) .settings-finance>.panel-head{margin:0 0 16px!important}
+html body #app#app#app main.world-settings:not(#vk-x) .settings-explain-more>summary{padding:12px 14px!important;font-size:14px!important;display:flex;align-items:center;justify-content:space-between;gap:10px}
+html body #app#app#app main.world-settings:not(#vk-x) .settings-explain-more>summary::after{float:none;flex:none}
+html body #app#app#app main.world-settings:not(#vk-x) .settings-finance .form-foot{background:transparent!important;box-shadow:none!important;padding:14px 0 0!important}
+html body #app#app#app main.world-settings:not(#vk-x) .settings-finance .form-foot .btn{background:var(--v726-accent,#5b5bd6)!important;color:#fff!important;border:0!important;min-height:48px;border-radius:14px}
+html body:is(.theme-black,.theme-dark) #app#app#app main.world-settings:not(#vk-x) .v975-tab.is-on{background:rgba(255,255,255,.16)!important;box-shadow:inset 0 0 0 1.5px var(--v726-accent,#7b78f5)!important}
