@@ -17876,7 +17876,7 @@ ${f34FxPanel()}${vnLeadPanel()}<div class="panel settings-finance"><form id="set
   </div>`;
  }
  return `<div class="settings-layout v242-ios-settings" style="--v726-accent:${v726AccentColor()}" data-v242-settings="${pane}">
- ${pane==='home'?`<div class="v242-settings-home"><header class="v242-settings-intro"><span class="v242-settings-eyebrow">viver</span><h1>Configuración</h1></header>${v726ProfileCard()}<div class="v242-settings-section"><div class="v242-settings-rows">${V242_PANES.map(tile).join('')}</div></div></div>`:
+ ${pane==='home'?`<div class="v242-settings-home"><header class="v242-settings-intro"><button type="button" class="v242-settings-back" data-v296-back="1" aria-label="Volver a Inicio">‹ <span>Inicio</span></button><span class="v242-settings-eyebrow">viver</span><h1>Configuración</h1></header>${v726ProfileCard()}<div class="v242-settings-section"><div class="v242-settings-rows">${V242_PANES.map(tile).join('')}</div></div></div>`:
  `<div class="v242-settings-subpage"><header class="v242-settings-subhead"><button type="button" class="v242-settings-back" data-v242-back="1">‹ <span>Configuración</span></button><span class="v242-settings-eyebrow">${paneInfo?.[4]||'Preferencias'}</span><h1>${title}</h1><p>${paneInfo?.[2]||''}</p></header><div class="v242-settings-inner">${sectionBody}</div></div>`}
  </div>`;
 }
@@ -18351,9 +18351,11 @@ document.addEventListener('click',event=>{
  const sect=event.target.closest('[data-v242-section]'),back=event.target.closest('[data-v242-back]');
  if(!sect&&!back)return;
  event.preventDefault();event.stopImmediatePropagation();
- if(sect){v242SettingsPane=sect.dataset.v242Section;render();if(isMobileViewport())window.scrollTo({top:0,behavior:'instant'});return;}
- if(back){v242SettingsPane='home';render();window.scrollTo({top:0,behavior:'instant'});return;}
+ if(sect){v242SettingsPane=sect.dataset.v242Section;if(isMobileViewport())try{history.pushState({v242:v242SettingsPane},'')}catch(_){}render();if(isMobileViewport())window.scrollTo({top:0,behavior:'instant'});return;}
+ if(back){if(history.state&&history.state.v242){history.back();return}v242SettingsPane='home';render();window.scrollTo({top:0,behavior:'instant'});return;}
 },true);
+/* Atrás del sistema (gesto de iPhone, botón de Android): de una sección vuelve al menú de Configuración. */
+window.addEventListener('popstate',()=>{if(ui.page==='settings'&&v242SettingsPane!=='home'&&!(history.state&&history.state.v242)){v242SettingsPane='home';render();window.scrollTo({top:0,behavior:'instant'})}});
 
 
 
