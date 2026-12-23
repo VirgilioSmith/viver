@@ -47267,3 +47267,27 @@ html body #app#app#app #page#page table.v12-year-table :is(th,td).v12-sticky{bac
 html body #app#app#app #page#page table.v12-year-table :is(th,td).v12-total,html body #app#app#app #page#page table.v12-year-table :is(th,td).v12-total+:is(th,td).num{background-color:#f3f5fc!important}
 html body:is(.theme-black,.theme-dark) #app#app#app #page#page table.v12-year-table :is(th,td).v12-sticky{background-color:#0d0f14!important}
 html body:is(.theme-black,.theme-dark) #app#app#app #page#page table.v12-year-table :is(th,td).v12-total,html body:is(.theme-black,.theme-dark) #app#app#app #page#page table.v12-year-table :is(th,td).v12-total+:is(th,td).num{background-color:#15181f!important}
+/* ==== Ajustes · Web PC: Apariencia completa sin desplazarse (Acento y Fondo lado a lado) ==== */
+@media(min-width:1180px){
+ html body #app#app#app main.world-settings:not(#vk-x) .v300-appearance-pane{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;row-gap:8px;align-items:start}
+ html body #app#app#app main.world-settings:not(#vk-x) .v300-appearance-pane>:nth-child(1),html body #app#app#app main.world-settings:not(#vk-x) .v300-appearance-pane>:nth-child(2){grid-column:1/-1}
+ html body #app#app#app main.world-settings:not(#vk-x) .v300-appearance-pane>:nth-child(3){grid-column:1;grid-row:3}
+ html body #app#app#app main.world-settings:not(#vk-x) .v300-appearance-pane>:nth-child(4){grid-column:1;grid-row:4}
+ html body #app#app#app main.world-settings:not(#vk-x) .v300-appearance-pane>:nth-child(5){grid-column:2;grid-row:3}
+ html body #app#app#app main.world-settings:not(#vk-x) .v300-appearance-pane>:nth-child(6){grid-column:2;grid-row:4}
+}
+/* Ajustes · Web PC: Perfil (productos en dos columnas) y Configuración financiera (anticipación en dos columnas) para ver todo de un vistazo */
+@media(min-width:1180px){
+ html body #app#app#app main.world-settings:not(#vk-x) .v726-linked-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:14px;align-content:start;max-height:max(300px,calc(100dvh - 520px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ html body #app#app#app main.world-settings:not(#vk-x) .v726-linked-list>.v726-linked-record{min-width:0}
+ html body #app#app#app main.world-settings:not(#vk-x) .vn-lead-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+ html body #app#app#app main.world-settings:not(#vk-x) .vn-lead-panel>:is(.panel-head,.form-note){grid-column:1/-1}
+ html body #app#app#app main.world-settings:not(#vk-x) .vn-lead-panel>.vn-lead-row{border-top:1px solid var(--cfg-line,rgba(120,130,160,.18))!important}
+ html body #app#app#app main.world-settings:not(#vk-x) .vn-lead-panel>.vn-lead-row:nth-of-type(-n+2){border-top:0!important}
+}
+@media(min-width:791px){html body #app#app#app main.world-settings:not(#vk-x){padding-bottom:0!important}}
+html body:is(.theme-black,.theme-dark) #app#app#app main.world-settings:not(#vk-x) .v300-appearance-pane .settings-group-title :is(h3,span){color:#c9cfdd!important}
+@media(min-width:1180px){
+ html body #app#app#app main.world-settings:not(#vk-x) .v726-profile-card{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);align-items:center;column-gap:14px}
+ html body #app#app#app main.world-settings:not(#vk-x) .v726-profile-card>.v726-profile-stats{border-top:0!important;border-left:1px solid rgba(120,130,160,.22);padding-top:0!important;margin-top:0!important;padding-left:18px}
+}
