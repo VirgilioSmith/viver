@@ -17423,10 +17423,10 @@ document.addEventListener('click',function(event){
    El menú global, el modelo financiero y los controladores originales permanecen intactos. */
 let v242SettingsPane='home';
 const V242_PANES=[
- ['appearance','Apariencia','Tema, acento y fondo','sun','Visual'],
  ['profile','Perfil y sincronización','Tu cuenta, productos registrados y respaldo','wallet','Cuenta'],
- ['integrations','Integraciones','Apple Pay','card','Servicios'],
- ['financial','Configuración financiera','Tasa de cambio, impuestos y cargos','chart','Finanzas']
+ ['appearance','Apariencia','Tema, acento y fondo','sun','Visual'],
+ ['financial','Configuración financiera','Tasa de cambio, impuestos, cargos y avisos','chart','Finanzas'],
+ ['integrations','Integraciones','Apple Pay','card','Conexiones']
 ];
 
 /* V250 · Control exclusivo de intensidad Liquid Glass de la barra móvil.
@@ -17848,7 +17848,7 @@ function v726ProfilePane(){
 function v242Settings(){
  const s=db.settings,pane=V242_PANES.some(x=>x[0]===v242SettingsPane)?v242SettingsPane:'home';
  const desktopSettings=!isMobileViewport();
- const activeDesktopPane=desktopSettings&&pane==='home'?'appearance':pane;
+ const activeDesktopPane=desktopSettings&&pane==='home'?'profile':pane;
  const paneInfo=V242_PANES.find(x=>x[0]===activeDesktopPane);
  const tile=(entry)=>`<button class="v242-settings-row" type="button" data-v242-section="${entry[0]}"><span class="v242-settings-symbol v242-symbol-${entry[0]}">${icon(entry[3])}</span><span class="v242-settings-row-copy"><strong>${entry[1]}</strong><small>${entry[2]}</small></span><span class="v242-settings-chevron" aria-hidden="true">›</span></button>`;
  const content={
@@ -17868,7 +17868,7 @@ ${f34FxPanel()}${vnLeadPanel()}<div class="panel settings-finance"><form id="set
  const title=paneInfo?.[1]||'Configuración';
  if(desktopSettings){
   const desktopTile=(entry)=>`<button type="button" class="v439-mac-item ${activeDesktopPane===entry[0]?'is-active':''}" data-v242-section="${entry[0]}" aria-current="${activeDesktopPane===entry[0]?'page':'false'}"><span class="v439-mac-item-icon v242-settings-symbol v242-symbol-${entry[0]}">${icon(entry[3])}</span><span class="v439-mac-item-copy"><strong>${entry[1]}</strong><small>${entry[4]}</small></span><span class="v439-mac-item-arrow" aria-hidden="true">›</span></button>`;
-  const groups=[['CUENTA',['profile']],['PERSONALIZACIÓN',['appearance']],['SERVICIOS',['integrations','financial']]];
+  const groups=[['CUENTA',['profile']],['PERSONALIZACIÓN',['appearance']],['FINANZAS',['financial','integrations']]];
   return `<div class="settings-layout v242-ios-settings v439-macos-settings" style="--v726-accent:${v726AccentColor()}" data-v242-settings="${activeDesktopPane}">
     <header class="v439-mac-top"><div><span class="v439-mac-eyebrow">viver</span><h1>Configuración</h1></div></header>
     <div class="v439-mac-workspace"><aside class="v439-mac-sidebar" aria-label="Secciones de Configuración"><div class="v439-mac-sidehead"><span class="v439-mac-avatar">${icon('wallet')}</span><span><strong>${sanitize(v726ProfileInfo().name)}</strong><small>Ajustes y preferencias</small></span></div><nav aria-label="Categorías de Configuración">${groups.map(([label,ids])=>`<div class="v439-mac-group"><p>${label}</p>${V242_PANES.filter(x=>ids.includes(x[0])).map(desktopTile).join('')}</div>`).join('')}</nav><div class="v439-mac-sidefoot">${icon('shield')} Datos vinculados a tu sesión</div></aside>
@@ -25283,7 +25283,7 @@ window.__v866Runners.v865=run;
   const bar=document.createElement('div');bar.className='v975-tabs';bar.setAttribute('role','tablist');bar.style.setProperty('--n',used.length);
   bar.innerHTML=used.map((g,i)=>`<button type="button" role="tab" class="v975-tab" data-v975-tab="${i}"><span>${String(i+1).padStart(2,'0')}</span><div><strong>${g.d[0]}</strong><small>${g.d[1]}</small></div></button>`).join('');
   root.prepend(bar);
-  used.forEach(g=>{const w=document.createElement('section');w.className='v975-panel';w.setAttribute('role','tabpanel');g.items[0].before(w);w.append(...g.items);});
+  used.forEach(g=>{const w=document.createElement('section');w.className='v975-panel';w.setAttribute('role','tabpanel');w.append(...g.items);root.append(w);});
   show(root,Math.min(tabState[key]||0,used.length-1),key);
  }
  function pageLinked(){
@@ -25310,12 +25310,12 @@ window.__v866Runners.v865=run;
   if(!wide()){
    const inner=document.querySelector('.v242-settings-inner');
    const mf=inner&&inner.querySelector(':scope>.f34-fx-panel')?inner:null;
-   if(mf)build(mf,'financial',[['Cambio','Tasa'],['Cargos','Impuestos'],['Nómina','Reglas']],k=>has(k,'settings-finance')?1:has(k,'v40-shell')?2:0);
+   if(mf)build(mf,'financial',[['Cambio','Tasa'],['Cargos','Impuestos'],['Nómina','Reglas'],['Avisos','Anticipación']],k=>has(k,'settings-finance')?1:has(k,'v40-shell')?2:has(k,'vn-lead-panel')?3:0);
    return;
   }
   const body=document.querySelector('.v439-mac-detail-body');
   const fin=body&&body.querySelector(':scope>.f34-fx-panel')?body:null;
-  if(fin)build(fin,'financial',[['Cambio','Tasa de referencia'],['Cargos','Transferencias y pagos'],['Nómina','Reglas fiscales']],k=>has(k,'settings-finance')?1:has(k,'v40-shell')?2:0);
+  if(fin)build(fin,'financial',[['Cambio','Tasa de referencia'],['Cargos','Transferencias y pagos'],['Nómina','Reglas fiscales'],['Avisos','Anticipación']],k=>has(k,'settings-finance')?1:has(k,'v40-shell')?2:has(k,'vn-lead-panel')?3:0);
   pageLinked();
  }
  function queue(){if(queued)return;queued=true;requestAnimationFrame(enhance);}
