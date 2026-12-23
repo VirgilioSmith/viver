@@ -9572,7 +9572,7 @@ async function v405Read(userId,signal){
 }
 /* viver V1 · versión del motor de sincronización que este cliente declara al servidor. El servidor puede exigir una versión mínima
    (tabla app_policy, ver supabase/migrations/20261126000000_politica_version_minima.sql): un cliente anterior NO puede escribir. */
-const VIVE_CLIENT_VERSION=1;
+const VIVE_CLIENT_VERSION=2;
 let f33Obsolete=false,v405NoVersionParam=false;
 const v405IsObsolete=err=>!!err&&(String(err.code||'')==='VI001'||/VERSION_OBSOLETE/.test(String(err.message||'')));
 async function v405Commit(expected,changes){

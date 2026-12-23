@@ -47220,3 +47220,11 @@ html body #modal-root#modal-root#modal-root .studio-navigation{display:grid!impo
 html body #modal-root#modal-root#modal-root .studio-navigation>button.studio-next{width:100%!important;max-width:none!important;justify-self:stretch!important;min-height:52px;justify-content:center}
 /* Abono / pago entre personas: la fecha queda centrada verticalmente en PC */
 html body #modal-root#modal-root .vab-dialog input[type=date]{min-height:44px;line-height:1.2;padding-top:0!important;padding-bottom:0!important;display:flex;align-items:center}
+/* Anualidad y seguros: fecha centrada y selector de moneda con el mismo estilo que los importes */
+@media(max-width:790px){
+html body #modal-root#modal-root#modal-root #annualFeeForm input[type=date]{display:flex!important;align-items:center;min-height:48px;line-height:1.2;padding-top:0!important;padding-bottom:0!important}
+html body #modal-root#modal-root#modal-root #annualFeeForm select{background-color:#fff!important;background-image:none!important;border:1px solid #cfd6e6!important;border-radius:14px!important;min-height:48px;box-shadow:none!important;-webkit-appearance:none;appearance:none;padding:0 28px 0 12px!important;background-image:linear-gradient(45deg,transparent 50%,#4a5778 50%),linear-gradient(135deg,#4a5778 50%,transparent 50%)!important;background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root #annualFeeForm select{background-color:#101114!important;border-color:#33363d!important;color:#f4f5f8!important}
+}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root #annualFeeForm .v1290-modeseg-opts button[aria-pressed=true] :is(strong,small),html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root #annualFeeForm .v1290-modeseg-opts button.is-on :is(strong,small){color:#cfd3ff!important}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root #annualFeeForm button[data-v1290-mode][aria-pressed=true],html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root #annualFeeForm button[data-v1290-mode][aria-pressed=true] :is(strong,small){color:#d5d8ff!important;-webkit-text-fill-color:#d5d8ff!important}
