@@ -47291,3 +47291,30 @@ html body:is(.theme-black,.theme-dark) #app#app#app main.world-settings:not(#vk-
  html body #app#app#app main.world-settings:not(#vk-x) .v726-profile-card{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);align-items:center;column-gap:14px}
  html body #app#app#app main.world-settings:not(#vk-x) .v726-profile-card>.v726-profile-stats{border-top:0!important;border-left:1px solid rgba(120,130,160,.22);padding-top:0!important;margin-top:0!important;padding-left:18px}
 }
+/* ==== Acceso: tarjeta única centrada (Entrar · recuperar · nueva contraseña) ==== */
+html body #f33-gate#f33-gate .f33-access{padding:34px 34px 30px!important;border-radius:28px!important;background:#fff!important;border:1px solid #e6e6ea!important;box-shadow:0 18px 50px rgba(30,40,70,.12)!important;width:min(440px,100%)}
+html body #f33-gate#f33-gate .f33-access .f33-label{margin:0!important;text-transform:none!important;letter-spacing:0!important}
+html body #f33-gate#f33-gate .f33-access .f33-access-brand{font-size:38px;font-weight:800;letter-spacing:-.05em;line-height:1.1;color:#12141a}
+html body #f33-gate#f33-gate .f33-access .f33-access-sub{margin:6px 0 22px!important;font-size:14px!important;color:#5f6675!important}
+html body #f33-gate#f33-gate .f33-access label{margin:0 0 14px!important;font-size:13px!important;font-weight:700;color:#4a4f5c!important}
+html body #f33-gate#f33-gate .f33-access input:not([type=checkbox]){margin-top:7px;min-height:48px;border-radius:14px;border:1px solid #e1e1e6!important;background:#efeff2!important;color:#12141a!important;font-size:16px}
+html body #f33-gate#f33-gate .f33-access input:not([type=checkbox]):focus{background:#fff!important;border-color:var(--accent,#5b5bd6);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#5b5bd6) 22%,transparent)}
+html body #f33-gate#f33-gate .f33-access .f33-access-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:2px 0 16px}
+html body #f33-gate#f33-gate .f33-access .f33-check{display:flex;align-items:center;gap:8px;margin:0!important;font-size:13px!important;cursor:pointer}
+html body #f33-gate#f33-gate .f33-access .f33-check input{display:inline-block;width:18px;height:18px;margin:0;accent-color:#12141a}
+html body #f33-gate#f33-gate .f33-access .f33-link{background:none;border:0;padding:4px 0;font:inherit;font-size:13px;font-weight:700;color:#4a4f5c;text-decoration:underline;cursor:pointer}
+html body #f33-gate#f33-gate .f33-access .f33-access-back{justify-content:center;margin:14px 0 0}
+html body #f33-gate#f33-gate .f33-access .f33-primary{background:#12141a!important;color:#fff!important;border:0!important;border-radius:14px;min-height:48px;font-size:15px}
+html body #f33-gate#f33-gate .f33-access .f33-error{margin:0 0 14px}
+html body:is(.theme-black,.theme-dark) #f33-gate#f33-gate .f33-access{background:#0f1015!important;border-color:#262833!important;box-shadow:0 18px 50px rgba(0,0,0,.5)!important}
+html body:is(.theme-black,.theme-dark) #f33-gate#f33-gate .f33-access .f33-access-brand{color:#f4f5f8}
+html body:is(.theme-black,.theme-dark) #f33-gate#f33-gate .f33-access :is(.f33-access-sub,label,.f33-link){color:#b4bac9!important}
+html body:is(.theme-black,.theme-dark) #f33-gate#f33-gate .f33-access input:not([type=checkbox]){background:#1a1c24!important;border-color:#2c2f3b!important;color:#fff!important}
+html body:is(.theme-black,.theme-dark) #f33-gate#f33-gate .f33-access .f33-primary{background:#f4f5f8!important;color:#12141a!important}
+@media(max-width:600px){html body #f33-gate#f33-gate .f33-access{padding:26px 22px 24px!important}}
+html body #f33-gate#f33-gate:has(.f33-access){background:#f4f4f6!important}
+html body:is(.theme-black,.theme-dark) #f33-gate#f33-gate:has(.f33-access){background:#07080b!important}
+html body #f33-gate#f33-gate .f33-access :is(.f33-label,.f33-access-sub,label){text-align:left!important;justify-content:flex-start!important;display:flex}
+html body #f33-gate#f33-gate .f33-access label:not(.f33-check){display:block}
+html body #f33-gate#f33-gate .f33-access .f33-access-row{margin:0 0 18px}
+html body #f33-gate#f33-gate .f33-access .f33-primary{background-image:none!important;box-shadow:none!important}

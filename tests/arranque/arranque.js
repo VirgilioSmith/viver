@@ -42,7 +42,7 @@ async function esperaListo(p, ms = 12000) { const t = Date.now(); while (Date.no
 
 /* Estado de la pantalla de carga: lo único que importa a la persona es que desaparezca. */
 const pantalla = p => p.evaluate(() => { const g = document.getElementById('f33-gate'); const visible = g && !g.hidden && getComputedStyle(g).display !== 'none' && getComputedStyle(g).visibility !== 'hidden'; return { fase: window.__f360Test?.phase(), gateVisible: !!visible, gate: visible ? g.innerText.replace(/\s+/g, ' ').slice(0, 140) : '', app: (document.getElementById('app')?.children.length || 0), polvo: document.querySelectorAll('.v980-dust,.v980-splash-exit,#v991-dust').length, ws: window.__wsIntentos || 0 }; });
-async function hastaEstable(p, ms) { const t = Date.now(); let e; while (Date.now() - t < ms) { e = await pantalla(p); if (!e.gateVisible && e.app > 0) return { ...e, ms: Date.now() - t }; if (e.gateVisible && /(Reintentar|Volver a iniciar|Entrar a vive)/i.test(e.gate)) return { ...e, ms: Date.now() - t, salida: true }; await wait(250) } return { ...e, ms: Date.now() - t, colgado: true }; }
+async function hastaEstable(p, ms) { const t = Date.now(); let e; while (Date.now() - t < ms) { e = await pantalla(p); if (!e.gateVisible && e.app > 0) return { ...e, ms: Date.now() - t }; if (e.gateVisible && /(Reintentar|Volver a iniciar|Entrar)/i.test(e.gate)) return { ...e, ms: Date.now() - t, salida: true }; await wait(250) } return { ...e, ms: Date.now() - t, colgado: true }; }
 (async () => {
   /* Si el navegador (p. ej. WebKit en CI) se cuelga, falla con diagnóstico en minutos en lugar de agotar el límite del trabajo. */
   const guardia = setTimeout(() => { console.log('✕ TIMEOUT global de 4 min: el navegador o un escenario no respondió; último paso: ' + (global.__paso || 'lanzar navegador')); process.exit(1) }, 240000);
@@ -57,7 +57,7 @@ async function hastaEstable(p, ms) { const t = Date.now(); let e; while (Date.no
   let opcionesRestos = null;
   await caso('B1', 'Sesión guardada, móvil: la pantalla de carga desaparece y la app queda montada', {}, e => !e.colgado && !e.gateVisible && e.app > 0 && e.polvo === 0 && e.fase === 'ready');
   await caso('B2', 'Sesión guardada, escritorio 2560×1440: la pantalla de carga desaparece y la app queda montada', { w: 2560, h: 1440 }, e => !e.colgado && !e.gateVisible && e.app > 0 && e.polvo === 0 && e.fase === 'ready');
-  await caso('B3', 'Sin sesión: aparece el acceso (no una carga infinita)', { semilla: false }, e => !e.colgado && /Entrar a vive/i.test(e.gate));
+  await caso('B3', 'Sin sesión: aparece el acceso (no una carga infinita)', { semilla: false }, e => !e.colgado && /Entrar/i.test(e.gate) && !/Crear cuenta/i.test(e.gate));
   opcionesRestos = () => { localStorage.setItem('finanzas360.legacy.v300', '{"basura":true}'); localStorage.setItem('vive_version', '1'); sessionStorage.setItem('vive_reload', '5'); localStorage.setItem('sb-otro-auth-token', 'x') };
   await caso('B4', 'Restos de versiones antiguas en localStorage/sessionStorage: la app abre igual', {}, e => !e.colgado && !e.gateVisible && e.app > 0);
   opcionesRestos = K => { localStorage.setItem(K, '{"access_token":"undefined","refresh_token":"","user":null}') };

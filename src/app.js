@@ -9333,13 +9333,69 @@ async function f33SignInBounded(email,password){
  try{return await Promise.race([pending,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('La validación de acceso superó el tiempo de espera. Comprueba la conexión o recarga viver para recuperar la sesión.')),32000)})]);}
  finally{clearTimeout(timer)}
 }
+/* Acceso: una sola tarjeta (Entrar · recuperar contraseña · nueva contraseña). No se crean cuentas desde la app. */
+const f33RecuperacionUrl=/(^|[#&?])type=recovery\b/.test(location.hash+'&'+location.search);
+const f33EnlaceVencido=/error_code=(otp_expired|access_denied)|error=access_denied/.test(location.hash+'&'+location.search);
+const f33LimpiarUrl=()=>{try{history.replaceState(null,'',location.pathname+location.search.replace(/[?&](type|code)=[^&]*/g,'').replace(/^&/,'?'))}catch(_){}};
+function f33AuthMsg(err){
+ const s=String(err?.message||err||''),c=String(err?.code||'');
+ if(typeof navigator!=='undefined'&&navigator.onLine===false||/failed to fetch|load failed|network|AuthRetryableFetchError/i.test(s+c+(err?.name||'')))return 'Sin conexión. Revisa tu Internet e inténtalo de nuevo.';
+ if(Number(err?.status)===429||/rate.?limit|too many|over_.*_rate/i.test(s+c))return 'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.';
+ if(/invalid.*credentials|invalid_credentials|invalid login/i.test(s+c))return 'Correo o contraseña incorrectos.';
+ if(/not confirmed|email_not_confirmed/i.test(s+c))return 'Tu correo aún no está confirmado.';
+ if(/same_password|different from the old/i.test(s+c))return 'La nueva contraseña debe ser distinta a la actual.';
+ if(/weak_password|at least|should be/i.test(s+c))return 'La contraseña debe tener al menos 8 caracteres.';
+ if(/superó el tiempo|tiempo de espera|pendiente/i.test(s))return s;
+ return 'No pudimos completar la acción. Inténtalo de nuevo.';
+}
+function f33AccessShell(subtitle,content){
+ f33Gate();const el=document.getElementById('f33-gate');el.hidden=false;
+ el.style.removeProperty('opacity');el.style.removeProperty('pointer-events');
+ el.classList.remove('v329-splash');el.setAttribute('aria-label','Acceso privado viver');
+ el.innerHTML='<section class="f33-auth-card f33-access"><div class="f33-label" role="img" aria-label="'+APP_BRAND+'"><span class="f33-access-brand">'+APP_BRAND+'</span></div><p class="f33-access-sub">'+sanitize(subtitle)+'</p><div class="f33-error" hidden role="alert"></div>'+content+'</section>';
+}
+const f33PassField=(id,label,auto,ph)=>'<label>'+label+'<input id="'+id+'" type="password" autocomplete="'+auto+'" required placeholder="'+ph+'"></label>';
+function f33ShowToggle(){const t=document.getElementById('f33-show');if(t)t.onchange=()=>document.querySelectorAll('#f33-gate input[type=password],#f33-gate input[data-pw]').forEach(i=>{i.type=t.checked?'text':'password';i.dataset.pw='1'})}
+async function f33Submit(btn,texto,fn){btn.disabled=true;const antes=btn.textContent;btn.textContent=texto;try{await fn()}catch(err){f33Message(f33AuthMsg(err),true)}finally{if(btn.isConnected){btn.disabled=false;btn.textContent=antes}}}
 function f33LoginScreen(){
  f33Phase='login';document.getElementById('app').innerHTML='';
- f33Shell('Tu dinero, en un solo lugar.','Ingresa con el usuario que creaste en Supabase.',
-  '<form id="f33-login-form"><label>Correo electrónico<input id="f33-email" name="email" type="email" autocomplete="username" required placeholder="Tu correo"></label><label>Contraseña<input id="f33-password" name="password" type="password" autocomplete="current-password" required placeholder="Tu contraseña"></label><button class="f33-primary" id="f33-login-button" type="submit">Entrar a viver</button></form><p class="f33-auth-note">Si no tienes contraseña, Supabase permite restablecerla desde Authentication → Users → tu usuario.</p>');
- document.getElementById('f33-login-form').onsubmit=async e=>{e.preventDefault();let btn=document.getElementById('f33-login-button');btn.disabled=true;btn.textContent='Validando acceso…';let email=document.getElementById('f33-email').value.trim(),password=document.getElementById('f33-password').value;
-  try{if(!f33Api)throw Error('No se cargó la conexión de Supabase. Comprueba tu conexión a Internet.');let {data,error}=await f33SignInBounded(email,password);if(error)throw error;if(!data.user)throw Error('No se pudo verificar el usuario.');await f33LoadUser(data.user)}catch(err){f33Message('No pudimos iniciar sesión: '+(err.message||err),true)}finally{if(btn.isConnected){btn.disabled=false;btn.textContent='Entrar a viver'}}};
+ f33AccessShell('Tu dinero, en un solo lugar.',
+  '<form id="f33-login-form" novalidate><label>Correo<input id="f33-email" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" required></label>'+f33PassField('f33-password','Contraseña','current-password','')+'<div class="f33-access-row"><label class="f33-check"><input id="f33-show" type="checkbox"> Mostrar contraseña</label><button type="button" class="f33-link" id="f33-forgot">¿Olvidaste tu contraseña?</button></div><button class="f33-primary" id="f33-login-button" type="submit">Entrar</button></form>');
+ f33ShowToggle();
+ document.getElementById('f33-forgot').onclick=()=>f33ForgotScreen(document.getElementById('f33-email').value.trim());
+ document.getElementById('f33-login-form').onsubmit=e=>{e.preventDefault();const email=document.getElementById('f33-email').value.trim(),password=document.getElementById('f33-password').value;
+  if(!email||!password){f33Message('Escribe tu correo y tu contraseña.',true);return}
+  f33Submit(document.getElementById('f33-login-button'),'Entrando…',async()=>{
+   if(!f33Api)throw Error('failed to fetch');
+   const {data,error}=await f33SignInBounded(email,password);if(error)throw error;if(!data.user)throw Error('invalid login');
+   await f33LoadUser(data.user)})};
+ if(f33EnlaceVencido&&!f33LoginScreen.avisado){f33LoginScreen.avisado=true;f33Message('El enlace venció o ya se usó. Solicita uno nuevo desde «¿Olvidaste tu contraseña?».',true);f33LimpiarUrl()}
 }
+function f33ForgotScreen(email){
+ f33Phase='login';
+ f33AccessShell('Te enviaremos un enlace para elegir una contraseña nueva.',
+  '<form id="f33-forgot-form" novalidate><label>Correo<input id="f33-email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" required value="'+sanitize(email||'')+'"></label><button class="f33-primary" id="f33-forgot-button" type="submit">Enviar enlace</button><div class="f33-access-row f33-access-back"><button type="button" class="f33-link" id="f33-back">Volver a entrar</button></div></form>');
+ document.getElementById('f33-back').onclick=f33LoginScreen;
+ document.getElementById('f33-forgot-form').onsubmit=e=>{e.preventDefault();const correo=document.getElementById('f33-email').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(correo)){f33Message('Escribe un correo válido.',true);return}
+  f33Submit(document.getElementById('f33-forgot-button'),'Enviando…',async()=>{
+   if(!f33Api)throw Error('failed to fetch');
+   const {error}=await f33Api.auth.resetPasswordForEmail(correo,{redirectTo:location.origin+location.pathname});if(error)throw error;
+   f33Message('Si el correo está registrado, recibirás un enlace en unos minutos. Revisa también el correo no deseado.',false)})};
+}
+function f33NewPasswordScreen(user){
+ f33Phase='login';document.getElementById('app').innerHTML='';
+ f33AccessShell('Elige tu nueva contraseña (mínimo 8 caracteres).',
+  '<form id="f33-new-form" novalidate>'+f33PassField('f33-newpass','Contraseña nueva','new-password','')+f33PassField('f33-newpass2','Repite la contraseña','new-password','')+'<div class="f33-access-row"><label class="f33-check"><input id="f33-show" type="checkbox"> Mostrar contraseña</label></div><button class="f33-primary" id="f33-new-button" type="submit">Guardar contraseña</button></form>');
+ f33ShowToggle();
+ document.getElementById('f33-new-form').onsubmit=e=>{e.preventDefault();const a=document.getElementById('f33-newpass').value,b=document.getElementById('f33-newpass2').value;
+  if(a.length<8){f33Message('La contraseña debe tener al menos 8 caracteres.',true);return}
+  if(a!==b){f33Message('Las contraseñas no coinciden.',true);return}
+  f33Submit(document.getElementById('f33-new-button'),'Guardando…',async()=>{
+   const {data,error}=await f33Api.auth.updateUser({password:a});if(error)throw error;
+   f33LimpiarUrl();f33Recuperacion=false;await f33LoadUser(data?.user||user)})};
+}
+let f33Recuperacion=f33RecuperacionUrl;
 function f33SetStatus(state,label){
  f34SyncState=state;f34SyncLabel=label;f34PanelUpdate();
  if(state==='ok')v402AutoConfirmed();else v402Paint();
@@ -9904,7 +9960,7 @@ async function f33Boot(silencioso){
   let sesion=null,error=null;
   /* Renovar el token con la red caída hace que el cliente reintente durante minutos: se espera un tiempo razonable y se muestra el aviso, sin cerrar nada. */
   try{const r=await Promise.race([f33Api.auth.getSession(),new Promise(res=>setTimeout(()=>res({demora:true}),8000))]);if(r.demora){let guardada=false;try{guardada=!!localStorage.getItem(AUTH_STORAGE_KEY)}catch(_){}if(guardada){authPantallaReintento();return}}else{sesion=r.data?.session||null;error=r.error||null}}catch(err){error=err}
-  if(sesion?.user){authReintento=0;clearTimeout(authTemporizador);await f33LoadUser(sesion.user);return}
+  if(sesion?.user){authReintento=0;clearTimeout(authTemporizador);if(f33Recuperacion){f33NewPasswordScreen(sesion.user);return}await f33LoadUser(sesion.user);return}
   if(error&&(authEsTemporal(error)||!error.status)){authPantallaReintento();return}
   clearTimeout(authTemporizador);authReintento=0;
   f33LoginScreen();
