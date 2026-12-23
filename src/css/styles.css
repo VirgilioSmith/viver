@@ -47244,3 +47244,21 @@ html body:is(.theme-black,.theme-dark) #app#app#app main.world-settings:not(#vk-
 html body:is(.theme-black,.theme-dark) #app#app#app main.world-settings:not(#vk-x) .v212-panel :is(.v212-muted,.v212-guide p,.v212-guide li,.v212-title span,.v274-apple-health p){color:#c3cad8!important}
 html body:is(.theme-black,.theme-dark) #app#app#app main.world-settings:not(#vk-x) .v212-panel :is(.v212-guide,.v274-apple-health){background:#1b1e26!important;color:#e6e9f2}
 html body:is(.theme-black,.theme-dark) #app#app#app main.world-settings:not(#vk-x) .v212-panel :is(.v212-guide>summary,.v212-head h3,.v212-title strong,.v274-apple-health strong){color:#e6e9ff!important}
+/* ==== Analítica avanzada · categorías con puntos en lugar de flechas; «Sin categoría» siempre al final ==== */
+html body .world-advanced #page .v12-split-table .matrix-expand{gap:9px}
+html body .world-advanced #page .v12-split-table .matrix-dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;border:2px solid #8a9cb1;background:transparent;box-sizing:border-box;transition:background-color .18s,border-color .18s,box-shadow .18s,transform .18s}
+html body .world-advanced #page .v12-split-table .matrix-expand:hover .matrix-dot{border-color:var(--vx-accent-strong,#4f4cad)}
+html body .world-advanced #page .v12-split-table .matrix-expand[aria-expanded=true] .matrix-dot{background:var(--vx-accent-strong,#4f4cad);border-color:var(--vx-accent-strong,#4f4cad);box-shadow:0 0 0 4px color-mix(in srgb,var(--vx-accent-strong,#4f4cad) 18%,transparent);transform:scale(1.05)}
+html body .world-advanced #page .v12-split-table tr.v12-split-sub td.v12-sticky{display:table-cell;position:sticky;padding-left:20px!important}
+html body .world-advanced #page .v12-split-table .matrix-subdot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#9aa8bd;margin-right:9px;vertical-align:middle}
+html body .world-advanced #page .v12-split-table tr.v12-split-unassigned td{font-style:italic}
+html body .world-advanced #page .v12-split-table tr.v12-split-unassigned .matrix-subdot{background:transparent;border:1.5px solid #9aa8bd;box-sizing:border-box}
+html body:is(.theme-black,.theme-dark) .world-advanced #page .v12-split-table .matrix-dot{border-color:#7f8aa3}
+html body:is(.theme-black,.theme-dark) .world-advanced #page .v12-split-table .matrix-expand[aria-expanded=true] .matrix-dot{background:var(--vx-accent,#8b89ff);border-color:var(--vx-accent,#8b89ff);box-shadow:0 0 0 4px color-mix(in srgb,var(--vx-accent,#8b89ff) 24%,transparent)}
+html body:is(.theme-black,.theme-dark) .world-advanced #page .v12-split-table .matrix-subdot{background:#7f8aa3}
+html body:is(.theme-black,.theme-dark) .world-advanced #page .v12-split-table tr.v12-split-unassigned .matrix-subdot{background:transparent;border-color:#7f8aa3}
+html body #app#app#app main.world-advanced #page .v12-split-table .matrix-expand{padding-left:4px!important;background:transparent!important}
+html body #app#app#app main.world-advanced #page .v12-split-table tr.v12-split-sub td{font-weight:600!important;font-size:12px!important;color:#6d7f9a!important}
+html body #app#app#app main.world-advanced #page .v12-split-table tr.v12-split-sub td.v12-sticky{padding-left:25px!important}
+html body #app#app#app main.world-advanced #page .v12-split-table .matrix-subdot{width:6px;height:6px;margin-right:10px}
+html body:is(.theme-black,.theme-dark) #app#app#app main.world-advanced #page .v12-split-table tr.v12-split-sub td{color:#aeb8cc!important}
