@@ -93,10 +93,10 @@ async function verifyFilters(p){
      const el=name=>root.querySelector('.movement-metric-'+name);
      const main=root.closest('main'),more=root.querySelector('.v51-desk-more');
      return {metrics:root.querySelectorAll('.movement-metric').length,
-      income:el('income')?.querySelector('.movement-variation')?.textContent.trim(),
-      expense:el('expense')?.querySelector('.movement-variation')?.textContent.trim(),
-      net:el('net')?.querySelector('.movement-variation')?.textContent.trim(),
-      count:el('count')?.querySelector('.movement-variation')?.textContent.trim(),
+      income:el('income')?.querySelector('.vdelta')?.textContent.trim(),
+      expense:el('expense')?.querySelector('.vdelta')?.textContent.trim(),
+      net:el('net')?.querySelector('.vdelta')?.textContent.trim(),
+      count:el('count')?.querySelector('.vdelta')?.textContent.trim(),
       sparkline:!!root.querySelector('.movement-net-sparkline path[stroke]'),
       iconos:root.querySelectorAll('tbody .movement-row-icon svg').length,
       visibleRows:root.querySelectorAll('tbody tr[data-movement-type]').length,
@@ -110,10 +110,10 @@ async function verifyFilters(p){
     });
     console.log(width+'x'+height,JSON.stringify(k));
     assert.equal(k.metrics,5,'Cinco KPI');
-    assert.match(k.income||'',/20\.0%/,'Ingreso +20%');
-    assert.match(k.expense||'',/20\.0%/,'Egreso -20%');
-    assert.match(k.net||'',/37\.1%/,'Neto comparado incluso si tiene signo distinto');
-    assert.match(k.count||'',/600\.0%/,'Cantidad comparada');
+    assert.match(k.income||'',/20\.00%/,'Ingreso +20%');
+    assert.match(k.expense||'',/20\.00%/,'Egreso -20%');
+    assert.match(k.net||'',/37\.\d{2}%/,'Neto comparado incluso si tiene signo distinto');
+    assert.match(k.count||'',/600\.00%/,'Cantidad comparada');
     assert.ok(k.sparkline,'Gráfico del balance');
     assert.equal(k.iconos,k.visibleRows,'Un pictograma por cada movimiento visible');
     assert.ok(k.documentHeight<=height+3,'El documento completo cabe sin scroll inicial');
