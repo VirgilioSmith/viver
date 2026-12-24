@@ -32,6 +32,7 @@ jobs:
           node tests/finanzas/flujos-ingresos.js
           node tests/logica/run.js
           node tests/seguridad/sincronizacion-v1.js
+          node tests/seguridad/lectura-paginada.js
           node tests/diseno/liquid-glass.js
           node tests/intelligence/intelligence-linea.js
           node tests/intelligence/intelligence-profundidad-original.js

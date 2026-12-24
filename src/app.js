@@ -9399,18 +9399,36 @@ function v405Unflatten(values){
  return root;
 }
 async function v405All(table,columns,userId,ordering,only,signal){
- const records=[];let from=0;
- for(let page=0;page<300;page++){
-  let query=f33Api.from(table).select(columns).eq('user_id',userId).range(from,from+999);
+ /* Primera página con el total exacto; las demás se piden en paralelo (6 a la vez) y se unen en orden. La revisión se verifica antes y después de leer. Sin total, se pagina en serie como siempre. */
+ const page=(index,withCount)=>{
+  const from=index*1000;
+  let query=f33Api.from(table).select(columns,withCount?{count:'exact'}:undefined).eq('user_id',userId).range(from,from+999);
   if(only&&only.length)query=query.in('collection',only);
   if(ordering)query=query.order(ordering).order('record_id');
   if(table==='finance_values')query=query.order('path');
   if(signal?.aborted)throw Error('Lectura cancelada');
-  const {data,error}=await f33ReadQuery(query,signal);
-  if(error)throw Object.assign(Error(table+' · bloque '+(page+1)+': '+(error.message||String(error))),{code:error.code,status:error.status});
-  records.push(...(data||[]));
-  if(!data||data.length<1000)return records;
-  from+=1000;
+  return f33ReadQuery(query,signal).then(({data,error,count})=>{
+   if(error)throw Object.assign(Error(table+' · bloque '+(index+1)+': '+(error.message||String(error))),{code:error.code,status:error.status});
+   return {data:data||[],count};
+  });
+ };
+ const first=await page(0,true),records=[...first.data];
+ if(first.data.length<1000)return records;
+ const total=Number(first.count),pages=Number.isFinite(total)&&total>1000?Math.ceil(total/1000):0;
+ let next=1;
+ if(pages>1&&pages<=300){
+  const parts=new Array(pages);let cursor=1;
+  await Promise.all(Array.from({length:Math.min(6,pages-1)},async()=>{
+   while(cursor<pages){const i=cursor++;parts[i]=(await page(i,false)).data}
+  }));
+  for(let i=1;i<pages;i++)records.push(...parts[i]);
+  if(parts[pages-1].length<1000)return records;
+  next=pages;
+ }
+ for(let index=next;index<300;index++){
+  const {data}=await page(index,false);
+  records.push(...data);
+  if(data.length<1000)return records;
  }
  throw Error('Demasiados registros: paginación de Supabase excedida.');
 }
