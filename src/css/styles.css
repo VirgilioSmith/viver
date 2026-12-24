@@ -47450,3 +47450,10 @@ body:is(.theme-black,.theme-dark) #app#app#app .v362-pressure-list{background:rg
  html body #app#app#app #page :is(.vcr-util-per,.vcr-util-cur) button{min-width:44px;min-height:44px}
  html body #app#app#app #page .v266-panel-heading>button{flex:none!important;width:44px!important;min-width:44px;min-height:44px}
 }
+
+/* Endeudamiento: el porcentaje sigue el riesgo (antes un verde fijo lo pintaba igual con 833 %) */
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page .v82-burden.v85-risk-over strong{color:#b4182a!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page .v82-burden.v85-risk-caution strong{color:#8a5200!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page .v82-burden.v85-risk-missing strong{color:#5b6b82!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page .v82-burden.v85-risk-over strong{color:#ff8a96!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page .v82-burden.v85-risk-caution strong{color:#ffc766!important}
