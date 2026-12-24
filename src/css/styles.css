@@ -47498,3 +47498,17 @@ html body .v1500-checks{display:grid;gap:6px;max-height:34vh;overflow:auto}
 html body .v1500-check{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 12%,transparent);font-size:14px}
 html body .v1500-check small,html body .v1500-hint{display:block;font-size:12px;opacity:.68}
 html body .v1500-check input{width:20px;height:20px;flex:0 0 auto}
+
+/* Acceso: centrado que nunca recorta; en teléfono, marca arriba y formulario en panel inferior. */
+html body #f33-gate.f33-gate:not(.v329-splash){align-items:flex-start;overflow-y:auto}
+html body #f33-gate#f33-gate .f33-access{margin:auto}
+@media(max-width:600px){
+  html body #f33-gate#f33-gate:has(.f33-access){flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0}
+  html body #f33-gate#f33-gate .f33-access{display:flex;flex-direction:column;flex:1 0 auto;width:100%;max-width:none;margin:0;padding:calc(36px + env(safe-area-inset-top,0px)) 0 0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  html body #f33-gate#f33-gate .f33-access :is(.f33-label,.f33-access-sub){justify-content:center!important;text-align:center!important}
+  html body #f33-gate#f33-gate .f33-access .f33-access-sub{margin:6px 0 24px!important;padding:0 20px}
+  html body #f33-gate#f33-gate .f33-access .f33-error{margin:0 16px 12px}
+  html body #f33-gate#f33-gate .f33-access form{margin-top:auto;padding:24px calc(20px + env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) calc(20px + env(safe-area-inset-left,0px));background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -10px 34px rgba(30,40,70,.10)}
+  html body:is(.theme-black,.theme-dark) #f33-gate#f33-gate .f33-access{background:none!important;box-shadow:none!important}
+  html body:is(.theme-black,.theme-dark) #f33-gate#f33-gate .f33-access form{background:#0f1015;box-shadow:0 -1px 0 #262833}
+}
