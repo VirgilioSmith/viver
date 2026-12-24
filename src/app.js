@@ -14481,7 +14481,7 @@ function v1500PrioritiesWidget(){
    <span class="v1500-amt"><b>${money(f.monto)}</b>${goal?`<small>de ${money(f.meta)}</small>`:''}</span>
   </button>`}).join('');
  return `<section data-v105-widget="priorities" class="v1500-card v1500-priorities v105-mobile-extra v273-overview-widget" aria-label="Las cuatro prioridades">
-  <header class="v1500-head"><div><h2>Las cuatro prioridades</h2><p>${sanitize(label)}</p></div><button type="button" class="v1500-link" data-v1500-edit>Editar ↗</button></header>
+  <header class="v1500-head"><div><small class="v1500-eyebrow">TUS PRIORIDADES</small><h2>Las cuatro prioridades</h2><p>${sanitize(label)}</p></div><button type="button" class="v1500-link" data-v1500-edit>Editar ↗</button></header>
   <div class="v1500-list">${rows}</div>
  </section>`;
 }
@@ -14500,10 +14500,10 @@ function v1500MirrorWidget(){
  const lines=bars.map(([name,v],i)=>{
   const pending=i===0&&v===null;
   const width=pending?0:Math.max(0,Number(v)||0)/max*100;
-  return `<div class="v1500-compare"><span>${name}</span><div class="v1500-track" role="img" aria-label="${name}"><i style="width:${width.toFixed(1)}%"></i></div>${pending?'<button type="button" class="v1500-inline" data-v1500-edit>Elige tu cuenta de ahorro</button>':`<b>${money(v)}</b>`}</div>`;
+  return `<div class="v1500-compare"><span>${name}</span>${pending?'':`<div class="v1500-track" role="img" aria-label="${name}"><i style="width:${width.toFixed(1)}%"></i></div>`}${pending?'<button type="button" class="v1500-inline" data-v1500-edit>Elige tu cuenta de ahorro</button>':`<b>${money(v)}</b>`}</div>`;
  }).join('');
  return `<section data-v105-widget="lifeMirror" class="v1500-card v1500-mirror v105-mobile-extra v273-overview-widget" aria-label="Tu espejo financiero">
-  <header class="v1500-head v1500-head-stack"><div><small class="v1500-eyebrow">TU ESPEJO FINANCIERO</small><h2>¿Qué estás priorizando?</h2><p>Compara tu ahorro y consumo con tu bienestar.</p></div></header>
+  <header class="v1500-head"><div><small class="v1500-eyebrow">TU ESPEJO FINANCIERO</small><h2>¿Qué estás priorizando?</h2></div></header>
   <div class="v1500-insight">${insight}</div>
   <div class="v1500-compares">${lines}</div>
   <p class="v1500-note">El ahorro se compara por separado: no es un gasto.</p>
