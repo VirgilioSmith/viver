@@ -47447,3 +47447,10 @@ body:is(.theme-black,.theme-dark) #app#app#app .v362-pressure-list{background:rg
  html body #app#app#app #page .v919 .v919-col{min-height:112px;padding:6px 0}
  html body #app#app#app #page .v919 .v919-colbar{max-width:30px;height:64px}
 }
+/* Wallet (móvil): zonas táctiles de 44 px sin cambiar el tamaño visible de los puntos ni de los selectores */
+@media(max-width:790px){
+ html body #app#app#app #page .v266-wallet .v266-dots.v68-wallet-dots button{position:relative}
+ html body #app#app#app #page .v266-wallet .v266-dots.v68-wallet-dots button::after{content:"";position:absolute;inset:-18px -9px}
+ html body #app#app#app #page :is(.vcr-util-per,.vcr-util-cur) button{min-width:44px;min-height:44px}
+ html body #app#app#app #page .v266-panel-heading>button{flex:none!important;width:44px!important;min-width:44px;min-height:44px}
+}
