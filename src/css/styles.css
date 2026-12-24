@@ -47457,3 +47457,6 @@ html body:not(.theme-black):not(.theme-dark) #app#app#app #page .v82-burden.v85-
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page .v82-burden.v85-risk-missing strong{color:#5b6b82!important}
 html body:is(.theme-black,.theme-dark) #app#app#app #page .v82-burden.v85-risk-over strong{color:#ff8a96!important}
 html body:is(.theme-black,.theme-dark) #app#app#app #page .v82-burden.v85-risk-caution strong{color:#ffc766!important}
+
+/* Variación con importes enormes: la cápsula se parte en dos líneas en lugar de salirse de su tarjeta */
+.vdelta-row>.vdelta{max-width:100%;flex-wrap:wrap;row-gap:2px}

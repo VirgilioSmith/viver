@@ -5074,8 +5074,10 @@ document.addEventListener('click',e=>{
 },true);
 document.addEventListener('change',e=>{if(e.target?.matches?.('input[type=month]'))setTimeout(()=>vMesSelectores(document.getElementById('app')),0)},true);
 function f04MarkMoney(root){if(!root)return;root.querySelectorAll('strong,b,span,small,em,p,td,dd,i,h3,h4').forEach(e=>{if(e.childElementCount===0&&e.textContent.length<40&&F04_MONEY.test(e.textContent)){e.classList.add('vx-money');/* longitud del importe: los KPIs de PC ajustan su tamaño al ancho de la tarjeta sin medir el DOM */const n=String(e.textContent.trim().length);if(e.style.getPropertyValue('--vx-chars')!==n)e.style.setProperty('--vx-chars',n)}});
+ /* KPIs de Analítica avanzada (div, no vx-money): solo reciben la longitud del importe para ajustar su tamaño */
+ root.querySelectorAll('.matrix-top-kpis .kpi-value').forEach(e=>{const n=String(e.textContent.trim().length);if(e.style.getPropertyValue('--vx-chars')!==n)e.style.setProperty('--vx-chars',n)});
  /* Fila de KPIs de PC: todas sus cifras comparten tamaño (el del importe más largo), como en Bancos */
- root.querySelectorAll('.vinc-kpis,.vexp-kpis,.movement-metrics,.v1170-kpis,.v1200-kpis,.analytic-hero-strip,.v12-wealth-metrics').forEach(row=>{let m=0;row.querySelectorAll('.vx-money').forEach(e=>{if(!e.closest('.vPatrimony-position-part:first-child,.v12-wealth-metric.hero'))m=Math.max(m,e.textContent.trim().length)});const v=m?String(m):'';if(row.style.getPropertyValue('--vk-row-chars')!==v){if(v)row.style.setProperty('--vk-row-chars',v);else row.style.removeProperty('--vk-row-chars')}})}
+ root.querySelectorAll('.vinc-kpis,.vexp-kpis,.vflow-kpis,.movement-metrics,.v1170-kpis,.v1200-kpis,.analytic-hero-strip,.v12-wealth-metrics').forEach(row=>{let m=0;row.querySelectorAll('.vx-money').forEach(e=>{if(!e.closest('.vPatrimony-position-part:first-child,.v12-wealth-metric.hero'))m=Math.max(m,e.textContent.trim().length)});const v=m?String(m):'';if(row.style.getPropertyValue('--vk-row-chars')!==v){if(v)row.style.setProperty('--vk-row-chars',v);else row.style.removeProperty('--vk-row-chars')}})}
 /* F02 · Accesibilidad: campos de modal sin <label> asociado reciben aria-label tomado del rótulo visible inmediato. */
 function f02LabelOrphans(root){
  if(!root)return;

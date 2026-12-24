@@ -617,13 +617,13 @@ html body #app#app .v242-settings-home .v242-settings-rows{-webkit-mask-image:-w
    Wallet y Bancos no se tocan (ya usan estos valores). Móvil no cambia. */
 @media (min-width:791px){
  :root{--vk-kpi:clamp(26px,2.2vw,36px);--vk-hero:clamp(40px,3.3vw,52px);--vk-w:700;--vk-track:-.035em;--vk-lh:1.08;--vk-label:clamp(14px,1.05vw,16px);--vk-radius:24px;--vk-em:.55}
- html body #app#app#app #page#page :is(.vinc-kpi,.vexp-kpi,.movement-metric,.v1170-kpi,.v1200-kpi,.advanced-stat,.vPatrimony-position-part,.v12-wealth-metric,.ff-obligation-total,.v1170-hero-main,.v1200-hmain){container-type:inline-size}
+ html body #app#app#app #page#page :is(.vinc-kpi,.vexp-kpi,.vflow-kpi,.matrix-top-kpis>.kpi,.movement-metric,.v1170-kpi,.v1200-kpi,.advanced-stat,.vPatrimony-position-part,.v12-wealth-metric,.ff-obligation-total,.v1170-hero-main,.v1200-hmain){container-type:inline-size}
  /* espacio que ocupan icono, flecha o acompañantes junto a la cifra */
- html body #app#app#app #page#page :is(.vinc-kpi,.vexp-kpi,.movement-metric){--vk-reserve:70px}
+ html body #app#app#app #page#page :is(.vinc-kpi,.vexp-kpi,.vflow-kpi,.movement-metric){--vk-reserve:70px}
  html body #app#app#app #page#page :is(.v1170-kpi,.v1200-kpi){--vk-reserve:54px}
  html body #app#app#app #page#page .ff-obligation-total{--vk-reserve:205px}
  html body #app#app#app #page#page :is(
-   .vinc-kpi>div>strong,.vexp-kpi>div>strong,.movement-metric-content>strong,.v1170-kpi>div>b,.v1200-kpi>div>b,
+   .vinc-kpi>div>strong,.vexp-kpi>div>strong,.vflow-kpi>div>strong,.movement-metric-content>strong,.v1170-kpi>div>b,.v1200-kpi>div>b,
    .advanced-stat>strong,.vPatrimony-position-part:not(:first-child)>strong,.v12-wealth-metric:not(.hero)>strong,.ff-obligation-total>strong){
   font-size:min(var(--vk-kpi),calc((100cqi - var(--vk-reserve,0px)) / (var(--vk-row-chars,var(--vx-chars,6)) * var(--vk-em))))!important;
   font-weight:var(--vk-w)!important;letter-spacing:var(--vk-track)!important;line-height:var(--vk-lh)!important;white-space:nowrap}
@@ -631,6 +631,7 @@ html body #app#app .v242-settings-home .v242-settings-rows{-webkit-mask-image:-w
   font-size:min(var(--vk-hero),calc((100cqi - var(--vk-reserve,0px)) / (var(--vx-chars,8) * var(--vk-em))))!important;
   font-weight:var(--vk-w)!important;letter-spacing:var(--vk-track)!important;line-height:var(--vk-lh)!important;white-space:nowrap}
  html body #app#app#app #page#page .ff-pos-amount{font-size:var(--vk-hero)!important}
+ html body #app#app#app #page#page .matrix-top-kpis>.kpi>.kpi-value{font-size:min(clamp(21px,2.1vw,30px),calc(100cqi / (var(--vx-chars,8) * .64)))!important;white-space:nowrap}
  /* Etiquetas de las tarjetas en fila con la jerarquía de Bancos */
  html body #app#app#app #page#page :is(.vinc-kpi,.vexp-kpi,.movement-metric)>div>span:first-child{font-size:var(--vk-label)!important;font-weight:600!important}
  /* Radio único de las tarjetas KPI en fila; la flecha de las tarjetas con enlace va en la esquina superior (como en Bancos y en móvil),
