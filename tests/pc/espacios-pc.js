@@ -1,4 +1,5 @@
 'use strict';
+/* Necesita zoom real de página: Chromium sin ventana lo ignora. Uso: ESPACIOS_VENTANA=1 xvfb-run -a node tests/pc/espacios-pc.js */
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const os=require('node:os');
@@ -17,7 +18,7 @@ async function measure(width,height,zoom,mobile=false){
  fs.writeFileSync(path.join(profile,'Default','Preferences'),JSON.stringify({
   partition:{default_zoom_level:{x:Math.log(zoom)/Math.log(1.2)}}
  }));
- const context=await chromium.launchPersistentContext(profile,{viewport:{width,height},isMobile:mobile,hasTouch:mobile});
+ const context=await chromium.launchPersistentContext(profile,{headless:process.env.ESPACIOS_VENTANA!=='1',viewport:{width,height},isMobile:mobile,hasTouch:mobile});
  try{
   const {p}=await open({newContext:async()=>context},width,height);
   assert.ok(Math.abs(await p.evaluate(()=>devicePixelRatio)-zoom)<.002,'Chromium must apply real page zoom');

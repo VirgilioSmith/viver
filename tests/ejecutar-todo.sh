@@ -20,5 +20,10 @@ correr "categorias" node tests/finanzas/categorias.js
 correr "prestamos" node tests/prestamos/prestamos.js
 for e in chromium webkit; do correr "horizonte [$e]" env ENGINE=$e node tests/finanzas/horizonte.js; done
 for t in seguridad/auth-sesion movimientos/detalles finanzas/suscripciones seguridad/red-team-seguridad seguridad/lectura-paginada seguridad/red-team-caos seguridad/red-team-carga diseno/red-team-visual finanzas/red-team-financiero; do correr "${t##*/}" node tests/$t.js; done
+# Pruebas que necesitan ventana real (zoom de página y demostración visual): xvfb-run las ejecuta con pantalla virtual
+if command -v xvfb-run >/dev/null 2>&1; then
+  correr "espacios-pc (zoom real, ventana virtual)" env ESPACIOS_VENTANA=1 xvfb-run -a node tests/pc/espacios-pc.js
+  correr "conciliar-selector-visual (ventana virtual)" env CI=1 xvfb-run -a node tests/movimientos/conciliar-selector-visual.js
+fi
 for sd in 1 2 3; do SEED=$sd STEPS=400 W=390 correr "red-team-monkey semilla $sd (390 px)" node tests/seguridad/red-team-monkey.js; done
 echo "FALLOS=$FALLOS" | tee -a "$OUT"; exit $FALLOS

@@ -1,4 +1,5 @@
 'use strict';
+/* Demostración con ventana (graba video). Automática: CI=1 xvfb-run -a node tests/movimientos/conciliar-selector-visual.js; sin CI espera a que cierres la ventana. */
 
 process.env.TOUCH = '1';
 const assert = require('node:assert/strict');
@@ -12,7 +13,7 @@ fs.mkdirSync(dir, { recursive: true });
 const shot = (page, name) => page.screenshot({ path: path.join(dir, name + '.png') });
 
 async function run() {
- const browser = await chromium.launch({ headless: false, slowMo: 700 });
+ const browser = await chromium.launch({ headless: false, slowMo: process.env.CI ? 0 : 700 });
  let context;
  try {
   const session = await open({
