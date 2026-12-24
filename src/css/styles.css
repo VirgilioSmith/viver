@@ -47363,3 +47363,26 @@ html body:is(.theme-black,.theme-dark) #app#app#app main.world-settings:not(#vk-
  html body #app#app#app main.world-register:not(#vk-x) #page#page table :is(th,td):last-child{text-align:center!important;min-width:0;width:64px;padding-left:6px!important;padding-right:6px!important}
  html body #app#app#app main.world-register:not(#vk-x) #page#page table td:last-child>*{justify-content:center}
 }
+/* ==== Variación oficial: «% | monto» + «vs mes anterior» (una sola pieza para toda la app) ==== */
+.vdelta-row{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 10px;max-width:100%}
+.vdelta{display:inline-flex;align-items:center;gap:9px;padding:4px 11px;border-radius:9px;font-size:14px;font-weight:700;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vdelta b{font-weight:700}
+.vdelta u{display:inline-block;width:1px;height:14px;background:currentColor;opacity:.35;text-decoration:none}
+.vdelta.good{background:#e6f7ee;color:#1d7a4b}
+.vdelta.bad{background:#fdebee;color:#b3263e}
+.vdelta.flat{background:#eef0f5;color:#596277}
+.vdelta-lbl{font-size:14px;font-weight:500;color:#5b6475;white-space:nowrap}
+.vdelta-none{font-size:13px;color:#667085}
+body:is(.theme-black,.theme-dark) .vdelta.good{background:rgba(52,199,120,.16);color:#6fe0a8}
+body:is(.theme-black,.theme-dark) .vdelta.bad{background:rgba(255,90,110,.16);color:#ff93a2}
+body:is(.theme-black,.theme-dark) .vdelta.flat{background:rgba(255,255,255,.08);color:#b9c0d0}
+body:is(.theme-black,.theme-dark) .vdelta-lbl,body:is(.theme-black,.theme-dark) .vdelta-none{color:#aab2c3}
+@media(max-width:790px){.vdelta,.vdelta-lbl{font-size:13px}}
+.vBanksPc-metrics .vdelta-lbl,.vBanksPc-metrics .vdelta-none{color:rgba(255,255,255,.82)!important}
+/* Préstamo (detalle): encabezado de una sola tarjeta; los datos de cuota viven en «Tu progreso real» */
+#app#app#app #loan-workspace .vbd-loan-hero{grid-template-columns:minmax(0,1fr)!important}
+#app#app#app #loan-workspace .vbd-face{width:100%}
+#app#app#app #loan-workspace .loan-vision-v2 .loan-double-fact{padding:9px 0}
+#app#app#app #loan-workspace .loan-vision-v2 .loan-double-fact span{color:#475066;font-size:14px}
+#app#app#app #loan-workspace .loan-vision-v2 .loan-double-fact b{font-size:14.5px;text-align:right}
+body:is(.theme-black,.theme-dark) #app#app#app #loan-workspace .loan-vision-v2 .loan-double-fact span{color:#b4bccd}

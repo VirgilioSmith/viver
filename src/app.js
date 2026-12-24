@@ -205,7 +205,6 @@ function loanDetail(l){
   let tab=loanWorkspace.tab||'vision';
   let body=tab==='vision'?loanVision(l,b)+loanConditions(l):tab==='amort'?loanAmortView(l,b):tab==='payments'?loanPaymentHistory(l,b):loanSimulator(l,b);
   const pct=num(l.principal)>0?Math.max(0,Math.min(100,a.paidPrincipal/num(l.principal)*100)):0,dis=a.settled||l.archived?'disabled':'';
-  const stat=(k,v,sub)=>`<div class="vbd-stat"><small>${k}</small><strong>${v}</strong>${sub?`<em>${sub}</em>`:''}</div>`;
   const late=status==='Cuota vencida',acquisition=l.loanKind==='consumption'?loanOrigination(l.id):null;
    return `<section class="loan-workspace vbd vbd-loan" id="loan-workspace">
     <div class="vbd-top"><button type="button" class="vbd-back" data-act="closeLoanDetails">${icon('arrow')}<span>Volver a mi cartera</span></button>
@@ -215,7 +214,7 @@ function loanDetail(l){
      <article class="vbd-face"><span class="vbd-kicker">${sanitize(bankOf(l))} · ${sanitize(l.currency)}<em class="vbd-chip${late?' is-late':a.settled?' is-done':''}">${status}</em></span><h2>${sanitize(l.name)}</h2><p>${LOAN_KIND_LABELS[l.loanKind||'normal']} · Capital original ${money(l.principal,l.currency,2)} · ${num(l.rate).toFixed(2)}% anual · ${v49LoanPeriodCount(l)} ${v49LoanPeriodsPerMonth(l)===2?'quincenas':'cuotas mensuales'}${l.originationDate?' · desde '+prettyDate(l.originationDate):''}</p>
       ${acquisition?`<p>${sanitize(acquisition.category)} · ${sanitize(acquisition.subcategory)} · ${prettyDate(acquisition.date)}</p>`:''}
       <div class="vbd-loan-bal"><div class="vbd-ring" role="progressbar" aria-label="Capital amortizado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct.toFixed(1)}" style="--p:${pct.toFixed(2)}"><div><b>${pct.toFixed(1)}%</b><small>pagado</small></div></div><div class="vbd-amt"><small>SALDO PENDIENTE</small><strong>${money(a.balance,l.currency,2)}</strong><span>Capital reducido ${money(a.paidPrincipal,l.currency)}</span></div></div></article>
-     <div class="vbd-statgrid">${stat('PRÓXIMO VENCIMIENTO',next,a.settled?'':whenTxt(a.next))}${stat('CUOTA CONTRACTUAL',money(loanStatus(l).installment,l.currency,2))}${stat('CUOTAS',a.periods+' <i>/ '+v49LoanPeriodCount(l)+'</i>','registradas / pactadas')}${stat('INTERESES Y CARGOS A LA FECHA',money(a.interest+a.insurance+a.fees+a.estimatedHistoricInterest+a.estimatedHistoricInsurance+a.estimatedHistoricFees,l.currency,2),'Confirmados '+money(a.interest,l.currency,2))}${stat('INTERESES FUTUROS ESTIMADOS',money(l.archived?0:b.baseline.interest,l.currency,2))}${stat('ABONOS EXTRAORDINARIOS',money(a.extras,l.currency,2),'Reducen capital')}</div></div>
+    </div>
     <nav class="vbd-tabs" role="tablist" aria-label="Detalle de préstamo">${tabs.map(([key,title])=>`<button type="button" role="tab" id="loan-tab-${key}" aria-controls="loan-tabpanel" aria-selected="${key===tab}" tabindex="${key===tab?0:-1}" class="loan-tab vbd-tab ${key===tab?'on':''}" data-act="loanTab" data-id="${key}">${title}</button>`).join('')}</nav>
     <div id="loan-tabpanel" role="tabpanel" aria-labelledby="loan-tab-${tab}" tabindex="0" class="loan-tab-content vbd-loan-body">${body}</div>
     ${num(l.reportedBalance)>0?`<div class="vbd-note-card"><span>${icon('shield')}</span><strong>Saldo confirmado por banco (${prettyDate(l.balanceAsOf||today())}): ${money(l.reportedBalance,l.currency,2)}. Diferencia frente al registro: ${money(a.balance-num(l.reportedBalance),l.currency,2)}.</strong></div>`:''}</section>`;
@@ -223,7 +222,7 @@ function loanDetail(l){
 function originalAccountDetail(a){let t=recentTx().filter(t=>t.accountId===a.id||t.toAccountId===a.id).slice(0,12);return `<div class="panel section"><div class="panel-head"><h3>Detalle · ${sanitize(a.name)} (${a.currency})</h3><div class="hstack">${a.kind==='cash'?'':productControls('account',a.id,a.archived)}<button class="btn sm soft" data-act="editAccount" data-id="${a.id}">Editar cuenta</button><button class="btn sm ghost" data-act="closeAccountDetails">Cerrar</button></div></div><div class="stats-inline"><div class="stat-box"><span class="small-label">SALDO INICIAL</span><div class="val">${money(a.opening,a.currency,2)}</div><span class="tiny muted">Desde ${prettyDate(a.opened)}</span></div><div class="stat-box"><span class="small-label">SALDO ACTUAL</span><div class="val">${money(getAccountBalance(a),a.currency,2)}</div><span class="tiny muted">Incluye todas las operaciones</span></div><div class="stat-box"><span class="small-label">INTERÉS POTENCIAL / MES</span><div class="val">${money(Math.max(0,getAccountBalance(a))*num(a.annualRate)/1200,a.currency,2)}</div><span class="tiny muted">Estimación simple; para cobros reales registra un ingreso.</span></div><div class="stat-box"><span class="small-label">MOVIMIENTOS</span><div class="val">${t.length}${t.length>=12?'+':''}</div><span class="tiny muted">Últimos 12 visibles</span></div></div><div class="gap"></div>${smallTxTable(t)}</div>`}
 function loanVision(l,b){
   const a=b.actual,totalFees=a.interest+a.insurance+a.fees;
-  return `<div class="loan-vision-v2"><div class="glass-loan loan-right-panel"><div class="loan-panel-title"><h3>Tu progreso real</h3><p>Desde la firma hasta hoy</p></div><div class="loan-big-progress">${Math.min(100,num(l.principal)?a.paidPrincipal/l.principal*100:0).toFixed(1)}<small>%</small></div><div class="loan-progress large"><span style="width:${Math.min(100,num(l.principal)?a.paidPrincipal/l.principal*100:0)}%"></span></div><div class="loan-double-fact"><span>Capital reducido (histórico + registrado)</span><b>${money(a.paidPrincipal,l.currency,2)}</b></div><div class="loan-double-fact"><span>Intereses y cargos pagados</span><b>${money(totalFees,l.currency,2)}</b></div><div class="loan-double-fact"><span>Capital extraordinario</span><b>${money(a.extras,l.currency,2)}</b></div><button class="loan-inline-button" data-act="loanTab" data-id="payments">Explorar pagos reales ${icon('arrow')}</button></div>${loanComparison(l,b)}</div>`;
+  return `<div class="loan-vision-v2"><div class="glass-loan loan-right-panel"><div class="loan-panel-title"><h3>Tu progreso real</h3><p>Desde la firma hasta hoy</p></div><div class="loan-big-progress">${Math.min(100,num(l.principal)?a.paidPrincipal/l.principal*100:0).toFixed(1)}<small>%</small></div><div class="loan-progress large"><span style="width:${Math.min(100,num(l.principal)?a.paidPrincipal/l.principal*100:0)}%"></span></div><div class="loan-double-fact"><span>Capital reducido (histórico + registrado)</span><b>${money(a.paidPrincipal,l.currency,2)}</b></div><div class="loan-double-fact"><span>Intereses y cargos pagados</span><b>${money(totalFees,l.currency,2)}</b></div><div class="loan-double-fact"><span>Capital extraordinario</span><b>${money(a.extras,l.currency,2)}</b></div>${a.settled?'':`<div class="loan-double-fact"><span>Próximo vencimiento</span><b>${prettyDate(a.next)} · ${whenTxt(a.next)}</b></div>`}<div class="loan-double-fact"><span>Cuota contractual</span><b>${money(loanStatus(l).installment,l.currency,2)}</b></div><div class="loan-double-fact"><span>Cuotas registradas / pactadas</span><b>${a.periods} / ${v49LoanPeriodCount(l)}</b></div><div class="loan-double-fact"><span>Intereses futuros estimados</span><b>${money(l.archived?0:b.baseline.interest,l.currency,2)}</b></div><button class="loan-inline-button" data-act="loanTab" data-id="payments">Explorar pagos reales ${icon('arrow')}</button></div>${loanComparison(l,b)}</div>`;
 }
 function loanCostPanel(l){
  const c=loanCostBreakdown(l);if(!c)return '';
@@ -2150,9 +2149,7 @@ function vBanksMobilePosition(f,prior){
 }
 function vBanksChange(now,previous,isDebt=false){
  if(!Number.isFinite(previous)||Math.abs(previous)<.01)return '';
- const percent=(now-previous)/Math.abs(previous)*100;
- const tone=Math.abs(percent)<.05?'':(isDebt?percent<0:percent>0)?'positive':'negative';
- return `<small class="vBanksPc-change ${tone}"><span aria-hidden="true">${tone?(percent>0?'▲':'▼'):'·'}</span> ${percent>=.05?'+':''}${percent.toFixed(1)}% <span>vs. mes anterior</span></small>`;
+ return vDeltaBadge(isDebt?'debt':'funds',now,previous);
 }
 function vBanksPrior(groups){
  groups={...groups,accounts:groups.accounts.filter(a=>a.kind!=='cash')};
@@ -2166,11 +2163,7 @@ function vBanksPrior(groups){
 }
 function vBanksFundsChange(now,previous){
  if(!Number.isFinite(previous))return '<small class="vBanksPc-change">Sin comparación mensual disponible</small>';
- const percent=vBanksChange(now,previous);
- if(percent)return percent;
- const amount=rnd(now-previous);
- const tone=amount>0?'positive':amount<0?'negative':'';
- return `<small class="vBanksPc-change ${tone}">${amount>0?'+':''}${money(amount)} <span>vs. mes anterior</span></small>`;
+ return vDeltaBadge('funds',now,previous);
 }
 function vBanksCertificateTotals(certificates,invested){
  const entries=certificates.map(c=>({c,p:certProjection(c)}));
@@ -2357,11 +2350,15 @@ function vDeltaInfo(kind,now,prev){
  const pct=dir!=='flat'&&Math.abs(prev)>=.01?abs/Math.abs(prev)*100:null;
  return {abs,dir,tone,pct,arrow:dir==='up'?'▲':dir==='down'?'▼':'–',pctText:dir==='flat'?'0.0%':pct===null?'—':`${pct>0?'+':''}${pct.toFixed(1)}%`,absText:dir==='flat'?money(0):`${abs>0?'+':''}${money(abs)}`};
 }
-function vBanksPcVariation(now,prev,{kind='funds'}={}){
+/* Esquema oficial de variación (una sola fuente): «% | monto» + «vs mes anterior». Color y signo salen de vDeltaInfo. */
+function vDeltaBadge(kind,now,prev,label='vs mes anterior'){
  const d=vDeltaInfo(kind,now,prev);
- if(!d)return '<span class="vBanksPc-var is-empty"><i>Sin comparación mensual disponible</i></span>';
- return `<span class="vBanksPc-var ${d.tone}"><b>${d.pctText}</b><i>vs mes ant.</i></span><span class="vBanksPc-var-abs ${d.tone}">${d.absText}</span>`;
+ if(!d)return '<span class="vdelta-none">Sin comparación mensual disponible</span>';
+ const pct=d.dir==='flat'?'0.00%':d.pct===null?'':`${d.pct>0?'+':''}${d.pct.toFixed(2)}%`;
+ const a=Math.abs(d.abs),abs=d.dir==='flat'?'0':`${d.abs>0?'+':'-'}${a<1?a.toFixed(2):Math.round(a).toLocaleString('es-DO')}`;
+ return `<span class="vdelta-row"><span class="vdelta ${d.tone}">${pct?`<b>${pct}</b><u aria-hidden="true"></u>`:''}<b>${abs}</b></span><span class="vdelta-lbl">${sanitize(label)}</span></span>`;
 }
+function vBanksPcVariation(now,prev,{kind='funds'}={}){return vDeltaBadge(kind,now,prev);}
 /* Bancos PC · Cortes pendientes (antes en Wallet PC): billed por moneda del alcance seleccionado, con el mismo estado de vencimiento de Wallet móvil. */
 function vBanksPcCuts(cards){
  if(!cards.length)return '';
@@ -3716,12 +3713,7 @@ function movementMonthSummary(movements){
  const render=([key,label,glyph])=>{
   const value=key==='count'?current[key].toLocaleString('es-DO'):money(current[key]);
   const before=num(previous?.[key]),now=num(current[key]);
-  const delta=Math.abs(before)>.00001?(now-before)/Math.abs(before)*100:null;
-  const favorable=key==='expense'?delta<0:delta>0;
-  const trendMark=delta>0?'↗':delta<0?'↘':'•';
-  const variation=delta===null
-   ?`<span class="movement-variation is-flat">${Math.abs(now)>.00001?'Sin base anterior':'Sin variación'}</span><span class="movement-variation-label" title="Comparación con el mes anterior">vs. anterior</span>`
-   :`<span class="movement-variation ${Math.abs(delta)<.05?'is-flat':favorable?'positive':'negative'}"><span aria-hidden="true">${trendMark}</span> ${Math.abs(delta).toFixed(1)}%</span><span class="movement-variation-label" title="Comparación con el mes anterior">vs. anterior</span>`;
+  const variation=vDeltaBadge(({expense:'expense',income:'income',net:'net'})[key]||'funds',now,before);
   return `<article class="movement-metric movement-metric-${key}" title="${sanitize(title)}"><span class="movement-metric-icon">${icon(glyph)}</span><div class="movement-metric-content"><span>${label}</span><strong class="${key==='count'?'':'money'}">${value}</strong>${previous?`<small class="movement-metric-variation">${variation}</small>`:""}</div>${key==='net'?sparkline():bars(key)}</article>`;
  };
  return `<section class="movement-summary" aria-label="Resumen de ${title}"><div class="movement-metrics">${[
@@ -10711,7 +10703,7 @@ function vExpScope(){
  const y=Number(picked.slice(0,4)),thisY=nowYear(),thisM=nowMonth(),ym=(a,b)=>a+'-'+String(b).padStart(2,'0');
  const firstTx=(db.transactions||[]).map(t=>String(t.date||'').slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)).sort()[0]||picked;
  let months,prior=null,label,priorLabel='';
- if(mode==='month'){months=[picked];prior=[plusMonths(picked+'-01',-1).slice(0,7)];label=picked;priorLabel='vs mes ant.'}
+ if(mode==='month'){months=[picked];prior=[plusMonths(picked+'-01',-1).slice(0,7)];label=picked;priorLabel='vs mes anterior'}
  else if(mode==='year'){const end=y<thisY?12:y===thisY?thisM:0;months=Array.from({length:end},(_,i)=>ym(y,i+1));prior=months.map(x=>ym(y-1,Number(x.slice(5))));label='Año '+y;priorLabel='vs año ant.'}
  else{months=[];let c=firstTx<=picked?firstTx:picked;while(c<=picked&&months.length<600){months.push(c);c=plusMonths(c+'-01',1).slice(0,7)}label='Histórico';}
  return {mode,picked,y,months,prior,label,priorLabel,firstTx};
@@ -10738,9 +10730,8 @@ function vExpModel(){
  return {S,incomeRec:rnd(incomeRec),rows,total:rnd(total),fixed:rnd(fixedTotal),variable:rnd(total-fixedTotal),priorTotal,budget:rnd(budget),covered:rnd(covered),inst,series,items:items.length};
 }
 function vExpVar(now,prev,label){
- if(prev===null||!Number.isFinite(prev)||Math.abs(prev)<.01)return `<div class="vexp-var-row"><span class="vexp-var is-flat"><i>Sin base comparable</i></span></div>`;
- const d=vDeltaInfo('expense',now,prev); /* misma regla que Bancos: egresos suben = rojo, bajan = verde */
- return `<div class="vexp-var-row"><span class="vexp-var ${d.tone}"><b>${d.pctText}</b><i>${label}</i></span><span class="vexp-var-abs ${d.tone}">${d.dir==='flat'?'':d.abs>0?'+':''}${money(d.abs)}</span></div>`;
+ if(prev===null||!Number.isFinite(prev)||Math.abs(prev)<.01)return `<div class="vexp-var-row"><span class="vdelta-none">Sin base comparable</span></div>`;
+ return `<div class="vexp-var-row">${vDeltaBadge('expense',now,prev,label||'vs mes anterior')}</div>`;
 }
 function vExpLine(series,noun='Egresos',empty='Sin gastos registrados en este período.',labels=true){
  const pts=series.filter(p=>p.value!==null);if(!pts.length)return `<p class="vexp-empty">${empty}</p>`;
@@ -10776,7 +10767,7 @@ function vExpensesPc(){
   return `<details class="vexp-cat"><summary><span class="vexp-cico">${icon(V255_TAXONOMY.gasto.categories[c.cat]||'bag')}</span><strong>${sanitize(c.cat)}</strong><span class="vexp-bar"><i style="width:${pct.toFixed(1)}%"></i></span><b>${money(v)}</b><em>${pct.toFixed(1)}%</em><span class="vexp-chev" aria-hidden="true">${icon('arrow')}</span></summary>
    <div class="vexp-subs"><div class="vexp-subhead"><span>Subcategorías</span><span>% dentro de ${sanitize(c.cat)}</span></div>${subs.map(s=>`<div class="vexp-sub"><span>${sanitize(s.name)}</span><span class="vexp-bar"><i style="width:${subBase>.005?(Math.max(0,s.amount)/subBase*100).toFixed(1):0}%"></i></span><b>${money(s.amount)}</b><em>${subBase>.005?(s.amount/subBase*100).toFixed(1):'0.0'}%</em></div>`).join('')||'<p class="vexp-empty">Sin subcategorías.</p>'}</div></details>`}).join(''):'<p class="vexp-empty">Sin gastos registrados en este período.</p>';
  const last=M.series.filter(p=>p.value!==null),cur=last[last.length-1],prv=last[last.length-2];
- const evoVar=S.mode==='all'?'':(cur&&prv?vExpVar(cur.value,prv.value,S.mode==='year'?'vs mes ant.':'vs mes ant.'):'');
+ const evoVar=S.mode==='all'?'':(cur&&prv?vExpVar(cur.value,prv.value,'vs mes anterior'):'');
  const order=['Tarjetas de crédito','Cuentas y efectivo','Costos de tarjetas','Costos de préstamos','Costos del pago de tarjeta','Costos de la operación'];
  const icons={'Tarjetas de crédito':'card','Cuentas y efectivo':'wallet','Costos de tarjetas':'card','Costos de préstamos':'landmark','Costos del pago de tarjeta':'receipt','Costos de la operación':'settings'};
  const inst=order.map(k=>`<button type="button" class="vexp-inst" data-act="navigate" data-id="register"><span class="vexp-iico">${icon(icons[k])}</span><span>${k}</span><b>${money(M.inst[k]||0)}</b></button>`).join('');
@@ -10811,9 +10802,8 @@ function vFlowSeries(){
  return Array.from({length:12},(_,i)=>{const m=S.y+'-'+String(i+1).padStart(2,'0');const future=S.y>thisY||S.y===thisY&&i+1>thisM||m<S.firstTx;if(future)return {label:MON[i],inc:null,exp:null,net:null,m};const inc=vFlowIncomeMonth(m),exp=vExpMonth(m).total;return {label:MON[i],inc,exp,net:rnd(inc-exp),m}});
 }
 function vFlowKpiVar(now,prev,priorLabel,inverse){
- if(prev===null||Math.abs(prev)<.01)return `<div class="vexp-var-row"><span class="vexp-var is-flat"><i>Sin base comparable</i></span></div>`;
- const d=vDeltaInfo(inverse?'expense':'income',now,prev),tone=d.tone;
- return `<div class="vexp-var-row"><span class="vexp-var ${tone}"><b>${d.pctText}</b></span><span class="vflow-vs">${priorLabel} (${money(prev)})</span></div>`;
+ if(prev===null||Math.abs(prev)<.01)return `<div class="vexp-var-row"><span class="vdelta-none">Sin base comparable</span></div>`;
+ return `<div class="vexp-var-row">${vDeltaBadge(inverse?'expense':'income',now,prev,priorLabel||'vs mes anterior')}</div>`;
 }
 function vFlowChart(series,mode){
  const live=series.filter(x=>x.inc!==null);if(!live.length)return '<p class="vexp-empty">Sin movimientos registrados en este período.</p>';
@@ -10839,7 +10829,7 @@ function vFlowTotals(months){
 function vFlowPage(){
  const S=vExpScope(),{income:cur,expense:exp}=vFlowTotals(S.months),net=cur-exp;
  const pInc=S.prior?S.prior.reduce((a,m)=>a+vFlowIncomeMonth(m),0):null,pExp=S.prior?S.prior.reduce((a,m)=>a+vExpMonth(m).total,0):null,pNet=pInc===null?null:pInc-pExp;
- const pl=S.mode==='month'?'vs. '+vExpFmtMonth(S.prior[0]).toLowerCase():S.mode==='year'?'vs. mismo tramo '+(S.y-1):'';
+ const pl=S.mode==='month'?'vs mes anterior':S.mode==='year'?'vs '+(S.y-1):'';
  const rate=cur>.005?net/cur*100:null,pRate=pInc!==null&&pInc>.005?pNet/pInc*100:null;
  const mode=ui.vFlowChart==='trend'?'trend':'amounts';
  const series=vFlowSeries();
