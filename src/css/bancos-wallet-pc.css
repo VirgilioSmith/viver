@@ -65,6 +65,7 @@
  html body #app#app#app :is(main.vBanksPc-world,main.vWalletPc-world) #page#page#page#page:not(#vk-x):not(#vk-y) :is(.vWalletPc,.vBanksPc) .vce-ranges button{border-radius:999px;font-weight:700}
  html body #app#app#app :is(main.vBanksPc-world,main.vWalletPc-world) #page#page#page#page:not(#vk-x):not(#vk-y) :is(.vWalletPc,.vBanksPc) .vce-ranges button.active,html body #app#app#app :is(main.vBanksPc-world,main.vWalletPc-world) #page#page#page#page:not(#vk-x):not(#vk-y) :is(.vWalletPc,.vBanksPc) .vce-ranges button[aria-pressed=true]{background:var(--bw-acc)!important;color:#fff!important}
  html body #app#app#app :is(main.vBanksPc-world,main.vWalletPc-world) #page#page#page#page:not(#vk-x):not(#vk-y) :is(.vWalletPc,.vBanksPc) .v371-return-tile:not(#vk-x){border-radius:18px!important;background:rgba(255,255,255,.42)!important;border:1px solid transparent!important}
+ html body.theme-black #app#app#app :is(main.vBanksPc-world,main.vWalletPc-world) #page#page#page#page:not(#vk-x):not(#vk-y) :is(.vWalletPc,.vBanksPc) .v371-return-tile:not(#vk-x){background:rgba(255,255,255,.07)!important}
  html body #app#app#app :is(main.vBanksPc-world,main.vWalletPc-world) #page#page#page#page:not(#vk-x):not(#vk-y) :is(.vWalletPc,.vBanksPc) :is(.vWalletPc-grid,.vBanksPc-grid){gap:20px!important}
  /* Ajustes de composición */
  html body #app#app#app :is(main.vBanksPc-world,main.vWalletPc-world) #page#page#page#page:not(#vk-x):not(#vk-y) .vBanksPc-mockup .vBanksPc-overview-metric{border-left:0!important;padding-left:0!important;margin-top:auto!important}
@@ -134,3 +135,4 @@ html body #app#app#app :is(main.vBanksPc-world,main.vWalletPc-world) #page#page#
 html body #app#app#app :is(main.vBanksPc-world,main.vWalletPc-world) #page#page#page#page:not(#vk-x):not(#vk-y) .vBanksPc-tile-loans::after{left:-50px;top:-50px;right:auto;bottom:auto}
 /* Sin líneas de contorno en las celdas de «Beneficios y retorno» ni en los botones de «Cortes pendientes»: relleno de vidrio suave. */
 html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-cuts button:not(#vk-x):not(#vk-y){border-color:transparent!important;background:rgba(255,255,255,.42)!important}
+html body.theme-black #app#app#app main.vBanksPc-world #page#page .vBanksPc-cuts button:not(#vk-x):not(#vk-y){background:rgba(255,255,255,.07)!important}

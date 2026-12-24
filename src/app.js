@@ -1819,7 +1819,7 @@ function main(){
  // V363: marca unificada en la segunda línea del encabezado de cada sección.
  h=desktopBanks?['Bancos','']:[h[0],'viver'];   /* PC: el título es solo el nombre de la sección; debajo va la línea de viver Intelligence */
  return `${mobile?mobileHeader():''}<div class="shell">${mobile?'':nav()}<main class="main world-${ui.page}${desktopBanks?' vBanksPc-world':bankView?' vBanksMobile-world':''}">
-  ${mobile?'':`<header class="topbar"><div class="topbar-intro"><h1 class="top-title" ${db.settings.theme==='black'?'style="color:#f5f7ff!important"':''}>${h[0]}</h1>${ui.page==='advanced'||h[1]==='viver'?'':'<p class="top-sub">'+h[1]+'</p>'}</div>${v164HeaderDock()}<div class="top-actions v146-header-actions"><div class="vhd-period" data-vhd-period></div>${window.VIVE_ENABLED===false?'':`<button type="button" class="v934-web-vive" data-vive-open="web" aria-label="Abrir viver" title="viver"><span class="v934-vive-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg></span></button>`}<button class="btn ff-header-new" data-act="newTransaction">${icon('plus')} Registrar</button></div></header>`}
+  ${mobile?'':`<header class="topbar"><div class="topbar-intro"><h1 class="top-title" ${db.settings.theme!=='light'?'style="color:#f5f7ff!important"':''}>${h[0]}</h1>${ui.page==='advanced'||h[1]==='viver'?'':'<p class="top-sub">'+h[1]+'</p>'}</div>${v164HeaderDock()}<div class="top-actions v146-header-actions"><div class="vhd-period" data-vhd-period></div>${window.VIVE_ENABLED===false?'':`<button type="button" class="v934-web-vive" data-vive-open="web" aria-label="Abrir viver" title="viver"><span class="v934-vive-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg></span></button>`}<button class="btn ff-header-new" data-act="newTransaction">${icon('plus')} Registrar</button></div></header>`}
 
  ${mobile||bankView||ui.page==='wallet'||ui.page==='credit'||ui.page==='pressure'?'':['overview','recurring','personal','analytics','kpis','advanced','patrimony','projection','horizon'].includes(ui.page)?universeSwitch(ui.page):moduleSwitch(ui.page)}
  ${mobile&&ui.page==='overview'?mobileHome():''}<section id="page" aria-label="${sanitize(h[0])}">${v243ExploreReturn()}${ui.page==='mobilehub'?mobileHub():ui.page==='wallet'?(ui.walletCardDetail&&ui.cardId&&card(ui.cardId)?vCardsDetailPage():v68Wallet()):pages[ui.page]()}</section></main></div>${mobile&&ui.page!=='settings'?mobileBottomNavigation():''}`;
@@ -4009,7 +4009,7 @@ function settings(){let s=db.settings;return `<div class="settings-layout">
 <section class="settings-hero"><div class="summary-tag">viver / PREFERENCIAS</div><h2>viver</h2><p>Una navegación clara, tres temas y todas tus reglas financieras en un solo lugar. Tus datos se sincronizan con tu cuenta privada de Supabase.</p></section><nav class="v176-settings-jump" aria-label="Secciones de configuración"><a href="#v176-setting-00">Cuenta</a><a href="#v176-setting-01">Apariencia</a><a href="#v176-setting-02">Color</a><a href="#v176-setting-03">Fondo</a><a href="#v176-setting-04">Finanzas</a><a href="#v176-setting-05">Revisión</a><a href="#v176-setting-06">Privacidad</a></nav>
 <div class="settings-group-title" id="v176-setting-00"><div><span class="summary-tag">00 / CONEXIÓN PRIVADA</span><h3>Cuenta y sincronización</h3></div></div>${f34CloudPanel()}${v212SettingsPanel()}
 <div class="settings-group-title" id="v176-setting-01"><div><h3>Tema</h3></div></div>
-<div class="theme-settings panel"><div class="theme-choice-row" role="group" aria-label="Elegir apariencia"><button class="theme-choice ${s.theme==='light'?'selected':''}" data-act="setTheme" data-id="light" aria-pressed="${s.theme==='light'}"><span class="theme-sun">☀</span> Claro</button><button class="theme-choice v200-black-choice ${s.theme==='black'?'selected':''}" data-act="setTheme" data-id="black" aria-pressed="${s.theme==='black'}"><span class="v200-black-mark">●</span> Black oscuro</button></div></div>
+<div class="theme-settings panel"><div class="theme-choice-row" role="group" aria-label="Elegir apariencia"><button class="theme-choice ${s.theme==='light'?'selected':''}" data-act="setTheme" data-id="light" aria-pressed="${s.theme==='light'}"><span class="theme-sun">☀</span> Claro</button><button class="theme-choice v200-black-choice ${s.theme==='black'?'selected':''}" data-act="setTheme" data-id="black" aria-pressed="${s.theme==='black'}"><span class="v200-black-mark">●</span> Black</button><button class="theme-choice v200-black-choice ${s.theme==='dark'?'selected':''}" data-act="setTheme" data-id="dark" aria-pressed="${s.theme==='dark'}"><span class="v200-black-mark">◐</span> Oscuro</button></div></div>
 
 <div class="settings-group-title" id="v176-setting-02"><div><h3>Color de acento</h3></div></div>
 <div class="panel vive-palettes-panel v15-color-settings"><div class="vive-palettes-grid v15-three-choices">${[
@@ -7514,17 +7514,18 @@ function vRenderKeepChrome(parent,template,selector,rail=false){
 }
 let vRenderAppearanceSignature='';
 function vRenderAppearance(){
- if(!['light','black'].includes(db.settings.theme))db.settings.theme='black';
+ if(!['light','black','dark'].includes(db.settings.theme))db.settings.theme='black';
  db.settings.visualDesign='claridad';
  const settings=db.settings;
  const signature=JSON.stringify([settings.theme,settings.paletteChoice,settings.paletteHex,settings.backgroundChoice,settings.backgroundHex]);
  if(signature===vRenderAppearanceSignature)return;
  vRenderAppearanceSignature=signature;
  document.body.classList.toggle('theme-dark',['dark','black'].includes(db.settings.theme));
-  document.body.classList.toggle('theme-black',db.settings.theme==='black');
+  document.body.classList.toggle('theme-black',db.settings.theme!=='light');
+  document.body.classList.toggle('theme-oscuro',db.settings.theme==='dark');
   document.documentElement.style.colorScheme=db.settings.theme==='light'?'light':'dark';
  // Mantener la barra nativa del navegador alineada con la apariencia existente.
- document.querySelector('meta[name="theme-color"]')?.setAttribute('content',db.settings.theme==='light'?'#f3f6fb':'#000000');
+ document.querySelector('meta[name="theme-color"]')?.setAttribute('content',db.settings.theme==='light'?'#f3f6fb':db.settings.theme==='dark'?'#1b202c':'#000000');
  document.body.classList.remove('vision-mode');
  document.body.dataset.visualDesign='claridad';
  document.body.dataset.menuLayout='rail';
@@ -7551,7 +7552,7 @@ function vRenderAppearance(){
  // Contraste del acento configurado: controles oscuros siguen legibles para colores arbitrarios.
  //  --vive-theme-color se mantiene: no se cambia el valor guardado ni el estilo elegido.
  let v706Readable=v424Base;
- if(db.settings.theme==='black'){
+ if(db.settings.theme!=='light'){
   for(let i=0;i<9 && v424Luminance(v706Readable)<.45;i++)
    v706Readable=v706Readable.map(c=>Math.round(c*.76+255*.24));
  }else{
@@ -7801,7 +7802,7 @@ case 'productArchive':manageProduct(el.dataset.kind,id,'toggle');break;
 case 'productDelete':manageProduct(el.dataset.kind,id,'delete');break;
 
 case 'notifLead':{const [k,d]=String(id).split(':');if(VN_LEAD_KINDS.some(x=>x[0]===k)&&[1,3,7].includes(Number(d))){const st=db.settings;st.notifLead={...(st.notifLead||{}),[k]:Number(d)};persist();v99Invalidate();vnRefreshBadges();render()}break}
-case 'setTheme':if(['light','black'].includes(id)){db.settings.visualDesign='claridad';db.settings.theme=id;v333RememberTheme();persist();render()}break;
+case 'setTheme':if(['light','black','dark'].includes(id)){db.settings.visualDesign='claridad';db.settings.theme=id;v333RememberTheme();persist();render()}break;
 case 'paletteTheme':if(['original','emerald','coral'].includes(id)){db.settings.paletteChoice=id;persist();render();toast('Color de acento actualizado.');}break;
 case 'paletteCustom':{const c=document.getElementById('viveCustomColor')?.value;if(/^#[0-9a-f]{6}$/i.test(c||'')){db.settings.paletteHex=c;db.settings.paletteChoice='custom';persist();render();toast('Color de acento personalizado aplicado.')}break;}
 case 'backgroundTheme':if(['original','glacier','sunset'].includes(id)){db.settings.backgroundChoice=id;persist();render();toast('Fondo actualizado.');}break;
@@ -9141,10 +9142,10 @@ function f33Gate(){
 function f33Message(message,isError=false){let n=document.querySelector('#f33-gate .f33-error');if(n){n.textContent=message||'';n.hidden=!message;n.classList.toggle('f33-good',!isError)}if(isError)f33LastError=message}
 function v333SplashTheme(){
  try{const t=localStorage.getItem('vive.el.hoy.lastTheme');if(t==='black'||t==='light')return t;}catch(_){ }
- return db.settings?.theme==='black'?'black':'light';
+ return db.settings?.theme==='light'?'light':'black';
 }
 function v333RememberTheme(){
- const t=db.settings?.theme==='black'?'black':'light';
+ const t=db.settings?.theme==='light'?'light':'black';
  try{localStorage.setItem('vive.el.hoy.lastTheme',t);}catch(_){ }
 }
 function f33Shell(title,description,content){
@@ -17626,7 +17627,7 @@ function v296PersonalizePage(){
 function v300AppearancePane(){
  const s=db.settings;
  return `<div class="v300-appearance-pane" aria-label="Apariencia y colores"><div class="settings-group-title" id="v176-setting-01"><div><h3>Tema</h3></div></div>
-<div class="theme-settings panel"><div class="theme-choice-row" role="group" aria-label="Elegir apariencia"><button class="theme-choice ${s.theme==='light'?'selected':''}" data-act="setTheme" data-id="light" aria-pressed="${s.theme==='light'}"><span class="theme-sun">☀</span> Claro</button><button class="theme-choice v200-black-choice ${s.theme==='black'?'selected':''}" data-act="setTheme" data-id="black" aria-pressed="${s.theme==='black'}"><span class="v200-black-mark">●</span> Black oscuro</button></div></div>
+<div class="theme-settings panel"><div class="theme-choice-row" role="group" aria-label="Elegir apariencia"><button class="theme-choice ${s.theme==='light'?'selected':''}" data-act="setTheme" data-id="light" aria-pressed="${s.theme==='light'}"><span class="theme-sun">☀</span> Claro</button><button class="theme-choice v200-black-choice ${s.theme==='black'?'selected':''}" data-act="setTheme" data-id="black" aria-pressed="${s.theme==='black'}"><span class="v200-black-mark">●</span> Black</button><button class="theme-choice v200-black-choice ${s.theme==='dark'?'selected':''}" data-act="setTheme" data-id="dark" aria-pressed="${s.theme==='dark'}"><span class="v200-black-mark">◐</span> Oscuro</button></div></div>
 
 
 <div class="settings-group-title" id="v176-setting-02"><div><h3>Color de acento</h3></div></div>

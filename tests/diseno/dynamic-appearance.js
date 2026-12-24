@@ -82,13 +82,16 @@ async function themeMatrix(browser,width,mode,activePalettes){
   for(const palette of activePalettes){
    await p.evaluate(palette=>{const t=window.__T;t.dbg().settings.paletteChoice=palette;t.go('overview');},palette);
    const ambient=await style(p,'body','backgroundImage');
-   assert.match(ambient,/radial-gradient/);assert.notEqual(ambient,seen.ambient);seen.ambient=ambient;
+   /* Black puro: fondo #000 liso, sin brillo de acento; el acento sigue en los elementos de la interfaz */
+   if(mode==='black')assert.equal(ambient,'none','Black puro: sin brillo de fondo');
+   else{assert.match(ambient,/radial-gradient/);assert.notEqual(ambient,seen.ambient);seen.ambient=ambient}
    for(const route of ['overview','banks',...(mobile?['wallet','mobilehub']:['register'])]){
     await go(p,route);
     /* El brillo del acento alterna de lado según la página (vAmbientSide): el fondo es el mismo POR PÁGINA y cambia con el acento */
     const routeAmbient=await style(p,'body','backgroundImage');
-    assert.match(routeAmbient,/radial-gradient/,`${route}: ambient present`);
-    seen['amb:'+route]!==undefined&&assert.notEqual(routeAmbient,seen['amb:'+route],`${route}: ambient follows the accent`);seen['amb:'+route]=routeAmbient;
+    if(mode==='black')assert.equal(routeAmbient,'none',`${route}: Black puro sin brillo`);
+    else{assert.match(routeAmbient,/radial-gradient/,`${route}: ambient present`);
+    seen['amb:'+route]!==undefined&&assert.notEqual(routeAmbient,seen['amb:'+route],`${route}: ambient follows the accent`);seen['amb:'+route]=routeAmbient}
     assert.equal(await style(p,'main.main','backgroundImage'),'none',`${route}: no local gradient`);
     assert.equal(await style(p,'main.main','backgroundColor'),'rgba(0, 0, 0, 0)',`${route}: no opaque background`);
     if(route==='banks'||route==='wallet'){
