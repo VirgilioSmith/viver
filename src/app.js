@@ -1672,18 +1672,6 @@ function v1301WalletLimitRows(cards){
 function v1301ConsumptionDisclosure(title,kicker,subtitle,body,options={}){
  return `<details class="v266-wallet-panel v1301-insight v1301-distribution" data-v1301-kind="consumption"${options.open?' open':''}><summary><div><span class="v1301-kicker">${kicker}</span><h2>${options.glyph?icon(options.glyph):''}${title}</h2><p>${subtitle}</p></div><span class="v1301-disclose-arrow" aria-hidden="true">${icon('arrow')}</span></summary>${body}</details>`;
 }
-function v1301WalletDistribution(cards,consumption){
- const rows=cards.map(c=>{const a=consumption.byCard.get(c.id);return {c,DOP:a.DOP,USD:a.USD,total:a.equivalent,missingFx:a.missingFx}}).sort((a,b)=>b.total-a.total);
- const total=consumption.totals,equivalent=total.equivalent;
- const representable=!total.missingFx&&rows.every(r=>r.total>=0),weight=representable?equivalent:0,share=r=>weight>0?100*r.total/weight:0;
- // Los colores se asignan por identidad, nunca por posición en el ranking.
- const palette=['#168C79','#3873D9','#C47B20','#9154C5','#D44861','#169CB7','#788A2D','#BE5193','#5262AB','#A65C36','#617C85','#BA9A24'];
- const cardColors=new Map(cards.map(c=>c.id).sort().map((id,i)=>[id,palette[i]||`hsl(${(i*137.508)%360} 65% 48%)`]));
- const cardColor=r=>cardColors.get(r.c.id);
- const amount=(v,ccy='DOP')=>money(v,ccy,0); // Redondeo exclusivamente de presentación.
- const split=(d,u)=>`<span>${amount(d)}</span><span>${amount(u,'USD')}</span>`;
- return v1301ConsumptionDisclosure('Consumo por tarjeta','','',`<div class="v1301-distribution-body wallet-consumption-list"><div class="wallet-consumption-hero"><div class="v1301-total"><small>Histórico total · equivalente en pesos</small><strong>${total.missingFx?'—':amount(equivalent)}</strong><div class="v1301-split">${split(total.DOP,total.USD)}</div></div></div>${!representable?`<p>${total.missingFx?'Falta una tasa de cambio para calcular la participación.':'No se representa la participación cuando alguna tarjeta tiene consumo neto negativo.'}</p>`:''}${weight<=0&&!total.missingFx?'<p class="wallet-mobile-empty-consumption">Sin consumo histórico registrado.</p>':''}<div class="wallet-mobile-consumption-head" aria-hidden="true"><span>Tarjeta</span><span>Consumo</span><span>Participación</span></div>${v1301WalletRanked(rows,share,cardColor,{showPercent:representable&&weight>0,table:true})}</div>`,{glyph:'analytics'});
-}
 
 const vWalletPcAmount=(value,ccy='DOP',digits=0)=>money(value,ccy,digits);
 const vWalletPcSplit=(dop,usd,digits=2)=>`${vWalletPcAmount(dop,'DOP',digits)} · ${vWalletPcAmount(usd,'USD',digits)}`;
@@ -1788,7 +1776,6 @@ function v68Wallet(){
  return `<div class="v1244-cuthead ${isLate?'is-late':act.length?'is-soon':'is-ok'}"><strong>${icon('calendar')}${title}</strong>${vWalletCutBadge(cutStatus)}</div><div class="v1244-pills">${L.map(x=>{const amt=num(x.bill).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});return `<button type="button" class="v1244-pill" ${x.has?`${action('pay-cut',`data-act="payCard" data-id="${sanitize(active.id)}"`)} data-ccy="${x.cc}"`:'disabled'} title="${x.has?(x.late?'Venció ':'Vence ')+prettyDate(x.date):''}" aria-label="${x.has?'Pagar corte en '+x.sym+' '+amt+' · '+prettyDate(x.date):'Sin saldo facturado en '+x.sym}"><span class="v1244-pill-top">${icon(x.cc==='DOP'?'wallet':'card')}<b>${x.sym}</b><em>${amt}</em></span><span class="v1244-pill-go">${icon('arrow')}</span></button>`}).join('')}</div>`})()}</div>
 </section>
  ${v371CardReturnWidget(active,global?cards:null)}
- ${global&&!isMobileViewport()?v1301WalletDistribution(cards,v1301WalletConsumption(cards)):''}
  ${isMobileViewport()?vCrUtil(vCrModel(),global?'':active.id):''}
  ${global?vCrEntry():''}</section>`;
 }

@@ -244,8 +244,7 @@ const moneyText=s=>Number(s.replace(/[^\d.\-]/g,''));
     });
     assert.equal(await faces.first().getAttribute('aria-label'),'Seleccionar Créditos generales');
     await noConsumptionHistory();
-    const consumption=p.locator('.v1301-distribution[data-v1301-kind="consumption"]'),state=p.locator('.v1244-state'),limits=state.locator('.v1301-limit-breakdown');
-    assert.equal(await consumption.evaluate(el=>el.previousElementSibling.classList.contains('v371-card-return')),true,'Sin panel ni espacio reservado entre beneficios y consumo');
+    const state=p.locator('.v1244-state'),limits=state.locator('.v1301-limit-breakdown');
     assert.equal(await state.locator('h2').innerText(),'Estado del crédito');
     assert.equal(await p.locator('.v1301-distribution[data-v1301-kind="limits"]').count(),0);
     assert.equal(await p.getByText('Distribución del crédito',{exact:true}).count(),0);
@@ -256,59 +255,34 @@ const moneyText=s=>Number(s.replace(/[^\d.\-]/g,''));
     assert.ok(await p.locator('.v1244-cutbox').count()>=1,'El bloque de cortes sigue presente en Wallet');
     assert.deepEqual(await state.locator('.v1244-main').evaluate(el=>[...el.children].map(c=>c.classList.contains('v1244-gauge')?'gauge':c.className)),['gauge','v1244-limits']);
     if(await state.locator('.v1244-cutbox').count())assert.ok(await state.evaluate(el=>{const main=el.querySelector('.v1244-main').getBoundingClientRect(),rank=el.querySelector('.v1301-limit-breakdown').getBoundingClientRect(),cuts=el.querySelector('.v1244-cutbox').getBoundingClientRect();return main.bottom<=rank.top&&rank.bottom<=cuts.top&&el.scrollWidth<=el.clientWidth+1}),'Desglose después del límite y antes de los cortes, sin desbordamiento');
-    assert.equal(await consumption.getAttribute('open'),null,'El consumo entra cerrado (píldora plegable) en Créditos generales');
-    await consumption.locator('summary').tap();assert.notEqual(await consumption.getAttribute('open'),null);
-    await consumption.locator('summary').tap();assert.equal(await consumption.getAttribute('open'),null);
-    const expandConsumption=async()=>{if(await consumption.getAttribute('open')===null)await consumption.locator('summary').tap();};
-    await expandConsumption();
-    for(const item of [consumption,limits]){
+    for(const item of [limits]){
      assert.equal(await item.locator('.v1301-stack').count(),0);
      assert.equal(await item.locator('.v1301-bank .bank-photo-mark img').count(),2);
      assert.equal(await item.locator('.v1301-mini,.credit-network').count(),0);
      assert.equal(await item.evaluate(el=>{const r=el.getBoundingClientRect().right+1;return [...el.querySelectorAll('*')].every(c=>c.getBoundingClientRect().right<=r)}),true,'Ningún elemento sobresale del contenedor');   // criterio visible; scrollWidth incluye relleno y daba falsos positivos de 9 px
-     assert.equal(await item.locator('.v1301-ranked').innerText().then(t=>t.includes('%')),item===consumption);
+     assert.equal(await item.locator('.v1301-ranked').innerText().then(t=>t.includes('%')),false);
      const columns=await item.locator('.v1301-equivalent').evaluateAll(els=>els.map(el=>({x:el.getBoundingClientRect().x,right:el.getBoundingClientRect().right})));
      assert.ok(columns.every(c=>Math.abs(c.x-columns[0].x)<1&&Math.abs(c.right-columns[0].right)<1),'Equivalentes alineados');
     }
     assert.equal(await limits.locator('.v1301-donut').count(),0);
-    assert.equal(await consumption.locator('.v1301-donut').count(),0);
-    const donutColors=()=>consumption.locator('.v1301-rank').evaluateAll(rows=>Object.fromEntries(rows.map(row=>[row.dataset.cardId,{bar:getComputedStyle(row.querySelector('.v1301-meter i')).backgroundColor}])));
-    const colors=await donutColors();
-    const slices=await consumption.locator('.v1301-rank').evaluateAll(els=>els.map(e=>({id:e.dataset.cardId,share:parseFloat(e.querySelector('.v1301-meter i').style.width)})));
-    assert.deepEqual(slices.map(s=>s.id),[fixture.second,fixture.first]);
-    assert.ok(Math.abs(slices[0].share-30950/47950*100)<1e-3,'Participación = 30.950 / 47.950 (la barra guarda 4 decimales)');
-    assert.ok(Math.abs(slices.reduce((s,x)=>s+x.share,0)-100)<1e-3);
-    assert.deepEqual(await consumption.locator('.v1301-rank').evaluateAll(els=>els.map(e=>e.dataset.cardId)),[fixture.second,fixture.first]);
     assert.deepEqual(await limits.locator('.v1301-rank').evaluateAll(els=>els.map(e=>e.dataset.cardId)),[fixture.first,fixture.second]);
-    assert.equal(moneyText(await consumption.locator('.v1301-total strong').innerText()),47950);
-    assert.deepEqual(await consumption.locator('.v1301-equivalent').allTextContents().then(a=>a.map(moneyText)),[30950,17000]);
     assert.equal(moneyText(await state.locator('.v1244-limits strong').innerText()),650000);
     assert.deepEqual(await limits.locator('.v1301-equivalent').allTextContents().then(a=>a.map(moneyText)),[330000,320000]);
-    await consumption.locator('summary').tap();assert.equal(await consumption.getAttribute('open'),null);
     // Importes fraccionarios: redondear solo al mostrar, sin modificar datos ni proporciones.
     await p.evaluate(()=>{const t=window.__T,d=t.dbg();for(const c of d.cards){c.limitDOP+=.49;c.limitUSD+=.01}for(const tx of d.transactions){if(['h2','h5'].includes(tx.id))tx.amount+=.49;if(['h3','h4'].includes(tx.id))tx.amount+=.01}t.inv();t.go('wallet')});
-    await expandConsumption();
-    for(const item of [consumption,limits]){
-     const amounts=await item.locator('.v1301-total strong,.v1301-split span,.v1301-equivalent').allTextContents();
+    for(const item of [limits]){
+     const amounts=await item.locator('.v1301-split span,.v1301-equivalent').allTextContents();
      assert.ok(amounts.every(v=>/^(RD\$|US\$)[\d,]+$/.test(v)),'Sin decimales en ningún importe');
     }
-    assert.equal(moneyText(await consumption.locator('.v1301-total strong').innerText()),47952);
     assert.equal(moneyText(await state.locator('.v1244-limits strong').innerText()),650002);
     assert.match(await state.locator('.v1244-limits strong').innerText(),/^RD\$[\d,]+$/);
     assert.ok((await state.locator('.v1244-ccy span').allTextContents()).every(v=>/^(RD\$|US\$)[\d,]+$/.test(v)));
-    assert.deepEqual(await consumption.locator('.v1301-total .v1301-split span').allTextContents().then(a=>a.map(moneyText)),[11951,600]);
     assert.deepEqual(await state.locator('.v1244-ccy span').allTextContents().then(a=>a.map(moneyText)),[470001,3000]);
     assert.deepEqual(await limits.locator('.v1301-equivalent').allTextContents().then(a=>a.map(moneyText)),[330001,320001]);
-    const share=await consumption.locator('.v1301-rank .v1301-meter i').first().evaluate(el=>parseFloat(el.style.width));
-    assert.ok(Math.abs(share-(30951.09/47952.18*100))<1e-3,'Participación calculada con los centavos (la barra guarda 4 decimales)');
-    assert.deepEqual(await donutColors(),colors);
     const restored=await p.evaluate(()=>{
      const t=window.__T,d=t.dbg(),tx=d.transactions.find(x=>x.id==='h2'),amount=tx.amount;
      tx.amount+=50000;t.inv();t.go('wallet');return amount;
     });
-    await expandConsumption();
-    assert.equal(await consumption.locator('.v1301-rank').first().getAttribute('data-card-id'),fixture.first);
-    assert.deepEqual(await donutColors(),colors,'El color permanece al cambiar la clasificación');
     await p.evaluate(amount=>{const t=window.__T,d=t.dbg();d.transactions.find(x=>x.id==='h2').amount=amount;t.inv();t.go('wallet')},restored);
     assert.deepEqual(await p.evaluate(()=>window.__T.dbg().cards.map(c=>[c.limitDOP,c.limitUSD])),[[270000.49,1000.01],[200000.49,2000.01]]);
     const historicMovements=await p.evaluate(()=>JSON.stringify(window.__T.dbg().transactions));
@@ -320,7 +294,6 @@ const moneyText=s=>Number(s.replace(/[^\d.\-]/g,''));
      assert.equal(await limits.count(),0);
      assert.ok(await p.locator('.v1244-cutbox').count()>=1,'El bloque de cortes está presente (ahora fuera del panel de estado)');
      assert.equal(await p.locator('.v266-activity').count(),0);
-     assert.equal(await p.locator('.v371-card-return ~ .vce:last-child').count(),1,'Evolución del crédito queda al final');
     }
     assert.equal(await p.evaluate(()=>JSON.stringify(window.__T.dbg().transactions)),historicMovements,'Conserva todos los movimientos históricos');
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
@@ -336,26 +309,13 @@ const moneyText=s=>Number(s.replace(/[^\d.\-]/g,''));
     });
     await openTools();await p.locator('.v68-wallet-dots button[data-id="'+GLOBAL+'"]').tap();await waitSelected(GLOBAL);
     await noConsumptionHistory();
-    await expandConsumption();
-    const four=await donutColors();
-    assert.equal(Object.keys(four).length,4);
-    assert.equal(new Set(Object.values(four).map(c=>c.bar)).size,4);
-    assert.equal(await consumption.locator('.v1301-donut').count(),0);
-    assert.equal(await consumption.locator('.v1301-rank').count(),4);
-    assert.equal(await consumption.locator('.v1301-share').count(),4);
     assert.equal(await limits.locator('.v1301-rank').count(),4);
-    assert.ok(await consumption.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     if(process.env.WALLET_VISUAL_DIR){
      fs.mkdirSync(process.env.WALLET_VISUAL_DIR,{recursive:true});
-     await consumption.screenshot({path:process.env.WALLET_VISUAL_DIR+'/'+theme+'.png',animations:'disabled'});
      await state.screenshot({path:process.env.WALLET_VISUAL_DIR+'/estado-'+theme+'.png',animations:'disabled'});
     }
     // Sin consumo también cuenta la tarjeta, pero no añade un segmento ficticio.
     await p.evaluate(()=>{const t=window.__T,d=t.dbg();d.transactions=d.transactions.filter(x=>x.id!=='wallet-color-tx-4');t.inv();t.go('wallet')});
-    await expandConsumption();
-    assert.equal(await consumption.locator('.v1301-rank').count(),4);
-    assert.equal(await consumption.locator('.v1301-share').last().innerText(),'0.0%');
-    assert.equal((await donutColors())['wallet-color-test-4'].bar,four['wallet-color-test-4'].bar);
     // Auditoría independiente: importes conocidos, fechas antiguas, tasas históricas y duplicados.
     await p.evaluate(()=>{
      const t=window.__T,d=t.dbg(),[a,b]=d.cards,now=t.fn.today(),old='2000-01-01';
@@ -388,15 +348,9 @@ const moneyText=s=>Number(s.replace(/[^\d.\-]/g,''));
     assert.equal(await read('.v565-primary > strong'),5394);
     assert.equal(await read('.v1244-limits > strong'),7100);
     assert.deepEqual(await parts('.v1244-pill em'),[individual[0].cuts[0]+individual[1].cuts[0],individual[0].cuts[1]+individual[1].cuts[1]]);
-    await expandConsumption();
-    assert.deepEqual(await parts('.v1301-total .v1301-split span'),[1975,30]);
-    assert.equal(await read('.v1301-total strong'),3816);
-    const auditSlices=await consumption.locator('.v1301-rank .v1301-meter i').evaluateAll(els=>els.map(e=>parseFloat(e.style.width)));
-    assert.ok(Math.abs(auditSlices[0]-100*(1700+10.1*58.5)/(1975+10.1*58.5+20.05*62.33))<1e-3);
-    assert.ok(Math.abs(auditSlices.reduce((s,x)=>s+x,0)-100)<1e-3);
     assert.equal(await p.evaluate(()=>JSON.stringify(window.__T.dbg().transactions)),ledgerSnapshot,'Auditoría no altera los movimientos originales');
     assert.deepEqual(errors,[]);
-    console.log('OK Créditos generales '+theme+' · carrusel, importes, consumo por tarjeta, histórico de consumo eliminado, movimientos y navegación');
+    console.log('OK Créditos generales '+theme+' · carrusel, importes, límites, histórico de consumo eliminado, movimientos y navegación');
    }finally{await ctx.close()}
   }
  }finally{await browser.close()}
