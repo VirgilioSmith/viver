@@ -322,7 +322,7 @@ async function testBanks(browser,width,theme='light'){
    const detail=await openProduct(kind,id);
    await detail.getByRole('heading',{name:title,exact:true}).waitFor();
    if(!mobile&&kind==='accounts'){
-    await detail.getByText('Evolución del saldo',{exact:true}).click();
+    if(!await detail.locator('details.vBanks-account-evolution[open]').count())await detail.getByText('Evolución del saldo',{exact:true}).click();
     await detail.getByRole('img',{name:'Evolución del saldo'}).waitFor();
     await detail.getByRole('heading',{name:'Actividad reciente'}).waitFor();
    }

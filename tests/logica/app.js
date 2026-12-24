@@ -130,7 +130,7 @@ const afirmar = (n, c, d = '') => { if (c) ok++; else fallos.push(n + (d ? ' →
     afirmar('pago de tarjeta: al volver a A el importe vuelve al corte de A', +(await monto()) === pc[0].cut, await monto());
     await p.evaluate(() => { document.getElementById('modal-root').innerHTML = ''; });
   }
-  // 13) pagar tarjeta: no se acepta un pago mayor que la deuda
+  // 13) pagar tarjeta: un pago mayor que la deuda se registra y el excedente queda como saldo a favor (la deuda no baja de 0)
   const id0 = await p.evaluate(() => window.__T.dbg().cards[0].id);
   const antesP = await p.evaluate((id) => ({ d: window.__T.cs(id, 'DOP').debt, n: window.__T.dbg().transactions.length }), id0);
   const msg = await p.evaluate((id) => { try { const d = window.__T.dbg(); return null; } catch (e) { return String(e); } }, id0);
@@ -140,8 +140,8 @@ const afirmar = (n, c, d = '') => { if (c) ok++; else fallos.push(n + (d ? ' →
   await p.evaluate((v) => { const a = document.querySelector('#modal-root form').elements.amount; a.value = String(v); a.dispatchEvent(new Event('input', { bubbles: true })); }, antesP.d + 1000);
   await p.evaluate(() => document.querySelector('#modal-root [data-studio-next]')?.click()); await p.waitForTimeout(400);
   await p.evaluate(() => document.querySelector('#modal-root form button[type=submit]')?.click()); await p.waitForTimeout(700);
-  const despuesP = await p.evaluate((id) => ({ d: window.__T.cs(id, 'DOP').debt, n: window.__T.dbg().transactions.length }), id0);
-  afirmar('un pago mayor que la deuda se rechaza', despuesP.n === antesP.n && despuesP.d === antesP.d, JSON.stringify([antesP, despuesP]));
+  const despuesP = await p.evaluate((id) => ({ d: window.__T.cs(id, 'DOP').debt, b: window.__T.cs(id, 'DOP').balance, n: window.__T.dbg().transactions.length }), id0);
+  afirmar('un pago mayor que la deuda se registra, la deuda queda en 0 y el excedente es saldo a favor', despuesP.n === antesP.n + 1 && despuesP.d === 0 && Math.abs(despuesP.b + 1000) < 0.01, JSON.stringify([antesP, despuesP]));
   await p.evaluate(() => { document.getElementById('modal-root').innerHTML = ''; });
   afirmar('sin errores de consola', errs.length === 0, errs.join(' | '));
   await b.close();

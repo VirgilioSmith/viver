@@ -75,7 +75,7 @@ async function run(browser,{theme,palhex,width=1440,height=900,shot}){
  ok(await cat('Alimentación').count()===1&&await cat('Vivienda').count()===0,'Variables: Alimentación sí, Vivienda no');
  await p.locator('.vexp-kind button',{hasText:'Todas'}).click();
  // variación sin flechas
- const varText=await p.locator('.vexp-kpi-1 .vexp-var-row').innerText();ok(/vs mes ant\./.test(varText)&&!/[▲▼↑↓]/.test(varText),'variación sin flechas');
+ const varText=await p.locator('.vexp-kpi-1 .vexp-var-row').innerText();ok(/vs mes anterior/.test(varText)&&!/[▲▼↑↓]/.test(varText),'variación sin flechas');
  // año
  await p.locator('.vexp-seg button',{hasText:'Año'}).click();await p.waitForTimeout(150);
  k=await kpiVals(p);assert.equal(num(k[0]),22578+8000,`[${tag}] año = mes actual + mes anterior (si es mismo año) o solo actual`.replace('mes anterior (si es mismo año) o solo actual','mes anterior')) ;

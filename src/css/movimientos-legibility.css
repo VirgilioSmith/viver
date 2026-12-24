@@ -13,11 +13,6 @@
  html body #app#app#app #page#page .movement-metric-content>span{font-weight:600!important;color:var(--vive-text-primary,#111b2e)}
  html body #app#app#app #page#page .movement-metric-content>strong{font-size:clamp(26px,2.2vw,36px)!important;font-weight:700;letter-spacing:-.035em;line-height:1.08;white-space:nowrap;font-variant-numeric:tabular-nums}
  html body #app#app#app #page#page .movement-metric-variation{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:clamp(12.5px,.85vw,14px)!important;flex-wrap:nowrap;white-space:nowrap}
- html body #app#app#app #page#page .movement-variation{display:inline-flex;align-items:center;min-height:26px;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.2;background:rgba(100,116,140,.15);border:1px solid rgba(100,116,140,.22);color:#3d4a63!important}
- html body #app#app#app #page#page .movement-variation>[aria-hidden="true"]{display:none}
- html body #app#app#app #page#page .movement-variation.positive{background:rgba(40,190,110,.2);border-color:rgba(15,138,90,.32);color:#0b6b45!important}
- html body #app#app#app #page#page .movement-variation.negative{background:rgba(250,80,95,.16);border-color:rgba(201,48,58,.32);color:#a8222f!important}
- html body #app#app#app #page#page .movement-variation-label{color:var(--vive-text-secondary,var(--vx-mute));font-weight:500}
  /* Tabla */
  html body #app#app#app #page#page table td{padding-block:11px}
  html body #app#app#app #page#page table th{font-weight:700;color:var(--vive-text-secondary,var(--vx-mute))}
@@ -76,8 +71,5 @@ html body #app#app#app #page#page .movement-metric .movement-bars,
 html body #app#app#app #page#page .movement-metric>svg,
 html body #app#app#app #page#page .movement-metric-content>svg{display:none!important}
 /* Modo Black: cápsulas de variación con texto claro */
-html body:is(.theme-black,.theme-dark) #app#app#app #page#page .movement-variation{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);color:#d5dbea!important}
-html body:is(.theme-black,.theme-dark) #app#app#app #page#page .movement-variation.positive{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.4);color:#6ee7b7!important}
-html body:is(.theme-black,.theme-dark) #app#app#app #page#page .movement-variation.negative{background:rgba(251,113,133,.16);border-color:rgba(251,113,133,.4);color:#fda4af!important}
 /* Zoom 90–150 %: la etiqueta («Total movimientos») ya no se recorta al estrecharse la tarjeta; pasa a dos líneas. */
 html body #app#app#app #page#page .movement-metric-content>span:not(#vk-x){white-space:normal!important;overflow-wrap:normal;text-overflow:clip;font-size:clamp(13px,1.05vw,17px)!important}

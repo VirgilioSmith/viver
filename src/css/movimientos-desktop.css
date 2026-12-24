@@ -251,11 +251,6 @@
   display:flex!important;align-items:center;gap:4px;flex-wrap:wrap;
   font-size:12px!important;line-height:1.1!important;color:var(--movement-muted)!important
  }
- html body #app#app #page #ledger-world.movement-desktop .movement-metric-variation .movement-variation{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700}
- html body #app#app #page #ledger-world.movement-desktop .movement-metric-variation .movement-variation.positive{color:var(--movement-up)!important}
- html body #app#app #page #ledger-world.movement-desktop .movement-metric-variation .movement-variation.negative{color:var(--movement-down)!important}
- html body #app#app #page #ledger-world.movement-desktop .movement-metric-variation .movement-variation.is-flat{color:var(--movement-muted)!important;font-weight:600}
- html body #app#app #page #ledger-world.movement-desktop .movement-metric-variation .movement-variation-label{color:var(--movement-muted);font-weight:500;white-space:nowrap}
  html body #app#app #page #ledger-world.movement-desktop .movement-bars{
   width:100%;max-width:82px;height:41px;gap:4px;align-self:end;margin-bottom:6px;
   filter:drop-shadow(0 5px 4px color-mix(in srgb,var(--movement-series) 14%,transparent))

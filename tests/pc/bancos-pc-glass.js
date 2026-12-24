@@ -45,13 +45,13 @@ async function run(browser,{theme,palhex,width,height,shot}){
  ok(/10,000/.test(vals[0])&&/6,000/.test(vals[1])&&/4,000/.test(vals[2]),`importes del período: ${vals}`);
  // 3-4 · variaciones sin flechas, % y absoluto correctos
  const rows=await p.locator('.vBanksPc-var-row').allInnerTexts();
- ok(/\+25\.0%/.test(rows[0])&&/\+RD\$2,000/.test(rows[0]),`ingresos +25% / +2,000: ${rows[0]}`);
- ok(/\+20\.0%/.test(rows[1])&&/\+RD\$1,000/.test(rows[1]),`egresos +20% / +1,000: ${rows[1]}`);
- ok(/\+33\.3%/.test(rows[2])&&/\+RD\$1,000/.test(rows[2]),`resultado +33.3% / +1,000: ${rows[2]}`);
+ ok(/\+25\.00%/.test(rows[0])&&/\+2,000/.test(rows[0]),`ingresos +25% / +2,000: ${rows[0]}`);
+ ok(/\+20\.00%/.test(rows[1])&&/\+1,000/.test(rows[1]),`egresos +20% / +1,000: ${rows[1]}`);
+ ok(/\+33\.33%/.test(rows[2])&&/\+1,000/.test(rows[2]),`resultado +33.3% / +1,000: ${rows[2]}`);
  ok(rows.every(r=>!/[▲▼↑↓]/.test(r)),'las variaciones no usan flechas');
  ok(await p.locator('.vBanksPc-var-row svg').count()===0,'sin iconos de flecha en las cápsulas');
- ok(await p.locator('.vBanksPc-var.good,.vBanksPc-var-abs.good').count()>=4&&await p.locator('.vBanksPc-var.bad,.vBanksPc-var-abs.bad').count()>=2,'tonos semánticos favorables y desfavorables');
- const egresosTone=await p.locator('.vBanksPc-kpi').nth(1).locator('.vBanksPc-var').getAttribute('class');
+ ok(await p.locator('.vBanksPc-var-row .vdelta.good').count()>=2&&await p.locator('.vBanksPc-var-row .vdelta.bad').count()>=1,'tonos semánticos favorables y desfavorables');
+ const egresosTone=await p.locator('.vBanksPc-kpi').nth(1).locator('.vdelta').getAttribute('class');
  ok(/bad/.test(egresosTone),'un aumento de egresos es desfavorable (rojo)');
  // 5 · Mis bancos y selección
  const bankCount=await p.locator('.vBanksPc-bank').count();
@@ -84,7 +84,7 @@ async function run(browser,{theme,palhex,width,height,shot}){
  await p.evaluate(()=>{const t=window.__T;t.go('overview');t.go('banks')});await p.waitForSelector('.vBanksPc-kpi');
  // 14-15 · desbordes
  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'sin desborde horizontal');
- ok(await p.evaluate(()=>[...document.querySelectorAll('.vBanksPc-kpi>div>strong,.vBanksPc-var,.vBanksPc-var-abs,.vBanksPc-overview-metric strong')].every(e=>e.scrollWidth<=e.clientWidth+1)),'importes y cápsulas sin recortes');
+ ok(await p.evaluate(()=>[...document.querySelectorAll('.vBanksPc-kpi>div>strong,.vdelta,.vBanksPc-overview-metric strong')].every(e=>e.scrollWidth<=e.clientWidth+1)),'importes y cápsulas sin recortes');
  ok(await p.evaluate(()=>[...document.querySelectorAll('.vBanksPc-var-row')].every(r=>r.scrollWidth<=r.clientWidth+1)),'cápsulas de variación dentro de su tarjeta');
  ok(errors.length===0,'errores de consola: '+errors.join(' | '));
  if(shot){fs.mkdirSync(OUT,{recursive:true});await p.screenshot({path:path.join(OUT,shot)})}

@@ -47397,7 +47397,7 @@ body:is(.theme-black,.theme-dark) #app#app#app #loan-workspace .loan-vision-v2 .
 @media(min-width:791px){
  #app#app#app .vbd-account .vbd-face .vbd-kicker{-webkit-text-fill-color:#fff!important}
  #app#app#app .vbd-account .vbd-tx{max-height:430px;overflow:auto;padding-right:4px}
- #app#app#app .vBanks-account-evolution .v1191-head>:is(h2,h3,.v1191-title,.v1191-back),#app#app#app .vBanks-account-evolution .v1191-back{display:none!important}
+ #app#app#app .vBanks-account-evolution .v1191-head>:is(h2,h3,.v1191-title,.v1191-back),#app#app#app .vBanks-account-evolution .v1191-head>div:not(.v1191-ranges),#app#app#app .vBanks-account-evolution .v1191-back{display:none!important}
 }
 /* Movimientos · filtro Producto con la misma forma que los demás filtros */
 html body #app#app#app main.world-register:not(#vk-x) .ledger-control button.filter-select{display:block;width:100%;text-align:left;border:0;background:transparent;font:inherit;font-size:13px;color:inherit;padding:0 26px 0 5px!important;height:27px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 8px center!important}
