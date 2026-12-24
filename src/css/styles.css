@@ -47425,3 +47425,19 @@ dialog.vn-dialog .vn-heading h2,dialog.vn-dialog .vn-heading h3{line-height:1.15
  #app#app#app .vinc-title .vinc-ttl{display:none}
  #app#app#app .vinc-title{justify-content:flex-end;min-height:0}
 }
+/* Presión financiera (PC): calendario compacto con montos y lista de vencimientos al lado */
+@media(min-width:1100px){
+ #app#app#app .v360-pressure-page{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start}
+ #app#app#app .v362-pressure-grid{gap:6px!important}
+ #app#app#app .v362-pressure-day{min-height:66px!important;height:66px!important;aspect-ratio:auto!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+ #app#app#app .v362-pressure-spacer{min-height:66px!important;height:66px!important}
+}
+#app#app#app .v362-pressure-day small{font-size:10.5px;font-weight:700;line-height:1;opacity:.85;white-space:nowrap}
+#app#app#app .v362-pressure-list{background:rgba(255,255,255,.72);border:1px solid rgba(120,120,170,.18);border-radius:22px;padding:18px 18px 8px;max-height:760px;overflow:auto}
+#app#app#app .v362-pressure-list h2{font-size:17px;font-weight:800;margin:0 0 10px}
+#app#app#app .v362-pl-day{border-top:1px solid rgba(120,120,170,.16);padding:8px 0}
+#app#app#app .v362-pl-head{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;width:100%;font-size:13px;font-weight:800;color:var(--v726-accent,#4f4cad);cursor:pointer;padding:4px 0}
+#app#app#app .v362-pl-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0}
+#app#app#app .v362-pl-row b{font-variant-numeric:tabular-nums}
+#app#app#app .v362-pl-empty{font-size:14px;opacity:.7;padding:6px 0 14px}
+body:is(.theme-black,.theme-dark) #app#app#app .v362-pressure-list{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
