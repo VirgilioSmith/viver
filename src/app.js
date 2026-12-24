@@ -2222,7 +2222,7 @@ function vBanksOpenDetail(groups){
  const body=renderers[detail.kind](item)
   .replace(/data-act="(?:closeAccountDetails|closeLoanDetails|banksPcCloseCard)"|data-v239-cert-close/g,'data-act="banksCloseProduct"');
  if(!isMobileViewport()&&detail.kind==='accounts'){
-  return `<section class="vBanks-detail vBanks-account-workspace" tabindex="-1" aria-label="Detalle del producto">${body}<details class="vBanks-account-evolution"><summary>Evolución del saldo</summary>${accountDetail(item)}</details></section>`;
+  return `<section class="vBanks-detail vBanks-account-workspace" tabindex="-1" aria-label="Detalle del producto">${body}<details class="vBanks-account-evolution" open><summary>Evolución del saldo</summary>${accountDetail(item)}</details></section>`;
  }
  return `<section class="vBanks-detail vBanksPc-card-detail" tabindex="-1" aria-label="Detalle del producto">${body}</section>`;
 }

@@ -47386,3 +47386,16 @@ body:is(.theme-black,.theme-dark) .vdelta-lbl,body:is(.theme-black,.theme-dark) 
 #app#app#app #loan-workspace .loan-vision-v2 .loan-double-fact span{color:#475066;font-size:14px}
 #app#app#app #loan-workspace .loan-vision-v2 .loan-double-fact b{font-size:14.5px;text-align:right}
 body:is(.theme-black,.theme-dark) #app#app#app #loan-workspace .loan-vision-v2 .loan-double-fact span{color:#b4bccd}
+/* Cuenta (detalle PC): tarjeta con contraste, evolución del saldo visible como sección */
+@media(min-width:791px){
+ #app#app#app .vbd-account .vbd-face{background:linear-gradient(135deg,#4a45a8 0%,#3b3790 100%)!important}
+ #app#app#app .vbd-account .vbd-face .vbd-kicker{opacity:.92!important;color:#fff!important}
+ #app#app#app .vBanks-account-evolution{margin-top:18px;padding:18px 20px!important;border-radius:22px!important}
+ #app#app#app .vBanks-account-evolution>summary{list-style:none;font-size:19px;font-weight:800;color:inherit!important;margin-bottom:10px;cursor:default}
+ #app#app#app .vBanks-account-evolution>summary::-webkit-details-marker{display:none}
+}
+@media(min-width:791px){
+ #app#app#app .vbd-account .vbd-face .vbd-kicker{-webkit-text-fill-color:#fff!important}
+ #app#app#app .vbd-account .vbd-tx{max-height:430px;overflow:auto;padding-right:4px}
+ #app#app#app .vBanks-account-evolution .v1191-head>:is(h2,h3,.v1191-title,.v1191-back),#app#app#app .vBanks-account-evolution .v1191-back{display:none!important}
+}
