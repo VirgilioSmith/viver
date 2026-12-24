@@ -47415,3 +47415,13 @@ html body #app#app dialog.vn-dialog,html body dialog.vn-dialog{background:rgba(2
 body:is(.theme-black,.theme-dark) dialog.vn-dialog{background:rgba(18,19,28,.97)!important}
 dialog.vn-dialog .vn-header{padding-top:28px}
 dialog.vn-dialog .vn-heading h2,dialog.vn-dialog .vn-heading h3{line-height:1.15}
+/* Título de página: mismo acento en todas las pantallas de PC */
+@media(min-width:791px){
+ html body #app#app#app main.world-banks .topbar-intro .top-title,html body #app#app#app main.world-register .topbar-intro .top-title{color:var(--v726-accent,#4f4cad)!important;-webkit-text-fill-color:var(--v726-accent,#4f4cad)!important}
+ body:is(.theme-black,.theme-dark) html body #app#app#app main.world-banks .topbar-intro .top-title,body:is(.theme-black,.theme-dark) #app#app#app main.world-register .topbar-intro .top-title{color:#f5f7ff!important;-webkit-text-fill-color:#f5f7ff!important}
+}
+/* Ingresos (PC): el título ya está arriba; se quita el repetido y la acción queda a la derecha */
+@media(min-width:791px){
+ #app#app#app .vinc-title .vinc-ttl{display:none}
+ #app#app#app .vinc-title{justify-content:flex-end;min-height:0}
+}
