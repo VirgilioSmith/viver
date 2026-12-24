@@ -47410,3 +47410,8 @@ html body #app#app#app#app #page #ledger-world .ledger-control button.filter-sel
  html body #app#app#app#app #page #ledger-world.movement-desktop .ledger-controls:not(:has(#ledgerMonth))>*{grid-column:span 1!important;grid-row:auto!important}
  html body #app#app#app#app #page #ledger-world.movement-desktop .ledger-controls:not(:has(#ledgerMonth))>.ledger-control:has(#searchTx){grid-column:1/-1!important}
 }
+/* Notificaciones: panel casi opaco (legible aunque el navegador no aplique desenfoque) y filtro sin aro pesado */
+html body #app#app dialog.vn-dialog,html body dialog.vn-dialog{background:rgba(250,249,254,.97)!important}
+body:is(.theme-black,.theme-dark) dialog.vn-dialog{background:rgba(18,19,28,.97)!important}
+dialog.vn-dialog .vn-header{padding-top:28px}
+dialog.vn-dialog .vn-heading h2,dialog.vn-dialog .vn-heading h3{line-height:1.15}
