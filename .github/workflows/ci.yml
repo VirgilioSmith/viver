@@ -30,6 +30,8 @@ jobs:
           node tests/arranque/experiencia-04.js
           node tests/rendimiento/rendimiento.js
           node tests/finanzas/flujos-ingresos.js
+          node tests/finanzas/vida-prioridades.js
+          VP_BROWSER=webkit node tests/finanzas/vida-prioridades.js
           node tests/logica/run.js
           node tests/seguridad/sincronizacion-v1.js
           node tests/seguridad/lectura-paginada.js

@@ -47460,3 +47460,49 @@ html body:is(.theme-black,.theme-dark) #app#app#app #page .v82-burden.v85-risk-c
 
 /* Variación con importes enormes: la cápsula se parte en dos líneas en lugar de salirse de su tarjeta */
 .vdelta-row>.vdelta{max-width:100%;flex-wrap:wrap;row-gap:2px}
+
+/* ═══ V1500 · Las cuatro prioridades y Tu espejo financiero (Inicio) ═══ */
+html body #app#app .v1500-card{display:flex;flex-direction:column;gap:12px;min-width:0;box-sizing:border-box;color:inherit}
+html body #app#app .v1500-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0}
+html body #app#app .v1500-head h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:inherit}
+html body #app#app .v1500-head p{margin:3px 0 0;font-size:13px;opacity:.68;color:inherit}
+html body #app#app .v1500-eyebrow{display:block;margin-bottom:4px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--f360-accent-readable,var(--vive-theme-color))}
+html body #app#app .v1500-link,html body #app#app .v1500-inline{appearance:none;background:transparent!important;box-shadow:none!important;border:0!important;padding:6px 2px;font:inherit;font-weight:600;font-size:13px;color:var(--f360-accent-readable,var(--vive-theme-color));cursor:pointer;white-space:nowrap}
+html body #app#app .v1500-inline{padding:0;white-space:normal;text-align:left;text-decoration:underline;text-underline-offset:2px}
+html body #app#app .v1500-list{display:grid;gap:8px}
+html body #app#app .v1500-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:58px;padding:11px 14px;box-sizing:border-box;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:16px;border:1px solid color-mix(in srgb,currentColor 13%,transparent);background:color-mix(in srgb,currentColor 4%,transparent)}
+html body #app#app .v1500-row:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+html body #app#app .v1500-row:focus-visible,html body #app#app .v1500-link:focus-visible,html body #app#app .v1500-inline:focus-visible{outline:2px solid var(--f360-accent-readable,var(--vive-theme-color));outline-offset:2px}
+html body #app#app .v1500-ico{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--vive-theme-color) 14%,transparent);color:var(--f360-accent-readable,var(--vive-theme-color))}
+html body #app#app .v1500-ico svg{width:21px;height:21px}
+html body #app#app .v1500-copy{display:grid;gap:2px;min-width:0}
+html body #app#app .v1500-copy b{font-size:14px;font-weight:600}
+html body #app#app .v1500-copy small,html body #app#app .v1500-amt small{font-size:12px;opacity:.68;line-height:1.3}
+html body #app#app .v1500-bar,html body #app#app .v1500-track{display:block;height:6px;margin-top:5px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,currentColor 13%,transparent)}
+html body #app#app .v1500-track{margin:0;height:7px}
+html body #app#app .v1500-bar i,html body #app#app .v1500-track i{display:block;height:100%;border-radius:inherit;background:var(--vive-theme-color)}
+html body #app#app .v1500-amt{display:grid;gap:2px;justify-items:end;text-align:right;white-space:nowrap}
+html body #app#app .v1500-amt b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+html body #app#app .v1500-insight{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,currentColor 6%,transparent);font-size:13.5px;line-height:1.45}
+html body #app#app .v1500-insight p{margin:0;color:inherit}
+html body #app#app .v1500-insight strong{font-weight:700;color:var(--f360-accent-readable,var(--vive-theme-color))}
+html body #app#app .v1500-compare{display:grid;grid-template-columns:92px minmax(0,1fr) auto;align-items:center;gap:10px;margin:4px 0;font-size:13px}
+html body #app#app .v1500-compare b{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+html body #app#app .v1500-note{margin:0;font-size:12px;line-height:1.4;opacity:.68}
+html body #app#app .v1500-filter{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:9px 14px;border-radius:12px;font-size:13px;background:color-mix(in srgb,var(--vive-theme-color) 12%,transparent)}
+html body #app#app .v1500-filter button{appearance:none;border:0;background:none;font:inherit;font-weight:600;color:var(--f360-accent-readable,var(--vive-theme-color));cursor:pointer}
+html body .v1500-form{display:grid;gap:10px;padding:4px 2px 8px}
+html body .v1500-form h3{margin:8px 0 0;font-size:14px}
+html body .v1500-field{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:10px;font-size:14px}
+html body .v1500-checks{display:grid;gap:6px;max-height:34vh;overflow:auto}
+html body .v1500-check{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 12%,transparent);font-size:14px}
+html body .v1500-check small,html body .v1500-hint{display:block;font-size:12px;opacity:.68}
+html body .v1500-check input{width:20px;height:20px;flex:0 0 auto}
+@media (min-width:791px){
+ html body .v1500-life-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;align-items:stretch}
+ html body .v1500-life-row>.v1500-card{padding:18px 20px}
+ html body .main:has(.v1500-life-row){height:auto!important;min-height:100dvh;overflow:visible!important;display:block!important}
+ html body .main:has(.v1500-life-row) #page{display:block!important}
+ html body .main:has(.v1500-life-row) .ff-dashboard{height:auto!important}
+ html body .main:has(.v1500-life-row) .ff-dashboard-grid{height:calc(100dvh - 182px)!important;min-height:560px}
+}

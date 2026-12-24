@@ -15,6 +15,7 @@ for T in light black; do
 done
 unset THEME
 correr "flujos-ingresos (claro, Black y escritorio)" node tests/finanzas/flujos-ingresos.js
+for e in chromium webkit; do correr "vida-prioridades [$e]" env VP_BROWSER=$e node tests/finanzas/vida-prioridades.js; done
 correr "editar-movimientos" node tests/movimientos/editar-movimientos.js
 correr "categorias" node tests/finanzas/categorias.js
 correr "prestamos" node tests/prestamos/prestamos.js

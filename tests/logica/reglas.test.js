@@ -214,3 +214,127 @@ test('antigüedad: solo mes y año', () => {
   assert.equal(R.antiguedad('2026-13', '2026-11-14'), null);
   assert.equal(R.antiguedad('basura', '2026-11-14'), null);
 });
+
+/* ---------- Prioridades de vida (Inicio) ---------- */
+const PV = { mes: '2026-12', tasa: 60 };
+const cuenta = (id, currency = 'DOP') => ({ id, currency });
+test('prioridades: mes vacío → ceros, sin movimientos y ahorro sin configurar (null, no RD$0)', () => {
+  const r = R.prioridadesVida({ ...PV });
+  assert.deepEqual(r.filas.map((f) => f.monto), [0, 0, 0, 0]);
+  assert.equal(r.sinMovimientos, true);
+  assert.equal(r.ahorro, null);
+  assert.equal(r.ahorroConfigurado, false);
+  assert.deepEqual(r.frases, []);
+});
+test('prioridades: solo el SFS de la nómina no cuenta como cuidarse', () => {
+  const r = R.prioridadesVida({ ...PV, por: { Salud: 1677 }, nomina: { Salud: 1677 }, movimientos: [{ type: 'income', date: '2026-12-05', amount: 1 }] });
+  assert.equal(r.filas[0].monto, 0);
+  assert.equal(r.bienestar, 0);
+  assert.equal(r.sinMovimientos, false);
+  assert.deepEqual(r.frases, [{ tipo: 'neutral' }]);
+  /* Salud real + SFS: solo cuenta lo que registró */
+  const r2 = R.prioridadesVida({ ...PV, por: { Salud: 1677 + 2500 }, nomina: { Salud: 1677 } });
+  assert.equal(r2.filas[0].monto, 2500);
+});
+test('prioridades: cada una suma solo lo suyo (donaciones, experiencias sin streaming ni videojuegos, educación sin nómina)', () => {
+  const r = R.prioridadesVida({
+    ...PV,
+    por: { 'Regalos y donaciones': 900, Viajes: 4000, Entretenimiento: 1500, Educación: 3000, Tecnología: 800 },
+    sub: { 'Regalos y donaciones||Donaciones': 300, 'Regalos y donaciones||Regalos': 600, 'Entretenimiento||Streaming': 400, 'Entretenimiento||Videojuegos': 100 },
+    nomina: { Educación: 1000 },
+  });
+  const [salud, projimo, exp, inv] = r.filas.map((f) => f.monto);
+  assert.equal(salud, 0);
+  assert.equal(projimo, 300);
+  assert.equal(exp, 4000 + 1500 - 400 - 100);
+  assert.equal(inv, 2000);
+  assert.equal(r.tecnologia, 800);
+  assert.equal(r.bienestar, 300 + 5000 + 2000);
+});
+test('prioridades: metas opcionales; «Ayudar al prójimo» nunca lleva meta', () => {
+  const r = R.prioridadesVida({ ...PV, metas: { salud: 6500, experiencias: 0, invertir: -5, projimo: 3000 } });
+  assert.deepEqual(r.filas.map((f) => f.meta), [6500, null, null, null]);
+});
+test('prioridades: la prioridad de un gasto es una sola definición (suma y lista de movimientos)', () => {
+  const g = (category, subcategory, type = 'expense') => ({ type, category, subcategory });
+  assert.equal(R.perteneceAPrioridad(g('Salud'), 'salud'), true);
+  assert.equal(R.perteneceAPrioridad(g('Salud', '', 'card_refund'), 'salud'), true);
+  assert.equal(R.perteneceAPrioridad(g('Salud', '', 'income'), 'salud'), false);
+  assert.equal(R.perteneceAPrioridad(g('Regalos y donaciones', 'Regalos'), 'projimo'), false);
+  assert.equal(R.perteneceAPrioridad(g('Regalos y donaciones', 'Donaciones'), 'projimo'), true);
+  assert.equal(R.perteneceAPrioridad(g('Entretenimiento', 'Streaming'), 'experiencias'), false);
+  assert.equal(R.perteneceAPrioridad(g('Entretenimiento', 'Cine'), 'experiencias'), true);
+  assert.equal(R.perteneceAPrioridad({ ...g('Viajes', 'Vuelos'), deleted: true }, 'experiencias'), false);
+});
+test('prioridades: último gasto en salud (fecha real, ignora reembolsos y lo posterior al mes)', () => {
+  const tx = [
+    { type: 'expense', category: 'Salud', date: '2026-10-03' },
+    { type: 'card_charge', category: 'Salud', date: '2026-11-20' },
+    { type: 'card_refund', category: 'Salud', date: '2026-11-28' },
+    { type: 'expense', category: 'Salud', date: '2027-01-02' },
+    { type: 'expense', category: 'Alimentación', date: '2026-11-30' },
+  ];
+  assert.equal(R.ultimoGastoPrioridad(tx, 'salud', '2026-12-31'), '2026-11-20');
+  assert.equal(R.ultimoGastoPrioridad([], 'salud', '2026-12-31'), null);
+});
+test('mensajes: tecnología > salud × 1.6 compara y da la fecha; sin gasto en salud pregunta', () => {
+  const base = { ...PV, movimientos: [{ type: 'expense', date: '2026-12-02', amount: 1 }], por: { Tecnología: 1600, Salud: 1000 } };
+  assert.deepEqual(R.prioridadesVida(base).frases, [{ tipo: 'neutral' }], '1600 no supera 1000 × 1.6');
+  const r = R.prioridadesVida({ ...base, por: { Tecnología: 1601, Salud: 1000 }, ultimaSalud: '2026-11-20' });
+  assert.deepEqual(r.frases, [{ tipo: 'tecnologiaSalud', tecnologia: 1601, salud: 1000, ultimaSalud: '2026-11-20' }]);
+  const sin = R.prioridadesVida({ ...base, por: { Tecnología: 500 } });
+  assert.equal(sin.frases[0].tipo, 'tecnologiaSalud');
+  assert.equal(sin.frases[0].ultimaSalud, null);
+});
+test('mensajes: ahorro > experiencias × 4, y ambos mensajes a la vez (máximo dos)', () => {
+  const mov = [
+    { type: 'income', date: '2026-12-02', amount: 50000, accountId: 'a1' },
+  ];
+  const r = R.prioridadesVida({ ...PV, movimientos: mov, cuentas: [cuenta('a1')], cuentasAhorro: ['a1'], por: { Tecnología: 5000, Salud: 100, Viajes: 1000 } });
+  assert.deepEqual(r.frases.map((f) => f.tipo), ['tecnologiaSalud', 'ahorroExperiencias']);
+  assert.equal(R.prioridadesVida({ ...PV, movimientos: mov, cuentas: [cuenta('a1')], cuentasAhorro: ['a1'], por: { Viajes: 20000 } }).frases[0].tipo, 'neutral');
+});
+test('ahorro: entra − sale de las cuentas marcadas; retiro de ahorro resta', () => {
+  const cuentas = [cuenta('ah'), cuenta('ch')];
+  const mov = [
+    { type: 'income', accountId: 'ah', date: '2026-12-03', amount: 10000 },
+    { type: 'expense', accountId: 'ah', date: '2026-12-10', amount: 3000 },
+    { type: 'income', accountId: 'ch', date: '2026-12-01', amount: 99999 },
+  ];
+  assert.equal(R.ahorroDelMes({ mes: '2026-12', movimientos: mov, cuentas, cuentasAhorro: ['ah'], tasa: 60 }), 7000);
+  const retiro = [...mov, { type: 'transfer', accountId: 'ah', toAccountId: 'ch', date: '2026-12-12', amount: 9000, targetAmount: 9000 }];
+  assert.equal(R.ahorroDelMes({ mes: '2026-12', movimientos: retiro, cuentas, cuentasAhorro: ['ah'], tasa: 60 }), -2000);
+  assert.equal(R.prioridadesVida({ ...PV, movimientos: retiro, cuentas, cuentasAhorro: ['ah'] }).ahorro, -2000);
+});
+test('ahorro: no cuenta traslados entre ahorros propios, la AFP, otros meses ni movimientos borrados', () => {
+  const cuentas = [cuenta('a1'), cuenta('a2'), cuenta('ch')];
+  const mov = [
+    { type: 'transfer', accountId: 'a1', toAccountId: 'a2', date: '2026-12-04', amount: 5000, targetAmount: 5000 },
+    { type: 'income', accountId: 'a1', date: '2026-12-05', amount: 800, category: 'AFP (Pensiones)' },
+    { type: 'income', accountId: 'a1', date: '2026-11-30', amount: 777 },
+    { type: 'income', accountId: 'a1', date: '2026-12-06', amount: 555, deleted: true },
+    { type: 'income', accountId: 'a2', date: '2026-12-07', amount: 1000 },
+    { type: 'transfer', accountId: 'ch', toAccountId: 'a1', date: '2026-12-08', amount: 2000, targetAmount: 2000 },
+  ];
+  assert.equal(R.ahorroDelMes({ mes: '2026-12', movimientos: mov, cuentas, cuentasAhorro: ['a1', 'a2'], tasa: 60 }), 3000);
+});
+test('ahorro: cuentas en US$ se valoran en RD$ con la tasa guardada del movimiento (o la vigente)', () => {
+  const cuentas = [cuenta('us', 'USD')];
+  const mov = [
+    { type: 'income', accountId: 'us', date: '2026-12-02', amount: 100, fxRateSnapshot: 58 },
+    { type: 'income', accountId: 'us', date: '2026-12-03', amount: 10 },
+  ];
+  assert.equal(R.ahorroDelMes({ mes: '2026-12', movimientos: mov, cuentas, cuentasAhorro: ['us'], tasa: 60 }), 5800 + 600);
+});
+test('ahorro: certificados abiertos suman y retirados restan; sin cuenta marcada pero con certificados ya hay ahorro (0), no «elige»', () => {
+  const cuentas = [cuenta('ch')];
+  const cert = [{ id: 'c1', startDate: '2026-12-02', principal: 20000, currency: 'DOP' }, { id: 'c2', startDate: '2026-05-01', principal: 1, currency: 'DOP' }];
+  const mov = [{ type: 'certificate_redemption', accountId: 'ch', certificateId: 'c2', date: '2026-12-15', amount: 4000, currency: 'DOP' }];
+  const r = R.prioridadesVida({ ...PV, movimientos: mov, cuentas, certificados: cert });
+  assert.equal(r.ahorroConfigurado, true);
+  assert.equal(r.ahorro, 20000 - 4000);
+  /* Un certificado ya fondeado desde una cuenta propia no se cuenta dos veces */
+  const fondeo = [{ type: 'certificate_funding', accountId: 'ch', certificateId: 'c1', date: '2026-12-02', amount: 20000, currency: 'DOP' }];
+  assert.equal(R.ahorroDelMes({ mes: '2026-12', movimientos: fondeo, cuentas, cuentasAhorro: [], certificados: cert, fondeados: ['c1'], tasa: 60 }), 20000);
+  assert.equal(R.ahorroDelMes({ mes: '2026-12', movimientos: fondeo, cuentas: [cuenta('ch')], cuentasAhorro: ['ch'], certificados: cert, fondeados: ['c1'], tasa: 60 }), 0);
+});

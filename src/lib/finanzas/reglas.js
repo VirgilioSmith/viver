@@ -224,6 +224,78 @@
   const instantanea = ({ tipo, idRegistro, fecha, reglas, resultados }) =>
     congelar({ tipo, idRegistro, fecha, reglas: JSON.parse(JSON.stringify(reglas)), resultados: JSON.parse(JSON.stringify(resultados)) });
 
+  /* ---------- Prioridades de vida (Inicio: «Las cuatro prioridades» y «Tu espejo financiero») ---------- */
+  const TIPOS_GASTO = ['expense', 'card_charge', 'card_refund'];
+  const esExperiencia = (cat, sub) => cat === 'Viajes' || (cat === 'Entretenimiento' && sub !== 'Streaming' && sub !== 'Videojuegos');
+  /* Prioridad a la que pertenece un gasto, o null. Una sola definición para sumar y para listar los movimientos. */
+  const prioridadDe = (cat, sub) =>
+    cat === 'Salud' ? 'salud'
+      : cat === 'Regalos y donaciones' && sub === 'Donaciones' ? 'projimo'
+        : esExperiencia(cat, sub) ? 'experiencias'
+          : cat === 'Educación' ? 'invertir' : null;
+  const perteneceAPrioridad = (t, id) => !!t && !t.deleted && TIPOS_GASTO.includes(t.type) && prioridadDe(t.category, t.subcategory) === id;
+  /* Fecha del último gasto real de una prioridad hasta `hasta` (inclusive); null si no hay. */
+  const ultimoGastoPrioridad = (movimientos, id, hasta) => {
+    let ultima = null;
+    for (const t of movimientos || []) {
+      if (t.type === 'card_refund' || !perteneceAPrioridad(t, id)) continue;
+      const f = String(t.date || '').slice(0, 10);
+      if (f && (!hasta || f <= hasta) && (!ultima || f > ultima)) ultima = f;
+    }
+    return ultima;
+  };
+  const esAfp = (t) => /\bAFP\b/i.test(`${t.category || ''} ${t.subcategory || ''}`);
+  /* Neto del mes de las cuentas que el titular marcó como ahorro, más certificados abiertos menos retirados. Sin traslados entre ahorros ni AFP. */
+  const ahorroDelMes = ({ mes, movimientos, cuentas, cuentasAhorro, certificados, fondeados, tasa }) => {
+    const marcadas = new Set(cuentasAhorro || []);
+    const moneda = {}; for (const c of cuentas || []) moneda[c.id] = c.currency || 'DOP';
+    const aRd = (monto, mon, t) => aDop(monto, mon || 'DOP', t && t.fxRateSnapshot, tasa);
+    let total = 0;
+    const conFondeo = new Set(fondeados || []);
+    const delMes = (movimientos || []).filter((t) => t && !t.deleted && t.postingStatus !== 'pending' && t.pendingStatus !== 'pending' && String(t.date || '').startsWith(mes));
+    for (const t of delMes) {
+      if (esAfp(t)) continue;
+      if (t.type === 'transfer' && marcadas.has(t.accountId) && marcadas.has(t.toAccountId)) continue;
+      for (const id of marcadas) {
+        const e = efectoMovimiento(t, id);
+        if (e) total += aRd(e, moneda[id], t);
+      }
+      if (t.type === 'certificate_funding') total += aRd(t.amount, t.currency, t);
+      if (t.type === 'certificate_redemption') total -= aRd(t.amount, t.currency, t);
+    }
+    /* Certificado abierto en el mes sin ningún aporte registrado (`fondeados` = certificados con aportes en cualquier fecha): su capital cuenta como ahorro. */
+    for (const c of certificados || []) {
+      if (c.capitalMode === 'pending' || conFondeo.has(c.id) || !String(c.startDate || '').startsWith(mes)) continue;
+      total += aRd(c.principal, c.currency, null);
+    }
+    return rnd(total);
+  };
+  /* Cálculo completo de los dos widgets. Todo en RD$; recibe lo ya registrado y no consulta nada. */
+  const prioridadesVida = ({ mes, por = {}, sub = {}, nomina = {}, movimientos = [], cuentas = [], cuentasAhorro = [], certificados = [], fondeados = [], metas = {}, ultimaSalud = null, tasa = 0 }) => {
+    const neto = (cat) => Math.max(0, rnd(num(por[cat]) - num(nomina[cat])));
+    const salud = neto('Salud'), invertir = neto('Educación'), tecnologia = neto('Tecnología');
+    const projimo = Math.max(0, rnd(sub['Regalos y donaciones||Donaciones']));
+    const experiencias = Math.max(0, rnd(neto('Viajes') + neto('Entretenimiento') - num(sub['Entretenimiento||Streaming']) - num(sub['Entretenimiento||Videojuegos'])));
+    const configurado = (cuentasAhorro || []).length > 0 || (certificados || []).length > 0;
+    const ahorro = configurado ? ahorroDelMes({ mes, movimientos, cuentas, cuentasAhorro, certificados, fondeados, tasa }) : null;
+    const meta = (k) => (num(metas[k]) > 0 ? rnd(metas[k]) : null);
+    const filas = [
+      { id: 'salud', monto: salud, meta: meta('salud') },
+      { id: 'projimo', monto: projimo, meta: null },
+      { id: 'experiencias', monto: experiencias, meta: meta('experiencias') },
+      { id: 'invertir', monto: invertir, meta: meta('invertir') },
+    ];
+    const bienestar = rnd(salud + projimo + experiencias + invertir);
+    const sinMovimientos = !(movimientos || []).some((t) => t && !t.deleted && String(t.date || '').startsWith(mes)) && !Object.values(por).some((v) => num(v) !== 0);
+    const frases = [];
+    if (!sinMovimientos) {
+      if (tecnologia > 0 && tecnologia > salud * 1.6) frases.push({ tipo: 'tecnologiaSalud', tecnologia, salud, ultimaSalud });
+      if (ahorro !== null && ahorro > 0 && ahorro > experiencias * 4) frases.push({ tipo: 'ahorroExperiencias', ahorro, experiencias });
+      if (!frases.length) frases.push({ tipo: 'neutral' });
+    }
+    return { filas, tecnologia, bienestar, ahorro, ahorroConfigurado: configurado, sinMovimientos, frases };
+  };
+
   return {
     ZONA, num, rnd, hoy, fechaObj, fechaTexto, diaEnMes, masMeses, diferenciaDias,
     antiguedad, corteQueCierra, ultimoCorte, fechaDePago, pagoMinimo, interesTarjetaMensual, interesTarjetaEstimado, avanceDeEfectivo,
@@ -231,5 +303,6 @@
     cuotaNivelada, amortizacion, repartirMensual,
     efectoMovimiento, saldoCuenta, aDop,
     nuevaVigencia, reglaVigente, hastaVigencia, instantanea, congelar,
+    prioridadDe, perteneceAPrioridad, ultimoGastoPrioridad, ahorroDelMes, prioridadesVida,
   };
 });

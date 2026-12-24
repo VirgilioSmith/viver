@@ -68,5 +68,20 @@ const editar = (p, nota) => p.evaluate(nota => { const d = window.__T.dbg(); d.t
     check('S4', `Conflicto de revisión permanente: ${llamadas} llamadas en 45 s (entre 1 y 6; sin protección serían 45 por minuto ≈ 3.600/h)`, llamadas >= 1 && llamadas <= 6, `llamadas=${llamadas}`);
     const estado = await p.evaluate(() => (document.body.innerText.match(/(pausada|conflicto)[^.]*\./i) || [''])[0]);
     check('S4b', 'Tras el conflicto el cliente concilia y guarda (fusión a tres vías) o pausa protegiendo lo local: nunca pierde datos ni entra en bucle', st.db.commits >= 2 || /pausada|conflicto/i.test(estado), `commits=${st.db.commits} estado=${estado}`); await ctx.close(); }
+  /* S5 · las metas y cuentas de ahorro de «Las cuatro prioridades» (db.settings) viajan entre dispositivos por el mismo motor */
+  { const st = servidor(); const A = await abrir(b, st);
+    await editar(A.p, 'v0'); await wait(3500);
+    const cuentaId = await A.p.evaluate(() => window.__T.dbg().accounts[0].id);
+    await A.p.evaluate(() => window.__T.go('overview')); await wait(500);
+    await A.p.evaluate(() => [...document.querySelectorAll('[data-v1500-edit]')].find(x => x.offsetParent !== null).click()); await wait(300);
+    await A.p.fill('[data-v1500-goal=salud]', '6500');
+    await A.p.evaluate(id => { for (const c of document.querySelectorAll('[data-v1500-account]')) c.checked = c.dataset.v1500Account === String(id); document.querySelector('[data-v1500-save]').click(); }, cuentaId);
+    const antes = st.db.commits; await wait(5000);
+    check('S5', 'Guardar metas y cuentas de ahorro desde el editor escribe en la nube con la misma RPC', st.db.commits > antes, `commits ${antes}→${st.db.commits}`);
+    const B = await abrir(b, st);
+    const visto = await B.p.evaluate(() => { const s = window.__T.dbg().settings; return { g: s.lifeGoals, a: s.lifeSavingsAccounts } });
+    check('S5b', 'Un segundo dispositivo recibe las metas y las cuentas de ahorro', visto.g?.salud === 6500 && JSON.stringify(visto.a) === JSON.stringify([cuentaId]), JSON.stringify(visto));
+    check('S5c', 'Sin errores de página en ninguno de los dos', A.errs.length === 0 && B.errs.length === 0, A.errs.concat(B.errs).join('|'));
+    await A.ctx.close(); await B.ctx.close(); }
   console.log(`\nSINCRONIZACIÓN V1: ${n - fails}/${n} verificaciones aprobadas`); await b.close(); process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1) });

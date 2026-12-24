@@ -1424,6 +1424,7 @@ function mobileHome(){
    ${v105CapacityWidget(true)}
    <!-- V319: tarjeta resumen redundante eliminada; presupuesto sigue en su módulo. -->
    <section data-v105-widget="commitments" class="vive-mobile-commitments vcm" aria-label="Desglose de compromisos"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">TUS OBLIGACIONES</span><h2>Compromisos</h2></div><button type="button" class="vive-mobile-view-all" data-act="navigate" data-id="pressure">Ver todos ${icon('up')}</button></div><div class="vive-mobile-commitment-value" title="Compromisos del mes: ${money(monthlyBurden,'DOP',2)}">${money(monthlyBurden)}</div><small class="vive-mobile-commitment-sub">Vence en ${vPeriodEyebrow(ui.month)}${monthCommit.overdue>0?' · + '+money(monthCommit.overdue)+' vencido':''}</small><div class="vive-mobile-commitment-foot"><span class="v82-late-pill${late.length?' has-late':''}">${late.length?late.length+' pago'+(late.length===1?'':'s')+' vencido'+(late.length===1?'':'s'):'Sin pagos vencidos'}</span></div><div class="v36-commitment-list" aria-label="Pagos desglosados por tipo">${commitmentBreakdown}</div></section>
+   ${v1500PrioritiesWidget(true)}${v1500MirrorWidget(true)}
    <section data-v105-widget="payments" class="vive-mobile-dues" aria-label="Próximos pagos"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">TU CALENDARIO</span><h2>Próximos pagos</h2></div><button type="button" class="vive-mobile-view-all" data-act="navigate" data-id="pressure">Ver todos ${icon('up')}</button></div>${paymentsHtml||'<p class="vive-mobile-empty-dues">No tienes pagos pendientes registrados.</p>'}</section>
    <section data-v105-widget="chart" class="v105-mobile-extra" aria-label="Gráfico de ingresos y egresos"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">EVOLUCIÓN</span><h2>Ingresos y egresos</h2></div></div>${mobileMiniTrend()}</section>
    <section data-v105-widget="people" class="v105-mobile-extra" aria-label="Compromisos entre personas"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">RELACIONES</span><h2>Entre personas</h2></div><button type="button" class="vive-mobile-view-all" data-act="navigate" data-id="personal">Ver relaciones ${icon('up')}</button></div><div class="v105-mobile-people"><span><small>Por cobrar</small><strong>${money(personalTotals().receivable)}</strong></span><span><small>Por devolver</small><strong>${money(personalTotals().payable)}</strong></span></div></section>
@@ -3632,7 +3633,7 @@ function vLedgerDateMatches(date,month=ui.txPeriod==='month'?(ui.ledgerMonth||ui
 }
 function vLedgerVisibleTransactions(month=ui.txPeriod==='month'?(ui.ledgerMonth||ui.month):''){
  const selected=new Set(ui.ledgerProducts||[]);
- const signature=JSON.stringify([window.__viveIntelRev,ui.bankScope,ui.transType,ui.reviewFilter,ui.v361Category,ui.ledgerCurrency,[...selected],ui.search,ui.txPeriod,ui.ledgerFrom,ui.ledgerTo]);
+ const signature=JSON.stringify([window.__viveIntelRev,ui.v1500Life,ui.bankScope,ui.transType,ui.reviewFilter,ui.v361Category,ui.ledgerCurrency,[...selected],ui.search,ui.txPeriod,ui.ledgerFrom,ui.ledgerTo]);
  if(vLedgerCache.source!==db||vLedgerCache.signature!==signature){
   vLedgerCache.source=db;vLedgerCache.signature=signature;vLedgerCache.periods.clear();
  }
@@ -3646,6 +3647,7 @@ function vLedgerVisibleTransactions(month=ui.txPeriod==='month'?(ui.ledgerMonth|
   if(ui.reviewFilter==='drafts'||ui.reviewFilter!=='all'&&(ui.reviewFilter==='reviewed')!==(t.reviewed===true))return false;
   if(!vLedgerDateMatches(t.date,month))return false;
   if(ui.v361Category!=='all'&&String(t.category||'').trim()!==ui.v361Category)return false;
+  if(ui.v1500Life&&!window.FinanzasReglas.perteneceAPrioridad(t,ui.v1500Life))return false;
   if(!ui.search)return true;
   const terms=[v922MovementHeading(t),transactionTitle(t),t.type,t.category,t.subcategory,t.tags,t.merchant,t.payee,
    t.description,t.note,t.amount,t.date,t.currency,v922MovementProduct(t),v143CostSearch(t),f05CostTerms(t)];
@@ -3703,7 +3705,7 @@ const shownDrafts=desktop&&(ui.ledgerProducts?.length||ui.ledgerCurrency&&ui.led
  const vals=q.values||{};return (!ui.ledgerProducts?.length||vLedgerProductMatch(vals,new Set(ui.ledgerProducts)))&&(!ui.ledgerCurrency||ui.ledgerCurrency==='all'||(vals.currency||'DOP')===ui.ledgerCurrency);
 }):v221Drafts;
 const filterLabel=(id,label,glyph)=>`<label for="${id}">${desktop?icon(glyph):''}<span>${label}</span></label>`;
-let tools=`<div class="ledger-controls"><div class="ledger-control">${filterLabel('searchTx','Buscar movimiento','search')}<input type="search" class="field searchbox" id="searchTx" placeholder="Comercio, categoría, concepto…" value="${sanitize(ui.search)}"/></div><div class="ledger-control">${filterLabel('bankFilter','Institución','landmark')}<select class="filter-select" id="bankFilter"><option value="all">Todos los bancos</option>${db.banks.map(b=>`<option value="${b.id}" ${ui.bankScope===b.id?'selected':''}>${sanitize(b.name)}</option>`).join('')}</select></div><div class="ledger-control">${filterLabel('v361CategoryFilter','Categoría','grid')}<select class="filter-select" id="v361CategoryFilter"><option value="all">Todas las categorías</option>${v361Cats.map(cat=>`<option value="${sanitize(cat)}" ${ui.v361Category===cat?'selected':''}>${sanitize(cat)}</option>`).join('')}</select></div><div class="ledger-control">${filterLabel('typeFilter','Tipo','cycle')}<select class="filter-select" id="typeFilter"><option value="all">Todos los tipos</option>${Object.entries(TRANSL).map(([k,v])=>`<option value="${k}" ${ui.transType===k?'selected':''}>${sanitize(v)}</option>`).join('')}</select></div><div class="ledger-control">${filterLabel('txPeriod','Período','calendar')}<select class="filter-select" id="txPeriod"><option value="all" ${!['month','range'].includes(ui.txPeriod)?'selected':''}>Todo el historial</option><option value="month" ${ui.txPeriod==='month'?'selected':''}>Un mes</option>${desktop?`<option value="range" ${ui.txPeriod==='range'?'selected':''}>Rango de fechas</option>`:''}</select></div>${ui.txPeriod==='month'?`<div class="ledger-control"><label for="ledgerMonth">Mes</label><input type="month" class="filter-select" id="ledgerMonth" value="${ui.ledgerMonth||ui.month}"></div>`:''}${desktop&&ui.txPeriod==='range'?`<div class="ledger-control"><label for="ledgerFrom">Desde</label><input type="date" id="ledgerFrom" class="filter-select" value="${sanitize(ui.ledgerFrom||'')}" max="${sanitize(ui.ledgerTo||'')}"></div><div class="ledger-control"><label for="ledgerTo">Hasta</label><input type="date" id="ledgerTo" class="filter-select" value="${sanitize(ui.ledgerTo||'')}" min="${sanitize(ui.ledgerFrom||'')}"></div>`:''}${desktop?`<div class="ledger-control">${filterLabel('ledgerCurrency','Moneda','coins2')}<select class="filter-select" id="ledgerCurrency">${[['all','Todas las monedas'],['DOP','RD$'],['USD','US$']].map(([key,label])=>`<option value="${key}" ${ui.ledgerCurrency===key?'selected':''}>${label}</option>`).join('')}</select></div><div class="ledger-control ledger-product">${filterLabel('ledgerProducts','Producto','wallet')}<button type="button" class="filter-select" id="ledgerProducts" data-act="ledgerProducts" aria-haspopup="dialog">${ui.ledgerProducts?.length?(ui.ledgerProducts.length===1?'1 producto':ui.ledgerProducts.length+' productos'):'Todos los productos'}</button></div><button type="button" class="btn sm ghost" id="ledgerClear" data-act="ledgerClear">Limpiar filtros</button>`:''}<button class="btn sm ghost" data-act="csv" title="Exportar movimientos filtrados a CSV">${icon('download')} CSV</button></div>`;
+let tools=`${ui.v1500Life?`<div class="v1500-filter" role="status"><span>Prioridad: <b>${sanitize(V1500_LIFE.find(x=>x.id===ui.v1500Life)?.name||'')}</b> · ${sanitize(v1500MonthLabel())}</span><button type="button" data-v1500-clear>Quitar filtro</button></div>`:''}<div class="ledger-controls"><div class="ledger-control">${filterLabel('searchTx','Buscar movimiento','search')}<input type="search" class="field searchbox" id="searchTx" placeholder="Comercio, categoría, concepto…" value="${sanitize(ui.search)}"/></div><div class="ledger-control">${filterLabel('bankFilter','Institución','landmark')}<select class="filter-select" id="bankFilter"><option value="all">Todos los bancos</option>${db.banks.map(b=>`<option value="${b.id}" ${ui.bankScope===b.id?'selected':''}>${sanitize(b.name)}</option>`).join('')}</select></div><div class="ledger-control">${filterLabel('v361CategoryFilter','Categoría','grid')}<select class="filter-select" id="v361CategoryFilter"><option value="all">Todas las categorías</option>${v361Cats.map(cat=>`<option value="${sanitize(cat)}" ${ui.v361Category===cat?'selected':''}>${sanitize(cat)}</option>`).join('')}</select></div><div class="ledger-control">${filterLabel('typeFilter','Tipo','cycle')}<select class="filter-select" id="typeFilter"><option value="all">Todos los tipos</option>${Object.entries(TRANSL).map(([k,v])=>`<option value="${k}" ${ui.transType===k?'selected':''}>${sanitize(v)}</option>`).join('')}</select></div><div class="ledger-control">${filterLabel('txPeriod','Período','calendar')}<select class="filter-select" id="txPeriod"><option value="all" ${!['month','range'].includes(ui.txPeriod)?'selected':''}>Todo el historial</option><option value="month" ${ui.txPeriod==='month'?'selected':''}>Un mes</option>${desktop?`<option value="range" ${ui.txPeriod==='range'?'selected':''}>Rango de fechas</option>`:''}</select></div>${ui.txPeriod==='month'?`<div class="ledger-control"><label for="ledgerMonth">Mes</label><input type="month" class="filter-select" id="ledgerMonth" value="${ui.ledgerMonth||ui.month}"></div>`:''}${desktop&&ui.txPeriod==='range'?`<div class="ledger-control"><label for="ledgerFrom">Desde</label><input type="date" id="ledgerFrom" class="filter-select" value="${sanitize(ui.ledgerFrom||'')}" max="${sanitize(ui.ledgerTo||'')}"></div><div class="ledger-control"><label for="ledgerTo">Hasta</label><input type="date" id="ledgerTo" class="filter-select" value="${sanitize(ui.ledgerTo||'')}" min="${sanitize(ui.ledgerFrom||'')}"></div>`:''}${desktop?`<div class="ledger-control">${filterLabel('ledgerCurrency','Moneda','coins2')}<select class="filter-select" id="ledgerCurrency">${[['all','Todas las monedas'],['DOP','RD$'],['USD','US$']].map(([key,label])=>`<option value="${key}" ${ui.ledgerCurrency===key?'selected':''}>${label}</option>`).join('')}</select></div><div class="ledger-control ledger-product">${filterLabel('ledgerProducts','Producto','wallet')}<button type="button" class="filter-select" id="ledgerProducts" data-act="ledgerProducts" aria-haspopup="dialog">${ui.ledgerProducts?.length?(ui.ledgerProducts.length===1?'1 producto':ui.ledgerProducts.length+' productos'):'Todos los productos'}</button></div><button type="button" class="btn sm ghost" id="ledgerClear" data-act="ledgerClear">Limpiar filtros</button>`:''}<button class="btn sm ghost" data-act="csv" title="Exportar movimientos filtrados a CSV">${icon('download')} CSV</button></div>`;
 const mobileCards=desktop?[]:tr.slice(0,Math.max(12,ui.v51LedgerVisible||18)).map(t=>`<article class="v51-mobile-movement"><div class="v51-mobile-movement-icon">${icon(t.type==='income'?'up':t.type==='transfer'?'cycle':t.type==='loan_payment'?'receipt':'wallet')}</div><div class="v51-mobile-movement-info"><strong><button type="button" class="v922-movement-open" data-act="v6WalletTransactionDetail" data-id="${sanitize(String(t.id))}">${sanitize(v922MovementHeading(t))} ${v213ApplePayBadge(t)}</button></strong><small>${prettyDate(t.date)} · ${sanitize(TRANSL[t.type]||t.type)}</small><span>${sanitize(v922MovementProduct(t))}</span></div><div class="v51-mobile-movement-side"><b class="${['income','card_reward','bank_reward'].includes(t.type)?'positive':''}">${txDisplay(t)}</b><div><button type="button" data-act="editTransaction" data-id="${t.id}">Editar</button><button type="button" class="v51-delete-trigger" data-act="deleteTransaction" data-id="${t.id}" aria-label="Eliminar ${sanitize(transactionTitle(t))}">${icon('trash')}</button></div></div><div class="v265-mobile-balance"><span>Balance</span>${v265BalanceHTML(t,'mobile')}</div></article>`+v143CostMobile(t)).join('');
 const v221DraftMobile=shownDrafts.map(q=>{const v=q.values||{},name=v.note||v.description||v.merchant||v.category||v.name||'Operación sin completar',date=String(v.date||q.created||'').slice(0,10),val=num(v.amount||v.principal||0);return `<article class="v51-mobile-movement v221-draft-row"><div class="v51-mobile-movement-icon">${icon('clock')}</div><div class="v51-mobile-movement-info"><strong>${sanitize(name)}</strong><small>${date?prettyDate(date):'Sin fecha'} · ${sanitize(TRANSL[v.type]||'Borrador')}</small><span class="v221-state draft">○ Sin contabilizar</span></div><div class="v51-mobile-movement-side"><b>${val>0?money(val,v.currency||'DOP',2):'Importe pendiente'}</b><div><button type="button" data-act="pendingConfirm" data-id="${q.id}">Completar</button><button type="button" class="v51-delete-trigger" data-act="pendingRemove" data-id="${q.id}" aria-label="Descartar borrador">${icon('trash')}</button></div></div></article>`}).join('');
 const v221DraftRows=shownDrafts.map(q=>{const v=q.values||{},name=v.note||v.description||v.merchant||v.category||v.name||'Operación sin completar',date=String(v.date||q.created||'').slice(0,10),val=num(v.amount||v.principal||0);return `<tr class="v221-draft-row"><td>${date?prettyDate(date):'—'}</td><td><strong>${sanitize(name)}</strong><div class="subtitle">Borrador · sin efecto en saldos</div></td><td>${sanitize(TRANSL[v.type]||'Operación')}</td><td>${sanitize(account(v.accountId)?.name||'—')}</td><td>${sanitize(v.category||'—')}</td><td>—</td><td>—</td><td class="right money">${val>0?money(val,v.currency||'DOP',2):'—'}</td><td class="v265-no-balance-cell" title="Borrador sin registrar">—</td><td class="right"><div class="tx-actions"><button class="btn sm soft" data-act="pendingConfirm" data-id="${q.id}">Completar</button><button class="btn sm ghost danger-link" data-act="pendingRemove" data-id="${q.id}" title="Descartar borrador">${icon('trash')}</button></div></td></tr>`}).join('');
@@ -4277,6 +4279,7 @@ function overview(){
    </div>
    <section data-v105-widget="payments" class="ff-upcoming ff-tile"><div class="ff-panel-top"><div><h2>Próximos pagos</h2><p>Compromisos por atender</p></div><button class="ff-black-btn" data-act="navigate" data-id="pressure">Ver todo ${icon('arrow')}</button></div><div class="ff-payment-list">${obligationsHtml||'<div class="ff-empty-payment"><span>✓</span><strong>Todo al día</strong><small>No tienes obligaciones pendientes registradas.</small></div>'}</div></section>
   </div>
+  <div class="v1500-life-row" aria-label="Tu vida">${v1500PrioritiesWidget(false)}${v1500MirrorWidget(false)}</div>
  </div>`;
 }
 /* V1160 · Ilustraciones «cristal» de Registrar. Se tiñen con el acento dinámico (variables --a0/--a1/--a2 definidas en CSS). */
@@ -7820,7 +7823,7 @@ case 'pendingConfirm':openPendingOperation(id);break;
   const fromCredit=ui.page==='credit'&&ui.credFrom==='banks'; // Evolución crediticia vuelve a Tarjetas de Bancos
   ui.page=id==='kpis'?'overview':id==='transactions'?'register':['projection','vision','payments'].includes(id)?'patrimony':id;
   if(id==='accounts')ui.accountId=null;if(id==='loans')ui.loanId=null;if(id==='cards'){ui.cardId=null;ui.cardDetailTab='status'} // volver a la lista al entrar desde el menú
-  if(ui.page==='register')ui.movementTab='all'; // Movimientos conserva su historial; el botón Registrar abre el asistente.
+  if(ui.page==='register'){ui.movementTab='all';ui.v1500Life=null;if(window.v708MovementState)window.v708MovementState.life=null} // Movimientos conserva su historial; el botón Registrar abre el asistente.
   if(ui.page==='banks'){ui.vBanksPcProduct=fromCredit&&!isMobileViewport()?'cards':'all';vBanksSelect(V_BANKS_ALL);}
  if(ui.page==='income')ui.innerViews.income='overview';
  if(id==='projection')ui.projectionMenu=false;
@@ -7987,7 +7990,7 @@ case 'nextYear':ui.year++;render();break;
 case 'export':exportJson();break;
 case 'csv':csv();break;
 case 'ledgerProducts':vLedgerPickProducts();break;
-case 'ledgerClear':Object.assign(ui,{ledgerProducts:[],ledgerCurrency:'all',bankScope:'all',transType:'all',reviewFilter:'all',v361Category:'all',txPeriod:'all',ledgerMonth:null,ledgerFrom:null,ledgerTo:null,search:''});vLedgerUpdate();break;
+case 'ledgerClear':document.querySelector('.v1500-filter')?.remove();Object.assign(ui,{v1500Life:null,ledgerProducts:[],ledgerCurrency:'all',bankScope:'all',transType:'all',reviewFilter:'all',v361Category:'all',txPeriod:'all',ledgerMonth:null,ledgerFrom:null,ledgerTo:null,search:''});vLedgerUpdate();break;
 case 'import':document.getElementById('importFile')?.click();break;
 case 'print':window.print();break;
 case 'demo':if(confirm('¿Cargar una demostración con datos totalmente ficticios? REEMPLAZARÁ tus datos actuales. Exporta un respaldo antes de continuar.')){if(!v30SavePoint('Antes de cargar demostración'))break;v403RegisterDeletedTransactions(db.transactions);db=seedDemo();ui.page='banks';ui.bankId=null;ui.cardId=null;ui.accountId=null;ui.loanId=null;persist();render();toast('Demostración ficticia cargada.')}break;
@@ -14331,6 +14334,8 @@ const V105_WIDGETS=[
  {id:'cashPressure',title:'Radar de vencimientos · 30 días',hint:'Distribución de compromisos futuros en tramos de 7, 15 y 30 días'},
  {id:'spendingFingerprint',title:'Huella de gastos · 28 días',hint:'Calendario visual de importes registrados, sin contar pagos de tarjetas dos veces'},
  {id:'futureCalendar',title:'Calendario de presión financiera',hint:'Mapa de vencimientos diarios en los próximos 30 días'},
+ {id:'priorities',title:'Las cuatro prioridades',hint:'Salud, prójimo, experiencias e inversión en ti: lo que registraste este mes'},
+ {id:'lifeMirror',title:'Tu espejo financiero',hint:'Compara tu ahorro y tu consumo con tu bienestar'},
 
 ];
 /* V316: cuatro gráficos financieros esenciales, compatibles con preferencias previas.
@@ -14345,7 +14350,8 @@ const V332_PERSONALIZATION_AREAS=[
  {key:'position',title:'01 · TU POSICIÓN FINANCIERA',label:'Posición financiera',ids:['applePayInbox','simplification','premiumCredit','patrimonyTrend','capacity','net','accounts','banks','certificates']},
  {key:'budget',title:'02 · INGRESOS Y PRESUPUESTO',label:'Ingresos y presupuesto',ids:['budgetPulse','spendingFingerprint','chart','activity']},
  {key:'future',title:'03 · COMPROMISOS Y PROYECCIONES',label:'Compromisos y proyecciones',ids:['futureCalendar','cashPressure','futureFlow','futureBubbles','commitments','payments','loans']},
- {key:'other',title:'04 · RELACIONES Y OTROS MÓDULOS',label:'Relaciones',ids:['people']}
+ {key:'other',title:'04 · RELACIONES Y OTROS MÓDULOS',label:'Relaciones',ids:['people']},
+ {key:'life',title:'05 · TU VIDA',label:'Tu vida',ids:['priorities','lifeMirror']}
 ];
 function v332PersonalizationGroups(cfg){
  const ids=(cfg?.order||V105_WIDGETS.map(w=>w.id)).filter(id=>V105_WIDGETS.some(w=>w.id===id)&&!v1118Skip(id));
@@ -14361,7 +14367,7 @@ function v332PersonalizationGroups(cfg){
 
 
 const V1123_TOP=['applePayInbox','patrimonyTrend','capacity','commitments'];
-const V1123_ORDER=[...V1123_TOP,'budgetPulse','cashPressure','futureCalendar','spendingFingerprint','net','futureFlow','futureBubbles'];
+const V1123_ORDER=[...V1123_TOP,'priorities','lifeMirror','budgetPulse','cashPressure','futureCalendar','spendingFingerprint','net','futureFlow','futureBubbles'];
 function v316OrderDefaults(ids){const pri=V1123_ORDER.filter(id=>ids.includes(id));return [...pri,...ids.filter(id=>!pri.includes(id))]}
 function v316VisibleDefaults(ids){
  const hidden=new Set(['simplification','premiumCredit','premiumCommitments','activity','subscriptions','cardsDue','budget','chart','banks','accounts','cards','loans','certificates']);
@@ -14373,6 +14379,17 @@ function v105Config(){
  if(db.settings&&!db.settings.v1129Salary){db.settings.v1129Salary=true;db.settings.v105OverviewWidgets={order:cfg.order.slice(),visible:cfg.visible.slice()};}
  // «Utilización de tarjetas» se eliminó del Inicio: se retira de las configuraciones guardadas.
  const RETIRED=['creditUtil','futureWaterfall','salaryAdvance','premiumCommitments'];cfg.visible=cfg.visible.filter(id=>!RETIRED.includes(id));cfg.order=cfg.order.filter(id=>!RETIRED.includes(id));
+ // V1500: una sola vez, «Las cuatro prioridades» y «Tu espejo financiero» entran justo después de Compromisos, visibles y sin mover lo demás.
+ if(db.settings&&!db.settings.v1500Life){
+  db.settings.v1500Life=true;
+  if(db.settings.v105OverviewWidgets&&Array.isArray(db.settings.v105OverviewWidgets.order)){
+   const NEW=['priorities','lifeMirror'],order=cfg.order.filter(id=>!NEW.includes(id)),at=order.indexOf('commitments');
+   order.splice(at>=0?at+1:order.length,0,...NEW);
+   const visible=[...new Set([...cfg.visible,...NEW])];
+   db.settings.v105OverviewWidgets={order:order.slice(),visible:visible.slice()};
+   cfg.order=order;cfg.visible=visible;
+  }
+ }
  // V1123: una sola vez, Apple Pay · Patrimonio · Capacidad · Compromisos primero y el resto en orden estratégico.
  if(db.settings&&!db.settings.v1123Order){
   const order=v316OrderDefaults(cfg.order);
@@ -14425,6 +14442,108 @@ function v105CapacityWidget(isMobile=false){
   <details class="v105-capacity-details"><summary>Ver el desglose de este mes ${icon('arrow')}</summary>${v89CapacityExplanation(d)}</details>
  </section>`;
 }
+/* V1500 · «Las cuatro prioridades» y «Tu espejo financiero» (Inicio). Todo sale de lo ya registrado en el mes; el cálculo es la función pura
+   FinanzasReglas.prioridadesVida (src/lib/finanzas/reglas.js). Metas y cuentas de ahorro viven en db.settings (lifeGoals, lifeSavingsAccounts). */
+const V1500_SVG={
+ salud:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7 12h3l1.5-3 2 5 1.5-2h2"/>',
+ projimo:'<path d="M12 19s-6-3.6-6-8.2A3.6 3.6 0 0 1 12 8a3.6 3.6 0 0 1 6 2.8C18 15.4 12 19 12 19z"/><path d="M9 12.4l3 2 3-2"/>',
+ experiencias:'<circle cx="12" cy="12" r="3.6"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.5 1.5M16.5 16.5 18 18M18 6l-1.5 1.5M7.5 16.5 6 18"/>',
+ invertir:'<path d="M12 20v-8"/><path d="M12 12c0-3-2-5-6-5 0 3 2 5 6 5z"/><path d="M12 14c0-2.6 1.8-4.5 5-4.5 0 2.6-1.8 4.5-5 4.5z"/>'
+};
+const V1500_LIFE=[
+ {id:'salud',name:'Mi salud',hint:'Cuidar de mi cuerpo y mi mente',goal:'salud'},
+ {id:'projimo',name:'Ayudar al prójimo',hint:'Tender la mano a los demás',goal:null},
+ {id:'experiencias',name:'Vivir experiencias',hint:'Construir momentos que recordar',goal:'experiencias'},
+ {id:'invertir',name:'Invertir en mí',hint:'Crecer, aprender y descansar',goal:'invertir'}
+];
+function v1500LifeData(month=ui.month){
+ const m=v99Period(month);
+ return v99Memo('life:'+m+'|'+JSON.stringify([db.settings.lifeGoals,db.settings.lifeSavingsAccounts]),()=>{
+  const R=window.FinanzasReglas,e=vExpMonth(m),year=+m.slice(0,4),mon=+m.slice(5,7);
+  const ids=new Set((db.accounts||[]).map(a=>a.id));
+  const buckets=vMonthlyTransactionBuckets().get(m)||[];
+  const fondeados=[...new Set((db.transactions||[]).filter(t=>!t.deleted&&t.type==='certificate_funding'&&t.certificateId!=null).map(t=>t.certificateId))];
+  return R.prioridadesVida({
+   mes:m,por:e.by,sub:e.sub,nomina:e.payFixed,movimientos:buckets,cuentas:db.accounts||[],
+   cuentasAhorro:(db.settings.lifeSavingsAccounts||[]).filter(id=>ids.has(id)),certificados:db.certificates||[],fondeados,
+   metas:db.settings.lifeGoals||{},tasa:num(db.settings.fx),
+   ultimaSalud:R.ultimoGastoPrioridad(db.transactions,'salud',periodEnd(year,mon))
+  });
+ });
+}
+function v1500MonthLabel(){const t=dateObj(v99Period(ui.month)+'-01').toLocaleDateString('es-DO',{month:'long',year:'numeric'});return t.charAt(0).toUpperCase()+t.slice(1)}
+function v1500Svg(id){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${V1500_SVG[id]}</svg>`}
+function v1500PrioritiesWidget(mobile=false){
+ const d=v1500LifeData(),label=v1500MonthLabel();
+ const rows=V1500_LIFE.map((x,i)=>{
+  const f=d.filas[i],goal=f.meta!==null,pct=goal?Math.min(100,f.monto/f.meta*100):0;
+  return `<button type="button" class="v1500-row" data-v1500-open="${x.id}" aria-label="Ver los movimientos de ${x.name} en ${sanitize(label)}">
+   <span class="v1500-ico">${v1500Svg(x.id)}</span>
+   <span class="v1500-copy"><b>${x.name}</b><small>${x.hint}</small>${goal?`<span class="v1500-bar" role="img" aria-label="${Math.round(pct)}% de la meta"><i style="width:${pct.toFixed(1)}%"></i></span>`:''}</span>
+   <span class="v1500-amt"><b>${money(f.monto)}</b>${goal?`<small>de ${money(f.meta)}</small>`:''}</span>
+  </button>`}).join('');
+ return `<section data-v105-widget="priorities" class="v1500-card v1500-priorities ${mobile?'v105-mobile-extra v273-overview-widget':'ff-tile'}" aria-label="Las cuatro prioridades">
+  <header class="v1500-head"><div><h2>Las cuatro prioridades</h2><p>${sanitize(label)}</p></div><button type="button" class="v1500-link" data-v1500-edit>Editar ↗</button></header>
+  <div class="v1500-list">${rows}</div>
+ </section>`;
+}
+function v1500MirrorSentence(f){
+ if(f.tipo==='tecnologiaSalud')return `Has destinado <strong>${money(f.tecnologia)} a tecnología</strong> y ${money(f.salud)} a tu salud. ${f.ultimaSalud?`Tu último gasto en salud fue el ${prettyDate(f.ultimaSalud)}.`:'¿Cuándo fue la última vez que invertiste en cuidarte?'}`;
+ if(f.tipo==='ahorroExperiencias')return `Ahorras <strong>${money(f.ahorro)}</strong> y destinas ${money(f.experiencias)} a experiencias. ¿Estás dejando todo lo que quieres vivir para después?`;
+ return 'Por ahora tu ahorro, tu tecnología y tu bienestar van sin grandes desequilibrios. ¿Qué más te gustaría hacer por ti?';
+}
+function v1500MirrorWidget(mobile=false){
+ const d=v1500LifeData();
+ const insight=d.sinMovimientos
+  ?`<p>Aún no hay movimientos en este mes. <button type="button" class="v1500-inline" data-act="navigate" data-id="register">Registra tus gastos</button> y verás aquí cómo se reparte tu dinero.</p>`
+  :d.frases.map(f=>`<p>${v1500MirrorSentence(f)}</p>`).join('');
+ const bars=[['Ahorro',d.ahorro],['Tecnología',d.tecnologia],['Tu bienestar',d.bienestar]];
+ const max=Math.max(1,...bars.map(([,v])=>Math.max(0,Number(v)||0)));
+ const lines=bars.map(([name,v],i)=>{
+  const pending=i===0&&v===null;
+  const width=pending?0:Math.max(0,Number(v)||0)/max*100;
+  return `<div class="v1500-compare"><span>${name}</span><div class="v1500-track" role="img" aria-label="${name}"><i style="width:${width.toFixed(1)}%"></i></div>${pending?'<button type="button" class="v1500-inline" data-v1500-edit>Elige tu cuenta de ahorro</button>':`<b>${money(v)}</b>`}</div>`;
+ }).join('');
+ return `<section data-v105-widget="lifeMirror" class="v1500-card v1500-mirror ${mobile?'v105-mobile-extra v273-overview-widget':'ff-tile'}" aria-label="Tu espejo financiero">
+  <header class="v1500-head v1500-head-stack"><div><small class="v1500-eyebrow">TU ESPEJO FINANCIERO</small><h2>¿Qué estás priorizando?</h2><p>Compara tu ahorro y consumo con tu bienestar.</p></div></header>
+  <div class="v1500-insight">${insight}</div>
+  <div class="v1500-compares">${lines}</div>
+  <p class="v1500-note">El ahorro se compara por separado: no es un gasto.</p>
+ </section>`;
+}
+function v1500Editor(){
+ const goals=db.settings.lifeGoals||{},chosen=new Set(db.settings.lifeSavingsAccounts||[]);
+ const goal=(k,name)=>`<label class="v1500-field"><span>${name}</span><input class="field" inputmode="decimal" data-v1500-goal="${k}" placeholder="Sin meta" value="${num(goals[k])>0?num(goals[k]):''}"/></label>`;
+ const accounts=(db.accounts||[]).filter(a=>!a.archived&&!a.hidden);
+ const list=accounts.length?accounts.map(a=>`<label class="v1500-check"><input type="checkbox" data-v1500-account="${sanitize(a.id)}" ${chosen.has(a.id)?'checked':''}/><span><b>${sanitize(a.name||'Cuenta')}</b><small>${sanitize(a.currency||'DOP')}${a.bankId?' · '+sanitize(db.banks.find(b=>b.id===a.bankId)?.name||''):''}</small></span></label>`).join(''):'<p class="v1500-empty">Aún no tienes cuentas registradas.</p>';
+ document.getElementById('modal-root').innerHTML=`<div class="modal-layer" data-backdrop="true"><section class="modal v105-config-modal v1500-modal" role="dialog" aria-modal="true" aria-label="Prioridades: metas y ahorro"><div class="modal-head"><div><h2>Tus prioridades</h2><p>Metas mensuales opcionales en RD$ y las cuentas donde guardas tu ahorro.</p></div><button type="button" class="close" data-act="closeModal" aria-label="Cerrar">×</button></div>
+  <div class="v1500-form"><h3>Meta mensual</h3>${goal('salud','Mi salud')}${goal('experiencias','Vivir experiencias')}${goal('invertir','Invertir en mí')}<small class="v1500-hint">«Ayudar al prójimo» no lleva meta. Déjalo vacío para no usar meta.</small>
+  <h3>Cuentas de ahorro</h3><small class="v1500-hint">Elige solo donde de verdad guardas tu ahorro: una cuenta donde cae tu nómina no es ahorro. También cuentan tus certificados.</small><div class="v1500-checks">${list}</div></div>
+  <div class="v105-config-actions"><span></span><span><button type="button" class="btn soft" data-act="closeModal">Cancelar</button><button type="button" class="btn" data-v1500-save>Guardar</button></span></div></section></div>`;
+}
+document.addEventListener('click',ev=>{
+ const edit=ev.target.closest?.('[data-v1500-edit]');
+ if(edit){ev.preventDefault();ev.stopPropagation();v1500Editor();return}
+ const save=ev.target.closest?.('[data-v1500-save]');
+ if(save){
+  ev.preventDefault();ev.stopPropagation();
+  const root=document.getElementById('modal-root'),goals={};
+  for(const input of root.querySelectorAll('[data-v1500-goal]')){const v=Number(String(input.value).replace(/[^\d.]/g,''));if(Number.isFinite(v)&&v>0)goals[input.dataset.v1500Goal]=rnd(v)}
+  db.settings.lifeGoals=goals;
+  db.settings.lifeSavingsAccounts=[...root.querySelectorAll('[data-v1500-account]:checked')].map(x=>x.dataset.v1500Account);
+  persist();closeModal();render();return;
+ }
+ const clear=ev.target.closest?.('[data-v1500-clear]');
+ if(clear){ev.preventDefault();ev.stopPropagation();ui.v1500Life=null;render();return}
+ const open=ev.target.closest?.('[data-v1500-open]');
+ if(open){
+  ev.preventDefault();ev.stopPropagation();
+  Object.assign(ui,{page:'register',movementTab:'all',txPeriod:'month',ledgerMonth:v99Period(ui.month),ledgerProducts:[],ledgerCurrency:'all',bankScope:'all',transType:'all',reviewFilter:'all',v361Category:'all',search:'',v1500Life:open.dataset.v1500Open});
+  const mobileState=window.v708MovementState;
+  if(mobileState)Object.assign(mobileState,{view:'list',selected:null,openFilters:false,life:open.dataset.v1500Open,period:'month',month:v99Period(ui.month),flow:'all',category:'all',otherCategories:[],product:'all',query:'',limit:35});
+  render();if(isMobileViewport())window.scrollTo(0,0);
+ }
+});
 function v105ApplyWidgetPreferences(){
  const cfg=v105Config();
  const mobile=window.matchMedia('(max-width:790px)').matches;
@@ -17487,6 +17606,8 @@ function v767Icon(id){
  commitments:`<g transform="rotate(-15 48 54)"><rect x="10" y="37" width="77" height="45" rx="8" fill="url(#glass)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><path d="M18 52h61" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stroke-width="5" opacity=".5"/></g><g transform="rotate(12 58 46)"><rect x="28" y="19" width="74" height="47" rx="8" fill="url(#glass)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><rect x="40" y="43" width="16" height="11" rx="3" fill="#eda5b1"/><path d="M70 51h22" stroke="#e9dbff" opacity=".7"/></g>`,
  chart:`<rect x="9" y="25" width="53" height="53" rx="11" fill="url(#mint)" stroke="#71d8cf" opacity=".95"/><path d="M23 58 46 37m-15 0h15v15" stroke="#f7ffff" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="49" y="48" width="53" height="53" rx="11" fill="url(#pink)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><path d="M64 64 87 87m-15 0h15V72" stroke="#fff" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
  net:`${[0,1,2,3].map(i=>`<ellipse cx="39" cy="${77-i*14}" rx="27" ry="9" fill="url(#glass)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><path d="M12 ${77-i*14}v8q27 18 54 0v-8" fill="url(#glass)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/>`).join('')}<circle cx="78" cy="78" r="26" fill="url(#pink)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stroke-width="2"/><text x="78" y="88" fill="#fff" text-anchor="middle" font-size="32" font-weight="700">$</text>`,
+ priorities:`<rect x="14" y="14" width="36" height="36" rx="11" fill="url(#glass)" stroke="url(#stroke)" stroke-width="3"/><rect x="60" y="14" width="36" height="36" rx="11" fill="url(#glass)" stroke="url(#stroke)" stroke-width="3" opacity=".8"/><rect x="14" y="60" width="36" height="36" rx="11" fill="url(#glass)" stroke="url(#stroke)" stroke-width="3" opacity=".8"/><rect x="60" y="60" width="36" height="36" rx="11" fill="url(#glass)" stroke="url(#stroke)" stroke-width="3"/>`,
+ lifeMirror:`<ellipse cx="55" cy="52" rx="31" ry="41" fill="url(#glass)" stroke="url(#stroke)" stroke-width="4"/><path d="M39 64h12M39 52h24M39 40h18" stroke="url(#stroke)" stroke-width="5" stroke-linecap="round"/><path d="M55 93v10M42 103h26" stroke="url(#stroke)" stroke-width="5" stroke-linecap="round"/>`,
  payments:`<g transform="rotate(8 55 55)"><rect x="14" y="21" width="84" height="72" rx="11" fill="url(#glass)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stroke-width="2"/><rect x="14" y="21" width="84" height="21" rx="9" fill="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" opacity=".65"/><path d="M34 14v15m43-15v15" stroke="#eee3ff" stroke-width="7" stroke-linecap="round"/><circle cx="55" cy="64" r="19" fill="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><path d="m44 64 8 8 16-17" stroke="#fff" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>`,
  };
  /* V772: each available indicator gets an independent, offline SVG thumbnail.
@@ -17516,7 +17637,7 @@ function v767Icon(id){
  return `<svg viewBox="0 0 110 110" class="v767-icon-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${unique}-glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="var(--vive-theme-color,color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white))"/><stop offset=".55" stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 24%,#080814)"/><stop offset="1" stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 24%,#080814)"/></linearGradient><linearGradient id="${unique}-stroke" x1="0" y1="1" x2="1" y2="0"><stop stop-color="var(--vive-theme-color,color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white))"/><stop offset=".55" stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><stop offset="1" stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/></linearGradient><linearGradient id="${unique}-area" x1="0" x2=".1" y1="0" y2="1"><stop stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stop-opacity=".8"/><stop offset="1" stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 65%,#27263c)" stop-opacity=".13"/></linearGradient><linearGradient id="${unique}-mint" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#48dfbe"/><stop offset="1" stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 65%,#27263c)"/></linearGradient><linearGradient id="${unique}-pink" x1="0" x2="1" y1="0" y2="1"><stop stop-color="var(--vive-theme-color,color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white))"/><stop offset="1" stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 65%,#27263c)"/></linearGradient><filter id="${unique}-glow"><feGaussianBlur stdDeviation="2"/></filter></defs>${scoped}</svg>`;
 }
 function v747PersonalizationCard(w,id,index,enabled,total){
- const v784ShortTitles={"applePayInbox": "Apple Pay", "capacity": "Endeudamiento", "commitments": "Compromisos", "chart": "Ingresos / gastos", "net": "Neto del mes", "payments": "Próximos pagos", "people": "Entre personas", "activity": "Actividad", "banks": "Bancos", "accounts": "Cuentas", "loans": "Préstamos", "certificates": "Certificados", "premiumCredit": "Uso de tarjetas Pro", "premiumCommitments": "Compromisos del mes", "creditUtil": "Uso de tarjetas", "patrimonyTrend": "Patrimonio", "budgetPulse": "Pulso presupuestario", "cashPressure": "Vencimientos", "spendingFingerprint": "Huella de gastos", "futureCostKpi": "Costo de mañana", "futureCalendar": "Calendario financiero", "futureFlow": "Flujo de dinero", "futureWaterfall": "Dinero reservado", "futureBubbles": "Importes urgentes"};
+ const v784ShortTitles={"applePayInbox": "Apple Pay", "capacity": "Endeudamiento", "commitments": "Compromisos", "chart": "Ingresos / gastos", "net": "Neto del mes", "payments": "Próximos pagos", "people": "Entre personas", "activity": "Actividad", "banks": "Bancos", "accounts": "Cuentas", "loans": "Préstamos", "certificates": "Certificados", "premiumCredit": "Uso de tarjetas Pro", "premiumCommitments": "Compromisos del mes", "creditUtil": "Uso de tarjetas", "patrimonyTrend": "Patrimonio", "budgetPulse": "Pulso presupuestario", "cashPressure": "Vencimientos", "spendingFingerprint": "Huella de gastos", "futureCostKpi": "Costo de mañana", "futureCalendar": "Calendario financiero", "futureFlow": "Flujo de dinero", "futureWaterfall": "Dinero reservado", "futureBubbles": "Importes urgentes", "priorities": "Cuatro prioridades", "lifeMirror": "Espejo financiero"};
  const title=sanitize(v784ShortTitles[id]||w.title);
  const dots='<i></i>'.repeat(6);
  const arrow=(up)=>`<button type="button" class="v766-move-btn v767-arrow" data-act="${up?'v273-up':'v273-down'}" data-id="${id}" ${up&&index===0||!up&&index===total-1?'disabled':''} aria-label="Mover ${title} ${up?'arriba':'abajo'}"><svg class="v782-direction-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" aria-hidden="true"><path d="${up?'M12 19V5 M5 12l7-7 7 7':'M12 5v14 M5 12l7 7 7-7'}"/></svg></button>`;
@@ -19144,7 +19265,7 @@ window.__f360RecurringVisualAdapter={
 (function(){
   'use strict';
   ICONS.list='<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>';
-  const state={view:'list',previous:'list',query:'',flow:'all',category:'all',otherCategories:[],product:'all',period:'all',month:null,openFilters:false,selected:null,productType:'cards',limit:35};
+  const state={view:'list',previous:'list',life:null,query:'',flow:'all',category:'all',otherCategories:[],product:'all',period:'all',month:null,openFilters:false,selected:null,productType:'cards',limit:35};
   const INCOMING=new Set(['income','card_refund','card_reward','bank_reward','certificate_interest','certificate_redemption','loan_disbursement']);
   const OUTGOING=new Set(['expense','card_charge','card_payment','loan_payment','personal_issue','certificate_funding']);
   const SHOW_TABS=[['list','Historial','list'],['summary','Resumen','chart'],['categories','Categorías','grid'],['products','Tarjetas y bancos','card']];
@@ -19189,7 +19310,7 @@ window.__f360RecurringVisualAdapter={
   function all(){const unique=new Map();for(const t of db.transactions||[]){if(movement(t))unique.set(String(t.id),t);}return [...unique.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.created||'').localeCompare(String(a.created||'')));}
   let movementCache={};
   function filtered(opts={}){
-    const key=JSON.stringify([state.query,state.flow,state.category,state.otherCategories,state.product,state.period,month(),today(),window.__viveIntelRev]);
+    const key=JSON.stringify([state.life,state.query,state.flow,state.category,state.otherCategories,state.product,state.period,month(),today(),window.__viveIntelRev]);
     if(!opts.applePending&&movementCache.source===db&&movementCache.key===key)return movementCache.rows;
     const needle=state.query.trim().toLocaleLowerCase('es'),stemList=f05Stems(needle);
     const rows=all().filter(t=>{
@@ -19197,6 +19318,7 @@ window.__f360RecurringVisualAdapter={
       if(state.flow==='in'&&direction(t)!==1||state.flow==='out'&&direction(t)!==-1||state.flow==='apple'&&!isApple(t))return false;
       if(state.category==='__v710_otros__'){if(!state.otherCategories.includes(String(t.category||'Sin categoría')))return false;}else if(state.category!=='all'&&String(t.category||'Sin categoría')!==state.category)return false;
       if(state.product!=='all'&&!productIds(t).includes(String(state.product)))return false;
+      if(state.life&&!window.FinanzasReglas.perteneceAPrioridad(t,state.life))return false;
       if(needle){const hay=searchText(t);if(!stemList.every(w=>hay.includes(w)))return false;}
       return !opts.applePending||v5NeedsAppleCategory(t);
     });
@@ -19246,7 +19368,7 @@ window.__f360RecurringVisualAdapter={
   }
     function listView(){
     const data=filtered();
-    return `${header('Movimientos','Consulta, filtra y gestiona tus transacciones.')}${searchBar()}${quickFilters()}${filterPanel()}<div class="v708-list-top"><strong>${data.length} resultado${data.length===1?'':'s'}</strong><button type="button" data-v708="view" data-value="summary">Ver resumen ${icon('arrow')}</button></div>${rows(data,{max:state.limit})}${draftsView()}`;
+    return `${header('Movimientos','Consulta, filtra y gestiona tus transacciones.')}${searchBar()}${quickFilters()}${state.life?`<div class="v1500-filter" role="status"><span>Prioridad: <b>${safe(V1500_LIFE.find(x=>x.id===state.life)?.name||'')}</b> · ${safe(v1500MonthLabel())}</span><button type="button" data-v708="life-clear">Quitar filtro</button></div>`:''}${filterPanel()}<div class="v708-list-top"><strong>${data.length} resultado${data.length===1?'':'s'}</strong><button type="button" data-v708="view" data-value="summary">Ver resumen ${icon('arrow')}</button></div>${rows(data,{max:state.limit})}${draftsView()}`;
   }
   function summaryView(){
     const data=base(),t=totals(data);
@@ -19478,7 +19600,8 @@ window.__f360RecurringVisualAdapter={
       case 'calendar':if(!['list','search'].includes(state.view)){state.view='list';state.selected=null;state.openFilters=true;redraw();}else{state.openFilters=!state.openFilters;redraw({keepScroll:true});}break;
       case 'filters':state.openFilters=!state.openFilters;redraw({keepScroll:true});break;
       case 'flow':state.flow=value;state.limit=35;redraw({keepScroll:true});break;
-      case 'reset':Object.assign(state,{query:'',flow:'all',category:'all',otherCategories:[],product:'all',period:'all',month:null,limit:35,openFilters:false});redraw();break;
+      case 'life-clear':state.life=null;state.limit=35;redraw({keepScroll:true});break;
+      case 'reset':Object.assign(state,{life:null,query:'',flow:'all',category:'all',otherCategories:[],product:'all',period:'all',month:null,limit:35,openFilters:false});redraw();break;
       case 'more':if(state.view==='detail')moreOptions();else{state.limit+=35;redraw({keepScroll:true})}break;
       case 'category':state.category=value;state.product='all';state.flow='all';state.view='list';state.query='';redraw();break;
       case 'productType':state.productType=value;redraw({keepScroll:true});break;
