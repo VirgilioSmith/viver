@@ -359,7 +359,6 @@ const ensureBanks=()=>{if(db.banks.some(b=>!b.archived))return true;toast('Prime
 const persist=()=>{
  window.__vsRev=(window.__vsRev||0)+1; // vista dividida PC: el panel inactivo se repinta cuando cambian los datos
  v99Invalidate();
- try{for(const t of db.transactions||[])if(t.reviewed!==true)t.reviewed=true}catch(_){}
  try{
   if(typeof v31BeforePersist==='function')v31BeforePersist();
   if(!window.__f360CloudUid){return false;}
