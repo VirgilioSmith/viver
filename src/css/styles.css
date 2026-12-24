@@ -46619,10 +46619,6 @@ html body #app#app#app #page .vBanksPc-benefits-link{min-height:24px}
 }
 /* Wallet móvil · Evolución del crédito utilizado: períodos arriba y variación pegada, sin espacio vacío */
 @media (max-width:790px){
- html body #app#app#app #page#page .vce-fold[open]{padding-bottom:12px}
- html body #app#app#app #page#page .vce-fold .vce-fold-top{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:4px 0 0}
- html body #app#app#app #page#page .vce-fold .vce-fold-top .vce-fold-badge{margin:0;justify-content:flex-start}
- html body #app#app#app #page#page .vce-fold .vce-plot{margin-top:2px}
  html body #app#app#app #page#page .v1244-cutpanel .v1244-cuthead strong{color:#0b1220!important}
  html body.theme-black #app#app#app #page#page .v1244-cutpanel .v1244-cuthead strong,html body.theme-dark #app#app#app #page#page .v1244-cutpanel .v1244-cuthead strong{color:#fff!important}
 }

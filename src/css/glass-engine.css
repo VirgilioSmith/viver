@@ -776,34 +776,9 @@ html body #modal-root#modal-root#modal-root#modal-root#modal-root section.modal.
 }
 
 /* ==== Evolución del crédito utilizado (Wallet) · mismo sistema de tokens que el resto de la app ==== */
-.vce{--vce-line:var(--vx-accent,#6d69f1);position:relative;display:flex;flex-direction:column;gap:10px;min-width:0}
-.vce-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
-.vce-head h2{margin:0;min-width:0;font-size:clamp(15px,1.32vw,20px);font-weight:700;letter-spacing:-.03em;line-height:1.18;color:var(--vx-text,inherit)}
-.vce-delta{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--vx-hairline,rgba(30,50,80,.14));background:var(--vx-glass-1,rgba(255,255,255,.6));font:inherit;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--vx-text-2,#3b4e69);cursor:pointer;white-space:nowrap}
-.vce-delta.is-up{color:var(--negative,#b42336);border-color:color-mix(in srgb,var(--negative,#b42336) 32%,transparent)}
-.vce-delta.is-down{color:var(--positive,#08774e);border-color:color-mix(in srgb,var(--positive,#08774e) 32%,transparent)}
 .vce-delta:focus-visible,.vce-ranges button:focus-visible,.vce-plot:focus-visible{outline:2px solid var(--vce-line);outline-offset:2px}
-.vce-ranges{display:flex;gap:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.vce-ranges::-webkit-scrollbar{display:none}
-.vce-ranges button{flex:none;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid transparent;background:transparent;font:inherit;font-size:12.5px;font-weight:650;color:var(--vx-text-2,#3b4e69);cursor:pointer}
-.vce-ranges button[aria-pressed="true"]{background:color-mix(in srgb,var(--vce-line) 14%,transparent);border-color:color-mix(in srgb,var(--vce-line) 34%,transparent);color:var(--vx-accent-strong,var(--vce-line))}
-.vce-plot{position:relative;flex:1 1 auto;height:200px;min-height:150px;touch-action:pan-y;-webkit-tap-highlight-color:transparent;cursor:crosshair}
-.vce-svg{display:block;overflow:visible}
 .vce-ylab,.vce-xlab{fill:var(--vx-text-2,#3b4e69);font-size:11px;font-weight:550;font-variant-numeric:tabular-nums}
-.vce-area{fill:color-mix(in srgb,var(--vce-line) 13%,transparent);stroke:none}
-.vce-line{fill:none;stroke:var(--vce-line);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:vce-draw .9s cubic-bezier(.4,.1,.2,1) forwards}
-.vce-plot[data-drawn] .vce-line{animation:none;stroke-dashoffset:0}
-.vce-dot{fill:var(--vce-line);stroke:transparent;stroke-width:8;transition:r .15s ease}
-.vce-dot.is-on{r:5.4;stroke:color-mix(in srgb,var(--vce-line) 28%,transparent)}
-.vce-tip{position:absolute;z-index:4;pointer-events:none;display:grid;gap:2px;min-width:150px;max-width:min(260px,92%);padding:9px 12px;border-radius:12px;background:rgba(14,22,40,.94);color:#fff;font-size:12px;line-height:1.3;box-shadow:0 12px 28px -14px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14)}
-.vce-tip[hidden]{display:none}
-.vce-tip b{font-weight:650;opacity:.78}
-.vce-tip strong{font-size:15px;font-variant-numeric:tabular-nums}
-.vce-tip em{font-style:normal;font-weight:650;font-variant-numeric:tabular-nums}
 .vce-tip em.is-up{color:#ff9aa6}.vce-tip em.is-down{color:#7fe0b4}
-.vce-tip small{opacity:.72}
-.vce-empty{margin:0;font-size:12px;line-height:1.4;color:var(--vx-text-2,#3b4e69)}
-.vce-empty{display:grid;place-items:center;min-height:120px;padding:12px;text-align:center;border:1px dashed var(--vx-hairline,rgba(30,50,80,.18));border-radius:14px}
 @keyframes vce-draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.vce-line{animation:none;stroke-dashoffset:0}.vce-dot{transition:none}}
 @media (max-width:790px){.vce-plot{height:190px;min-height:170px}.vce-head h2{font-size:17px}.vce-ylab,.vce-xlab{font-size:10.5px}}
@@ -841,15 +816,8 @@ html body #modal-root#modal-root#modal-root#modal-root#modal-root section.modal.
 .vs-group[data-vs-group]>.v71-search-section{padding-bottom:6px}
 
 /* Wallet móvil: «Evolución del crédito utilizado» como píldora plegable (cerrada) */
-.vce-fold>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;min-width:0}
 .vce-fold>summary::-webkit-details-marker{display:none}.vce-fold>summary::marker{content:''}
-html body #app#app #page#page .vce-fold{padding:10px 12px}
-html body #app#app #page#page .vce-fold>summary h2{margin:2px 0 0;font-size:17px!important;letter-spacing:-.03em;color:var(--vx-text,#1f2a44)!important;display:flex;align-items:center;gap:10px}
-.vce-fold>summary h2 svg{width:22px;height:22px;flex:none;display:block;color:var(--vx-accent,#5b4fc7)}
-.vce-fold:not([open]){padding-bottom:10px}
 .vce-fold>summary .v1301-disclose-arrow svg{transition:transform .2s}.vce-fold[open]>summary .v1301-disclose-arrow svg{transform:rotate(90deg)}
-.vce-fold .vce-fold-badge{display:flex;justify-content:flex-end;margin:6px 0 2px}
-.vce-fold:not([open])>*:not(summary){display:none}
 
 /* Explorar unificado (Buscar integrado): la barra se transforma en Inicio · centro estratégico · Buscar y, al buscar, en un campo. */
 html body #app#app#app .vive-mobile-dock:not(.is-compact) .vive-mobile-dock-item[aria-label="Buscar"]{display:none!important}

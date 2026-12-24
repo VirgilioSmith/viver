@@ -1709,143 +1709,6 @@ function vWalletCutStatus(dop,usd,due){
 function vWalletCutBadge(status){
  return `<span class="vWalletPc-due-label wallet-cut-status ${status.tone}" role="status">${status.label}</span>`;
 }
-/* V1400 · Evolución del crédito utilizado (Wallet).
-   Serie = SALDO de deuda crediticia pendiente en cada fecha (no consumos acumulados), calculado con la misma función histórica de tarjetas que usa Patrimonio
-   (v12CardHistorical: compras, avances, pagos, reembolsos, recompensas, ajustes, intereses y comisiones registrados como movimientos; DOP y USD por separado).
-   US$ se expresan en RD$ a la tasa vigente, igual que «Deuda utilizada» y Patrimonio. Una fecha anterior al inicio conocido de las tarjetas NO se dibuja (ni 0 ni interpolación). */
-const VCE_RANGES=[['30d','30 d','Últimos 30 días'],['3m','3 m','Últimos 3 meses'],['6m','6 m','Últimos 6 meses'],['12m','12 m','Últimos 12 meses'],['ytd','Año','Año actual'],['all','Todo','Histórico completo']];
-const VCE_MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-function vCeStart(c){
- if(c.opened)return c.opened;
- let min='';for(const t of db.transactions||[])if(t.cardId===c.id&&t.date&&(!min||t.date<min))min=t.date;
- return min||null;
-}
-function vCeDates(range,first){
- const t=today(),d=dateObj(t),y=d.getFullYear(),m=d.getMonth()+1,out=[];
- const monthEnd=i=>dateStr(new Date(y,m-i,0));
- if(range==='30d')for(let k=6;k>=0;k--)out.push(addDays(t,-5*k));
- else if(range==='3m')for(let k=13;k>=0;k--)out.push(addDays(t,-7*k));
- else if(range==='6m'||range==='12m'){for(let i=range==='6m'?6:12;i>=1;i--)out.push(monthEnd(i));out.push(t)}
- else if(range==='ytd'){out.push(`${y-1}-12-31`);for(let i=m-1;i>=1;i--)out.push(monthEnd(i));out.push(t)}
- else{
-  if(!first)return [t];
-  const f=dateObj(first),months=(y-f.getFullYear())*12+(m-1-f.getMonth());
-  for(let i=Math.max(1,months);i>=1;i--)out.push(monthEnd(i));out.push(t);
- }
- return [...new Set(out)].sort();
-}
-function vCeSeries(cards,range){
- const ids=cards.map(c=>c.id).join(',');
- return v99Memo('credit-evo:'+range+':'+ids+':'+today(),()=>{
-  const starts=cards.map(c=>({c,start:vCeStart(c)})).filter(x=>x.start);
-  const first=starts.map(x=>x.start).sort()[0]||null,rate=num(db.settings.fx);
-  const pts=[];let missingFx=false;
-  for(const d of vCeDates(range,first)){
-   const active=starts.filter(x=>x.start<=d);
-   if(!active.length)continue;
-   const dop=rnd(active.reduce((v,x)=>v+Math.max(0,v12CardHistorical({...x.c,opened:x.start},'DOP',d)),0));
-   const usd=rnd(active.reduce((v,x)=>v+Math.max(0,v12CardHistorical({...x.c,opened:x.start},'USD',d)),0));
-   if(usd>.005&&!(rate>0)){missingFx=true;continue}
-   pts.push({d,v:rnd(dop+usd*rate),dop,usd});
-  }
-  const last=pts[pts.length-1],prev=pts[pts.length-2]||null;
-  const abs=last&&prev?rnd(last.v-prev.v):null,pct=last&&prev&&prev.v>.005?abs/prev.v*100:null;
-  return {pts,range,missingFx,abs,pct,prevDate:prev?prev.d:null,hasUsd:pts.some(x=>x.usd>.005),rate};
- });
-}
-function vCeDateText(d){const o=dateObj(d);return `${String(o.getDate()).padStart(2,'0')} ${VCE_MES[o.getMonth()].toLowerCase()} ${o.getFullYear()}`}
-function vCeDeltaTexts(s){
- const dir=s.abs===null?'none':s.abs>.005?'up':s.abs<-.005?'down':'flat',arrow=dir==='up'?'▲':dir==='down'?'▼':'•';
- const pct=s.pct===null?'N/D':(s.pct>0?'+':'')+s.pct.toFixed(1)+'%',abs=s.abs===null?'N/D':(s.abs>0?'+':s.abs<0?'-':'')+money(Math.abs(s.abs),'DOP',2);
- return {dir,arrow,pct,abs};
-}
-function vCreditEvolution(cards,opts={}){
- const range=VCE_RANGES.some(r=>r[0]===ui.vCreditEvo)?ui.vCreditEvo:'30d',pc=!!opts.pc;
- const s=vCeSeries(cards,range),ids=cards.map(c=>sanitize(c.id)).join(',');
- const cls=`vce ${pc?'vWalletPc-panel':'v266-wallet-panel'}`;
- const chips=`<div class="vce-ranges" role="group" aria-label="Período de la gráfica">${VCE_RANGES.map(([k,short,full])=>`<button type="button" data-act="walletEvoRange" data-range="${k}" aria-pressed="${k===range}" aria-label="${full}" title="${full}">${short}</button>`).join('')}</div>`;
- let body,badge='';
- if(!cards.length)body='<p class="vce-empty" role="status">Añade una tarjeta para ver cómo evoluciona tu crédito utilizado.</p>';
- else if(s.missingFx)body='<p class="vce-empty" role="status">Falta la tasa RD$/US$ para expresar la deuda en US$; configúrala en Ajustes para ver la evolución.</p>';
- else if(s.pts.length<2)body='<p class="vce-empty" role="status">Aún no hay historial suficiente en este período. La gráfica aparecerá cuando existan al menos dos fechas con saldo registrado.</p>';
- else{
-  const t=vCeDeltaTexts(s),abs=!!ui.vCreditEvoAbs;
-  badge=`<button type="button" class="vce-delta is-${t.dir}" data-act="walletEvoDelta" data-pct="${sanitize(t.pct)}" data-abs="${sanitize(t.abs)}" data-arrow="${t.arrow}" aria-label="Variación frente a ${vCeDateText(s.prevDate)}: ${t.pct}, ${t.abs}. Pulsa para alternar entre porcentaje y monto." title="vs ${vCeDateText(s.prevDate)} · ${t.abs}">${t.arrow} <span>${abs?t.abs:t.pct}</span></button>`;
-  const first=s.pts[0],last=s.pts[s.pts.length-1];
-  const summary=`Crédito utilizado: ${money(first.v,'DOP',2)} el ${vCeDateText(first.d)} y ${money(last.v,'DOP',2)} el ${vCeDateText(last.d)}.`;
-  const data=sanitize(JSON.stringify({p:s.pts.map(x=>[x.d,x.v,x.dop,x.usd]),r:range}));
-  body=`<div class="vce-plot" data-vce="${data}" role="group" aria-label="${sanitize(summary)}" tabindex="0"></div>`;
- }
- /* Móvil: píldora plegable al final de Wallet (cerrada por defecto), como «Consumo por tarjeta». PC conserva el panel abierto. */
- if(!pc)return `<details class="${cls} vce-fold" data-vce-ids="${ids}" data-vce-pc="0"${ui.vCreditEvoOpen?' open':''}><summary><div><h2 id="vce-title">${icon('analytics')}Evolución del crédito utilizado</h2></div><span class="v1301-disclose-arrow" aria-hidden="true">${icon('arrow')}</span></summary><div class="vce-fold-top">${chips}${badge?`<div class="vce-fold-badge">${badge}</div>`:''}</div>${body}</details>`;
- return `<section class="${cls}" data-vce-ids="${ids}" data-vce-pc="${pc?1:0}" aria-labelledby="vce-title"><header class="vce-head"><h2 id="vce-title">Evolución del crédito utilizado</h2>${badge}</header>${chips}${body}</section>`;
-}
-function vCeNice(max,ticks){
- const raw=Math.max(max,1)/(ticks-1),mag=Math.pow(10,Math.floor(Math.log10(raw)));
- const step=([1,2,2.5,5,10].find(m=>m*mag>=raw)||10)*mag;
- return {step,top:step*(ticks-1)};
-}
-function vCeDraw(el){
- let data;try{data=JSON.parse(el.dataset.vce||'null')}catch(_){return}
- if(!data||!Array.isArray(data.p)||data.p.length<2)return;
- const W=el.clientWidth,H=el.clientHeight;if(W<80||H<80)return;
- const small=W<420,fs=small?11:11.5,pts=data.p.map(([d,v,dop,usd])=>({d,v,dop,usd,t:dateObj(d).getTime()}));
- const ticks=H<170?3:4,max=Math.max(...pts.map(x=>x.v)),{step,top}=vCeNice(max,ticks),digits=step<1?2:0;
- const labs=Array.from({length:ticks},(_,i)=>money(step*i,'DOP',digits));
- const L=Math.min(W*.42,Math.max(...labs.map(x=>x.length))*fs*.62+12),R=small?10:16,T=10,B=24,pw=W-L-R,ph=H-T-B;
- const t0=pts[0].t,t1=pts[pts.length-1].t,X=t=>L+(t1===t0?0:(t-t0)/(t1-t0)*pw),Y=v=>T+ph-(top?v/top*ph:0);
- const monthly=data.r!=='30d'&&data.r!=='3m';
- const lab=(x,i)=>i===pts.length-1&&monthly?'Hoy':monthly?VCE_MES[dateObj(x.d).getMonth()]+((i===0||dateObj(x.d).getMonth()===0)?' '+String(dateObj(x.d).getFullYear()).slice(2):''):String(dateObj(x.d).getDate()).padStart(2,'0')+' '+VCE_MES[dateObj(x.d).getMonth()].toLowerCase();
- const per=Math.max(40,(small?44:54)),maxLabels=Math.max(2,Math.floor(pw/per)),stride=Math.max(1,Math.ceil(pts.length/maxLabels));
- const shown=new Set(),kept=[];for(let i=pts.length-1;i>=0;i-=stride){const x=X(pts[i].t);if(!kept.length||kept[kept.length-1]-x>=per*.8){kept.push(x);shown.add(i)}}
- let g='';
- for(let i=0;i<ticks;i++){const y=Y(step*i);g+=`<text class="vce-ylab" x="${L-8}" y="${(y+3.5).toFixed(1)}" text-anchor="end">${labs[i]}</text>`}
- for(let i=0;i<pts.length;i++)if(shown.has(i)&&X(pts[i].t)-L>=-1)g+=`<text class="vce-xlab" x="${X(pts[i].t).toFixed(1)}" y="${H-7}" text-anchor="${i===0?'start':i===pts.length-1?'end':'middle'}">${lab(pts[i],i)}</text>`;
- const line=pts.map((x,i)=>`${i?'L':'M'}${X(x.t).toFixed(1)},${Y(x.v).toFixed(1)}`).join('');
- g+=`<path class="vce-area" d="${line}L${X(t1).toFixed(1)},${(T+ph).toFixed(1)}L${X(t0).toFixed(1)},${(T+ph).toFixed(1)}Z"/><path class="vce-line" d="${line}" pathLength="1"/>`;
- g+=pts.map((x,i)=>`<circle class="vce-dot" data-i="${i}" cx="${X(x.t).toFixed(1)}" cy="${Y(x.v).toFixed(1)}" r="${small?3:3.6}"/>`).join('');
- el.innerHTML=`<svg class="vce-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">${g}</svg><div class="vce-tip" role="status" hidden></div>`;
- el.__vce={pts,X,Y,W,H,L,R,T,ph};
- if(!el.__vceDrawn){el.__vceDrawn=true;setTimeout(()=>{el.dataset.drawn='1'},1100)}
- el.dataset.on='';
-}
-function vCeShow(el,i){
- const m=el.__vce;if(!m)return;const p=m.pts[i],q=m.pts[i-1],tip=el.querySelector('.vce-tip');if(!p||!tip)return;
- el.querySelectorAll('.vce-dot.is-on').forEach(d=>d.classList.remove('is-on'));el.querySelector(`.vce-dot[data-i="${i}"]`)?.classList.add('is-on');
- const abs=q?rnd(p.v-q.v):null,pct=q&&q.v>.005?abs/q.v*100:null;
- const dir=abs===null?'':abs>.005?'up':abs<-.005?'down':'flat',arrow=dir==='up'?'▲':dir==='down'?'▼':'•';
- const sign=abs>0?'+':abs<0?'-':'';
- tip.innerHTML=`<b>${vCeDateText(p.d)}</b><strong>${money(p.v,'DOP',2)}</strong>${q?`<em class="is-${dir}">${arrow} ${sign}${money(Math.abs(abs),'DOP',2)} · ${pct===null?'N/D':(pct>0?'+':'')+pct.toFixed(1)+'%'}</em><small>vs ${vCeDateText(q.d)}</small>`:'<small>Primera fecha del período</small>'}${p.usd>.005?`<small>Incluye US$${p.usd.toLocaleString('es-DO',{minimumFractionDigits:2,maximumFractionDigits:2})}</small>`:''}`;
- tip.hidden=false;
- const x=m.X(p.t),y=m.Y(p.v),tw=tip.offsetWidth,th=tip.offsetHeight;
- let left=x-tw/2;left=Math.max(4,Math.min(m.W-tw-4,left));let top=y-th-12;if(top<2)top=Math.min(m.H-th-2,y+12);
- tip.style.left=left.toFixed(0)+'px';tip.style.top=top.toFixed(0)+'px';el.dataset.on=String(i);
-}
-function vCeHide(el){el.querySelectorAll('.vce-dot.is-on').forEach(d=>d.classList.remove('is-on'));const tip=el.querySelector('.vce-tip');if(tip)tip.hidden=true;el.dataset.on=''}
-function vCePaint(root=document){
- root.querySelectorAll?.('.vce-plot[data-vce]').forEach(el=>{
-  if(!el.__vceObs&&typeof ResizeObserver==='function'){
-   el.__vceObs=new ResizeObserver(()=>{cancelAnimationFrame(el.__vceRaf);el.__vceRaf=requestAnimationFrame(()=>{if(el.isConnected)vCeDraw(el)})});el.__vceObs.observe(el);
-  }
-  if(typeof ResizeObserver!=='function')vCeDraw(el); /* con ResizeObserver el primer dibujo llega tras el diseño, sin forzar un reflujo síncrono en cada render */
- });
-}
-(()=>{
- const near=(el,e)=>{const m=el.__vce;if(!m)return -1;const r=el.getBoundingClientRect(),x=e.clientX-r.left;let best=0,bd=1e9;m.pts.forEach((p,i)=>{const d=Math.abs(m.X(p.t)-x);if(d<bd){bd=d;best=i}});return best};
- document.addEventListener('pointermove',e=>{const el=e.target.closest?.('.vce-plot');if(!el||e.pointerType==='touch')return;const i=near(el,e);if(i>=0&&String(i)!==el.dataset.on)vCeShow(el,i)},{passive:true});
- document.addEventListener('pointerdown',e=>{const el=e.target.closest?.('.vce-plot');document.querySelectorAll('.vce-plot').forEach(p=>{if(p!==el)vCeHide(p)});if(!el)return;const i=near(el,e);if(i>=0)vCeShow(el,i)},{passive:true});
- document.addEventListener('pointerleave',e=>{const el=e.target?.closest?.('.vce-plot');if(el&&e.pointerType!=='touch')vCeHide(el)},true);
- document.addEventListener('keydown',e=>{const el=e.target?.closest?.('.vce-plot');if(!el||!el.__vce)return;const n=el.__vce.pts.length,cur=el.dataset.on===''?n:Number(el.dataset.on);
-  if(e.key==='ArrowLeft'){e.preventDefault();vCeShow(el,Math.max(0,cur-1))}else if(e.key==='ArrowRight'){e.preventDefault();vCeShow(el,Math.min(n-1,cur+1))}else if(e.key==='Home'){e.preventDefault();vCeShow(el,0)}else if(e.key==='End'){e.preventDefault();vCeShow(el,n-1)}else if(e.key==='Escape')vCeHide(el)});
- document.addEventListener('focusout',e=>{const el=e.target?.closest?.('.vce-plot');if(el)vCeHide(el)});
-})();
-document.addEventListener('toggle',e=>{const d=e.target;if(d?.matches?.('details.vce-fold')){ui.vCreditEvoOpen=d.open;if(d.open)requestAnimationFrame(()=>vCePaint(d))}},true);
-function vCeRefresh(sec,focusRange){
- const ids=new Set((sec.dataset.vceIds||'').split(',').filter(Boolean)),cards=db.cards.filter(c=>ids.has(String(c.id)));
- const t=document.createElement('template');t.innerHTML=vCreditEvolution(cards,{pc:sec.dataset.vcePc==='1'});
- const next=t.content.firstElementChild;sec.replaceWith(next);vCePaint(next);
- if(focusRange)next.querySelector(`[data-range="${focusRange}"]`)?.focus({preventScroll:true});
-}
 function v68GlobalWalletAction(mode,ccy,id){
  const cards=v68WalletCards();
  if(mode==='cuts'){v176CardInsight(cards);return;}
@@ -1926,7 +1789,6 @@ function v68Wallet(){
 </section>
  ${v371CardReturnWidget(active,global?cards:null)}
  ${global&&!isMobileViewport()?v1301WalletDistribution(cards,v1301WalletConsumption(cards)):''}
- ${isMobileViewport()?'':vCreditEvolution(global?cards:[active],{pc:false})}
  ${isMobileViewport()?vCrUtil(vCrModel(),global?'':active.id):''}
  ${global?vCrEntry():''}</section>`;
 }
@@ -7769,7 +7631,7 @@ function render(){
   }else app.innerHTML=markup;
   if(ui.page==='mobilehub'&&isMobileViewport())v154SearchResultsUpdate();
   v402Paint();
- f04MarkMoney(document.getElementById('app'));vMesSelectores(document.getElementById('app'));vHeaderPeriod();vCePaint(document.getElementById('app'));requestAnimationFrame(()=>requestAnimationFrame(vLedgerFit));vnSyncAppBadge();vPatPaint(document.getElementById("app"));vPatPaint(document.getElementById('app'));
+ f04MarkMoney(document.getElementById('app'));vMesSelectores(document.getElementById('app'));vHeaderPeriod();requestAnimationFrame(()=>requestAnimationFrame(vLedgerFit));vnSyncAppBadge();vPatPaint(document.getElementById("app"));vPatPaint(document.getElementById('app'));
  v394DecorateNavigation();
 
  if(f33Active){clearTimeout(v360SaveRenderTimer);v360SaveRenderTimer=setTimeout(v360SaveUI,120)}
@@ -7785,7 +7647,7 @@ function render(){
  try{window.__vsplitAfter?.()}catch(e){console.error('[split]',e)} // vista dividida PC: sincroniza el panel inactivo
  }
 /* Vista dividida PC: puente mínimo para src/split-view.js. Mismo objeto ui, mismo main() y mismas reglas; nada se duplica. */
-window.__vsplitCore=Object.freeze({ui,main:()=>main(),isMobile:()=>isMobileViewport(),reset:()=>v99ResetRenderCache(),newTx:type=>transactionForm({type}),assistant:()=>openRegisterAssistant(),icon:n=>icon(n),sanitize:x=>sanitize(x),paint:el=>{for(const f of [f04MarkMoney,vMesSelectores,vCePaint]){try{f(el)}catch(_){}}}});
+window.__vsplitCore=Object.freeze({ui,main:()=>main(),isMobile:()=>isMobileViewport(),reset:()=>v99ResetRenderCache(),newTx:type=>transactionForm({type}),assistant:()=>openRegisterAssistant(),icon:n=>icon(n),sanitize:x=>sanitize(x),paint:el=>{for(const f of [f04MarkMoney,vMesSelectores]){try{f(el)}catch(_){}}}});
 
 /* El render base permite recuperar el acceso si falla una extensión visual. */
 const f33CoreRender=render;
@@ -7918,8 +7780,6 @@ function v139WalletChooseCard(id){
 
 function onAction(action,el){let id=el.dataset.id,ccy=el.dataset.ccy;switch(action){
 case 'v68WalletSelect':v139WalletChooseCard(id);break;
-case 'walletEvoRange':{const sec=el.closest('.vce');if(sec&&VCE_RANGES.some(r=>r[0]===el.dataset.range)){ui.vCreditEvo=el.dataset.range;vCeRefresh(sec,el.dataset.range)}break}
-case 'walletEvoDelta':{ui.vCreditEvoAbs=!ui.vCreditEvoAbs;document.querySelectorAll('.vce-delta').forEach(b=>{const sp=b.querySelector('span');if(sp)sp.textContent=ui.vCreditEvoAbs?b.dataset.abs:b.dataset.pct});break}
 case 'banksCuts':{
  if(isMobileViewport())break;
  const {active}=vBanksScope(),detail=ui.vBanksProductDetail,one=detail?.kind==='cards'?active.cards.find(c=>c.id===detail.id):null;

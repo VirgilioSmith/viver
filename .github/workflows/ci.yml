@@ -158,13 +158,6 @@ jobs:
         run: node tests/finanzas/escenarios-extremos.js
         env:
           EXT_BROWSER: ${{ matrix.browser }}
-      - name: Gráficos financieros (Wallet, Bancos y Analítica avanzada)
-        run: |
-          node tests/finanzas/wallet-evolucion.js
-        env:
-          EVO_BROWSER: ${{ matrix.browser }}
-          BEV_BROWSER: ${{ matrix.browser }}
-          RF_BROWSER: ${{ matrix.browser }}
       - name: Ingresos anticipados · Bonificación y Doble sueldo (cálculo, ciclo, idempotencia, balances)
         run: node tests/finanzas/bonificacion-doble-sueldo.js
         env:
