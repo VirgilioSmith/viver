@@ -182,7 +182,7 @@ html body.vsplit-on.theme-black #app#app#app#app#app#app main.main:not(#vk-x):no
  html body #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) .v1170-bcard>.v1170-main{flex:1 1 auto!important;min-width:0!important}
  html body #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) .v1170-bcard>.v1170-bbar{flex:0 0 112px!important;width:112px!important;min-width:0!important}
  html body #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) .compact-balance .refined-table-wrap{overflow-x:auto!important;max-width:100%!important}
- html body #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) .compact-balance .annual-table{min-width:1120px!important}
+ html body #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) .compact-balance .annual-table{min-width:1240px!important}
  html body #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) .v1170-hero .v1170-kpis.v1170-k3{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
  html body #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) .v1170-hero .v1170-kpis.v1170-k3>.v1170-kpi{border-left:0!important;padding-left:0!important}
 }
