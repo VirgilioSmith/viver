@@ -21977,7 +21977,7 @@ let vIntelLoading=null,vIntelMountPending=false;
 function vIntelEnsure(){
  if(window.ViveIntelligence&&window.ViveIntelUI)return Promise.resolve();
  if(vIntelLoading)return vIntelLoading;
- const css=document.createElement('link');css.rel='stylesheet';css.href='./src/intelligence/intelligence.css?v=20';document.head.appendChild(css);
+ const css=document.createElement('link');css.rel='stylesheet';css.href='./src/intelligence/intelligence.css?v=21';document.head.appendChild(css);
  const load=file=>new Promise((resolve,reject)=>{
   const el=document.createElement('script');
   el.async=false; // Concurrent downloads, ordered execution for the existing dependencies.

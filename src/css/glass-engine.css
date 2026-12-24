@@ -852,7 +852,7 @@ html body.theme-black #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-fi
 .vx2-ic{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:color-mix(in srgb,var(--vx-accent-strong,#5b57d6) 14%,transparent);color:var(--vx-accent-strong,#5b57d6)}
 .vx2-income .vx2-ic{background:rgba(24,170,110,.18);color:#0f9a63}.vx2-expenses .vx2-ic{background:rgba(225,29,72,.14);color:#d11f4c}
 .vx2-ic svg{width:15px;height:15px}
-.vx2-val{display:block;margin-top:2px;font-size:clamp(16px,4.6vw,18px);font-weight:800;letter-spacing:-.03em;line-height:1.1;white-space:nowrap;max-width:100%}
+.vx2-val{display:block;margin-top:2px;font-size:clamp(16px,4.6vw,18px);font-weight:700;letter-spacing:-.03em;line-height:1.1;white-space:nowrap;max-width:100%}
 .vx2-val small{font-size:11.5px!important;font-weight:600;margin-left:5px;opacity:.65;letter-spacing:0}
 .vx2-chip{padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
 .vx2-chip.is-good{background:rgba(24,170,110,.18);color:#0f8a57}.vx2-chip.is-bad{background:rgba(225,29,72,.16);color:#d11f4c}

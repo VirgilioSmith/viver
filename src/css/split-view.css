@@ -49,7 +49,7 @@ html body #app .top-actions .vsplit-btn[aria-pressed="true"]{opacity:1;color:var
 .vsplit-stage-side{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:color-mix(in srgb,currentColor 50%,transparent)}
 .vsplit-stage-pane[aria-pressed="true"] .vsplit-stage-side{color:var(--vs-acc)}
 .vsplit-stage-now,.vsplit-stage-next{display:flex;align-items:center;gap:7px;min-width:0;max-width:100%}
-.vsplit-stage-now b,.vsplit-stage-next b{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vsplit-stage-now b,.vsplit-stage-next b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vsplit-stage-empty{color:color-mix(in srgb,currentColor 40%,transparent)}
 .vsplit-stage-next{position:absolute;left:10px;right:10px;top:30px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;color:var(--vs-acc)}
 .vsplit-stage-pane.is-next .vsplit-stage-now{opacity:0}
@@ -81,7 +81,7 @@ body:is(.theme-black,.theme-dark) .vsplit-search{color:#eef0f4}
 .vsplit-list button{position:relative;display:flex;align-items:center;gap:8px;min-width:0;text-align:left;border:0;border-radius:10px;padding:5px 8px 5px 5px;background:transparent}
 .vsplit-list button>span:not(.vsplit-ico){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vsplit-list button i{margin-left:auto;flex:0 0 auto;font-size:9.5px;font-weight:700;line-height:16px;font-style:normal;width:16px;text-align:center;border-radius:5px;background:var(--vs-acc);color:#fff}
-.vsplit-list button.is-open>span:not(.vsplit-ico){font-weight:650}
+.vsplit-list button.is-open>span:not(.vsplit-ico){font-weight:600}
 .vsplit-list button:is(:hover,:focus-visible),.vsplit-ws button:is(:hover,:focus-visible),.vsplit-acts button:is(:hover,:focus-visible),.vsplit-row button:not(:disabled):is(:hover,:focus-visible),.vsplit-ctx button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--vs-acc) 12%,transparent);outline:0}
 .vsplit-list button:is(:hover,:focus-visible) .vsplit-ico{background:var(--vs-acc);color:#fff}
 .vsplit-none{margin:4px 0;color:color-mix(in srgb,currentColor 50%,transparent)}
@@ -91,7 +91,7 @@ body:is(.theme-black,.theme-dark) .vsplit-search{color:#eef0f4}
 .vsplit-ws-item{position:relative;display:flex;min-width:0;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 9%,transparent)}
 .vsplit-ws-item>button[data-vs-ws]{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;border-radius:12px;padding:9px 10px;background:transparent;text-align:left}
 .vsplit-ws-item>button>span:last-child{display:grid;min-width:0}
-.vsplit-ws-item b{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vsplit-ws-item b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vsplit-ws-item small{font-size:11px;color:color-mix(in srgb,currentColor 55%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vsplit-ws-item .vsplit-mini>span{background:color-mix(in srgb,var(--vs-acc) 45%,transparent)}
 .vsplit-ws-item .vsplit-mini>span:first-child{background:var(--vs-acc)}
@@ -102,7 +102,7 @@ body:is(.theme-black,.theme-dark) .vsplit-search{color:#eef0f4}
 .vsplit-save input{padding:7px 0;color:inherit}
 .vsplit-save button{border:0;border-radius:9px;padding:7px 12px;background:var(--vs-acc);color:#fff!important;font-weight:600!important;white-space:nowrap}
 .vsplit-keys{font-size:12.5px;border-top:1px solid color-mix(in srgb,currentColor 8%,transparent);padding-top:8px}
-.vsplit-keys summary{cursor:pointer;font-weight:650;padding:4px 0;color:color-mix(in srgb,currentColor 70%,transparent)}
+.vsplit-keys summary{cursor:pointer;font-weight:600;padding:4px 0;color:color-mix(in srgb,currentColor 70%,transparent)}
 .vsplit-key{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 0}
 .vsplit-key button{min-width:46px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-bottom-width:2px;border-radius:7px;padding:3px 8px;background:transparent;font:600 12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:inherit}
 .vsplit-menu .vsplit-key-reset{display:block;margin-top:6px;border:0;background:transparent;color:var(--vs-acc);font-weight:600;padding:4px 0;cursor:pointer}
@@ -123,7 +123,7 @@ html body.vsplit-on #app>.shell>main.vsplit-register{position:relative}
 .vsplit-register-bar [data-vs-exit]:is(:hover,:focus-visible){background:color-mix(in srgb,#d14b5a 12%,transparent);color:#b93a49}
 .vsplit-register-home h2{margin:0;font-size:22px}
 .vsplit-register-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.vsplit-register-actions button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:650;cursor:pointer;background:color-mix(in srgb,var(--vive-theme-color,#6d69f1) 12%,transparent);color:inherit}
+.vsplit-register-actions button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;background:color-mix(in srgb,var(--vive-theme-color,#6d69f1) 12%,transparent);color:inherit}
 .vsplit-register-actions button:first-child{background:var(--vive-theme-color,#6d69f1);color:#fff}
 .vsplit-register-actions svg{width:18px;height:18px}
 /* Formulario acoplado al panel «Registrar»: sin fondo oscurecido; el otro panel sigue visible y usable. */

@@ -2,15 +2,15 @@
 @media (max-width:790px){
  html body #app#app#app .vbm{display:grid;gap:12px;padding:0 0 96px}
  html body #app#app#app .vbm-hero{border-radius:26px;padding:18px 18px 16px;color:#fff;background:linear-gradient(150deg,var(--vx-accent-strong,#8e3b54),color-mix(in srgb,var(--vx-accent-strong,#8e3b54) 72%,#1b1630));box-shadow:0 10px 26px color-mix(in srgb,var(--vx-accent-strong,#8e3b54) 26%,transparent)}
- html body #app#app#app .vbm-kick{display:block;font-size:10.5px;font-weight:800;letter-spacing:.09em;opacity:.82}
- html body #app#app#app .vbm-net{display:block;margin-top:6px;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+ html body #app#app#app .vbm-kick{display:block;font-size:10.5px;font-weight:700;letter-spacing:.09em;opacity:.82}
+ html body #app#app#app .vbm-net{display:block;margin-top:6px;font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
  html body #app#app#app .vbm-net.neg{color:#ffd9d9}
  html body #app#app#app .vbm-hero>p{margin:6px 0 0;font-size:12.5px;opacity:.86}
  html body #app#app#app .vbm-bar{margin-top:14px;height:7px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
  html body #app#app#app .vbm-bar i{display:block;height:100%;border-radius:99px;background:#fff}
  html body #app#app#app .vbm-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
  html body #app#app#app .vbm-split small{display:block;font-size:11px;opacity:.8}
- html body #app#app#app .vbm-split b{font-size:17px;font-weight:800}
+ html body #app#app#app .vbm-split b{font-size:17px;font-weight:700}
  html body #app#app#app .vbm-hero>.vbm-fee{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);font-size:11.5px;opacity:.82}
  html body #app#app#app .vbm-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  html body #app#app#app .vbm-actions>*{min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:16px;font:700 12.5px/1.15 inherit;text-align:center;padding:6px 8px;cursor:pointer;color:var(--vx-accent-strong,#8e3b54);background:rgba(255,255,255,.08);background-image:var(--lg-shine),var(--lg-glass);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.8),0 2px 8px rgba(28,39,59,.03);backdrop-filter:blur(22px) saturate(150%)}
@@ -20,19 +20,19 @@
  html body #app#app#app .vbm-actions details{padding:0}
  html body #app#app#app .vbm-actions summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;width:100%;cursor:pointer}
  html body #app#app#app .vbm-filters .v144-filter-row{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:8px;margin:0}
- html body #app#app#app .vbm-filters label{display:grid;gap:3px;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--vx-accent-strong,#8e3b54);min-width:0}
+ html body #app#app#app .vbm-filters label{display:grid;gap:3px;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--vx-accent-strong,#8e3b54);min-width:0}
  html body #app#app#app .vbm-filters select{width:100%;min-width:0;min-height:42px;padding:0 8px;border-radius:14px;font:700 12.5px inherit;text-transform:none;letter-spacing:0;background:rgba(255,255,255,.08);background-image:var(--lg-shine),var(--lg-glass);border:1px solid rgba(255,255,255,.9)}
  html body #app#app#app .vbm-list{display:grid;gap:10px}
  html body #app#app#app .vbm-card{border-radius:22px;padding:14px 16px;background:rgba(255,255,255,.08);background-image:var(--lg-shine),var(--lg-glass);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.8),0 2px 8px rgba(28,39,59,.03);backdrop-filter:blur(22px) saturate(150%)}
  html body #app#app#app .vbm-card header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
  html body #app#app#app .vbm-card header strong{display:block;font-size:15px}
  html body #app#app#app .vbm-card header small{font-size:12px;opacity:.7}
- html body #app#app#app .vbm-card header b{font-size:17px;font-weight:800;white-space:nowrap}
+ html body #app#app#app .vbm-card header b{font-size:17px;font-weight:700;white-space:nowrap}
  html body #app#app#app .vbm-card .pos{color:#0f7a4f}
  html body #app#app#app .vbm-card .neg{color:#c23a3a}
  html body #app#app#app .vbm-card dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
  html body #app#app#app .vbm-card dt{font-size:11px;font-weight:700;opacity:.65}
- html body #app#app#app .vbm-card dd{margin:2px 0 0;font-size:13px;font-weight:800}
+ html body #app#app#app .vbm-card dd{margin:2px 0 0;font-size:13px;font-weight:700}
  html body #app#app#app .vbm-card footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(28,39,59,.08);font-size:11.5px}
  html body #app#app#app .vbm-card footer span{opacity:.7;min-width:0}
  html body #app#app#app .vbm-card footer button{display:inline-flex;align-items:center;gap:2px;border:0;background:none;color:var(--vx-accent-strong,#8e3b54);font:800 12.5px inherit;white-space:nowrap;cursor:pointer;padding:6px 0 6px 8px}

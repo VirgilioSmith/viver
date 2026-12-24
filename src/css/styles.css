@@ -42603,7 +42603,7 @@ html body:is(.theme-black,.theme-dark) #app#app #page table.annual-table tr.v27-
 html body #app#app #page table.annual-table td .is-zero{opacity:.38;font-weight:500}
 html body #app#app #page table.annual-table td .is-neg{color:#b8434f!important}
 html body:is(.theme-black,.theme-dark) #app#app #page table.annual-table td .is-neg{color:#ff8a94!important}
-html body #app#app #page table.annual-table td .annual-trend{font-style:normal;font-size:10px;font-weight:800;margin-left:3px;vertical-align:1px}
+html body #app#app #page table.annual-table td .annual-trend{font-style:normal;font-size:10px;font-weight:700;margin-left:3px;vertical-align:1px}
 html body #app#app #page table.annual-table td .annual-trend.is-good{color:#0a7a66}
 html body #app#app #page table.annual-table td .annual-trend.is-bad{color:#b8434f}
 html body:is(.theme-black,.theme-dark) #app#app #page table.annual-table td .annual-trend.is-good{color:#5fd3b3}
@@ -46775,14 +46775,14 @@ html body #app#app#app .vcm .vcm-row .v36-commitment-ico{grid-column:1!important
 html body #app#app#app .vcm .vcm-row .v36-commitment-ico svg{width:17px!important;height:17px!important;stroke:currentColor!important;color:var(--vh-acc)!important;stroke-width:1.75!important}
 html body #app#app#app .vcm .vcm-row .v36-commitment-name{grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;margin:0!important;padding:0!important}
 html body #app#app#app .vcm .vcm-row .v36-commitment-name strong{font-size:15px!important;font-weight:600!important;letter-spacing:-.012em!important;line-height:1.25!important;color:var(--vh-ink)!important;white-space:normal!important;overflow-wrap:anywhere!important}
-html body #app#app#app .vcm .vcm-row .v36-commitment-name small{font-size:12.5px!important;font-weight:450!important;line-height:1.3!important;color:var(--vh-mute)!important;white-space:nowrap!important;margin:0!important}
+html body #app#app#app .vcm .vcm-row .v36-commitment-name small{font-size:12.5px!important;font-weight:400!important;line-height:1.3!important;color:var(--vh-mute)!important;white-space:nowrap!important;margin:0!important}
 html body #app#app#app .vcm .vcm-row .vcm-late{font-style:normal!important;font-weight:600!important;color:var(--vh-late)!important}
 html body #app#app#app .vcm .vcm-row>summary>b{grid-column:3!important;grid-row:1!important;align-self:center!important;margin:0!important;padding:0!important;text-align:right!important;background:none!important}
-html body #app#app#app .vcm .vcm-row .v1149-amt{display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:3px!important;font-size:16px!important;font-weight:650!important;letter-spacing:-.02em!important;font-variant-numeric:tabular-nums!important;color:var(--vh-ink)!important;line-height:1.2!important;white-space:nowrap!important}
+html body #app#app#app .vcm .vcm-row .v1149-amt{display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:3px!important;font-size:16px!important;font-weight:600!important;letter-spacing:-.02em!important;font-variant-numeric:tabular-nums!important;color:var(--vh-ink)!important;line-height:1.2!important;white-space:nowrap!important}
 html body #app#app#app .vcm .vcm-row .v1149-pct{display:block!important;font-size:12px!important;font-weight:500!important;line-height:1.2!important;padding:0!important;border-radius:0!important;background:none!important;color:var(--vh-acc)!important;-webkit-text-fill-color:currentColor!important;letter-spacing:0!important;margin:0!important;font-variant-numeric:tabular-nums!important}
 html body #app#app#app .vcm .vcm-row .v36-commitment-chevron{grid-column:4!important;grid-row:1!important;margin:0!important;width:14px!important;height:14px!important;display:grid!important;place-items:center!important;font-size:13px!important;line-height:1!important;color:var(--vh-acc)!important;transition:transform .2s ease!important;transform:none!important}
 html body #app#app#app .vcm .vcm-row[open] .v36-commitment-chevron{transform:rotate(180deg)!important}
-html body #app#app#app .vcm .vcm-row .vcm-sub{grid-column:2/5!important;grid-row:2!important;margin:0!important;font-size:12px!important;font-weight:450!important;line-height:1.3!important;color:var(--vh-soft)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body #app#app#app .vcm .vcm-row .vcm-sub{grid-column:2/5!important;grid-row:2!important;margin:0!important;font-size:12px!important;font-weight:400!important;line-height:1.3!important;color:var(--vh-soft)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 html body #app#app#app .vcm .vcm-row .v36-commitment-items{margin:0 0 14px 46px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html body #app#app#app .vcm .v36-commitment-empty{color:var(--vh-mute)!important;font-size:12.5px!important;padding:0 0 4px!important;margin:0!important;background:none!important;border:0!important}
 html body #app#app#app .vcm .vcm-row .v36-commitment-detail{display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:12px!important;margin:0!important;padding:12px 0!important;border:0!important;border-top:1px solid var(--vh-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
@@ -46792,7 +46792,7 @@ html body #app#app#app .vcm .vcm-row .v36-commitment-detail-copy strong{font-siz
 html body #app#app#app .vcm .vcm-row .v36-commitment-detail-copy small{font-size:12px!important;color:var(--vh-mute)!important}
 html body #app#app#app .vcm .vcm-row .v36-commitment-detail-copy small.v36-overdue{color:var(--vh-late)!important;font-weight:600!important}
 html body #app#app#app .vcm .vcm-row .v36-commitment-detail-copy button{margin:4px 0 0!important;padding:0!important;min-height:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:12.5px!important;font-weight:600!important;color:var(--vh-acc)!important;-webkit-text-fill-color:currentColor!important;text-decoration:underline!important;text-underline-offset:3px!important;text-decoration-color:var(--vh-soft)!important}
-html body #app#app#app .vcm .vcm-row .v36-commitment-detail>b{font-size:14px!important;font-weight:650!important;font-variant-numeric:tabular-nums!important;color:var(--vh-ink)!important;white-space:nowrap!important;background:none!important}
+html body #app#app#app .vcm .vcm-row .v36-commitment-detail>b{font-size:14px!important;font-weight:600!important;font-variant-numeric:tabular-nums!important;color:var(--vh-ink)!important;white-space:nowrap!important;background:none!important}
 }
 
 /* Inicio móvil · componentes comunes: encabezado de tarjeta, cifra principal, etiquetas y acciones con el mismo lenguaje. */
@@ -46804,8 +46804,8 @@ html body #app#app#app#app#app .vive-mobile-home :is(.v105-capacity-info){border
 html body #app#app#app#app#app .vive-mobile-home :is(.v317-due-overview strong,.v315-wealth-summary strong,.v105-capacity-rest strong,.v317-heat-summary strong,.v318-stat-row strong){font-weight:700!important;letter-spacing:-.025em!important;font-variant-numeric:tabular-nums!important;color:var(--vh-ink)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
 html body #app#app#app#app#app .vive-mobile-home :is(.v317-due-overview strong,.v315-wealth-summary strong,.vive-mobile-commitment-value){font-size:32px!important;line-height:1.1!important}
 html body #app#app#app#app#app .vive-mobile-home :is(.v317-due-overview>span,.v315-wealth-summary small,.v316-budget-money small,.v317-heat-summary small,.v316-mini-eyebrow,.v318-stat-row small,.v105-capacity-grid small,.v316-budget-orbit small){font-size:11px!important;font-weight:600!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:var(--vh-mute)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
-html body #app#app#app#app#app .vive-mobile-home :is(.v317-due-overview small,.v105-capacity-rest span,.v105-capacity-rate span){font-size:12px!important;font-weight:450!important;color:var(--vh-mute)!important;-webkit-text-fill-color:currentColor!important}
-html body #app#app#app#app#app .vive-mobile-home :is(.v316-budget-money strong){font-size:17px!important;font-weight:650!important;color:var(--vh-ink)!important;-webkit-text-fill-color:currentColor!important;font-variant-numeric:tabular-nums!important}
+html body #app#app#app#app#app .vive-mobile-home :is(.v317-due-overview small,.v105-capacity-rest span,.v105-capacity-rate span){font-size:12px!important;font-weight:400!important;color:var(--vh-mute)!important;-webkit-text-fill-color:currentColor!important}
+html body #app#app#app#app#app .vive-mobile-home :is(.v316-budget-money strong){font-size:17px!important;font-weight:600!important;color:var(--vh-ink)!important;-webkit-text-fill-color:currentColor!important;font-variant-numeric:tabular-nums!important}
 /* Gráficos: un acento; el rojo solo para lo urgente o vencido. */
 html body #app#app#app#app#app .vive-mobile-home .v317-due-tower{background:var(--vh-chip)!important;border:0!important;box-shadow:none!important}
 html body #app#app#app#app#app .vive-mobile-home .v317-due-tower i:not(.is-urgent){background:var(--vh-acc)!important;box-shadow:none!important}
@@ -46837,10 +46837,10 @@ html body #app#app#app#app#app .vive-mobile-home .v105-capacity-details>summary{
 }
 /* Escala tipográfica de Inicio móvil (9 estilos): 11/600 etiqueta · 12/500 apoyo · 12/650 énfasis · 13/600 acción · 15/600 fila · 15/650 importe de fila · 17/600 título · 20/700 cifra · 32/700 cifra principal. */
 @media (max-width:790px){
-html body #app#app#app#app#app .vive-mobile-home :is(.vi-copy strong,.v36-overdue,.v209-capacity-method>summary,.v315-wealth-delta,.v317-due-value,.v317-due-col b,.v317-next-pay .vx-money,.v317-heat-cell span,.v317-peak .vx-money,.vmes-txt,.v82-late-pill,.vcm-late,.v36-commitment-detail-copy button,.v89-debt-row .vx-money){font-size:12px!important;font-weight:650!important}
+html body #app#app#app#app#app .vive-mobile-home :is(.vi-copy strong,.v36-overdue,.v209-capacity-method>summary,.v315-wealth-delta,.v317-due-value,.v317-due-col b,.v317-next-pay .vx-money,.v317-heat-cell span,.v317-peak .vx-money,.vmes-txt,.v82-late-pill,.vcm-late,.v36-commitment-detail-copy button,.v89-debt-row .vx-money){font-size:12px!important;font-weight:600!important}
 html body #app#app#app#app#app .vive-mobile-home :is(.vive-mobile-view-all,.v105-capacity-details>summary){font-size:13px!important;font-weight:600!important}
 html body #app#app#app#app#app .vive-mobile-home :is(.v36-commitment-name strong,.v36-commitment-detail-copy strong,.v322-cal-cell span){font-size:15px!important;font-weight:600!important}
-html body #app#app#app#app#app .vive-mobile-home :is(.v1149-amt,.v36-commitment-detail>b){font-size:15px!important;font-weight:650!important}
+html body #app#app#app#app#app .vive-mobile-home :is(.v1149-amt,.v36-commitment-detail>b){font-size:15px!important;font-weight:600!important}
 html body #app#app#app#app#app .vive-mobile-home :is(.v316-budget-money strong,.v317-heat-summary strong,.v105-capacity-rest strong,.v316-budget-orbit strong){font-size:20px!important;font-weight:700!important}
 html body #app#app#app#app#app .vive-mobile-home :is(.v105-capacity-rate strong){font-size:32px!important;font-weight:700!important}
 }
@@ -46892,7 +46892,7 @@ html body #modal-root#modal-root#modal-root#modal-root #loanForm.v87-loan-wizard
  html body #modal-root#modal-root .modal.v87-loan-dialog form.v87-loan-wizard .v87-field-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 16px!important}
  html body #modal-root#modal-root .modal.v87-loan-dialog form.v87-loan-wizard .v87-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
  .v1295-aside{display:block;grid-column:2;grid-row:2;position:sticky;top:0;padding:16px 18px;border:1px solid var(--vx-hairline,rgba(30,50,80,.12));border-radius:18px;background:var(--vx-surface,#fff)}
- .v1295-aside h4{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--vx-text-2,#3b4e69)}
+ .v1295-aside h4{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--vx-text-2,#3b4e69)}
  .v1295-aside dl{margin:0;display:flex;flex-direction:column}
  .v1295-aside dl>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--vx-hairline,rgba(30,50,80,.1))}
  .v1295-aside dl>div:first-child{border-top:0}
@@ -47014,7 +47014,7 @@ html body #app#app #page .v16-patrimony-chart path{filter:none!important}
  html body #app#app #page .v230-benefits-header h2{font-size:30px!important;line-height:1.1!important;margin:0!important;letter-spacing:-.02em;flex:1 1 0;min-width:0}
  html body #app#app #page .v230-benefits-header>div{flex:1 0 100%;min-width:0;max-width:100%}
  html body #app#app #page .v230-benefits-header .vi-strip{min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden}
- html body #app#app#app#app#app#app main.main #page .v230-benefits-header h2{font-size:30px!important;line-height:1.1!important;font-weight:800!important}
+ html body #app#app#app#app#app#app main.main #page .v230-benefits-header h2{font-size:30px!important;line-height:1.1!important;font-weight:700!important}
  html body #app#app #page .v230-benefits-header{flex-wrap:wrap!important}
  html body #app#app #page .v230-benefits-header .v230-back{width:auto!important;flex:0 0 auto;padding:8px 12px;font-size:13px}
 }
@@ -47031,7 +47031,7 @@ html body #app#app #page .v12-wealth-list .v12-wealth-row>span:nth-child(2){whit
 @media(max-width:790px){
  /* Presión financiera (móvil): sin caja contenedora y con el título de la plantilla de Explorar */
  html body #app#app #page .v360-pressure-calendar{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 2px!important;border-radius:0!important}
- html body #app#app#app#app#app#app main.main #page .v362-pressure-heading h1{font-size:30px!important;line-height:1.1!important;font-weight:800!important;letter-spacing:-.02em;margin:0}
+ html body #app#app#app#app#app#app main.main #page .v362-pressure-heading h1{font-size:30px!important;line-height:1.1!important;font-weight:700!important;letter-spacing:-.02em;margin:0}
  html body #app#app #page .v362-pressure-month-nav{margin-top:10px}
 }
 @media(max-width:790px){
@@ -47186,7 +47186,7 @@ html body #modal-root .v923-service-group .v261-group-head{margin-bottom:9px!imp
 html body #modal-root .v923-service-group .v261-group-head h3{font-size:16px!important}
 html body #modal-root .v923-service-group .v261-group-head small{display:block;margin-top:2px;font-size:12px!important;line-height:1.3}
 html body #modal-root .v923-group-sum{display:grid;justify-items:end;gap:4px;flex:0 0 auto;max-width:56%;text-align:right}
-html body #modal-root .v923-group-sum b{font-size:13px;font-weight:800;line-height:1.25;color:var(--vx-accent-strong,#4f4cad);overflow-wrap:anywhere}
+html body #modal-root .v923-group-sum b{font-size:13px;font-weight:700;line-height:1.25;color:var(--vx-accent-strong,#4f4cad);overflow-wrap:anywhere}
 html body:is(.theme-black,.theme-dark) #modal-root .v923-group-sum b{color:#cfd3ff}
 @media(max-width:420px){html body #modal-root .v923-service-group{padding:10px 9px 8px!important;border-radius:18px!important}html body #modal-root .v923-service-group .v261-bill-row{padding:10px!important;gap:9px!important}}
 /* Pagar servicios · Confirmar pago: hoja opaca (ya no deja ver la pantalla de atrás), cabecera sin solapes, origen sin doble marco y ancho contenido en PC */
@@ -47290,7 +47290,7 @@ html body:is(.theme-black,.theme-dark) #app#app#app main.world-settings:not(#vk-
 /* ==== Acceso: tarjeta única centrada (Entrar · recuperar · nueva contraseña) ==== */
 html body #f33-gate#f33-gate .f33-access{padding:34px 34px 30px!important;border-radius:28px!important;background:#fff!important;border:1px solid #e6e6ea!important;box-shadow:0 18px 50px rgba(30,40,70,.12)!important;width:min(440px,100%)}
 html body #f33-gate#f33-gate .f33-access .f33-label{margin:0!important;text-transform:none!important;letter-spacing:0!important}
-html body #f33-gate#f33-gate .f33-access .f33-access-brand{font-size:38px;font-weight:800;letter-spacing:-.05em;line-height:1.1;color:#12141a}
+html body #f33-gate#f33-gate .f33-access .f33-access-brand{font-size:38px;font-weight:700;letter-spacing:-.05em;line-height:1.1;color:#12141a}
 html body #f33-gate#f33-gate .f33-access .f33-access-sub{margin:6px 0 22px!important;font-size:14px!important;color:#5f6675!important}
 html body #f33-gate#f33-gate .f33-access label{margin:0 0 14px!important;font-size:13px!important;font-weight:700;color:#4a4f5c!important}
 html body #f33-gate#f33-gate .f33-access input:not([type=checkbox]){margin-top:7px;min-height:48px;border-radius:14px;border:1px solid #e1e1e6!important;background:#efeff2!important;color:#12141a!important;font-size:16px}
@@ -47387,7 +47387,7 @@ body:is(.theme-black,.theme-dark) #app#app#app #loan-workspace .loan-vision-v2 .
  #app#app#app .vbd-account .vbd-face{background:linear-gradient(135deg,#4a45a8 0%,#3b3790 100%)!important}
  #app#app#app .vbd-account .vbd-face .vbd-kicker{opacity:.92!important;color:#fff!important}
  #app#app#app .vBanks-account-evolution{margin-top:18px;padding:18px 20px!important;border-radius:22px!important}
- #app#app#app .vBanks-account-evolution>summary{list-style:none;font-size:19px;font-weight:800;color:inherit!important;margin-bottom:10px;cursor:default}
+ #app#app#app .vBanks-account-evolution>summary{list-style:none;font-size:19px;font-weight:700;color:inherit!important;margin-bottom:10px;cursor:default}
  #app#app#app .vBanks-account-evolution>summary::-webkit-details-marker{display:none}
 }
 @media(min-width:791px){
@@ -47430,9 +47430,9 @@ dialog.vn-dialog .vn-heading h2,dialog.vn-dialog .vn-heading h3{line-height:1.15
 }
 #app#app#app .v362-pressure-day small{font-size:10.5px;font-weight:700;line-height:1;opacity:.85;white-space:nowrap}
 #app#app#app .v362-pressure-list{background:rgba(255,255,255,.72);border:1px solid rgba(120,120,170,.18);border-radius:22px;padding:18px 18px 8px;max-height:760px;overflow:auto}
-#app#app#app .v362-pressure-list h2{font-size:17px;font-weight:800;margin:0 0 10px}
+#app#app#app .v362-pressure-list h2{font-size:17px;font-weight:700;margin:0 0 10px}
 #app#app#app .v362-pl-day{border-top:1px solid rgba(120,120,170,.16);padding:8px 0}
-#app#app#app .v362-pl-head{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;width:100%;font-size:13px;font-weight:800;color:var(--v726-accent,#4f4cad);cursor:pointer;padding:4px 0}
+#app#app#app .v362-pl-head{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;width:100%;font-size:13px;font-weight:700;color:var(--v726-accent,#4f4cad);cursor:pointer;padding:4px 0}
 #app#app#app .v362-pl-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0}
 #app#app#app .v362-pl-row b{font-variant-numeric:tabular-nums}
 #app#app#app .v362-pl-empty{font-size:14px;opacity:.7;padding:6px 0 14px}

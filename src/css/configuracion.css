@@ -84,7 +84,7 @@ html body #app#app#app .v242-ios-settings .v726-linked-detail{min-width:0}
 html body #app#app#app .v242-ios-settings .v726-linked-detail strong{font-size:15px!important;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body #app#app#app .v242-ios-settings .v726-linked-detail small{font-size:13px!important;display:block;opacity:.75}
 html body #app#app#app .v242-ios-settings .v726-linked-actions{display:flex!important;flex-direction:row!important;align-items:center;gap:6px!important;padding:0!important}
-html body #app#app#app .v242-ios-settings .cfg-view{width:auto!important;min-height:32px!important;padding:0 14px!important;border:0!important;border-radius:10px!important;background:rgba(120,126,150,.12)!important;color:var(--cfg-acc)!important;font-size:13px!important;font-weight:650;box-shadow:none!important}
+html body #app#app#app .v242-ios-settings .cfg-view{width:auto!important;min-height:32px!important;padding:0 14px!important;border:0!important;border-radius:10px!important;background:rgba(120,126,150,.12)!important;color:var(--cfg-acc)!important;font-size:13px!important;font-weight:600;box-shadow:none!important}
 html body #app#app#app .v242-ios-settings .cfg-more{position:relative;background:none!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
 html body #app#app#app .v242-ios-settings .cfg-more>summary{list-style:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;font-size:20px;line-height:1;color:rgba(70,78,104,.85);cursor:pointer}
 html body #app#app#app .v242-ios-settings .cfg-more>summary::-webkit-details-marker{display:none}
