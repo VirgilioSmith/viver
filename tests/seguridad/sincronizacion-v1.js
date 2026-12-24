@@ -72,6 +72,7 @@ const editar = (p, nota) => p.evaluate(nota => { const d = window.__T.dbg(); d.t
   { const st = servidor(); const A = await abrir(b, st);
     await editar(A.p, 'v0'); await wait(3500);
     const cuentaId = await A.p.evaluate(() => window.__T.dbg().accounts[0].id);
+    await A.p.setViewportSize({ width: 390, height: 844 }); await wait(300); /* los widgets viven en el Inicio móvil */
     await A.p.evaluate(() => window.__T.go('overview')); await wait(500);
     await A.p.evaluate(() => [...document.querySelectorAll('[data-v1500-edit]')].find(x => x.offsetParent !== null).click()); await wait(300);
     await A.p.fill('[data-v1500-goal=salud]', '6500');

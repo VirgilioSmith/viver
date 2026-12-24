@@ -34,7 +34,7 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
     await preparar(p, { txs: [] });
     const vacio = await p.evaluate((m) => { const r = window.__T.fn.v1500LifeData(m); window.__T.go('overview'); return { r, texto: [...document.querySelectorAll('[data-v105-widget=lifeMirror]')].map(e => e.innerText).join('|') }; }, m);
     ok(vacio.r.sinMovimientos && vacio.r.ahorro === null && vacio.r.filas.every(f => f.monto === 0), tag + ' mes vacío: ceros y sin ahorro configurado');
-    ok(/Aún no hay movimientos/.test(vacio.texto) && /Elige tu cuenta de ahorro/.test(vacio.texto), tag + ' mes vacío invita a registrar y pide elegir cuenta de ahorro (no RD$0)');
+    if (mob) ok(/Aún no hay movimientos/.test(vacio.texto) && /Elige tu cuenta de ahorro/.test(vacio.texto), tag + ' mes vacío invita a registrar y pide elegir cuenta de ahorro (no RD$0)');
 
     /* 2-5 · SFS de nómina, US$, reembolso y retiro de ahorro con movimientos reales */
     await preparar(p, {
@@ -70,6 +70,7 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
     ok(r.frases.length >= 1 && r.frases.length <= 2 && r.frases[0].tipo === 'tecnologiaSalud' && r.frases[0].ultimaSalud, tag + ' mensaje con la fecha real del último gasto en salud');
     ok(r.frases[0].ultimaSalud === m + '-18', tag + ' la fecha es la del último gasto de salud real (no la del reembolso)');
 
+    if (mob) {
     /* Render: ambos widgets, cuatro filas, sin barra en «prójimo», meta con barra, tres barras */
     await p.evaluate(() => { const d = window.__T.dbg(); d.settings.lifeGoals = { salud: 6500, experiencias: 5000 }; window.__T.inv(); window.__T.go('overview'); });
     await p.waitForTimeout(500);
@@ -94,10 +95,10 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
     /* Tocar una fila abre los movimientos del mes de esa prioridad */
     await p.evaluate(() => { const e = [...document.querySelectorAll('[data-v1500-open=experiencias]')].find(x => x.offsetParent !== null); e.click(); });
     await p.waitForTimeout(700);
-    const mov = await p.evaluate(() => ({ page: document.querySelector('#ledger-world') || document.querySelector('.v708-movements') ? 'ledger' : '', chip: document.querySelector('.v1500-filter')?.innerText || '', texto: (document.querySelector('#ledger-world') || document.querySelector('.v708-movements'))?.innerText || '' }));
+    const mov = await p.evaluate(() => ({ page: document.querySelector('.v708-movements') ? 'ledger' : '', chip: document.querySelector('.v1500-filter')?.innerText || '', texto: document.querySelector('.v708-movements')?.innerText || '' }));
     ok(mov.page === 'ledger' && /Vivir experiencias/.test(mov.chip), tag + ' abre Movimientos con el filtro de la prioridad: ' + mov.chip);
     ok(/Cine/i.test(mov.texto) && /Vuelos|Viajes/i.test(mov.texto) && !/Streaming/i.test(mov.texto) && !/Consulta/i.test(mov.texto), tag + ' la lista contiene Viajes y Cine, no Streaming ni Salud');
-    await p.evaluate(() => (document.querySelector('.v1500-filter [data-v1500-clear]') || document.querySelector('.v1500-filter [data-v708=life-clear]')).click()); await p.waitForTimeout(300);
+    await p.evaluate(() => document.querySelector('.v1500-filter [data-v708=life-clear]').click()); await p.waitForTimeout(300);
     ok(await p.evaluate(() => !document.querySelector('.v1500-filter')), tag + ' «Quitar filtro» lo retira');
 
     /* «Editar» abre metas y cuentas de ahorro, y guarda en db.settings */
@@ -108,6 +109,12 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
     await p.waitForTimeout(400);
     const st = await p.evaluate(() => ({ g: window.__T.dbg().settings.lifeGoals, a: window.__T.dbg().settings.lifeSavingsAccounts }));
     ok(JSON.stringify(st.g) === '{"experiencias":5000,"invertir":2000}' && JSON.stringify(st.a) === '["ah"]', tag + ' el editor guarda metas y cuentas en settings: ' + JSON.stringify(st));
+
+    } else {
+      await p.evaluate(() => window.__T.go('overview')); await p.waitForTimeout(500);
+      const pc = await p.evaluate(() => document.querySelectorAll('[data-v105-widget=priorities],[data-v105-widget=lifeMirror]').length);
+      ok(pc === 0, tag + ' el Inicio de PC no lleva los widgets');
+    }
 
     /* 6 · configuración antigua guardada: los inserta tras «commitments», visibles, sin mover lo demás */
     const mig = await p.evaluate(() => {
