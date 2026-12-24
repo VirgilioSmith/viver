@@ -47441,3 +47441,9 @@ dialog.vn-dialog .vn-heading h2,dialog.vn-dialog .vn-heading h3{line-height:1.15
 #app#app#app .v362-pl-row b{font-variant-numeric:tabular-nums}
 #app#app#app .v362-pl-empty{font-size:14px;opacity:.7;padding:6px 0 14px}
 body:is(.theme-black,.theme-dark) #app#app#app .v362-pressure-list{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+/* Presupuesto (móvil): cumplimiento mensual en dos filas de seis, con áreas táctiles de 44 px o más */
+@media(max-width:790px){
+ html body #app#app#app #page .v919 .v919-year{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 6px}
+ html body #app#app#app #page .v919 .v919-col{min-height:112px;padding:6px 0}
+ html body #app#app#app #page .v919 .v919-colbar{max-width:30px;height:64px}
+}
