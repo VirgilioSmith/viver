@@ -25,6 +25,7 @@ function servidorAuth() {
     if (p === '/auth/v1/user') { st.usuarioPeticiones++; return json(USER) }
     if (p === '/auth/v1/logout') { st.logouts++; return route.fulfill({ status: 204, headers: cors }) }
     if (p.startsWith('/rest/v1/rpc/finance_apply_changes')) { const a = JSON.parse(req.postData() || '{}'); const r = await st.db.rpc(a, 'A'); if (r.error) return json(r.error, r.error.code === '40001' ? 409 : 400); return json(r.data) }
+    if (p === '/rest/v1/rpc/finance_read_all') { st.completas = (st.completas || 0) + 1; if (st.sinCompleta) return json({ code: 'PGRST202', message: 'no existe' }, 404); const r = st.db.readAll(); return r.error ? json(r.error, r.error.status || 500) : json(r.data) }
     if (p.startsWith('/rest/v1/')) { const table = p.split('/').pop(); const rg = (req.headers()['range'] || '').match(/^(\d+)-(\d+)$/); const objeto = /pgrst\.object/.test(req.headers()['accept'] || ''); const r = st.db.read({ table, range: rg ? [+rg[1], +rg[2]] : null, single: false, maybe: false }); let data = r.data; if (objeto) { data = Array.isArray(data) ? data[0] : data; if (data === undefined || data === null) return json({ code: 'PGRST116', message: 'sin filas' }, 406) } else if (data && !Array.isArray(data)) data = [data]; return json(data) }
     return json({}, 404);
   };
@@ -62,9 +63,9 @@ async function hastaEstable(p, ms) { const t = Date.now(); let e; while (Date.no
   await caso('B4', 'Restos de versiones antiguas en localStorage/sessionStorage: la app abre igual', {}, e => !e.colgado && !e.gateVisible && e.app > 0);
   opcionesRestos = K => { localStorage.setItem(K, '{"access_token":"undefined","refresh_token":"","user":null}') };
   await caso('B5', 'Sesión guardada dañada (token inválido): login o recuperación, nunca carga infinita', {}, e => !e.colgado);
-  await caso('B6', 'Servidor de datos colgado (las lecturas nunca responden): recuperación visible en ≤ 60 s, no carga infinita', { tope: 60000, prep: st => { const h = st.handler; st.handler = async route => { if (/\/rest\/v1\//.test(route.request().url()) && !/rpc/.test(route.request().url())) return new Promise(() => { }); return h(route) } } }, e => !e.colgado && /(Reintentar|Volver a iniciar)/i.test(e.gate || ''));
+  await caso('B6', 'Servidor de datos colgado (las lecturas nunca responden): recuperación visible en ≤ 60 s, no carga infinita', { tope: 60000, prep: st => { const h = st.handler; st.handler = async route => { if (/\/rest\/v1\//.test(route.request().url()) && !/finance_apply_changes/.test(route.request().url())) return new Promise(() => { }); return h(route) } } }, e => !e.colgado && /(Reintentar|Volver a iniciar)/i.test(e.gate || ''));
   await caso('B7', 'Supabase completamente caído (red rechazada): pantalla de reintento, no carga infinita', { tope: 30000, prep: st => { st.caido = true } }, e => !e.colgado);
-  await caso('B8', 'Supabase responde 500 en lecturas: mensaje de error con salida, no carga infinita', { tope: 45000, prep: st => { const h = st.handler; st.handler = async route => { if (/\/rest\/v1\//.test(route.request().url()) && !/rpc/.test(route.request().url())) return route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' }, body: '{"message":"boom"}' }); return h(route) } } }, e => !e.colgado);
+  await caso('B8', 'Supabase responde 500 en lecturas: mensaje de error con salida, no carga infinita', { tope: 45000, prep: st => { const h = st.handler; st.handler = async route => { if (/\/rest\/v1\//.test(route.request().url()) && !/finance_apply_changes/.test(route.request().url())) return route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' }, body: '{"message":"boom"}' }); return h(route) } } }, e => !e.colgado);
   /* B9 · pestaña en segundo plano / ahorro de energía de Safari: requestAnimationFrame no se ejecuta nunca. El arranque no puede depender de animaciones. */
   await caso('B9', 'requestAnimationFrame congelado (pestaña en segundo plano o ahorro de energía): la pantalla de carga igual desaparece', { init: 'window.requestAnimationFrame=function(){return 0};' }, e => !e.colgado && !e.gateVisible && e.app > 0 && e.polvo === 0 && e.fase === 'ready');
   global.__paso = 'B10: formulario de login';
@@ -75,6 +76,17 @@ async function hastaEstable(p, ms) { const t = Date.now(); let e; while (Date.no
     await p.locator('#f33-login-button').click();
     const e=await hastaEstable(p,45000);
     check('B10','Login manual desde una sesión vacía: monta la app',!e.colgado&&!e.gateVisible&&e.app>0&&e.fase==='ready',JSON.stringify(e));
+    await ctx.close();
+  }
+  global.__paso = 'B19: lectura en un pedido';
+  for (const sinCompleta of [false, true]) {
+    const st = servidorAuth(); st.sinCompleta = sinCompleta; const nombre = 'Banco «ñ» de prueba';
+    await st.db.rpc({ p_expected_revision: 0, p_changes: [{ collection: 'banks', id: 'b1', action: 'upsert', position: 0, data: { id: 'b1', name: nombre, activo: true, orden: 2 } }] }, 'A');
+    const { p, ctx } = await abrir(b, st, null, {});
+    await p.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, st.semilla()]); await p.reload();
+    const e = await hastaEstable(p, 30000); const paginas = st.db.reads;
+    const banco = await p.evaluate(() => window.__T.dbg().banks.find(x => x.id === 'b1'));
+    check(sinCompleta ? 'B20' : 'B19', sinCompleta ? 'Sin la función en el servidor: lee por páginas como antes y muestra los datos' : 'La entrada lee todo en un pedido y muestra los datos', !e.colgado && !e.gateVisible && st.completas >= 1 && banco?.name === nombre && banco.activo === true && banco.orden === 2, JSON.stringify({ completas: st.completas, paginas, banco }));
     await ctx.close();
   }
   global.__paso='B11: Inicio sin restaurar vista';
@@ -92,10 +104,10 @@ async function hastaEstable(p, ms) { const t = Date.now(); let e; while (Date.no
   const conDatos = async (id, nombre, modo, cuantas, tope) => {
     global.__paso = id; const st = servidorAuth(); const { p, ctx, errs } = await abrir(b, st, null, { semilla: null });
     /* «cuerpo»: Safari recibe HTTP 200 y falla al descargar el cuerpo (TypeError: Load failed). Se reproduce sustituyendo fetch antes de early.js. */
-    if (modo === 'cuerpo') await ctx.addInitScript(n => { const F = window.fetch; let quedan = +(sessionStorage.getItem('__cuerpo') || 0); sessionStorage.removeItem('__cuerpo'); window.fetch = async (u, o) => { const r = await F(u, o); const url = typeof u === 'string' ? u : u.url; if (quedan > 0 && /\/rest\/v1\/finance_values/.test(url) && (!o || !o.method || o.method === 'GET')) { quedan--; window.__cuerposRotos = (window.__cuerposRotos || 0) + 1; return new Response(new ReadableStream({ start(c) { c.error(new TypeError('Load failed')) } }), { status: 200, headers: r.headers }) } return r } }, cuantas);
+    if (modo === 'cuerpo') await ctx.addInitScript(n => { const F = window.fetch; let quedan = +(sessionStorage.getItem('__cuerpo') || 0); sessionStorage.removeItem('__cuerpo'); window.fetch = async (u, o) => { const r = await F(u, o); const url = typeof u === 'string' ? u : u.url; if (quedan > 0 && /\/rest\/v1\/(finance_values|rpc\/finance_read_all)/.test(url) && (!o || !o.method || o.method === 'GET')) { quedan--; window.__cuerposRotos = (window.__cuerposRotos || 0) + 1; return new Response(new ReadableStream({ start(c) { c.error(new TypeError('Load failed')) } }), { status: 200, headers: r.headers }) } return r } }, cuantas);
     await p.evaluate(([k, v]) => localStorage.setItem(k, v), [KEY, st.semilla()]); await p.reload(); await hastaEstable(p, 14000);
     const lecturasAntes = st.db.reads; const h = st.handler; let quedan = cuantas, armados = 0;
-    st.handler = async route => { const u = route.request().url(); if (route.request().method() === 'GET' && /\/rest\/v1\/finance_values/.test(u) && quedan > 0) { quedan--; armados++; if (modo === 'cuelga') return new Promise(() => { }); return route.abort('failed') } return h(route) };
+    st.handler = async route => { const u = route.request().url(); if (route.request().method() === 'GET' && /\/rest\/v1\/(finance_values|rpc\/finance_read_all)/.test(u) && quedan > 0) { quedan--; armados++; if (modo === 'cuelga') return new Promise(() => { }); return route.abort('failed') } return h(route) };
     open.apiHandler = st.handler; if (modo === 'cuerpo') { quedan = 0; await p.evaluate(k => sessionStorage.setItem('__cuerpo', k), cuantas) } await p.reload();
     const e = await hastaEstable(p, tope);
     if (modo === 'cuerpo') armados = await p.evaluate(() => window.__cuerposRotos || 0).catch(() => -1);

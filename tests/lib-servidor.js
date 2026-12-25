@@ -48,6 +48,11 @@ class Servidor {
     if (range) rows = rows.slice(range[0], range[1] + 1);
     return { data: rows, error: null };
   }
+  /* finance_read_all: todo en un pedido (mismo formato que la RPC real) */
+  readAll() {
+    const items = this.read({ table: 'finance_items' }); if (items.error) return items;
+    return { data: { revision: this.exists ? this.rev : null, items: items.data.map(i => [i.collection, i.record_id, i.position]), values: this.read({ table: 'finance_values' }).data.map(v => [v.collection, v.record_id, v.path, v.kind, v.text_value, v.number_value, v.boolean_value]) }, error: null };
+  }
   /* Documento tal y como lo vería otro cliente (para comprobar contenido) */
   doc() { const out = {}; for (const i of [...this.items.values()].sort((a, b) => a.position - b.position)) { if (i.record_id === '__root__') out[i.collection] = i.data; else (out[i.collection] ??= []).push(i.data); } return out; }
 }

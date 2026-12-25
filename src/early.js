@@ -22,6 +22,7 @@ window.VIVE_ENABLED=window.VIVE_ENABLED!==false;
   var VENTANA_ERRORES_MS = 60 * 1000;        // ventana para contar errores repetidos
   var UMBRAL_ERRORES_REPETIDOS = 5;           // a partir de aquí se avisa en consola una sola vez por ventana
   var ESPERA_LECTURA_MS = 8 * 1000;           // tiempo máximo de un intento de lectura (una página tarda < 1 s); 3 reintentos caben en el límite total de 45 s
+  var ESPERA_COMPLETA_MS = 20 * 1000;         // lectura completa en un pedido; deja margen para paginar dentro de los 45 s
   var ESPERA_ESCRITURA_MS = 30 * 1000;        // tiempo máximo de una escritura
   var REINTENTOS_MAXIMOS = 3;                 // solo lecturas, nunca escrituras
   var ESPERA_BASE_MS = 400;                   // espera creciente: 400, 800, 1600 ms
@@ -55,6 +56,9 @@ window.VIVE_ENABLED=window.VIVE_ENABLED!==false;
     var lectura = metodo === 'GET' || metodo === 'HEAD';
     var intentos = lectura ? REINTENTOS_MAXIMOS : 0;
     var limite = lectura ? ESPERA_LECTURA_MS : ESPERA_ESCRITURA_MS;
+    // La lectura completa en un pedido pesa más que una página: un solo intento largo; si falla, la app pagina.
+    var completa = /\/rest\/v1\/rpc\/finance_read_all(?:\?|$)/.test(url);
+    if (completa) { intentos = 0; limite = ESPERA_COMPLETA_MS; }
     var intento = function (n) {
       var control = new AbortController();
       var externa = opciones && opciones.signal;
@@ -67,7 +71,7 @@ window.VIVE_ENABLED=window.VIVE_ENABLED!==false;
           var resp = await fetchOriginal(entrada, conSenal);
           // Safari puede recibir HTTP 200 y fallar después al descargar el cuerpo.
           // Completar las lecturas de las tablas financieras antes de entregarlas al SDK.
-          if (metodo === 'GET' && resp.ok && /\/rest\/v1\/finance_(items|values|revision|collection_state)(?:\?|$)/.test(url)) {
+          if (metodo === 'GET' && resp.ok && (completa || /\/rest\/v1\/finance_(items|values|revision|collection_state)(?:\?|$)/.test(url))) {
             var cuerpo = await resp.arrayBuffer();
             resp = new Response(cuerpo, { status: resp.status, statusText: resp.statusText, headers: resp.headers });
           }

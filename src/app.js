@@ -9386,7 +9386,17 @@ function v405Assemble(items,fields){
  for(const key of v405ArrayCollections)if(Array.isArray(result[key]))result[key]=result[key].sort((a,b)=>a.position-b.position).map(x=>x.value);
  return result;
 }
+async function v405ReadAll(signal){
+ /* Todo en un pedido (una sola foto de la base). Si falla, v405Read pagina como antes. */
+ const {data,error}=await f33ReadQuery(f33Api.rpc('finance_read_all',{},{get:true}),signal);
+ if(error||!data||!Array.isArray(data.items)||!Array.isArray(data.values))return null;
+ if(data.revision===null)return {revision:null,documento:null};
+ const items=data.items.map(([collection,record_id,position])=>({collection,record_id,position}));
+ const fields=data.values.map(([collection,record_id,path,kind,text_value,number_value,boolean_value])=>({collection,record_id,path,kind,text_value,number_value,boolean_value}));
+ return {revision:Number(data.revision),documento:v405Assemble(items,fields)};
+}
 async function v405Read(userId,signal){
+ try{const all=await v405ReadAll(signal);if(all)return all;}catch(e){console.warn('Lectura en un pedido no disponible:',e?.message||e);}
  for(let attempt=0;attempt<3;attempt++){
   if(signal?.aborted)throw Error('Lectura cancelada');
   const start=await f33ReadQuery(f33Api.from('finance_revision').select('revision').eq('user_id',userId).maybeSingle(),signal);
@@ -9399,19 +9409,7 @@ async function v405Read(userId,signal){
   const end=await f33ReadQuery(f33Api.from('finance_revision').select('revision').eq('user_id',userId).single(),signal);
   if(end.error)throw end.error;
   if(Number(start.data.revision)!==Number(end.data.revision))continue;
-  const grouped=new Map();
-  for(const field of fields){const key=field.collection+'\u0000'+field.record_id;
-   if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(field);
-  }
-  const result={};
-  for(const item of items){
-   const value=v405Unflatten(grouped.get(item.collection+'\u0000'+item.record_id)||[]);
-   if(v405ArrayCollections.has(item.collection)){
-    (result[item.collection]??=[]).push({position:item.position,value});
-   }else if(item.record_id==='__root__')result[item.collection]=value;
-  }
-  for(const key of v405ArrayCollections)if(Array.isArray(result[key]))result[key]=result[key].sort((a,b)=>a.position-b.position).map(x=>x.value);
-  return {revision:Number(end.data.revision),documento:result};
+  return {revision:Number(end.data.revision),documento:v405Assemble(items,fields)};
  }
  throw Error('El servidor cambió mientras se cargaban los datos. Reintenta.');
 }
