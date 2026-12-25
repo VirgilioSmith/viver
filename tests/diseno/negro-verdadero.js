@@ -45,4 +45,11 @@ for(const [w,h,t] of [[1440,900,''],[390,844,'1']]){process.env.THEME='dark';pro
  await go(p,'loans','payLoan','loans');await next(p,'Siguiente');await next(p,'Siguiente');
  assert(await p.locator('#modal-root #v49PaymentBreakdown, #modal-root .f834-loan-breakdown').first().isVisible(),'resumen del pago visible antes de confirmar');
  await p.context().close()}
+/* Claro: los desplegables no pueden dibujarse en modo oscuro (incidente: «Beneficios bancarios» ilegible). */
+{process.env.THEME='light';process.env.TOUCH='1';const {p}=await open(b,390,844);
+ const tap=async s=>{await p.locator(s).first().click();await p.waitForTimeout(800)};
+ await p.evaluate(()=>{window.__T.go('wallet');const x=document.createElement('button');x.dataset.act='newTransaction';document.querySelector('#page').appendChild(x);x.click();x.remove()});await p.waitForTimeout(700);
+ await tap('#modal-root [data-act=registrationGroup][data-id=other]');await tap('#modal-root [data-act=otherBenefitPicker]');await tap('.v789-picker-row:visible');await tap('button:visible:has-text("Usar")');
+ const cs=await p.evaluate(()=>[...document.querySelectorAll('#modal-root select')].filter(e=>e.offsetWidth).map(e=>getComputedStyle(e).colorScheme));
+ assert(cs.length&&cs.every(v=>v==='light'),'desplegables en claro: '+cs);await p.context().close()}
 await b.close();console.log('negro-verdadero: OK')})().catch(e=>{console.error(e.message);process.exit(1)});

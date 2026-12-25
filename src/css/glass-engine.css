@@ -940,3 +940,6 @@ html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#mo
 html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root :is(.vop-summary-total,.vop-summary-line,button[data-vop-channel]) :not(svg,svg *):not(#vk-x):not(#vk-y){color:#f4f6fb!important;-webkit-text-fill-color:#f4f6fb!important}
 /* «Abonar a un préstamo», paso Confirmación en PC: el resumen del pago quedaba oculto y se confirmaba sin verlo. */
 html body #modal-root#modal-root form.v865-loan.v83-pay-step-2 :is(.other-studio-receipt,.v49-payment-breakdown,#v49PaymentBreakdown):not(#vk-x){display:block!important}
+/* Claro: ningún campo de formulario se dibuja con los controles nativos oscuros (desplegables de «Beneficios» ilegibles). */
+html body:not(.theme-black):not(.theme-dark) #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root :is(select,input,textarea):not(#vk-x):not(#vk-y){color-scheme:light!important}
+html body #modal-root#modal-root#modal-root#modal-root form.v790-refined .v790-currency select:not(#vk-x){padding-top:0!important;padding-bottom:0!important;line-height:normal!important}
