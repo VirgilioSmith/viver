@@ -952,3 +952,9 @@ html body.theme-black #app#app#app#app#app#app :is(.v726-linked-intro h2,.v726-b
 html body.theme-black #app#app#app#app#app#app .form-note a:not(#vk-x):not(#vk-y){color:#a5b4fc!important;-webkit-text-fill-color:#a5b4fc!important}
 html body.theme-black #app#app#app#app#app#app .v40-pill.good:not(#vk-x){background:rgba(52,211,153,.16)!important;color:#6ee7b7!important;-webkit-text-fill-color:#6ee7b7!important}
 html body.theme-black #app#app#app#app#app#app :is(.settings-explain,.settings-explain p):not(#vk-x){color:#c3cad9!important;-webkit-text-fill-color:#c3cad9!important;border-color:#2a2d36!important}
+/* Buscador global y Notificaciones */
+html body .v71-search-dialog input.v71-search-field#v71-search-input#v71-search-input:not(#vk-x){background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important}
+html body.theme-black .v71-search-dialog.v71-search-dialog:not(#vk-x):not(#vk-y){background:#0b0c10!important;border-color:#2a2d36!important}
+html body.theme-black .v71-search-dialog :is(.v71-search-top,.v71-search-close):not(#vk-x):not(#vk-y){background:#17181d!important;border-color:#2a2d36!important;color:#c3cad9!important}
+html body.theme-black .v71-search-dialog .v71-search-ico:not(#vk-x):not(#vk-y){background:#1d1e2b!important;color:#b9bdff!important}
+html body.theme-black :is(.vn-count,.vn-count *):not(#vk-x):not(#vk-y):not(#vk-z){color:#14151c!important;-webkit-text-fill-color:#14151c!important}
