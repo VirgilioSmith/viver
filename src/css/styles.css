@@ -47521,3 +47521,7 @@ html body #app#app#app .v1500-filter button{flex:0 0 auto;white-space:nowrap;pad
 html body #modal-root#modal-root#modal-root .modal.v1500-modal{background:#fff!important}
 html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root .modal.v1500-modal{background:#06080c!important}
 html body #modal-root#modal-root#modal-root .modal.v1500-modal .modal-head{background:transparent!important;border:0!important;box-shadow:none!important;padding-left:4px!important;padding-right:4px!important}
+
+/* Inicio móvil: cuadros «ritmo del presupuesto» y «total de 28 días» planos, sin brillo de cristal. */
+html body #app#app#app :is(.v316-budget-pace,.v317-heat-summary){background-color:color-mix(in srgb,var(--vive-theme-color) 9%,transparent)!important;background-image:none!important;box-shadow:none!important;border:1px solid color-mix(in srgb,var(--vive-theme-color) 30%,transparent)!important}
+html body #app#app#app .v316-budget-pace:has(.v316-pace-dot.over){background-color:color-mix(in srgb,#d9374f 11%,transparent)!important;border-color:color-mix(in srgb,#d9374f 34%,transparent)!important}

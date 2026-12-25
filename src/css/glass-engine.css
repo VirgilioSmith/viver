@@ -467,26 +467,6 @@ html body #app#app#app .v316-budget-orbit{
  box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.9 * var(--vg-lk) * (1 - var(--vg-dark,0)) + .14 * var(--vg-lk) * var(--vg-dark,0))),0 8px 20px -12px rgba(var(--vg-shade-rgb),.22)!important;
  -webkit-backdrop-filter:blur(10px) saturate(1.5)!important;backdrop-filter:blur(10px) saturate(1.5)!important;
 }
-html body #app#app#app .v316-budget-pace{
- background:
-  linear-gradient(118deg,rgba(255,255,255,calc(.30 * var(--vg-lk) * (1 - var(--vg-dark,0)) + .06 * var(--vg-lk) * var(--vg-dark,0))) 0%,transparent 36%),
-  radial-gradient(120% 46% at 50% -10%,rgba(255,255,255,calc(.5 * var(--vg-lk) * (1 - var(--vg-dark,0)) + .09 * var(--vg-lk) * var(--vg-dark,0))),transparent 62%),
-  radial-gradient(64% 80% at 100% 0%,color-mix(in srgb,var(--vg-accent) calc(10% * var(--vg-ak)),rgba(255,255,255,.3)),transparent 64%),
-  rgba(var(--vg-tint-rgb),calc(.30 * var(--vg-k)))!important;
- border:1px solid color-mix(in srgb,var(--vg-accent) 22%,rgba(255,255,255,calc(.6 * var(--vg-lk) * (1 - var(--vg-dark,0)) + .12 * var(--vg-lk) * var(--vg-dark,0))))!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.9 * var(--vg-lk) * (1 - var(--vg-dark,0)) + .14 * var(--vg-lk) * var(--vg-dark,0))),0 8px 20px -12px rgba(var(--vg-shade-rgb),.22)!important;
- -webkit-backdrop-filter:blur(0px) saturate(1.5)!important;backdrop-filter:blur(0px) saturate(1.5)!important;
-}
-html body #app#app#app .v316-budget-pace:has(.v316-pace-dot.over){
- background:
-  linear-gradient(118deg,rgba(255,255,255,calc(.30 * var(--vg-lk) * (1 - var(--vg-dark,0)) + .06 * var(--vg-lk) * var(--vg-dark,0))) 0%,transparent 36%),
-  radial-gradient(120% 46% at 50% -10%,rgba(255,255,255,calc(.5 * var(--vg-lk) * (1 - var(--vg-dark,0)) + .09 * var(--vg-lk) * var(--vg-dark,0))),transparent 62%),
-  radial-gradient(64% 80% at 100% 0%,color-mix(in srgb,#d9374f calc(16% * var(--vg-ak)),rgba(255,255,255,.3)),transparent 64%),
-  rgba(var(--vg-tint-rgb),calc(.30 * var(--vg-k)))!important;
- border:1px solid color-mix(in srgb,#d9374f 22%,rgba(255,255,255,calc(.6 * var(--vg-lk) * (1 - var(--vg-dark,0)) + .12 * var(--vg-lk) * var(--vg-dark,0))))!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.9 * var(--vg-lk) * (1 - var(--vg-dark,0)) + .14 * var(--vg-lk) * var(--vg-dark,0))),0 8px 20px -12px rgba(var(--vg-shade-rgb),.22)!important;
- -webkit-backdrop-filter:blur(0px) saturate(1.5)!important;backdrop-filter:blur(0px) saturate(1.5)!important;
-}
 html body #app#app#app .v316-budget-orbit.over{
  background:
   linear-gradient(118deg,rgba(255,255,255,calc(.30 * var(--vg-lk) * (1 - var(--vg-dark,0)) + .06 * var(--vg-lk) * var(--vg-dark,0))) 0%,transparent 36%),
@@ -497,7 +477,7 @@ html body #app#app#app .v316-budget-orbit.over{
  box-shadow:inset 0 1px 0 rgba(255,255,255,calc(.9 * var(--vg-lk) * (1 - var(--vg-dark,0)) + .14 * var(--vg-lk) * var(--vg-dark,0))),0 8px 20px -12px rgba(var(--vg-shade-rgb),.22)!important;
  -webkit-backdrop-filter:blur(10px) saturate(1.5)!important;backdrop-filter:blur(10px) saturate(1.5)!important;
 }
-body:is(.theme-dark,.theme-black) #app#app#app :is(.vive-mobile-view-all,.v316-budget-orbit,.v316-budget-pace){--vg-dark:1}
+body:is(.theme-dark,.theme-black) #app#app#app :is(.vive-mobile-view-all,.v316-budget-orbit){--vg-dark:1}
 html body #app#app#app .v316-budget-orbit>*{background:transparent!important;box-shadow:none!important}
 html body #app#app#app .vive-mobile-view-all{color:var(--vg-accent-strong)!important;font-weight:700}
 body:is(.theme-dark,.theme-black) #app#app#app .vive-mobile-view-all{color:var(--vx-accent-text,#b9b6ff)!important}
