@@ -3766,7 +3766,7 @@ table{border-collapse:collapse}table thead th{background:#ecf2faec!important;col
 /* Unboxed transactions: the right column is an integrated workspace */
 .ff-activity{grid-column:2;grid-row:1/3;padding:0 6px 0 17px;min-height:0;display:flex;flex-direction:column}
 .ff-panel-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.ff-panel-top h2{margin:0;font-size:clamp(16px,1.34vw,20px);line-height:1.24;color:#1d2c49}.ff-panel-top p{font-size:12px;color:#72819b;margin:4px 0 0;line-height:1.2}.ff-black-btn{flex-shrink:0;height:32px!important;min-height:32px!important;padding:0 13px!important;font-size:12px!important}.ff-black-btn svg{height:13px;width:13px}
-.ff-activity-foot{border:0;border-top:1px solid #90a7c126;background:none;color:#5772a0;font-weight:700;font-size:12px;padding:10px 0 4px;display:flex;align-items:center;gap:7px}.ff-activity-foot svg{height:13px;width:13px}.ff-activity-foot span{margin-left:auto}
+
 .ff-expense-card{background:linear-gradient(135deg,#e9f0fbd1,#e5edf8dd)!important;padding:15px 21px 12px;display:flex;flex-direction:column}
 .ff-inline-pill{font-size:12px;background:#f7faffbd;border-radius:16px;padding:7px 12px;color:#435a7c;white-space:nowrap}
 .ff-bar-chart{display:flex;justify-content:space-between;gap:9px;align-items:flex-end;flex:1;min-height:0;padding-top:7px;padding-bottom:1px}
@@ -3800,7 +3800,7 @@ body.theme-dark .ff-inline-pill{background:#405373aa;border-color:#ffffff24;colo
 body.theme-dark .ff-balance-actions button:not(.dark){background:#334a6b;color:#e8f2ff;border-color:#6981a2}
 body.theme-dark .ff-expense-card .ff-panel-top h2,body.theme-dark .ff-upcoming .ff-panel-top h2,body.theme-dark .ff-personal .ff-panel-top h2{color:#f1f5ff}
 body.theme-dark .ff-stat-footer b{color:#e4eeff}body.theme-dark .ff-pay-row:nth-child(2){background:#ffffff0b}body.theme-dark .ff-pay-symbol{background:#3f5674;color:#bbd4ff}
-body.theme-dark .ff-activity-foot{color:#bad2fb}
+
 body.theme-dark[data-menu-layout="rail"] .rail-action{color:#d0dff7!important}body.theme-dark[data-menu-layout="rail"] .rail-action.active{color:white!important}
 body.theme-dark .kpi-value,body.theme-dark .panel-head h3,body.theme-dark .section-title h2{color:#eff5ff!important}body.theme-dark .field,body.theme-dark .filter-select{background:#344a68!important;color:#e4efff!important;border-color:#526887!important}
 /* More breathing room on smaller laptops without clipping actions. */
@@ -3865,7 +3865,7 @@ body.theme-dark[data-menu-layout="rail"] .rail-action.active{background:#6079aa5
 .ff-obligation-title{display:flex;flex-direction:column;gap:4px;min-width:0}
 .ff-obligation-title strong{font-size:12px;color:#2e4360;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ff-obligation-title small{font-size:12px;color:#7184a1}
-.ff-obligations .ff-activity-foot{font-size:12px;min-height:33px}
+
 /* Utilization is a core card-specific indicator. */
 /* Compact customizable widgets, in place of nine long tables. */
 body.theme-dark .ff-obligation-total,body.theme-dark .account-history{background:#283c5b!important;border-color:#4b6283!important;color:#ebf3ff!important}
@@ -4209,7 +4209,7 @@ body.theme-dark .ws-gallery-footer strong{color:#eff5ff}
  .main:has(.ff-dashboard) .ff-obligations .ff-obligation-total strong{font-size:22px!important}
  .main:has(.ff-dashboard) .ff-obligations .ff-obligation-total>span{font-size:12px!important;line-height:1.2!important}
  .main:has(.ff-dashboard) .ff-obligations .ff-obligation-list{overflow:hidden!important}
- .main:has(.ff-dashboard) .ff-obligations .ff-activity-foot{position:relative!important;z-index:1!important;background:transparent!important}
+ 
 }
 
 /* V59 · Tarjetas móviles estilo wallet */
@@ -12317,10 +12317,7 @@ body:has(.modal-layer) .v36-notifications {
     font-size: 12px !important;
     line-height: 1.15 !important;
   }
-  .main:has(.ff-dashboard) .ff-obligations .ff-activity-foot {
-    min-height: 28px !important;
-    padding: 5px 0 2px !important;
-  }
+  
 }
 /*V96: dos cifras distintas: carga contractual mensual y pagos sin confirmar.*/
 
@@ -14992,7 +14989,7 @@ body.theme-dark .v156-feedback-caption{color:#bdcce2}
  body .main:has(.ff-dashboard) .ff-dashboard.summary-space .ff-obligation-symbol{
   width:clamp(23px,2.2dvh,31px)!important;height:clamp(23px,2.2dvh,31px)!important;border-radius:8px!important;
  }
- body .main:has(.ff-dashboard) .ff-dashboard.summary-space .ff-obligations .ff-activity-foot{min-height:27px!important;font-size:12px!important}
+ 
  body .main:has(.ff-dashboard) .ff-dashboard.summary-space .ff-upcoming,
  body .main:has(.ff-dashboard) .ff-dashboard.summary-space .ff-personal{
   overflow:hidden!important;
@@ -15329,12 +15326,7 @@ body.theme-dark .v156-feedback-caption{color:#bdcce2}
     font-size:clamp(12px,.8vw,12px)!important;
     white-space:nowrap!important;
   }
-  body .main:has(.ff-dashboard.summary-space) .ff-dashboard.summary-space .ff-obligations .ff-activity-foot{
-    margin-top:auto!important;
-    flex:0 0 auto!important;
-    min-height:26px!important;
-    font-size:12px!important;
-  }
+  
   body .main:has(.ff-dashboard.summary-space) .ff-dashboard.summary-space .ff-upcoming .ff-panel-top h2,
   body .main:has(.ff-dashboard.summary-space) .ff-dashboard.summary-space .ff-personal .ff-panel-top h2,
   body .main:has(.ff-dashboard.summary-space) .ff-dashboard.summary-space .ff-obligations .ff-panel-top h2{
@@ -18314,7 +18306,7 @@ body .main.world-overview .ff-dashboard.summary-space .v152-position-reference .
  body .main.world-overview .ff-dashboard.summary-space .ff-obligations .ff-obligation-row{min-height:0!important;max-height:none!important;flex:1 1 auto!important;padding:clamp(3px,.5dvh,7px) 3px!important;grid-template-columns:clamp(18px,1.65vw,27px) minmax(0,1fr) auto 10px!important;gap:clamp(4px,.5vw,7px)!important}
  body .main.world-overview .ff-dashboard.summary-space .ff-obligations .ff-obligation-title strong{font-size:clamp(12px,.78vw,12px)!important;line-height:1.2!important}
  body .main.world-overview .ff-dashboard.summary-space .ff-obligations .ff-obligation-title small{font-size:clamp(12px,.64vw,12px)!important;line-height:1.25!important}
- body .main.world-overview .ff-dashboard.summary-space .ff-obligations .ff-activity-foot{padding-top:4px!important;padding-bottom:3px!important;min-height:24px!important;font-size:clamp(12px,.75vw,12px)!important;flex:0 0 auto!important}
+ 
  body .main.world-overview .ff-dashboard.summary-space .v105-grid>.ff-upcoming,body .main.world-overview .ff-dashboard.summary-space .v105-grid>.ff-personal{height:100%!important;min-height:0!important;max-height:100%!important;padding:clamp(10px,1.25dvh,17px) clamp(12px,1.2vw,20px)!important;overflow:hidden!important}
  body .main.world-overview .ff-dashboard.summary-space .ff-payment-list{min-height:0!important;max-height:none!important;overflow:hidden!important;grid-auto-rows:minmax(0,1fr)!important}
  body .main.world-overview .ff-dashboard.summary-space .ff-pay-row{min-height:0!important;padding-top:3px!important;padding-bottom:3px!important}
@@ -22609,10 +22601,7 @@ body.theme-black .v290-ring>div>strong,body.theme-dark .v290-ring>div>strong {
     font-size: 12px !important;
     line-height: 1.2 !important;
   }
-  body .main.world-overview:has(.ff-dashboard.summary-space) .ff-dashboard.summary-space .ff-obligations .ff-activity-foot {
-    margin-top: 2px !important;
-    min-height: 21px !important;
-  }
+  
 }
 @media (min-width:1000px) {
   body .main.world-overview:has(.ff-dashboard.summary-space) .ff-dashboard.summary-space .ff-obligations .ff-panel-top {
@@ -23563,7 +23552,7 @@ body.theme-black .v296-nav a,body.theme-dark .v296-nav a{background:#202938;bord
  #app .main.world-overview #page .ff-obligations .ff-obligation-total{
   margin:7px 0 0!important;padding:clamp(14px,1.3vw,20px)!important;gap:6px!important;
  }
- #app .main.world-overview #page .ff-obligations .ff-activity-foot{margin-top:auto!important;padding:9px 0!important;min-height:35px!important}
+ 
  #app .main.world-overview #page .v105-grid>.v297-summary-trio>.v298-flow-dual{
   grid-column:1!important;grid-row:2!important;height:100%!important;min-height:225px!important;
   max-height:none!important;align-self:stretch!important;min-width:0!important;
@@ -47155,7 +47144,7 @@ html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v439-mac-it
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.analytic-hero,.v12-wealth-metric.hero,.vBanks-kpi){background-color:#8388c2!important}
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.analytic-hero p,.analytic-hero small,.analytic-hero .hero-explainer,.vPatrimony-position-part small,.v1200-kick,.vBanks-kpi dt){color:#fff!important}
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page .v1244-limits small,html body:not(.theme-black):not(.theme-dark) #app#app#app #page .v1244-limits :is(span,b)+small{color:#46566f!important}
-html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v187-graph-foot,.v134-disclaimer,.v187-chart-card>header p,.ff-balance-header p,.ff-obligation-total>span,.v291-budget-line>span,.v14-chart-legend>span,.v82-total-top small,.v1244-limits small,.ff-stat-footer button,.v439-mac-detail-head p,.v439-mac-sidehead small,.v439-mac-sidefoot,.v726-profile-copy small,.vive-palette-choice small,.v242-settings-row-copy small,.v439-mac-item-arrow,.ff-activity-foot,.v726-profile-state,.v82-burden small,.v82-burden strong,.analytic-hero p,.analytic-hero small,.analytic-hero .hero-explainer,.vPatrimony-position-part small,.v1200-kick,.vBanks-kpi dt){-webkit-text-fill-color:currentColor!important;opacity:1!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v187-graph-foot,.v134-disclaimer,.v187-chart-card>header p,.ff-balance-header p,.ff-obligation-total>span,.v291-budget-line>span,.v14-chart-legend>span,.v82-total-top small,.v1244-limits small,.ff-stat-footer button,.v439-mac-detail-head p,.v439-mac-sidehead small,.v439-mac-sidefoot,.v726-profile-copy small,.vive-palette-choice small,.v242-settings-row-copy small,.v439-mac-item-arrow,.v726-profile-state,.v82-burden small,.v82-burden strong,.analytic-hero p,.analytic-hero small,.analytic-hero .hero-explainer,.vPatrimony-position-part small,.v1200-kick,.vBanks-kpi dt){-webkit-text-fill-color:currentColor!important;opacity:1!important}
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v82-burden small,.vive-palette-choice small,.v242-settings-row-copy small){color:#46566f!important}
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.analytic-hero .hero-explainer,.analytic-hero .hero-explainer *){color:#fff!important;-webkit-text-fill-color:#fff!important}
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.vBanksPc-metric strong.vx-money i,.wallet-mobile-summary strong.vx-money i,.v439-mac-detail h3,.v242-settings-rows h3,.hstack strong.year-label){color:#46566f!important;-webkit-text-fill-color:currentColor!important;opacity:1!important}
@@ -47395,7 +47384,7 @@ dialog.vn-dialog .vn-heading h2,dialog.vn-dialog .vn-heading h3{line-height:1.15
 /* Título de página: mismo acento en todas las pantallas de PC */
 @media(min-width:791px){
  html body #app#app#app main.world-banks .topbar-intro .top-title,html body #app#app#app main.world-register .topbar-intro .top-title{color:var(--v726-accent,#4f4cad)!important;-webkit-text-fill-color:var(--v726-accent,#4f4cad)!important}
- body:is(.theme-black,.theme-dark) html body #app#app#app main.world-banks .topbar-intro .top-title,body:is(.theme-black,.theme-dark) #app#app#app main.world-register .topbar-intro .top-title{color:#f5f7ff!important;-webkit-text-fill-color:#f5f7ff!important}
+ html body:is(.theme-black,.theme-dark) #app#app#app main.world-banks .topbar-intro .top-title,body:is(.theme-black,.theme-dark) #app#app#app main.world-register .topbar-intro .top-title{color:#f5f7ff!important;-webkit-text-fill-color:#f5f7ff!important}
 }
 /* Ingresos (PC): el título ya está arriba; se quita el repetido y la acción queda a la derecha */
 @media(min-width:791px){
@@ -47514,3 +47503,13 @@ html body #app#app#app .v316-budget-pace:has(.v316-pace-dot.over){background-col
   html body #app#app#app .v708-movements-fab{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;margin-right:-1px}
   html body #app#app#app .v708-movements-fab svg{width:18px!important;height:18px!important}
 }
+
+/* Cifras de Patrimonio en móvil: el monto se ajusta a su columna sin montarse. */
+@media(max-width:790px){
+  html body #app#app .vPatrimony-position-part{container-type:inline-size;min-width:0}
+  html body #app#app .vPatrimony-position-part:nth-child(n+2) strong.vx-money{font-size:min(20px,11cqi)!important}
+}
+/* Oscuro: sin cajas grises detrás del monto principal ni alrededor de Movimientos en PC. */
+html body.theme-black #app#app#app button.ff-pos-amount{background:transparent!important}
+html body.theme-black #app#app#app #page#page #ledger-world.movement-desktop{background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important}
+html body #app#app#app .v266-wallet-panel .v266-panel-heading>button[data-act="v68WalletGlobalAction"]{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;flex:none!important;border-radius:50%!important;padding:0!important}
