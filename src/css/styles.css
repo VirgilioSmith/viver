@@ -47499,9 +47499,9 @@ html body #app#app#app .v316-budget-pace:has(.v316-pace-dot.over){background-col
 html body.theme-black #app#app#app button.ff-pos-amount{background:transparent!important}
 html body.theme-black #app#app#app #page#page #ledger-world.movement-desktop{background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important}
 html body #app#app#app .v266-wallet-panel .v266-panel-heading>button[data-act="v68WalletGlobalAction"]{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;flex:none!important;border-radius:50%!important;padding:0!important}
-/* Movimientos en PC: sin marco cuadrado alrededor de la sección; barra del módulo como cápsula con borde definido. */
+/* Movimientos en PC: sin marco cuadrado alrededor de la sección; barra del módulo transparente, sin fondo. */
 @media (min-width:791px){
  html body:not(.theme-black):not(.theme-dark) #app#app#app #page#page #ledger-world.movement-desktop{background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
- html body:not(.theme-black):not(.theme-dark) #app#app#app main.main .module-switch-shell .module-switch-tabs:not(#vk-x){width:fit-content!important;max-width:100%!important;gap:4px!important;padding:4px!important;border-radius:999px!important;border:1px solid rgba(70,66,150,.14)!important;background:rgba(255,255,255,.78)!important;box-shadow:0 4px 14px -8px rgba(29,46,85,.22)!important;-webkit-mask-image:none!important;mask-image:none!important}
+ html body:not(.theme-black):not(.theme-dark) #app#app#app main.main .module-switch-shell .module-switch-tabs:not(#vk-x){width:fit-content!important;max-width:100%!important;gap:4px!important;padding:4px!important;border-radius:999px!important;border:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important}
  html body:not(.theme-black):not(.theme-dark) #app#app#app main.main .module-switch-shell .module-switch-tabs>button:not(#vk-x){border-radius:999px!important;margin:0!important}
 }
