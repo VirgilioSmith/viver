@@ -235,9 +235,9 @@ html body #app#app .v242-ios-settings .v212-acts{display:flex;gap:8px;margin-lef
 @media (min-width:791px) and (min-height:700px){
  html body #app#app#app#app#app#app .v439-macos-settings .v439-mac-detail-body{min-height:calc((100vh - 255px) / var(--cfg-z,1))!important;align-content:stretch!important}
  html body #app#app#app#app#app#app .v439-macos-settings :is(.v726-profile-pane,.v300-appearance-pane,.v439-mac-detail-body:has(.v975-tabs)){align-items:stretch!important}
- html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-pane{grid-template-rows:auto auto auto minmax(0,1fr)!important;grid-template-areas:"hero hero hero hero" "list list list session" "list list list backup" "list list list backup"!important}
+ html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-pane{grid-template-rows:auto auto auto minmax(min-content,1fr)!important;grid-template-areas:"hero hero hero hero" "list list list session" "list list list backup" "list list list backup"!important}
  html body #app#app#app#app#app#app .v439-macos-settings .v726-linked-page{display:flex!important;flex-direction:column}
- html body #app#app#app#app#app#app .v439-macos-settings .v726-linked-list{flex:1;grid-auto-rows:1fr;align-content:stretch}
+ html body #app#app#app#app#app#app .v439-macos-settings .v726-linked-list{flex:1 0 auto;grid-auto-rows:minmax(56px,max-content);align-content:start}
  html body #app#app#app#app#app#app .v439-macos-settings .v300-appearance-pane{grid-template-rows:auto auto auto minmax(0,1fr)!important}
  html body #app#app#app#app#app#app .v439-macos-settings .vive-palettes-panel{display:flex!important;flex-direction:column;align-self:stretch;box-sizing:border-box}
  html body #app#app#app#app#app#app .v439-macos-settings .vive-palettes-grid{flex:1;grid-auto-rows:1fr}
@@ -257,10 +257,10 @@ html body #app#app .v242-ios-settings .v212-acts{display:flex;gap:8px;margin-lef
  html body #app#app#app#app#app#app .v439-macos-settings .v212-panel{grid-template-rows:minmax(0,1fr)!important;grid-auto-rows:auto}
  html body #app#app#app#app#app#app .v439-macos-settings .v439-mac-detail-body:has(.v975-tabs){grid-template-rows:minmax(0,1fr)!important}
  html body #app#app#app#app#app#app .v439-macos-settings .v439-mac-detail-body>:is(.v975-tabs,.v975-panel.is-on){align-self:stretch!important}
- html body #app#app#app#app#app#app .v439-macos-settings .v439-mac-detail-body>:is(.v726-profile-pane,.v300-appearance-pane,.v212-panel){height:auto!important;align-self:stretch!important;flex:1}
+ html body #app#app#app#app#app#app .v439-macos-settings .v439-mac-detail-body>:is(.v726-profile-pane,.v300-appearance-pane,.v212-panel){height:auto!important;align-self:stretch!important;flex:1 0 auto}
  html body #app#app#app#app#app#app .v439-macos-settings .v439-mac-detail-body:not(:has(.v975-tabs)){display:flex!important;flex-direction:column}
  html body #app#app#app#app#app#app .v439-macos-settings .v212-panel>:is(.v212-setup,.v212-sections){grid-row:1!important}
  html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-card{padding:18px 24px!important}
- html body #app#app#app#app#app#app .v439-macos-settings .v726-linked-record{padding:6px 12px 6px 14px!important;min-height:0!important}
+ html body #app#app#app#app#app#app .v439-macos-settings .v726-linked-record{padding:8px 12px 8px 14px!important;min-height:56px!important}
  html body #app#app#app#app#app#app .v439-macos-settings .v726-linked-icon{width:34px!important;height:34px!important}
 }
