@@ -19933,16 +19933,18 @@ const snapshot=s=>{
  const before=baseIncome>0?monthly/baseIncome*100:null;
  const samePeriod=String(s.v749Date||today()).slice(0,7)===String(d?.period||'');
  const internalTransfer=s.mode==='transfer'&&s.transferKind!=='outgoing';
- const increasedIncome=samePeriod&&s.mode==='income'?amountDop:0;
- const increasedOutflow=samePeriod&&(s.mode==='spend'||(s.mode==='transfer'&&!internalTransfer))?amountDop:0;
+ /* Al editar, el original ya cuenta (p. ej. en la deuda de la tarjeta): se proyecta solo la diferencia. */
+ const o=s.editId?s.editTx:null,origDop=o&&String(o.date||'').slice(0,7)===String(d?.period||'')?Number(fx(Math.max(0,Number(o.amount)||0),o.currency||'DOP'))||0:0;
+ const increasedIncome=(samePeriod&&s.mode==='income'?amountDop:0)-(o?.type==='income'?origDop:0);
+ const increasedOutflow=(samePeriod&&(s.mode==='spend'||(s.mode==='transfer'&&!internalTransfer))?amountDop:0)-(o?.type==='expense'||o?.type==='card_charge'?origDop:0);
  // Costo de la operación como presión, nunca como cuota contractual.
  const projectedIncome=baseIncome+increasedIncome;
- const projectedOutflow=monthly+increasedOutflow;
+ const projectedOutflow=Math.max(0,monthly+increasedOutflow);
  const after=baseIncome>0&&projectedIncome>0?projectedOutflow/projectedIncome*100:null;
  const deficit=baseIncome>0?Math.max(0,projectedOutflow-projectedIncome):null;
  return {before,after,deficit,beforeAmt:baseIncome>0?monthly:null,afterAmt:baseIncome>0?projectedOutflow:null};
 };
-const impact=s=>{const x=snapshot(s),ratio=Math.min(100,Math.max(0,x.after??0));return `<section class="v749-impact" aria-label="Impacto proyectado en el perfil financiero"><div class="v749-impact-head"><span>◈ Impacto en tu perfil financiero</span><span>ⓘ</span></div><div class="v749-impact-grid"><span><small>ANTES</small><strong>${x.beforeAmt===null?'—':ccy(x.beforeAmt)}</strong></span><b class="v749-mid">→</b><span><small>DESPUÉS</small><strong>${x.afterAmt===null?'—':ccy(x.afterAmt)}</strong></span><span class="v749-deficit"><small>DÉFICIT</small><strong>${x.deficit===null?'—':ccy(x.deficit)}</strong></span></div><div class="v749-impact-track"><i style="width:${ratio}%"></i></div></section>`};
+const impact=s=>{const x=snapshot(s),ratio=Math.min(100,Math.max(0,x.after??0));return `<section class="v749-impact" aria-label="Impacto proyectado en tus pagos del mes"><div class="v749-impact-head"><span>◈ Tus pagos del mes</span><span>ⓘ</span></div><div class="v749-impact-grid"><span><small>ANTES</small><strong>${x.beforeAmt===null?'—':ccy(x.beforeAmt)}</strong></span><b class="v749-mid">→</b><span><small>DESPUÉS</small><strong>${x.afterAmt===null?'—':ccy(x.afterAmt)}</strong></span><span class="v749-deficit"><small>DÉFICIT</small><strong>${x.deficit===null?'—':ccy(x.deficit)}</strong></span></div><div class="v749-impact-track"><i style="width:${ratio}%"></i></div></section>`};
 const refreshImpact=()=>{const el=document.querySelector('#modal-root [data-v749-stage="entry"] .v749-impact');if(el){const next=document.createElement('div');next.innerHTML=impact(state());el.replaceWith(next.firstElementChild)}};
 const v771ModeIcon=mode=>{
  const paths={spend:'<rect x="6" y="10" width="20" height="17" rx="3"/><path d="M11 10V7a5 5 0 0 1 10 0v3"/>',income:'<path d="M5 24 13 16l5 5 10-12"/><path d="M20 9h8v8"/>',transfer:'<path d="M5 11h22m-6-6 6 6-6 6M27 22H5m6-6-6 6 6 6"/>'};

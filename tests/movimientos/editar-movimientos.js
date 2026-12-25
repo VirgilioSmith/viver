@@ -18,6 +18,8 @@ let fails = 0; const check = (n, name, ok, extra = '') => { if (!ok) fails++; co
     const nueva = !!a && a.etapa === 'entry' && a.edit && /Editar movimiento/.test(a.titulo) && /Guardar|Continuar/.test(a.boton || 'Continuar');
     check(`E-${t.type}-1`, `Editar un ${t.type} abre la pantalla nueva en modo edición (título «Editar movimiento»)`, nueva, JSON.stringify(a));
     check(`E-${t.type}-2`, 'El importe original llega precargado', a && a && Number(a.monto.replace(/,/g, '')) === t.amount && a.monto === t.amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), a && a.monto + ' esperado ' + t.amount);
+    const imp = await p.evaluate(() => [...document.querySelectorAll('#modal-root .v749-impact-grid strong')].slice(0, 2).map(e => e.textContent));
+    check(`E-${t.type}-2b`, 'Abrir para editar sin cambiar nada no suma el movimiento otra vez en «Tus pagos del mes»', imp.length === 2 && imp[0] === imp[1], imp.join(' → '));
     // cambiar el importe a 77 en el campo nativo
     await p.evaluate(() => { const i = document.querySelector('#v749Amount'); i.focus(); i.value = '77'; i.dispatchEvent(new Event('input', { bubbles: true })); });   // importe con el teclado numérico nativo (campo de texto)
     await p.evaluate(() => document.querySelector('[data-v749="continue"]')?.click()); await p.waitForTimeout(900);
