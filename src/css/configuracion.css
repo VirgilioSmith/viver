@@ -190,15 +190,15 @@ html body.theme-black #app#app#app#app#app .v242-ios-settings .cfg-menu button:n
  html body #app#app#app#app#app#app .v439-macos-settings .v975-panel :is(.panel,.f34-fx-panel,.v40-shell){padding:24px!important;border-radius:var(--cfg-r)!important}
  html body #app#app#app#app#app#app .v439-macos-settings .vn-lead-panel{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
  html body #app#app#app#app#app#app .v439-macos-settings .vn-lead-panel>:is(.panel-head,.form-note){grid-column:1/-1}
- html body #app#app#app#app#app#app .v439-macos-settings .v212-panel{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"head head" "setup cards" "health cards" "guide cards";gap:14px 24px!important;align-items:start;padding:24px!important;border-radius:var(--cfg-r)!important}
- html body #app#app#app#app#app#app .v439-macos-settings .v212-head{grid-area:head}
- html body #app#app#app#app#app#app .v439-macos-settings .v212-setup{grid-area:setup}
- html body #app#app#app#app#app#app .v439-macos-settings .v274-apple-health{grid-area:health}
- html body #app#app#app#app#app#app .v439-macos-settings .v212-guide{grid-area:guide;margin:0!important}
- html body #app#app#app#app#app#app .v439-macos-settings .v212-sections{grid-area:cards;min-width:0}
+ html body #app#app#app#app#app#app .v439-macos-settings .v212-panel{max-width:760px;width:100%;margin:0 auto!important;padding:24px!important;border-radius:var(--cfg-r)!important}
  html body #app#app#app#app#app#app .v439-macos-settings .v726-backup{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
  html body #app#app#app#app#app#app .v439-macos-settings .v726-backup :is(.panel-head,.form-note){margin:0!important;width:100%!important}
  @media (max-width:1100px){html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-pane{grid-template-columns:minmax(0,1fr) 260px!important}html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-card{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}html body #app#app#app#app#app#app .v439-macos-settings .v439-mac-item{grid-template-columns:minmax(0,1fr)!important;justify-items:center;text-align:center}html body #app#app#app#app#app#app .v439-macos-settings .v726-linked-list{grid-template-columns:minmax(0,1fr)!important;display:block!important}}
  html body.theme-black #app#app#app#app#app#app .v439-macos-settings{--cfg-card:#0b0c10;--cfg-edge:#2a2d36}
  html body.theme-black #app#app#app#app#app#app .v439-macos-settings .v726-backup .btn.danger{background:rgba(255,90,110,.14)!important;color:#ff9aa8!important;border-color:rgba(255,90,110,.35)!important}
 }
+/* Apple Pay sencillo: una columna, filas compactas. */
+html body #app#app .v242-ios-settings .v212-sections{display:flex!important;flex-direction:column;gap:14px!important}
+html body #app#app .v242-ios-settings .v212-event{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 12px!important}
+html body #app#app .v242-ios-settings .v212-event>div{flex:1 1 180px!important}
+html body #app#app .v242-ios-settings .v212-acts{display:flex;gap:8px;margin-left:auto}
