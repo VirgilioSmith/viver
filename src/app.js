@@ -9070,7 +9070,7 @@ function v333RememberTheme(){
  try{localStorage.setItem('vive.el.hoy.lastTheme',t);}catch(_){ }
 }
 function f33Shell(title,description,content){
- f33Gate();const el=document.getElementById('f33-gate');el.hidden=false;
+ f33Gate();const el=document.getElementById('f33-gate');el.hidden=false;el.removeAttribute('data-boot');
  el.style.removeProperty('opacity');el.style.removeProperty('pointer-events');
  if(f33Phase==='loading'&&!content){
   el.classList.add('v329-splash');
@@ -9111,7 +9111,7 @@ function f33AuthMsg(err){
  return 'No pudimos completar la acción. Inténtalo de nuevo.';
 }
 function f33AccessShell(subtitle,content){
- f33Gate();const el=document.getElementById('f33-gate');el.hidden=false;
+ f33Gate();const el=document.getElementById('f33-gate');el.hidden=false;el.removeAttribute('data-boot');
  el.style.removeProperty('opacity');el.style.removeProperty('pointer-events');
  el.classList.remove('v329-splash');el.setAttribute('aria-label','Acceso privado viver');
  el.innerHTML='<section class="f33-auth-card f33-access"><div class="f33-label" role="img" aria-label="'+APP_BRAND+'"><span class="f33-access-brand">'+APP_BRAND+'</span></div><p class="f33-access-sub">'+sanitize(subtitle)+'</p><div class="f33-error" hidden role="alert"></div>'+content+'</section>';

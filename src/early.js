@@ -15,6 +15,9 @@ document.addEventListener('submit',function(e){if(e.target?.id==='recurringForm'
 /* vive-feature-flag */
 window.VIVE_ENABLED=window.VIVE_ENABLED!==false;
 
+/* La portada «viver» sale desde el primer instante con el último tema usado (sin fondo de color previo). */
+try{if(localStorage.getItem('vive.el.hoy.lastTheme')!=='black')document.documentElement.classList.add('boot-light');}catch(_){}
+
 /* Resiliencia: captura global de errores y red con tiempo de espera.
    Los registros nunca incluyen datos financieros: solo el tipo y un mensaje corto. */
 (function () {

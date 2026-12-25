@@ -47505,3 +47505,5 @@ html body #app#app#app .v266-wallet-panel .v266-panel-heading>button[data-act="v
  html body:not(.theme-black):not(.theme-dark) #app#app#app main.main .module-switch-shell .module-switch-tabs:not(#vk-x){width:fit-content!important;max-width:100%!important;gap:4px!important;padding:4px!important;border-radius:999px!important;border:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important}
  html body:not(.theme-black):not(.theme-dark) #app#app#app main.main .module-switch-shell .module-switch-tabs>button:not(#vk-x){border-radius:999px!important;margin:0!important}
 }
+html.boot-light body #f33-gate.f33-gate.v329-splash[data-boot]{background:#fff!important;color-scheme:light!important}
+html.boot-light body #f33-gate.f33-gate.v329-splash[data-boot] .v329-wordmark{color:#000!important}
