@@ -47513,3 +47513,11 @@ html body #f33-gate#f33-gate .f33-access{margin:auto}
   html body:is(.theme-black,.theme-dark) #f33-gate#f33-gate .f33-access{background:none!important;box-shadow:none!important}
   html body:is(.theme-black,.theme-dark) #f33-gate#f33-gate .f33-access form{background:#0f1015;box-shadow:0 -1px 0 #262833}
 }
+
+/* Móvil: sin rectángulos grises en Movimientos ni en el editor de prioridades. */
+html body #app#app#app .v708-movements .v708-search input{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body #app#app#app .v708-movements .v708-list-top button{background:transparent!important;border:0!important;box-shadow:none!important}
+html body #app#app#app .v1500-filter button{flex:0 0 auto;white-space:nowrap;padding:7px 13px;border-radius:999px;background:transparent!important;box-shadow:none!important;border:1px solid color-mix(in srgb,var(--vive-theme-color) 45%,transparent)!important}
+html body #modal-root#modal-root#modal-root .modal.v1500-modal{background:#fff!important}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root .modal.v1500-modal{background:#06080c!important}
+html body #modal-root#modal-root#modal-root .modal.v1500-modal .modal-head{background:transparent!important;border:0!important;box-shadow:none!important;padding-left:4px!important;padding-right:4px!important}
