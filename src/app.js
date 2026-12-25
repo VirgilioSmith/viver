@@ -349,7 +349,7 @@ function migrateData(d){delete d.pendingOperations;/* borradores retirados: una 
   for(let b of d.budgets){b.category=normalizedCategory(b.category,'gasto');b.subcategory=b.subcategory||''}
   ensureDefaultCashAccounts(d);d.version=4;return d;
 }
-db=migrateData(db);try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}db.settings.visualDesign='claridad';db.settings.theme=['light','dark','black'].includes(db.settings.theme)?db.settings.theme:'light';if(!db.settings.railIntroduced){db.settings.menuLayout='rail';db.settings.railIntroduced=true;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+db=migrateData(db);try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}db.settings.visualDesign='claridad';db.settings.theme=db.settings.theme==='dark'?'black':['light','black'].includes(db.settings.theme)?db.settings.theme:'light';if(!db.settings.railIntroduced){db.settings.menuLayout='rail';db.settings.railIntroduced=true;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
 const bank=id=>db.banks.find(b=>b.id===id);
 const bankOf=p=>p?.kind==='cash'?'Efectivo · independiente':bank(p?.bankId)?.name||p?.bank||'Sin institución asignada';
 const bankOpts=()=>[['','Selecciona una institución'],...db.banks.filter(b=>!b.archived).map(b=>[b.id,b.name])];
@@ -4003,7 +4003,7 @@ function settings(){let s=db.settings;return `<div class="settings-layout">
 <section class="settings-hero"><div class="summary-tag">viver / PREFERENCIAS</div><h2>viver</h2><p>Una navegación clara, tres temas y todas tus reglas financieras en un solo lugar. Tus datos se sincronizan con tu cuenta privada de Supabase.</p></section><nav class="v176-settings-jump" aria-label="Secciones de configuración"><a href="#v176-setting-00">Cuenta</a><a href="#v176-setting-01">Apariencia</a><a href="#v176-setting-02">Color</a><a href="#v176-setting-03">Fondo</a><a href="#v176-setting-04">Finanzas</a><a href="#v176-setting-05">Revisión</a><a href="#v176-setting-06">Privacidad</a></nav>
 <div class="settings-group-title" id="v176-setting-00"><div><span class="summary-tag">00 / CONEXIÓN PRIVADA</span><h3>Cuenta y sincronización</h3></div></div>${f34CloudPanel()}${v212SettingsPanel()}
 <div class="settings-group-title" id="v176-setting-01"><div><h3>Tema</h3></div></div>
-<div class="theme-settings panel"><div class="theme-choice-row" role="group" aria-label="Elegir apariencia"><button class="theme-choice ${s.theme==='light'?'selected':''}" data-act="setTheme" data-id="light" aria-pressed="${s.theme==='light'}"><span class="theme-sun">☀</span> Claro</button><button class="theme-choice v200-black-choice ${s.theme==='black'?'selected':''}" data-act="setTheme" data-id="black" aria-pressed="${s.theme==='black'}"><span class="v200-black-mark">●</span> Black</button><button class="theme-choice v200-black-choice ${s.theme==='dark'?'selected':''}" data-act="setTheme" data-id="dark" aria-pressed="${s.theme==='dark'}"><span class="v200-black-mark">◐</span> Oscuro</button></div></div>
+<div class="theme-settings panel"><div class="theme-choice-row" role="group" aria-label="Elegir apariencia"><button class="theme-choice ${s.theme==='light'?'selected':''}" data-act="setTheme" data-id="light" aria-pressed="${s.theme==='light'}"><span class="theme-sun">☀</span> Claro</button><button class="theme-choice v200-black-choice ${s.theme==='black'?'selected':''}" data-act="setTheme" data-id="black" aria-pressed="${s.theme==='black'}"><span class="v200-black-mark">●</span> Oscuro</button></div></div>
 
 <div class="settings-group-title" id="v176-setting-02"><div><h3>Color de acento</h3></div></div>
 <div class="panel vive-palettes-panel v15-color-settings"><div class="vive-palettes-grid v15-three-choices">${[
@@ -7467,18 +7467,17 @@ function vRenderKeepChrome(parent,template,selector,rail=false){
 }
 let vRenderAppearanceSignature='';
 function vRenderAppearance(){
- if(!['light','black','dark'].includes(db.settings.theme))db.settings.theme='black';
+ if(db.settings.theme!=='light')db.settings.theme='black';
  db.settings.visualDesign='claridad';
  const settings=db.settings;
  const signature=JSON.stringify([settings.theme,settings.paletteChoice,settings.paletteHex,settings.backgroundChoice,settings.backgroundHex]);
  if(signature===vRenderAppearanceSignature)return;
  vRenderAppearanceSignature=signature;
- document.body.classList.toggle('theme-dark',['dark','black'].includes(db.settings.theme));
+ document.body.classList.toggle('theme-dark',db.settings.theme==='black');
   document.body.classList.toggle('theme-black',db.settings.theme!=='light');
-  document.body.classList.toggle('theme-oscuro',db.settings.theme==='dark');
   document.documentElement.style.colorScheme=db.settings.theme==='light'?'light':'dark';
  // Mantener la barra nativa del navegador alineada con la apariencia existente.
- document.querySelector('meta[name="theme-color"]')?.setAttribute('content',db.settings.theme==='light'?'#f3f6fb':db.settings.theme==='dark'?'#1b202c':'#000000');
+ document.querySelector('meta[name="theme-color"]')?.setAttribute('content',db.settings.theme==='light'?'#f3f6fb':'#000000');
  document.body.classList.remove('vision-mode');
  document.body.dataset.visualDesign='claridad';
  document.body.dataset.menuLayout='rail';
@@ -7755,7 +7754,7 @@ case 'productArchive':manageProduct(el.dataset.kind,id,'toggle');break;
 case 'productDelete':manageProduct(el.dataset.kind,id,'delete');break;
 
 case 'notifLead':{const [k,d]=String(id).split(':');if(VN_LEAD_KINDS.some(x=>x[0]===k)&&[1,3,7].includes(Number(d))){const st=db.settings;st.notifLead={...(st.notifLead||{}),[k]:Number(d)};persist();v99Invalidate();vnRefreshBadges();render()}break}
-case 'setTheme':if(['light','black','dark'].includes(id)){db.settings.visualDesign='claridad';db.settings.theme=id;v333RememberTheme();persist();render()}break;
+case 'setTheme':if(['light','black'].includes(id)){db.settings.visualDesign='claridad';db.settings.theme=id;v333RememberTheme();persist();render()}break;
 case 'paletteTheme':if(['original','emerald','coral'].includes(id)){db.settings.paletteChoice=id;persist();render();toast('Color de acento actualizado.');}break;
 case 'paletteCustom':{const c=document.getElementById('viveCustomColor')?.value;if(/^#[0-9a-f]{6}$/i.test(c||'')){db.settings.paletteHex=c;db.settings.paletteChoice='custom';persist();render();toast('Color de acento personalizado aplicado.')}break;}
 case 'backgroundTheme':if(['original','glacier','sunset'].includes(id)){db.settings.backgroundChoice=id;persist();render();toast('Fondo actualizado.');}break;
@@ -17679,7 +17678,7 @@ function v296PersonalizePage(){
 function v300AppearancePane(){
  const s=db.settings;
  return `<div class="v300-appearance-pane" aria-label="Apariencia y colores"><div class="settings-group-title" id="v176-setting-01"><div><h3>Tema</h3></div></div>
-<div class="theme-settings panel"><div class="theme-choice-row" role="group" aria-label="Elegir apariencia"><button class="theme-choice ${s.theme==='light'?'selected':''}" data-act="setTheme" data-id="light" aria-pressed="${s.theme==='light'}"><span class="theme-sun">☀</span> Claro</button><button class="theme-choice v200-black-choice ${s.theme==='black'?'selected':''}" data-act="setTheme" data-id="black" aria-pressed="${s.theme==='black'}"><span class="v200-black-mark">●</span> Black</button><button class="theme-choice v200-black-choice ${s.theme==='dark'?'selected':''}" data-act="setTheme" data-id="dark" aria-pressed="${s.theme==='dark'}"><span class="v200-black-mark">◐</span> Oscuro</button></div></div>
+<div class="theme-settings panel"><div class="theme-choice-row" role="group" aria-label="Elegir apariencia"><button class="theme-choice ${s.theme==='light'?'selected':''}" data-act="setTheme" data-id="light" aria-pressed="${s.theme==='light'}"><span class="theme-sun">☀</span> Claro</button><button class="theme-choice v200-black-choice ${s.theme==='black'?'selected':''}" data-act="setTheme" data-id="black" aria-pressed="${s.theme==='black'}"><span class="v200-black-mark">●</span> Oscuro</button></div></div>
 
 
 <div class="settings-group-title" id="v176-setting-02"><div><h3>Color de acento</h3></div></div>

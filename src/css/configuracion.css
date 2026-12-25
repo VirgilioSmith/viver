@@ -110,7 +110,7 @@ html body #app#app#app .v242-ios-settings .vive-custom-palette>div{flex:1 1 0!im
 html body #app#app#app .v242-ios-settings .vive-custom-palette>*{margin:0!important}
 html body #app#app#app .v242-ios-settings .vive-custom-palette strong{white-space:nowrap}
 /* Espaciado compacto y uniforme */
-html body #app#app#app .v242-ios-settings .v242-settings-subhead{margin:0 0 10px!important;padding:0!important;gap:4px!important}
+html body #app#app#app .v242-ios-settings .v242-settings-subhead{margin:0 0 10px!important;padding:0!important;gap:4px!important;background:transparent!important}
 html body #app#app#app .v242-ios-settings .v242-settings-subhead h1{margin:6px 0 0!important}
 html body #app#app#app .v242-ios-settings .settings-group-title{margin:14px 4px 6px!important}
 html body #app#app#app .v242-ios-settings .v242-settings-inner .panel,html body #app#app#app .v242-ios-settings .v212-panel{padding:10px!important;margin:0 0 8px!important}
