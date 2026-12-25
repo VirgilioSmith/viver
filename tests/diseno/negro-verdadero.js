@@ -27,4 +27,11 @@ for(const [w,h,t] of [[1440,900,''],[390,844,'1']]){process.env.THEME='dark';pro
  await p.locator('#modal-root [data-act=guidedFlow]').first().click();await p.waitForTimeout(900);
  assert.strictEqual(await bg('#modal-root .v749-screen'),'rgb(0, 0, 0)','formulario en negro');
  await p.context().close()}
+/* Crear y editar: hoja negra y sin selectores claros (incidente: «Selecciona una institución» ilegible). */
+{process.env.THEME='black';process.env.TOUCH='1';const {p}=await open(b,390,844);
+ for(const [act,sel] of [['addAccount','.v1028-picker-btn'],['addPersonal','.v1100-instbtn']]){
+  await p.evaluate(a=>{document.getElementById('modal-root').innerHTML='';const x=document.createElement('button');x.dataset.act=a;document.querySelector('#page').appendChild(x);x.click();x.remove()},act);await p.waitForTimeout(900);
+  const [modal,pick]=await p.evaluate(s=>[getComputedStyle(document.querySelector('#modal-root .modal')).backgroundColor,getComputedStyle(document.querySelector('#modal-root '+s)).backgroundColor],sel);
+  assert.strictEqual(modal,'rgb(0, 0, 0)',act+' hoja negra');assert.strictEqual(pick,'rgb(13, 13, 16)',act+' selector oscuro')}
+ await p.context().close()}
 await b.close();console.log('negro-verdadero: OK')})().catch(e=>{console.error(e.message);process.exit(1)});

@@ -915,3 +915,20 @@ html body.theme-black #modal-root#modal-root#modal-root#modal-root .v749-layer .
 /* Claro: la hoja «Registrar» también opaca. */
 html body:not(.theme-black) #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root section.modal.v235-register-dialog:not(#vk-x){background:#fff!important;background-image:none!important}
 html body #modal-root#modal-root .modal-head>button.vsheet-back{border-radius:50%!important;flex:none}
+/* Oscuro: formularios de crear, editar y pagar en negro real (sin selector claro ilegible ni botones blancos). */
+html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .modal.vsheet:not(#vk-x),
+html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .modal.vsheet .modal-head:not(#vk-x){background:#000!important;background-image:none!important}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root button.v1028-picker-btn:not(#vk-x){background:#0d0d10!important;background-image:none!important;border:1px solid rgba(255,255,255,.14)!important;color:#f4f6fb!important}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root button:is(.vop-pay-back,.v1100-back,[data-pf-tab][aria-selected=false],[data-pf-tab]:not(.on)):not(#vk-x){background:rgba(255,255,255,.08)!important;background-image:none!important;color:#f4f6fb!important}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root form input:not([type=radio],[type=checkbox],[type=color],[type=range],#v749Amount):not(#vk-x){background-color:#000!important;color:#f4f6fb!important}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .modal.vsheet:not(#vk-x)::before,
+html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .modal.vsheet:not(#vk-x)::after{display:none!important}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .modal.vsheet .form-grid:not(#vk-x){background:transparent!important}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root form input:not([type=radio],[type=checkbox],[type=color],[type=range],#v749Amount):not(#vk-x){-webkit-text-fill-color:#f4f6fb!important}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root form input:not(#vk-x)::placeholder{-webkit-text-fill-color:#8b93a3}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root .v261-due:not(#vk-x){background:rgba(255,255,255,.1)!important;color:#ffb4c0!important}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .modal :is(.v1100-field>span,.v1100-instwrap>span,.v1100-seg button:not(.on)):not(#vk-x){color:#aab4c6!important;-webkit-text-fill-color:#aab4c6!important}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root button.v1100-instbtn:not(#vk-x){background:#0d0d10!important;background-image:none!important;border:1px solid rgba(255,255,255,.14)!important;color:#f4f6fb!important}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root button.v1100-instbtn:not(#vk-x) *{color:#f4f6fb!important;-webkit-text-fill-color:#f4f6fb!important}
+html body #modal-root#modal-root#modal-root .v749-layer .v749-confirm-rows input:not([type=date]):not(#vk-x){border-radius:12px!important}
+html body #modal-root#modal-root#modal-root#modal-root .v1100-field select:not(#vk-x):not(#vk-y){padding-top:0!important;padding-bottom:0!important;min-height:40px!important;line-height:normal!important}
