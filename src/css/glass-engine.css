@@ -958,3 +958,11 @@ html body.theme-black .v71-search-dialog.v71-search-dialog:not(#vk-x):not(#vk-y)
 html body.theme-black .v71-search-dialog :is(.v71-search-top,.v71-search-close):not(#vk-x):not(#vk-y){background:#17181d!important;border-color:#2a2d36!important;color:#c3cad9!important}
 html body.theme-black .v71-search-dialog .v71-search-ico:not(#vk-x):not(#vk-y){background:#1d1e2b!important;color:#b9bdff!important}
 html body.theme-black :is(.vn-count,.vn-count *):not(#vk-x):not(#vk-y):not(#vk-z){color:#14151c!important;-webkit-text-fill-color:#14151c!important}
+/* Hojas de detalle e Intelligence: opacas para que no se lea la pantalla de atrás */
+html body .v361-pressure-overlay .v361-pressure-sheet.v361-pressure-sheet:not(#vk-x):not(#vk-y){background-color:#fbfbfe!important}
+html body .vi-layer .vi-sheet.vi-sheet:not(#vk-x):not(#vk-y){background-color:#f8f9fd!important}
+html body.theme-black .v361-pressure-overlay .v361-pressure-sheet.v361-pressure-sheet:not(#vk-x):not(#vk-y),html body.theme-black .vi-layer .vi-sheet.vi-sheet:not(#vk-x):not(#vk-y){background-color:#0b0c10!important}
+@media (max-width:790px){html body #modal-root#modal-root .v85-capacity-modal .v85-capacity-metrics strong:not(#vk-x){font-size:18px!important}}
+html body:not(.theme-black):not(.theme-dark) #modal-root#modal-root#modal-root .modal.v85-capacity-modal.v85-capacity-modal:not(#vk-x):not(#vk-y){background:#fbfbfe!important}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root .flow-segment-surface[data-vop-icon][data-vop-icon]:not(#vk-x):not(#vk-y)::before{color:#c9ccff!important;-webkit-text-fill-color:#c9ccff!important}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root .flow-segment-option input:checked+.flow-segment-surface small:not(#vk-x):not(#vk-y){color:#eef0ff!important;-webkit-text-fill-color:#eef0ff!important;opacity:1!important}
