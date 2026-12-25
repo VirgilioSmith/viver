@@ -52,4 +52,8 @@ for(const [w,h,t] of [[1440,900,''],[390,844,'1']]){process.env.THEME='dark';pro
  await tap('#modal-root [data-act=registrationGroup][data-id=other]');await tap('#modal-root [data-act=otherBenefitPicker]');await tap('.v789-picker-row:visible');await tap('button:visible:has-text("Usar")');
  const cs=await p.evaluate(()=>[...document.querySelectorAll('#modal-root select')].filter(e=>e.offsetWidth).map(e=>getComputedStyle(e).colorScheme));
  assert(cs.length&&cs.every(v=>v==='light'),'desplegables en claro: '+cs);await p.context().close()}
+/* Oscuro: la lista de productos de Configuración no puede ser una caja clara (incidente: texto ilegible). */
+{process.env.THEME='black';process.env.TOUCH='';const {p}=await open(b,1280,800);await p.evaluate(()=>window.__T.go('settings'));await p.waitForTimeout(800);
+ const c=(await p.evaluate(()=>getComputedStyle(document.querySelector('.v726-linked-list')).backgroundColor)).match(/[\d.]+/g).map(Number);
+ assert(c[0]<60||(c.length>3&&c[3]<0.2),'lista de productos oscura: '+c);await p.context().close()}
 await b.close();console.log('negro-verdadero: OK')})().catch(e=>{console.error(e.message);process.exit(1)});

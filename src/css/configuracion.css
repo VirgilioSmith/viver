@@ -130,3 +130,11 @@ html body #app#app#app .v242-ios-settings .v242-settings-inner{padding-left:0!im
 html body #app#app#app .v242-ios-settings .v274-apple-health{min-height:0!important}
 html body #app#app#app .v242-ios-settings details{padding:8px 12px!important}
 html body #app#app#app#app .v242-ios-settings .v242-settings-subpage{margin-left:0!important;margin-right:0!important;width:100%!important;max-width:none!important}
+
+/* Oscuro: este archivo solo definía los colores del tema Claro; las cajas salían grises con texto ilegible. */
+html body.theme-black #app#app .v242-ios-settings{--cfg-line:rgba(255,255,255,.1);--cfg-glass:#0b0c10}
+html body.theme-black #app#app#app#app#app .v242-ios-settings :is(.panel,.v212-panel,.f34-fx-panel,.v726-linked-list){border-color:#2a2d36!important;box-shadow:none!important}
+html body.theme-black #app#app#app#app#app .v242-ios-settings :is(.f34-fx-panel,.f34-fx-panel :not(a,button,button *,.f34-fx-value,.f34-fx-value *)){color:#d5dbe8!important;-webkit-text-fill-color:#d5dbe8!important}
+html body.theme-black #app#app#app#app#app .v242-ios-settings :is(.theme-choice.selected,.vive-palette-choice.selected,.v726-linked-tabs button.is-active){background:#26272f!important}
+html body.theme-black #app#app#app#app#app .v242-ios-settings .cfg-menu{background:#17181d!important;border-color:#2a2d36!important}
+html body.theme-black #app#app#app#app#app .v242-ios-settings .cfg-menu button:not(.danger){color:#eef1f6!important}

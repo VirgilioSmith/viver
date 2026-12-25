@@ -943,3 +943,12 @@ html body #modal-root#modal-root form.v865-loan.v83-pay-step-2 :is(.other-studio
 /* Claro: ningún campo de formulario se dibuja con los controles nativos oscuros (desplegables de «Beneficios» ilegibles). */
 html body:not(.theme-black):not(.theme-dark) #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root :is(select,input,textarea):not(#vk-x):not(#vk-y){color-scheme:light!important}
 html body #modal-root#modal-root#modal-root#modal-root form.v790-refined .v790-currency select:not(#vk-x){padding-top:0!important;padding-bottom:0!important;line-height:normal!important}
+/* Oscuro: textos que no se leían (lista de productos en Configuración, corte vencido, variación del presupuesto, enlaces de tasa). */
+html body.theme-black#app#app .v726-linked-list:not(#vk-x),html body.theme-black #app#app#app .v726-linked-list:not(#vk-x){background:#0b0c10!important;border-color:#2a2d36!important}
+html body.theme-black #app#app#app :is(.wallet-cut-status,.v1244-cuthead.is-late .vWalletPc-due-label):not(#vk-x){color:#ff9aa8!important;-webkit-text-fill-color:#ff9aa8!important}
+html body.theme-black #app#app#app .v1170-chip.good:not(#vk-x){background:rgba(52,211,153,.16)!important;color:#6ee7b7!important;-webkit-text-fill-color:#6ee7b7!important}
+html body.theme-black #app#app#app .form-note a:not(#vk-x){color:#a5b4fc!important}
+html body.theme-black #app#app#app#app#app#app :is(.v726-linked-intro h2,.v726-backup .form-note,p.form-note):not(#vk-x):not(#vk-y){color:#a8b4c9!important;-webkit-text-fill-color:#a8b4c9!important}
+html body.theme-black #app#app#app#app#app#app .form-note a:not(#vk-x):not(#vk-y){color:#a5b4fc!important;-webkit-text-fill-color:#a5b4fc!important}
+html body.theme-black #app#app#app#app#app#app .v40-pill.good:not(#vk-x){background:rgba(52,211,153,.16)!important;color:#6ee7b7!important;-webkit-text-fill-color:#6ee7b7!important}
+html body.theme-black #app#app#app#app#app#app :is(.settings-explain,.settings-explain p):not(#vk-x){color:#c3cad9!important;-webkit-text-fill-color:#c3cad9!important;border-color:#2a2d36!important}
