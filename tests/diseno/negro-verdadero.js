@@ -34,4 +34,15 @@ for(const [w,h,t] of [[1440,900,''],[390,844,'1']]){process.env.THEME='dark';pro
   const [modal,pick]=await p.evaluate(s=>[getComputedStyle(document.querySelector('#modal-root .modal')).backgroundColor,getComputedStyle(document.querySelector('#modal-root '+s)).backgroundColor],sel);
   assert.strictEqual(modal,'rgb(0, 0, 0)',act+' hoja negra');assert.strictEqual(pick,'rgb(13, 13, 16)',act+' selector oscuro')}
  await p.context().close()}
+/* Confirmaciones de pago (incidentes: cajas claras ilegibles en tarjeta; resumen oculto al abonar préstamo en PC). */
+{const go=async(p,pg,act,key)=>{await p.evaluate(([g,a,k])=>{window.__T.go(g);const x=document.createElement('button');x.dataset.act=a;x.dataset.id=window.__T.dbg()[k][0].id;document.querySelector('#page').appendChild(x);x.click();x.remove()},[pg,act,key]);await p.waitForTimeout(900)};
+ const next=async(p,t)=>{await p.locator('#modal-root button:visible').filter({hasText:t}).last().click();await p.waitForTimeout(1000)};
+ process.env.THEME='black';process.env.TOUCH='1';let {p}=await open(b,390,844);
+ await go(p,'wallet','payCard','cards');await next(p,'Continuar');
+ for(const s of ['.vop-summary-total','.vop-breakdown','button[data-vop-channel]:not([data-vop-channel=internet_banking])']){const bg=await p.evaluate(q=>getComputedStyle(document.querySelector('#modal-root '+q)).backgroundColor,s);const c=bg.match(/[\d.]+/g).map(Number);assert(c[0]<60||(c.length>3&&c[3]<0.2),s+' oscuro: '+bg)}
+ await p.context().close();
+ process.env.TOUCH='';({p}=await open(b,1280,800));
+ await go(p,'loans','payLoan','loans');await next(p,'Siguiente');await next(p,'Siguiente');
+ assert(await p.locator('#modal-root #v49PaymentBreakdown, #modal-root .f834-loan-breakdown').first().isVisible(),'resumen del pago visible antes de confirmar');
+ await p.context().close()}
 await b.close();console.log('negro-verdadero: OK')})().catch(e=>{console.error(e.message);process.exit(1)});
