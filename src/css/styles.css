@@ -41760,11 +41760,6 @@ html body #app#app .v144-card-face.tier-titanium{background:linear-gradient(125d
  html body #app#app .v212-panel .v212-head p,html body #app#app .v726-linked-intro p{display:none!important}
  html body #app#app .v726-linked-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  html body #app#app .v726-linked-list>.v726-linked-record[hidden]{display:none!important}
- html body #app#app .v976-pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
- html body #app#app .v976-pager[hidden]{display:none}
- html body #app#app .v976-pager span{font-size:12.5px;font-weight:700;color:var(--v974-a)}
- html body #app#app .v976-pager button{width:36px;height:36px;border-radius:50%;border:1px solid color-mix(in srgb,var(--v974-a) 24%,transparent);background:color-mix(in srgb,var(--v974-a) 9%,#fff);color:var(--v974-a);font-size:20px;line-height:1;cursor:pointer}
- html body #app#app .v976-pager button:disabled{opacity:.35;cursor:default}
  html body #app#app main.world-settings .v439-mac-detail-body .settings-group-title:has(+ .f34-fx-panel){display:none}
  html body #app#app .v40-shell{gap:8px!important}
  html body #app#app .v40-shell .v40-grid{gap:8px!important}

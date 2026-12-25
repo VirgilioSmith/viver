@@ -4001,7 +4001,7 @@ function v30ReviewContent(embedded=false){
 
 function settings(){let s=db.settings;return `<div class="settings-layout">
 <section class="settings-hero"><div class="summary-tag">viver / PREFERENCIAS</div><h2>viver</h2><p>Una navegación clara, tres temas y todas tus reglas financieras en un solo lugar. Tus datos se sincronizan con tu cuenta privada de Supabase.</p></section><nav class="v176-settings-jump" aria-label="Secciones de configuración"><a href="#v176-setting-00">Cuenta</a><a href="#v176-setting-01">Apariencia</a><a href="#v176-setting-02">Color</a><a href="#v176-setting-03">Fondo</a><a href="#v176-setting-04">Finanzas</a><a href="#v176-setting-05">Revisión</a><a href="#v176-setting-06">Privacidad</a></nav>
-<div class="settings-group-title" id="v176-setting-00"><div><span class="summary-tag">00 / CONEXIÓN PRIVADA</span><h3>Cuenta y sincronización</h3></div></div>${f34CloudPanel()}${v212SettingsPanel()}
+<div class="settings-group-title" id="v176-setting-00"><div><span class="summary-tag">00 / CONEXIÓN PRIVADA</span><h3>Cuenta y sincronización</h3></div></div>${v212SettingsPanel()}
 <div class="settings-group-title" id="v176-setting-01"><div><h3>Tema</h3></div></div>
 <div class="theme-settings panel"><div class="theme-choice-row" role="group" aria-label="Elegir apariencia"><button class="theme-choice ${s.theme==='light'?'selected':''}" data-act="setTheme" data-id="light" aria-pressed="${s.theme==='light'}"><span class="theme-sun">☀</span> Claro</button><button class="theme-choice v200-black-choice ${s.theme==='black'?'selected':''}" data-act="setTheme" data-id="black" aria-pressed="${s.theme==='black'}"><span class="v200-black-mark">●</span> Oscuro</button></div></div>
 
@@ -8866,11 +8866,6 @@ let f151CloudLoadToken=0;
 let f34SyncState='loading',f34SyncLabel='Conectando…';
 let f34FxBusy=false,f34FxError='',f34FxAttempted=0;
 const F34_REFRESH_MS=6*60*60*1000;
-function f34CloudPanel(){
- const state=f34SyncState,txt=f34SyncLabel;
-  // La sincronización es silenciosa; la única acción manual que permanece es cerrar sesión.
-  return `<section class="f34-private-status v360-private-simple" aria-label="Protección de datos"><strong>Información privada</strong><p>Guardado automático y recuperación local protegida. ${state==='conflict'?'Hay dos cambios simultáneos conservados: la sincronización de este dispositivo se ha pausado para no sobrescribir ninguno.':''}</p><button class="btn sm ghost" type="button" data-f34="logout">Cerrar sesión</button></section>`;
-}
 function f34RateAge(date){const t=Date.parse(date||'');return Number.isFinite(t)?(Date.now()-t):Infinity}
 function f34FxPanel(){
  const s=db.settings,auto=s.fxAutoEnabled!==false,known=!!s.fxSource,
@@ -8879,7 +8874,7 @@ function f34FxPanel(){
   date=s.fxRateDate?`Cotización publicada: ${sanitize(s.fxRateDate)}`:'Sin cotización publicada';
  return `<section class="f34-fx-panel" aria-label="Tasa del dólar automática"><div class="f34-fx-top"><div><span class="f34-fx-label">USD / DOP · TASA DE REFERENCIA</span><div class="f34-fx-value">US$1 = RD$${Number(s.fx||0).toLocaleString('en-US',{minimumFractionDigits:4,maximumFractionDigits:4})}</div><div class="f34-fx-status" aria-live="polite">${sanitize(status)}</div></div><span class="pill ${auto?'green':'orange'}">${auto?'Automática':'Manual'}</span></div><p>${date} · Fuente: ${sanitize(s.fxSource||'No verificada')}. La referencia no equivale necesariamente a la tasa de compra o venta de tu banco; la tasa realmente aplicada a cada operación se puede ajustar por separado.</p><div class="f34-fx-actions"><button type="button" class="btn sm soft" data-f34="refreshFx" ${f34FxBusy?'disabled':''}>${f34FxBusy?'Consultando…':'Actualizar tasa'}</button>${auto?'':`<button type="button" class="btn sm ghost" data-f34="autoFx">Volver a automático</button>`}</div><p class="form-note">Consulta gratuita: <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter</a>, con respaldo de <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a>. La referencia se consulta al entrar y al volver a usar la app, no en cada movimiento.</p></section>`;
 }
-function f34PanelUpdate(){if(!f33Active||ui.page!=='settings')return;let n=document.querySelector('.f34-private-status');if(n)n.outerHTML=f34CloudPanel();let r=document.querySelector('.f34-fx-panel');if(r)r.outerHTML=f34FxPanel();}
+function f34PanelUpdate(){if(!f33Active||ui.page!=='settings')return;let r=document.querySelector('.f34-fx-panel');if(r)r.outerHTML=f34FxPanel();}
 async function f34FetchOne(url,timeoutMs=9500){
  const controller=new AbortController(),t=setTimeout(()=>controller.abort(),timeoutMs);
  try{let response=await fetch(url,{cache:'no-store',signal:controller.signal,headers:{'Accept':'application/json'}});
@@ -17706,7 +17701,7 @@ function v726ProfileCard(){
  try { const v=widgetPicture('netPosition'); if(v&&v.value) patrimonio=String(v.value); }catch(err){console.warn('Patrimonio temporalmente no disponible',err)}
  return `<section class="v726-profile-card" aria-label="Mi perfil financiero">
   <div class="v726-profile-head"><div class="v726-avatar-wrap"><span class="v726-profile-avatar"><span aria-hidden="true" class="v726-avatar-initial">${sanitize(v726Initials(p.name))}</span>${p.avatar?`<img src="${sanitize(p.avatar)}" alt="Foto de perfil" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">`:``}</span><i class="v726-online ${p.connected?'is-connected':''}" role="img" aria-label="${p.connected?'Sesión conectada':'Conexión pendiente'}"></i></div>
-  <div class="v726-profile-copy"><strong>${sanitize(p.name)}</strong><small>${p.email?sanitize(p.email):'Cuenta personal'}</small><span class="v726-profile-state">${icon('shield')} ${p.connected?'Sesión protegida':'Verificando conexión'}</span></div>
+  <div class="v726-profile-copy"><strong>${sanitize(p.name)}</strong><small>${p.email?sanitize(p.email):'Cuenta personal'}</small><button class="v726-profile-state" type="button" data-f34="logout">${icon('shield')} Cerrar sesión</button></div>
   <button type="button" class="v726-profile-edit" data-v726-profile-edit="1" aria-label="Editar perfil">${icon('edit')}</button></div>
   <div class="v726-profile-stats"><div><small>Patrimonio</small><strong>${sanitize(patrimonio)}</strong></div><div><small>Cuentas vinculadas</small><strong>${banks}</strong></div><div><small>Productos activos</small><strong>${products}</strong></div></div>
  </section>`;
@@ -17733,7 +17728,7 @@ function v726LinkedPage(){
 }
 function v726ProfilePane(){
  const p=v726ProfileInfo();
- return `<div class="v726-profile-pane">${v726ProfileCard()}${v726ProfileEditing?`<form id="v726ProfileForm" class="v726-profile-form"><label>Nombre para mostrar<input name="name" type="text" maxlength="75" required value="${sanitize(p.name)}" autocomplete="name"></label><label>Foto de perfil (URL HTTPS, opcional)<input name="avatar" type="url" maxlength="1700" placeholder="https://..." value="${sanitize(p.avatar)}"></label><div class="v726-profile-form-actions"><button type="submit" class="btn">Guardar perfil</button><button type="button" class="btn soft" data-v726-profile-cancel="1">Cancelar</button></div><p>Los datos de perfil se guardan en tu cuenta de Supabase Auth; no alteran movimientos ni saldos.</p></form>`:`<div class="v726-profile-quick"><button type="button" data-v726-profile-edit="1">${icon('edit')} Editar nombre y fotografía</button></div>`}${f34CloudPanel()}${v726LinkedPage()}</div>`;
+ return `<div class="v726-profile-pane">${v726ProfileCard()}${v726ProfileEditing?`<form id="v726ProfileForm" class="v726-profile-form"><label>Nombre para mostrar<input name="name" type="text" maxlength="75" required value="${sanitize(p.name)}" autocomplete="name"></label><label>Foto de perfil (URL HTTPS, opcional)<input name="avatar" type="url" maxlength="1700" placeholder="https://..." value="${sanitize(p.avatar)}"></label><div class="v726-profile-form-actions"><button type="submit" class="btn">Guardar perfil</button><button type="button" class="btn soft" data-v726-profile-cancel="1">Cancelar</button></div><p>Los datos de perfil se guardan en tu cuenta de Supabase Auth; no alteran movimientos ni saldos.</p></form>`:`<div class="v726-profile-quick"><button type="button" data-v726-profile-edit="1">${icon('edit')} Editar nombre y fotografía</button></div>`}${v726LinkedPage()}</div>`;
 }
 
 function v242Settings(){
@@ -25167,25 +25162,6 @@ window.__v866Runners.v865=run;
   used.forEach(g=>{const w=document.createElement('section');w.className='v975-panel';w.setAttribute('role','tabpanel');w.append(...g.items);root.append(w);});
   show(root,Math.min(tabState[key]||0,used.length-1),key);
  }
- function pageLinked(){
-  const page=document.querySelector('.v726-linked-page');if(!page||!wide())return;
-  const list=page.querySelector('.v726-linked-list');if(!list)return;
-  const recs=[...list.querySelectorAll(':scope>.v726-linked-record')];
-  let pager=page.querySelector('.v976-pager');
-  if(!pager){pager=document.createElement('div');pager.className='v976-pager';list.after(pager);}
-  const body=document.querySelector('.v439-mac-detail-body');if(!body)return;
-  recs.forEach(r=>r.hidden=false);
-  const others=[...page.children].filter(c=>c!==list&&c!==pager&&c.offsetParent!==null).reduce((t,c)=>t+c.getBoundingClientRect().height+8,0);
-  const avail=body.clientHeight-others-52;
-  const probe=recs[0];const rowH=(probe?probe.getBoundingClientRect().height:90)+8;
-  const cols=getComputedStyle(list).gridTemplateColumns.split(' ').length||1;
-  const per=Math.max(cols,Math.floor(avail/rowH)*cols);
-  const pages=Math.max(1,Math.ceil(recs.length/per));
-  let cur=Math.min(window.__v976Page||0,pages-1);window.__v976Page=cur;
-  recs.forEach((r,i)=>{r.hidden=!(i>=cur*per&&i<(cur+1)*per);});
-  pager.hidden=pages<=1;
-  pager.innerHTML=`<button type="button" data-v976-page="-1" ${cur===0?'disabled':''} aria-label="Anterior">‹</button><span>${cur*per+1}–${Math.min(recs.length,(cur+1)*per)} de ${recs.length}</span><button type="button" data-v976-page="1" ${cur>=pages-1?'disabled':''} aria-label="Siguiente">›</button>`;
- }
  function enhance(){
   queued=false;
   if(!wide()){
@@ -25197,18 +25173,15 @@ window.__v866Runners.v865=run;
   const body=document.querySelector('.v439-mac-detail-body');
   const fin=body&&body.querySelector(':scope>.f34-fx-panel')?body:null;
   if(fin)build(fin,'financial',[['Cambio','Tasa de referencia'],['Cargos','Transferencias y pagos'],['Nómina','Reglas fiscales'],['Avisos','Anticipación']],k=>has(k,'settings-finance')?1:has(k,'v40-shell')?2:has(k,'vn-lead-panel')?3:0);
-  pageLinked();
  }
  function queue(){if(queued)return;queued=true;requestAnimationFrame(enhance);}
  document.addEventListener('click',e=>{
   const b=e.target.closest?.('[data-v975-tab]');
   if(b){const root=b.closest('.v975-tabs').parentElement;show(root,Number(b.dataset.v975Tab)||0,root.dataset.v975Key||root.dataset.v975);return;}
-  const pg=e.target.closest?.('[data-v976-page]');
-  if(pg){window.__v976Page=Math.max(0,(window.__v976Page||0)+Number(pg.dataset.v976Page));pageLinked();}
  });
  document.addEventListener('keydown',e=>{const b=e.target.closest?.('[data-v975-tab]');if(!b||!['ArrowLeft','ArrowRight'].includes(e.key))return;const root=b.closest('.v975-tabs').parentElement,tabs=root.querySelectorAll(':scope>.v975-tabs>.v975-tab'),n=tabs.length,i=(Number(b.dataset.v975Tab)+(e.key==='ArrowRight'?1:n-1))%n;show(root,i,root.dataset.v975Key||root.dataset.v975);tabs[i].focus();e.preventDefault();});
- new MutationObserver(m=>{if(m.every(x=>x.target.closest&&x.target.closest('.v976-pager')))return;queue();}).observe(document.documentElement,{childList:true,subtree:true});
- window.addEventListener('resize',()=>{queue();pageLinked();});queue();
+ new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true});
+ window.addEventListener('resize',queue);queue();
 })();
 ;
 /* V1011 · Diálogo de confirmación propio.
