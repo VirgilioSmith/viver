@@ -156,7 +156,7 @@ html body.theme-black #app#app#app#app#app .v242-ios-settings .cfg-menu button:n
  html body #app#app#app#app#app#app .v439-macos-settings .v439-mac-detail{width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;min-height:0!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible!important}
  html body #app#app#app#app#app#app .v439-macos-settings .v439-mac-detail-head{display:none!important}
  html body #app#app#app#app#app#app .v439-macos-settings .v439-mac-detail-body{height:auto!important;max-height:none!important;overflow:visible!important;padding:0!important;margin:0!important}
- html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-pane{display:grid!important;grid-template-columns:minmax(0,1fr) 320px!important;grid-template-rows:auto auto auto 1fr;grid-template-areas:"hero hero" "list session" "list backup" "list .";gap:16px!important;align-items:start}
+ html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-pane{display:grid!important;grid-template-columns:minmax(0,1fr) 320px!important;grid-template-rows:auto auto auto 1fr;grid-template-areas:"hero hero" "list session" "list ." "list .";gap:16px!important;align-items:start}
  html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-card{grid-area:hero;display:grid!important;grid-template-columns:minmax(260px,1fr) minmax(0,1.6fr)!important;align-items:center;gap:28px!important;margin:0!important;padding:28px 32px!important;border-radius:var(--cfg-r)!important;border:0!important;background:linear-gradient(135deg,color-mix(in srgb,var(--cfg-acc) 88%,#000),var(--cfg-acc))!important;box-shadow:0 18px 40px color-mix(in srgb,var(--cfg-acc) 28%,transparent)!important}
  html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-card :is(strong,small,.v726-profile-state,.v726-profile-state *){color:#fff!important;-webkit-text-fill-color:#fff!important}
  html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-card small{opacity:.8}
@@ -171,9 +171,6 @@ html body.theme-black #app#app#app#app#app .v242-ios-settings .cfg-menu button:n
  html body #app#app#app#app#app#app .v439-macos-settings .v726-linked-intro h2{margin:4px 4px 10px!important}
  html body #app#app#app#app#app#app .v439-macos-settings .f34-private-status{grid-area:session;flex-direction:column;align-items:stretch!important;gap:12px!important;margin:0!important;padding:18px!important;border-radius:var(--cfg-r)!important;border:1px solid var(--cfg-edge)!important;background:var(--cfg-card)!important}
  html body #app#app#app#app#app#app .v439-macos-settings .f34-private-status .btn{width:100%!important;min-height:42px}
- html body #app#app#app#app#app#app .v439-macos-settings .v726-backup{grid-area:backup;margin:0!important;padding:18px!important;border-radius:var(--cfg-r)!important;background:var(--cfg-card)!important}
- html body #app#app#app#app#app#app .v439-macos-settings .v726-backup .hstack{display:flex!important;flex-direction:column;align-items:stretch;gap:8px!important}
- html body #app#app#app#app#app#app .v439-macos-settings .v726-backup .hstack .btn:not([data-act=export]){width:100%!important;min-height:42px;justify-content:center}
  html body #app#app#app#app#app#app .v439-macos-settings .v300-appearance-pane{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row;column-gap:16px!important;row-gap:8px!important;align-items:start}
  html body #app#app#app#app#app#app .v439-macos-settings .v300-appearance-pane>.settings-group-title:nth-child(1),html body #app#app#app#app#app#app .v439-macos-settings .v300-appearance-pane>.theme-settings{grid-column:1/-1}
  html body #app#app#app#app#app#app .v439-macos-settings .v300-appearance-pane>:nth-child(3){grid-column:1;grid-row:3}
@@ -195,8 +192,6 @@ html body.theme-black #app#app#app#app#app .v242-ios-settings .cfg-menu button:n
  html body #app#app#app#app#app#app .v439-macos-settings .v212-panel>.v212-setup{grid-column:1;grid-row:2;grid-template-columns:minmax(0,1fr)!important}
  html body #app#app#app#app#app#app .v439-macos-settings .v212-panel>.v212-sections{grid-column:2;grid-row:2}
  html body #app#app#app#app#app#app .v439-macos-settings .v212-panel .v212-setup .btn{width:100%!important;min-height:48px}
- html body #app#app#app#app#app#app .v439-macos-settings .v726-backup{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
- html body #app#app#app#app#app#app .v439-macos-settings .v726-backup :is(.panel-head,.form-note){margin:0!important;width:100%!important}
  @media (max-width:1100px){html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-pane{grid-template-columns:minmax(0,1fr) 260px!important}html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-card{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}html body #app#app#app#app#app#app .v439-macos-settings .v439-mac-item{grid-template-columns:minmax(0,1fr)!important;justify-items:center;text-align:center}html body #app#app#app#app#app#app .v439-macos-settings .v726-linked-list{grid-template-columns:minmax(0,1fr)!important;display:block!important}}
  html body #app#app#app#app#app#app .v439-macos-settings .f34-fx-panel{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px 32px;align-items:start}
  html body #app#app#app#app#app#app .v439-macos-settings .f34-fx-panel>.f34-fx-top{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;gap:10px}
@@ -207,7 +202,6 @@ html body.theme-black #app#app#app#app#app .v242-ios-settings .cfg-menu button:n
  html body #app#app#app#app#app#app .v439-macos-settings :is(.v212-linked strong,.v212-event strong,.v212-event b){font-size:14px!important}
  html body #app#app#app#app#app#app .v439-macos-settings .v975-panel .v40-shell{margin:0!important;background:var(--cfg-card)!important;border:1px solid var(--cfg-edge)!important;box-shadow:none!important}
  html body.theme-black #app#app#app#app#app#app .v439-macos-settings{--cfg-card:#0b0c10;--cfg-edge:#2a2d36}
- html body.theme-black #app#app#app#app#app#app .v439-macos-settings .v726-backup .btn.danger{background:rgba(255,90,110,.14)!important;color:#ff9aa8!important;border-color:rgba(255,90,110,.35)!important}
 }
 /* Apple Pay sencillo: una columna, filas compactas. */
 html body #app#app .v242-ios-settings .v212-sections{display:flex!important;flex-direction:column;gap:14px!important}
@@ -221,7 +215,7 @@ html body #app#app .v242-ios-settings .v212-acts{display:flex;gap:8px;margin-lef
 /* PC: todo el contenido cae en las columnas del menú. */
 @media (min-width:791px){
  html body #app#app#app#app#app#app .v439-macos-settings :is(.v726-profile-pane,.v439-mac-detail-body:has(.v975-tabs)){grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:12px!important}
- html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-pane{grid-template-areas:"hero hero hero hero" "list list list session" "list list list backup" "list list list ."!important;row-gap:12px!important}
+ html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-pane{grid-template-areas:"hero hero hero hero" "list list list session" "list list list ." "list list list ."!important;row-gap:12px!important}
  html body #app#app#app#app#app#app .v439-macos-settings .v975-tabs{grid-column:1}
  html body #app#app#app#app#app#app .v439-macos-settings .v975-panel{grid-column:2/-1}
  html body #app#app#app#app#app#app .v439-macos-settings .v300-appearance-pane{column-gap:12px!important}
@@ -235,7 +229,7 @@ html body #app#app .v242-ios-settings .v212-acts{display:flex;gap:8px;margin-lef
 @media (min-width:791px) and (min-height:700px){
  html body #app#app#app#app#app#app .v439-macos-settings .v439-mac-detail-body{min-height:calc((100vh - 255px) / var(--cfg-z,1))!important;align-content:stretch!important}
  html body #app#app#app#app#app#app .v439-macos-settings :is(.v726-profile-pane,.v300-appearance-pane,.v439-mac-detail-body:has(.v975-tabs)){align-items:stretch!important}
- html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-pane{grid-template-rows:auto auto auto minmax(min-content,1fr)!important;grid-template-areas:"hero hero hero hero" "list list list session" "list list list backup" "list list list backup"!important}
+ html body #app#app#app#app#app#app .v439-macos-settings .v726-profile-pane{grid-template-rows:auto auto auto minmax(min-content,1fr)!important;grid-template-areas:"hero hero hero hero" "list list list session" "list list list ." "list list list ."!important}
  html body #app#app#app#app#app#app .v439-macos-settings .v726-linked-page{display:flex!important;flex-direction:column}
  html body #app#app#app#app#app#app .v439-macos-settings .v726-linked-list{flex:1 0 auto;grid-auto-rows:minmax(56px,max-content);align-content:start}
  html body #app#app#app#app#app#app .v439-macos-settings .v300-appearance-pane{grid-template-rows:auto auto auto minmax(0,1fr)!important}
