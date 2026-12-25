@@ -19,4 +19,12 @@ for(const [w,h,t] of [[1440,900,''],[390,844,'1']]){process.env.THEME='dark';pro
  await p.evaluate(()=>document.querySelector('[data-v242-section=appearance]')?.click());await p.waitForTimeout(500);
  const ids=await p.evaluate(()=>[...new Set([...document.querySelectorAll('[data-act=setTheme]')].map(x=>x.dataset.id))]);assert.deepStrictEqual(ids,['light','black'],'Ajustes ofrece solo Claro y Oscuro: '+ids);
  await p.context().close()}
+/* Formularios de registro: fondo negro y opaco (incidente: salían blancos en Oscuro). */
+{process.env.THEME='black';process.env.TOUCH='1';const {p}=await open(b,390,844);
+ const bg=sel=>p.evaluate(s=>getComputedStyle(document.querySelector(s)).backgroundColor,sel);
+ await p.locator('[data-act=newTransaction]:visible').first().click();await p.waitForTimeout(600);
+ assert.strictEqual(await bg('#modal-root .v235-register-dialog'),'rgb(0, 0, 0)','hoja Registrar opaca');
+ await p.locator('#modal-root [data-act=guidedFlow]').first().click();await p.waitForTimeout(900);
+ assert.strictEqual(await bg('#modal-root .v749-screen'),'rgb(0, 0, 0)','formulario en negro');
+ await p.context().close()}
 await b.close();console.log('negro-verdadero: OK')})().catch(e=>{console.error(e.message);process.exit(1)});

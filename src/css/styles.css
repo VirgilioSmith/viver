@@ -46149,7 +46149,7 @@ html body #app#app .v911-logo *{color:inherit!important;stroke:currentColor}
 /* V1297 · Registro y confirmación Liquid Glass: blanco puro + verde petróleo. */
 @media(max-width:790px){
  html body #modal-root .v749-layer{--v749-accent:#087969!important;--v749-accent-strong:#075e52!important;--v749-green:#0b806c!important;color:#132e29!important}
- html body #modal-root .v749-screen{background:#fff!important;background-image:none!important;color:#132e29!important}
+ html body:not(.theme-black):not(.theme-dark) #modal-root .v749-screen{background:#fff!important;background-image:none!important;color:#132e29!important}
  html body #modal-root .v749-scroll{background:#fff!important;background-image:none!important}
  html body #modal-root .v749-head,html body #modal-root .v749-layer .v749-foot{background:rgba(255,255,255,.96)!important;background-image:none!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
  html body #modal-root .v749-layer .v749-primary{background:linear-gradient(135deg,#087362,#098c76)!important;border-color:rgba(9,115,98,.1)!important;color:#fff!important;box-shadow:0 7px 19px rgba(7,114,96,.19)!important}

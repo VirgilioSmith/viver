@@ -906,3 +906,12 @@ html body #app#app #page#page .vx2-card{display:grid!important;align-items:start
 }
 /* Oscuro: pestañas inactivas de Bancos sin gris claro. */
 html body.theme-black #app#app#app main.vBanksPc-world #page#page#page#page:not(#vk-x):not(#vk-y) .vBanksPc-product-filter button[aria-pressed="false"]:not(#vk-x){background:rgba(255,255,255,.07)!important;background-image:none!important}
+/* Oscuro: formularios de registro en negro real y hoja «Registrar» opaca (Safari no desenfoca y se mezclaba con la página). */
+html body.theme-black #modal-root#modal-root#modal-root#modal-root .v749-layer,
+html body.theme-black #modal-root#modal-root#modal-root#modal-root .v749-layer .v749-screen,
+html body.theme-black #modal-root#modal-root#modal-root#modal-root .v749-layer :is(.v749-foot,.v749-scroll,.v749-head),
+html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root section.modal.v235-register-dialog:not(#vk-x){background:#000!important;background-image:none!important;color:#f4f6fb}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root .v749-layer .v749-screen .v749-impact-track{background:rgba(255,255,255,.1)!important}
+/* Claro: la hoja «Registrar» también opaca. */
+html body:not(.theme-black) #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root section.modal.v235-register-dialog:not(#vk-x){background:#fff!important;background-image:none!important}
+html body #modal-root#modal-root .modal-head>button.vsheet-back{border-radius:50%!important;flex:none}
