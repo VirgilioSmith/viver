@@ -185,10 +185,6 @@ jobs:
         run: node tests/navegacion/explorar-unificado.js
         env:
           EXPL_BROWSER: ${{ matrix.browser }}
-      - name: Borradores históricos sin Bandeja de entrada
-        run: node tests/movimientos/borradores-historicos.js
-        env:
-          DRAFT_BROWSER: ${{ matrix.browser }}
       - name: VIVE Wrapped móvil y PC
         run: |
           node tests/wrapped/wrapped-browser.js

@@ -14,7 +14,7 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
     const cuenta = (id, name, currency = 'DOP') => ({ ...base, id, name, currency, opening: 0, opened: '2026-01-01', kind: 'checking' });
     d.accounts = [cuenta('ch', 'Corriente'), cuenta('ah', 'Ahorro RD'), cuenta('ah2', 'Ahorro 2'), cuenta('us', 'Ahorro US$', 'USD')];
   }
-  d.cards = d.cards.slice(0, 1); d.certificates = certificates; d.incomeSchedules = schedules; d.pendingOperations = [];
+  d.cards = d.cards.slice(0, 1); d.certificates = certificates; d.incomeSchedules = schedules;
   d.settings.fx = 60; d.settings.lifeGoals = {}; d.settings.lifeSavingsAccounts = []; Object.assign(d.settings, settings);
   d.transactions = txs.map((x, i) => ({ id: 'x' + i, currency: 'DOP', accountId: 'ch', reviewed: true, ...x, cardId: x.cardId === '$card' ? d.cards[0].id : x.cardId }));
   t.inv();
