@@ -51,10 +51,15 @@ async function checkSharedGlass(page,width,mode){
  const surfaces=[
   ['income','.vexp-panel'],
   ['expenses','.vexp-panel'],
-  ['pressure','.v360-pressure-calendar'],
+  ...(mobile?[]:[['pressure','.v360-pressure-calendar']]),
   ['register',mobile?'.v708-movements :is(.v708-row-stack,.v708-empty)':'.ledger-card'],
   mobile?['mobilehub','.vx2-card']:['overview','.ff-balance']
  ];
+ if(mobile){ /* Presión financiera en móvil va sin caja contenedora: ni fondo ni degradado alrededor del calendario */
+  await go(page,'pressure');
+  assert.equal(await style(page,'.v360-pressure-calendar','backgroundColor'),'rgba(0, 0, 0, 0)','pressure: sin caja en móvil');
+  assert.equal(await style(page,'.v360-pressure-calendar','backgroundImage'),'none','pressure: sin degradado en móvil');
+ }
  for(const [route,selector] of surfaces){
   await go(page,route);
   const bf=await style(page,selector,'backdropFilter'),bg=await style(page,selector,'backgroundColor'),bgi=await style(page,selector,'backgroundImage');

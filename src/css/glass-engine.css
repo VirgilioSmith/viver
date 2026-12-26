@@ -928,7 +928,8 @@ html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#mo
 html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .modal.vsheet .form-grid:not(#vk-x){background:transparent!important}
 html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root form input:not([type=radio],[type=checkbox],[type=color],[type=range],#v749Amount):not(#vk-x){-webkit-text-fill-color:#f4f6fb!important}
 html body.theme-black #modal-root#modal-root#modal-root#modal-root form input:not(#vk-x)::placeholder{-webkit-text-fill-color:#8b93a3}
-html body.theme-black #modal-root#modal-root#modal-root#modal-root .v261-due:not(#vk-x){background:rgba(255,255,255,.1)!important;color:#ffb4c0!important}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root .v261-due:not(#vk-x){background:transparent!important;color:#c9c9cf!important}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root :is(.v261-due.near,.v261-due.due,.v261-due.overdue):not(#vk-x){color:#ffb4c0!important}
 html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .modal :is(.v1100-field>span,.v1100-instwrap>span,.v1100-seg button:not(.on)):not(#vk-x){color:#aab4c6!important;-webkit-text-fill-color:#aab4c6!important}
 html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root button.v1100-instbtn:not(#vk-x){background:#0d0d10!important;background-image:none!important;border:1px solid rgba(255,255,255,.14)!important;color:#f4f6fb!important}
 html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root button.v1100-instbtn:not(#vk-x) *{color:#f4f6fb!important;-webkit-text-fill-color:#f4f6fb!important}

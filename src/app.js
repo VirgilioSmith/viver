@@ -10678,6 +10678,8 @@ const vCrBank=(M,id)=>bank(id)||{logo:vCrPastLogo(id),name:(M.banks.find(b=>b.id
 function vCrNice(max){const raw=max/4,e=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/e,m=[1,1.2,1.5,2,2.5,3,4,5,6,8,10].find(x=>x>=f-1e-9)||10;return 4*m*e} /* 4 intervalos con pasos «redondos» (1, 1.2, 1.5, 2, 2.5…): el tope ajusta sin dejar aire de más */
 /* Eje: símbolo de moneda y hasta 2 decimales (RD$1.25M, RD$850K). */
 const vCrAxis=(v,k)=>{const n=Math.abs(num(v)),sym=vCrSym(k),f=(x,u)=>sym+(Math.round(x*100)/100).toLocaleString('en-US',{maximumFractionDigits:2})+u;return n>=1e6?f(n/1e6,'M'):n>=1e3?f(n/1e3,'K'):f(n,'')};
+// Fechas del eje sin montarse: conserva siempre la última y descarta las que no caben.
+function vCrAxisFit(list,x,gap){const out=[];for(let i=list.length-1;i>=0;i--)if(!out.length||x(out[0])-x(list[i])>=gap)out.unshift(list[i]);return out}
 function vCrChart(series,k,per){
  const pts=series.filter(p=>p.value!==null);
  if(!pts.length)return '<p class="vcr-empty">Aún no hay límites registrados.</p>';
@@ -10690,7 +10692,8 @@ function vCrChart(series,k,per){
  const grid=[0,.25,.5,.75,1].map(f=>{const v=top*f,y=ys(v).toFixed(1);return `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" class="vcr-grid"/><text x="${L-8}" y="${(+y+4).toFixed(1)}" text-anchor="end" class="vcr-ax">${vCrAxis(v,k)}</text>`}).join('');
  const months=(t1-t0)/864e5/30.4,yearly=months>30;
   const annual=per==='annual',ticks=pts.length===1?[pts[0].date]:annual?pts.map(p=>p.date).filter((_,i,a)=>a.length<=8||i%Math.ceil(a.length/8)===0||i===a.length-1):[0,.25,.5,.75,1].map(f=>new Date(t0+(t1-t0)*f).toISOString().slice(0,10));
- const labels=ticks.map((dt,i)=>`<text x="${xs(dt).toFixed(1)}" y="${H-8}" text-anchor="${ticks.length>1&&i===ticks.length-1?'end':ticks.length>1&&i===0?'start':'middle'}" class="vcr-ax">${sanitize(yearly||annual?dt.slice(0,4):C.monthName(dt))}</text>`).join('');
+ const shown=vCrAxisFit(ticks,xs,yearly||annual?40:mob?78:90);
+ const labels=shown.map((dt,i)=>`<text x="${xs(dt).toFixed(1)}" y="${H-8}" text-anchor="${shown.length>1&&i===shown.length-1?'end':xs(dt)<L+20?'start':'middle'}" class="vcr-ax">${sanitize(yearly||annual?dt.slice(0,4):C.monthName(dt))}</text>`).join('');
  const rises=pts.map((p,i)=>i&&p.value>pts[i-1].value?`<circle cx="${xs(p.date).toFixed(1)}" cy="${ys(p.value).toFixed(1)}" r="3" class="vcr-rise"/>`:'').join('');
  const last=pts[pts.length-1],lx=xs(last.date),ly=ys(last.value);
  const data=sanitize(JSON.stringify(pts.map(p=>[p.date,p.value])));
@@ -10797,8 +10800,8 @@ function vCrUtilChart(points,per){
  const seen=new Set();let marks=points.filter(p=>{const k=p.date.slice(0,7);if(seen.has(k))return false;seen.add(k);return true});
  const maxLabels=per==='all'?5:per==='1y'?6:4;
  if(marks.length>maxLabels){const every=Math.ceil(marks.length/maxLabels);marks=marks.filter((_,i)=>i%every===0)}
- const yearly=per==='all'&&points.length>24;
- const labels=marks.map((p,i)=>`<text x="${xs(p.date).toFixed(1)}" y="${H-8}" text-anchor="${i===0?'start':i===marks.length-1?'end':'middle'}" class="vcr-ax">${yearly?p.date.slice(0,4):MON[Number(p.date.slice(5,7))-1]}</text>`).join('');
+ const yearly=per==='all'&&points.length>24;marks=vCrAxisFit(marks,p=>xs(p.date),34);
+ const labels=marks.map((p,i)=>`<text x="${xs(p.date).toFixed(1)}" y="${H-8}" text-anchor="${xs(p.date)<L+14?'start':xs(p.date)>W-R-14?'end':'middle'}" class="vcr-ax">${yearly?p.date.slice(0,4):MON[Number(p.date.slice(5,7))-1]}</text>`).join('');
  const tipData=sanitize(JSON.stringify(points.map((p,i)=>[p.date,p.pct,+(P[i][0]/W).toFixed(4),+(P[i][1]/H).toFixed(4)])));
  return `<div class="vcr-util-plot" data-tip="${tipData}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución de la utilización crediticia" preserveAspectRatio="xMidYMid meet">
   <defs><linearGradient id="vcrUtilArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--vx-accent)" stop-opacity=".2"/><stop offset="1" stop-color="var(--vx-accent)" stop-opacity="0"/></linearGradient></defs>
@@ -17330,7 +17333,7 @@ document.addEventListener('click',function(event){
    El menú global, el modelo financiero y los controladores originales permanecen intactos. */
 let v242SettingsPane='home';
 const V242_PANES=[
- ['profile','Perfil y sincronización','Tu cuenta, productos registrados y respaldo','wallet','Cuenta'],
+ ['profile','Perfil y sincronización','Tu cuenta y productos registrados','wallet','Cuenta'],
  ['appearance','Apariencia','Tema, acento y fondo','sun','Visual'],
  ['financial','Configuración financiera','Tasa de cambio, impuestos, cargos y avisos','chart','Finanzas'],
  ['integrations','Integraciones','Apple Pay','card','Conexiones']
@@ -17754,7 +17757,7 @@ function v360PressurePage(){
   const amount=daily.get(d)||0;
   const level=amount<=0?0:Math.max(1,Math.ceil(amount/max*4));
   const isPast=d<today();
-  cells+=`<button type="button" class="v322-cal-cell v362-pressure-day level-${level}${isPast?' v362-pressure-past':''}" data-v360-pressure-day="${d}" aria-label="${sanitize(prettyDate(d))}: ${sanitize(v318Money(amount))} en compromisos" title="${sanitize(prettyDate(d)+' · '+v318Money(amount))}"><span>${day}</span>${amount>0?`<small>${sanitize(v318Money(amount).replace(/\.00$/,''))}</small>`:''}</button>`;
+  cells+=`<button type="button" class="v322-cal-cell v362-pressure-day level-${level}${isPast?' v362-pressure-past':''}" data-v360-pressure-day="${d}" aria-label="${sanitize(prettyDate(d))}: ${sanitize(v318Money(amount))} en compromisos" title="${sanitize(prettyDate(d)+' · '+v318Money(amount))}"><span>${day}</span>${amount>0?`<small data-k="${amount>=999500?(amount/1e6).toFixed(1)+'M':amount>=9950?Math.round(amount/1000)+'K':amount>=1000?(amount/1000).toFixed(1).replace('.0','')+'K':Math.round(amount)}">${sanitize(v318Money(amount).replace(/\.00$/,''))}</small>`:''}</button>`;
  }
  const total=Array.from(daily.values()).reduce((a,b)=>a+b,0);
  const label=first.toLocaleDateString('es-DO',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase());

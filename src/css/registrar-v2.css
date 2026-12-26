@@ -285,3 +285,27 @@ html body #modal-root#modal-root#modal-root#modal-root .v354-dialog .v354-review
 html body #modal-root#modal-root#modal-root#modal-root .v354-dialog .v354-review-row strong{font-size:15px!important;text-align:right!important;color:var(--rg2-ink)!important;-webkit-text-fill-color:var(--rg2-ink)!important}
 html body #modal-root#modal-root#modal-root#modal-root #annualFeeForm .v1290-subtle{margin:0!important;font-size:13px!important;color:var(--rg2-mute)!important}
 html body #modal-root#modal-root#modal-root#modal-root #annualFeeForm .v1290-subtle strong{color:var(--rg2-ink)!important}
+/* Ventanas en Oscuro: textos e iconos con el acento legible y sin recuadros claros heredados del tema Claro. */
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root :is(.v789-select-ico,.v378-form-symbol) svg,
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root .v378-form-identity .v378-form-symbol{color:color-mix(in srgb,var(--vMov-operation,var(--vx-accent-strong)) 50%,#fff)!important}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root :is(.v789-select-ico:not(.v869-credit):not(.vop-network):not(:has(.credit-network)),.v1028-glyph){background:var(--vx-accent-soft)!important}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .v1028-glyph svg{color:var(--vx-accent-ink)!important}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root form.fastx-form :is(.fastx-value-card strong,.fastx-sub,.v107-pill-metric strong,.v107-pill-available strong),
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root form.fastx-form:not(#vk-x) .fastx-mode-tabs button.active,
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root form.v865-loan .v83-loan-pay-nav button.selected,
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root :is(.v1110-stepper li.on>span:last-child,.v147-icon-drawer>summary,.v147-icon-drawer>summary>*,.vsheet-back,.v1110-back){color:var(--vx-accent-ink)!important;-webkit-text-fill-color:currentColor!important}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root form.fastx-form :is(.fastx-close,.fastx-currency-badge){background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.14)!important;color:var(--vx-text,#f3f3f3)!important}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root :is(.smart-overdraft,.v45-upload-button,.v147-step){background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.14)!important}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root .v83-form-step:not(.selected) small{background:rgba(255,255,255,.1)!important;color:var(--vx-text-2,#c9c9cf)!important}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root .v147-preview-note{color:var(--vx-text-2,#c9c9cf)}
+/* Claro: el número del paso activo era blanco sobre el fondo claro en PC. */
+@media(min-width:791px){html body:not(.theme-black):not(.theme-dark) #modal-root#modal-root#modal-root .modal.v204-form-dialog .v83-form-step.selected small{color:var(--vx-accent-ink)!important}}
+/* «Siguiente» de Nuevo préstamo: mismo botón de acento que las demás ventanas. */
+html body #modal-root#modal-root#modal-root#modal-root .modal [data-v87-next]{background:var(--vx-accent-strong)!important;border-color:transparent!important;color:var(--vx-on-accent)!important}
+/* Claro: iconos de selector con el acento (eran lila) y «Abonar a un préstamo» sin franjas celestes detrás de las tarjetas. */
+html body:not(.theme-black):not(.theme-dark) #modal-root#modal-root#modal-root#modal-root .v789-select-ico:not(.v869-credit):not(.vop-network):not(:has(.credit-network)){background:color-mix(in srgb,var(--vMov-operation,var(--vx-accent-strong)) 10%,#fff)!important}
+html body:not(.theme-black):not(.theme-dark) #modal-root#modal-root#modal-root form.v865-loan[data-financial-layout] :is(.other-studio-left,.other-studio-heading,.other-studio-head,.form-foot,.v83-loan-pay-controls){background:transparent!important}
+/* Oscuro, registro móvil: la pestaña, la categoría y las flechas de la operación se leen (mismo color, aclarado). */
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root#modal-root .v749-layer[data-v749-stage] .v749-screen :is(.v749-segment button[aria-pressed="true"],.v749-segment button[aria-pressed="true"] *,.v749-quick button[aria-pressed="true"],.v749-quick button svg,.v749-mid,.v1295-product-arrow){color:color-mix(in srgb,var(--vMov-operation,var(--vx-accent-strong)) 50%,#fff)!important}
+/* Registro por pasos en móvil: «Confirmar» solo aparece en el paso de revisión; antes tapaba a «Continuar». */
+@media(max-width:790px){html body #modal-root#modal-root#modal-root#modal-root .studio-form[data-v381-transfer]:not([data-studio-step="3"]) .form-foot{display:none!important}}

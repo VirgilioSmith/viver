@@ -35,7 +35,7 @@
     Una sola lista por tipo. JS marca con data-vlg solo los elementos cuyo ::before y ::after están libres (si un componente ya los usa,
     se respeta y no se toca). El CSS solo conoce [data-vlg]. */
  const FLOAT='.vive-mobile-dock,.v708-movements-fab,.v249-register-fab';   // el menú lateral de PC no es vidrio: es la misma superficie que la página
- const CTRL='.v990-month,.vxm-period,.v911-month,.v36-notifications>summary,.v402-sync';
+ const CTRL='.v990-month,.vxm-period,.v36-notifications>summary,.v402-sync';
  const SHEET='.modal.vsheet';
  const TILES='.vBanks-mobile-tiles>button,.vBanksPc-overview-tile';
  const PANEL='.vWalletPc-panel,.vBanksPc-metric,.vBanksPc-overview,.vBanksPc-bank-list,.vBanksPc-institution,.v134-panel,.vPatrimony-position-part,.v1170-panel,.v1170-card,.v1170-kpi,.v1170-hero,.v1170-bcard,.vexp-panel,.vinc-kpi,.v1200-kpi,.v1200-hero,.ff-tile,.ff-bubble,.v421-net,.v421-meter,.v421-mini-card,.v105-capacity-widget,.vive-mobile-commitments,.v89-debt-breakdown,.v344-creative,.vBanks-mobile-hero,.vBanks-mobile-products,.vBanks-mobile-return';

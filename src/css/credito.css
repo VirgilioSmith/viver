@@ -10,6 +10,7 @@ html body #app #page .vcr *{box-sizing:border-box}
 #page .vcr-filter::-webkit-scrollbar{display:none}
 #page .vcr-chip{flex:none;align-items:center;gap:7px;height:var(--vx-h-pill,32px);border:1px solid var(--vx-hairline);font:var(--vx-fw-semibold,600) var(--vx-fs-label,12px)/1 inherit;cursor:pointer;white-space:nowrap}
 #page .vcr-chip:first-child{padding-left:14px}
+#page .vcr-chip .vcr-logo{margin-right:7px}
 #page .vcr-chip.is-on{background:var(--vx-accent-strong);border-color:var(--vx-accent-strong);color:var(--vx-on-accent)}
 #page .vcr-logo{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;overflow:hidden;font-size:9px;font-weight:700}
 #page .vcr-logo img{width:100%;height:100%;object-fit:cover}
@@ -47,7 +48,7 @@ html body #app #page .vcr-seg button.is-on:not(#vk-x){background:var(--vx-accent
 #page .vcr-pill{display:inline-flex;align-items:center;gap:5px;height:var(--vx-h-pill,32px);padding:0 12px;border-radius:var(--vx-r-pill,999px);border:1px solid var(--vx-hairline);background:var(--vx-glass-2);color:var(--vx-accent-text);font:var(--vx-fw-semibold,600) var(--vx-fs-label,12px)/1 inherit;cursor:pointer;white-space:nowrap}
 #page .vcr-pill svg{width:14px;height:14px}
 #page .vcr-ent-list{display:flex;flex-direction:column;gap:8px}
-#page .vcr-ent{border-radius:var(--vx-r-md,18px);border:1px solid var(--vx-hairline);background:var(--vx-glass-1,transparent);transition:background .15s,border-color .15s}
+#page .vcr-ent{overflow:hidden;border-radius:var(--vx-r-md,18px);border:1px solid var(--vx-hairline);background:var(--vx-glass-1,transparent);transition:background .15s,border-color .15s}
 #page .vcr-ent:hover{border-color:var(--vx-accent-line)}
 #page .vcr-ent.is-open{background:var(--vx-accent-soft);border-color:var(--vx-accent-line)}
 #page .vcr-ent-row{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
@@ -184,7 +185,7 @@ body:is(.theme-black,.theme-dark) #modal-root .vcr-bank-photo>i{box-shadow:0 0 0
 #page .vcr-util{gap:10px}
 #page .vcr-util h2{font-size:var(--vx-fs-sub,15px)}
 /* Título y porcentaje actual con el mismo acento que la línea de la gráfica. */
-html body #app #page .vcr-util>h2,html body #app #page .vcr-util .vcr-util-avg strong{color:var(--vx-accent)!important;-webkit-text-fill-color:var(--vx-accent)!important}
+html body #app #page .vcr-util>h2,html body #app #page .vcr-util .vcr-util-avg strong{color:var(--vx-accent-ink)!important;-webkit-text-fill-color:currentColor!important}
 #page .vcr-util-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
 #page .vcr-util-avg{display:flex;flex-direction:column;gap:2px;min-width:0}
 #page .vcr-util-avg small{font-size:var(--vx-fs-caption,12px);color:var(--vx-text-2)}
@@ -200,3 +201,6 @@ html body #app #page .vcr-util .vcr-util-per button.is-on:not(#vk-x){background:
 #page .vcr-util-tip{position:absolute;transform:translateX(-50%);padding:5px 10px;border-radius:var(--vx-r-pill,999px);background:var(--vx-glass-2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--vx-text-1,inherit);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(15,23,42,.12)}
 #page .vcr-util-dot[hidden],#page .vcr-util-tip[hidden]{display:none}
 #page .vcr-util-plot svg{display:block;width:100%;height:auto;overflow:visible}
+/* Oscuro: el filtro elegido lleva el acento (la regla general de botones negros lo igualaba a los demás). */
+html body:is(.theme-black,.theme-dark) #app#app#app #page :is(.vcr-seg,.vcr-util-per,.vcr-filter,.vexp-kind,.vexp-seg) button.is-on{background:var(--vx-accent-strong)!important;border-color:transparent!important;color:var(--vx-on-accent)!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page .vcr-ent-row{background:transparent!important}
