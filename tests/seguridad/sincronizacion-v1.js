@@ -21,7 +21,7 @@ function servidor(opts = {}) {
     if (p === '/auth/v1/token') return json(sesion());
     if (p === '/auth/v1/user') return json(USER);
     if (p === '/auth/v1/logout') return route.fulfill({ status: 204, headers: cors });
-    if (p.startsWith('/rest/v1/rpc/finance_apply_changes')) { const a = JSON.parse(req.postData() || '{}'); const r = await st.db.rpc(a, 'A'); if (r.__throw) return route.abort('failed'); if (r.error) return json(r.error, r.error.code === '40001' ? 409 : r.error.code === 'PGRST202' ? 404 : 400); return json(r.data) }
+    if (p.startsWith('/rest/v1/rpc/finance_apply_changes')) { const a = JSON.parse(req.postData() || '{}'); const r = await st.db.rpc(a, 'A'); if (r.__throw) return route.abort('failed'); if (r.error) return json(r.error, r.error.code === 'PT409' ? 409 : r.error.code === 'PGRST202' ? 404 : 400); return json(r.data) }
     if (p.startsWith('/rest/v1/')) { const table = p.split('/').pop(); const rg = (req.headers()['range'] || '').match(/^(\d+)-(\d+)$/); const objeto = /pgrst\.object/.test(req.headers()['accept'] || ''); const r = st.db.read({ table, range: rg ? [+rg[1], +rg[2]] : null, single: false, maybe: false }); let data = r.data; if (objeto) { data = Array.isArray(data) ? data[0] : data; if (data === undefined || data === null) return json({ code: 'PGRST116', message: 'sin filas' }, 406) } else if (data && !Array.isArray(data)) data = [data]; return json(data) }
     return json({}, 404);
   };

@@ -43553,9 +43553,6 @@ html body #modal-root#modal-root#modal-root#modal-root .v235-register-dialog .vr
  html body #app#app #page .v1170-big{font-size:44px;line-height:1;font-weight:700;letter-spacing:-.04em}
  html body #app#app #page .v1170-hero-main p{margin:0;font-size:13px;opacity:.9}
  html body #app#app #page .v1170-vs{display:flex;align-items:center;gap:10px;font-size:13px;flex-wrap:wrap}
- html body #app#app #page .v1170-vs b{font-size:14px}
- html body #app#app #page .v1170-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-weight:700;font-size:13px;background:#fff}
- html body #app#app #page .v1170-chip.good{color:#0f9d58}html body #app#app #page .v1170-chip.bad{color:#d6283d}
  html body #app#app #page .v1170-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  html body #app#app #page .v1170-kpis.v1170-k3{grid-template-columns:repeat(3,minmax(0,1fr))}
  html body #app#app #page .v1170-kpi{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}
@@ -45749,11 +45746,11 @@ body:not(.theme-black):not(.theme-dark) #v361-pressure-day-dialog#v361-pressure-
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v187-graph-foot,.v134-disclaimer,.v187-chart-card>header p,.ff-balance-header p,.ff-obligation-total>span,.v291-budget-line>span,.v14-chart-legend>span,.v82-total-top small,.v1244-limits small,.ff-stat-footer button,.v439-mac-detail-head p,.v439-mac-sidehead small,.v439-mac-sidefoot,.v726-profile-copy small,.vive-palette-choice small,.v242-settings-row-copy small){color:#46566f!important}
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page .v439-mac-item-arrow{color:#5a58b0!important}
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v726-profile-state,.v27-balance-payments>td:first-child){color:var(--vx-accent-ink,#3f3da0)!important}
-html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.vinc-pill.is-active,.vinc-pill:not(.is-none),.v82-burden strong,.v1170-chip,.v1170-pill,.v708-row-right small,.v919-pill,.positive,.vx-money.positive,.vWalletPc-due-label){--v-ok:#0b6b43}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.vinc-pill.is-active,.vinc-pill:not(.is-none),.v82-burden strong,.v1170-pill,.v708-row-right small,.v919-pill,.positive,.vx-money.positive,.vWalletPc-due-label){--v-ok:#0b6b43}
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v82-burden strong,.v708-row-right small,.vBanksPc-bank b.positive,.vinc-act b.vx-money){color:#0b6b43!important}
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v82-burden small){color:#1f5e47!important}
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v1170-pill,.v919-pill){color:#8a4b00!important}
-html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v1170-chip,.v919-pill[class*=ok]){color:#0b6b43!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.v919-pill[class*=ok]){color:#0b6b43!important}
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page .vWalletPc-due-label{color:#a3243a!important}
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page .vinc-pill{color:#0b6b43!important}
 html body:not(.theme-black):not(.theme-dark) #app#app#app #page .vinc-pill[class*=none],html body:not(.theme-black):not(.theme-dark) #app#app#app #page .vinc-big .vinc-pill:last-child{color:#44546e!important}
@@ -46269,3 +46266,9 @@ html body:is(.theme-black,.theme-dark) #modal-root#modal-root .modal.v51-delete-
 html body:is(.theme-black,.theme-dark) #modal-root#modal-root .v51-delete-dialog .close:not(#vk-x):not(#vk-y){background:#1f1f22!important;color:#fff!important;border-color:rgba(255,255,255,.14)!important}
 /* Ingresos en pantallas muy estrechas: un importe enorme pasa a dos líneas en vez de cortarse */
 @media(max-width:360px){html body #app#app#app#app #page .vinc :is(.vinc-kpi,.vxi-top) :is(div,strong,b):not(#vk-x){min-width:0!important}html body #app#app#app#app #page .vinc :is(.vinc-kpi,.vxi-top)>div:not(#vk-x){grid-template-columns:minmax(0,1fr)!important}html body #app#app#app#app #page .vinc :is(.vinc-kpi,.vxi-top) .vx-money:not(#vk-x){white-space:normal!important;overflow-wrap:anywhere!important}}
+/* KPI en PC: «vs mes anterior» bajo la pastilla en las cuatro columnas, para que queden a la misma altura */
+@media(min-width:791px){html body #app#app :is(.vBanksPc-kpi,.vflow-kpi) .vdelta-row{display:flex;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:6px}
+html body #app#app#app#app #page#page#page#page .vBanksPc-kpi .vBanksPc-var-row>.vdelta-row:not(#vk-x):not(#vk-y){padding-inline:0!important}}
+/* Con columnas anchas cabe siempre al lado: las cuatro en una línea */
+@media(min-width:1680px){html:not(.vsplit-on) body:not(.vsplit-on) #app#app#app .vBanksPc-kpi .vdelta-row{flex-direction:row;align-items:center;gap:10px}}
+html body #app#app#app #page .v1170-hero .v1170-vs{margin-top:6px}html body #app#app#app #page .v1170-hero :is(.vdelta-lbl,.vdelta-none){color:rgba(255,255,255,.86)!important}

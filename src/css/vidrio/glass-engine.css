@@ -940,7 +940,6 @@ html body #modal-root#modal-root#modal-root#modal-root form.v790-refined .v790-c
 /* Oscuro: textos que no se leían (lista de productos en Configuración, corte vencido, variación del presupuesto, enlaces de tasa). */
 html body.theme-black#app#app .v726-linked-list:not(#vk-x),html body.theme-black #app#app#app .v726-linked-list:not(#vk-x){background:#0b0c10!important;border-color:#2a2d36!important}
 html body.theme-black #app#app#app :is(.wallet-cut-status,.v1244-cuthead.is-late .vWalletPc-due-label):not(#vk-x){color:#ff9aa8!important;-webkit-text-fill-color:#ff9aa8!important}
-html body.theme-black #app#app#app .v1170-chip.good:not(#vk-x){background:rgba(52,211,153,.16)!important;color:#6ee7b7!important;-webkit-text-fill-color:#6ee7b7!important}
 html body.theme-black #app#app#app .form-note a:not(#vk-x){color:#a5b4fc!important}
 html body.theme-black #app#app#app#app#app#app :is(.v726-linked-intro h2,p.form-note):not(#vk-x):not(#vk-y){color:#a8b4c9!important;-webkit-text-fill-color:#a8b4c9!important}
 html body.theme-black #app#app#app#app#app#app .form-note a:not(#vk-x):not(#vk-y){color:#a5b4fc!important;-webkit-text-fill-color:#a5b4fc!important}

@@ -1,5 +1,5 @@
 /* Servidor Supabase simulado en memoria (solo pruebas): modelo relacional de finance_items/finance_values/finance_revision, RPC finance_apply_changes
-   con control de revisión (CONFLICT 40001) y modos de fallo inyectables. Sin red ni datos reales. */
+   con control de revisión (CONFLICT PT409) y modos de fallo inyectables. Sin red ni datos reales. */
 const esc = s => String(s).replace(/~/g, '~0').replace(/\//g, '~1');
 function flatten(value, path = '', out = []) {
   if (Array.isArray(value)) { out.push({ path, kind: 'array' }); value.forEach((v, i) => flatten(v, path + '/' + i, out)); }
@@ -27,7 +27,7 @@ class Servidor {
     if (this.legacy && 'p_client_version' in args) return { data: null, error: { code: 'PGRST202', message: 'Could not find the function public.finance_apply_changes(p_changes, p_client_version, p_expected_revision) in the schema cache' } };
     if (Number(args.p_client_version || 0) < (this.minClientVersion || 0)) return { data: null, error: { code: 'VI001', message: `VERSION_OBSOLETE: esta versión de Vive ya no puede guardar; actualiza la app (mínima ${this.minClientVersion}, la tuya ${Number(args.p_client_version || 0)})` } };
     const apply = () => {
-      if (this.rev !== Number(args.p_expected_revision)) return { data: null, error: { code: '40001', message: `CONFLICT: la revisión remota cambió (${this.rev} vs ${args.p_expected_revision})` } };
+      if (this.rev !== Number(args.p_expected_revision)) return { data: null, error: { code: 'PT409', message: `CONFLICT: la revisión remota cambió (${this.rev} vs ${args.p_expected_revision})` } };
       for (const c of args.p_changes) { const k = c.collection + '\u0000' + c.id; if (c.action === 'delete') this.items.delete(k); else this.items.set(k, { collection: c.collection, record_id: c.id, position: c.position || 0, data: JSON.parse(JSON.stringify(c.data)) }); }
       this.rev++; this.exists = true; this.commits++; return { data: this.rev, error: null };
     };

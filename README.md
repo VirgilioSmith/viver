@@ -51,6 +51,7 @@ GitHub Pages desde `main`. Cada cambio de un archivo servido sube su `?v=` en `i
 ## Supabase (un solo proyecto, plan Free)
 
 * Escritura **solo** por la RPC `finance_apply_changes(p_expected_revision, p_changes, p_client_version)`: control de revisión, límites de tamaño/importe y **versión mínima** (`app_policy.min_client_version`). Un cliente por debajo recibe el error terminal `VI001`: no guarda y no reintenta.
+* Un conflicto de revisión responde `PT409` (HTTP 409). **Nunca `40001`**: PostgREST lo repite sin fin.
 * RLS en todas las tablas; el cliente nunca recibe permisos de escritura directa.
 * Versión mínima vigente: **2** (el cliente actual envía 2). Para exigir una nueva: `update public.app_policy set min_client_version = N;` (volver a 0 la revierte).
 * La reversión de cada migración está en `supabase/rollback` (`*.down.sql`); las de `early_revision_conflict_preflight` y `remove_ios_widgets` se recuperan del historial de Git. Sin *branches* ni servicios de pago.

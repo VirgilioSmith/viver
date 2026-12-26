@@ -84,3 +84,11 @@ reset role;
 \echo '== Reversión'
 \i supabase/rollback/20261118000000_validacion_cambios_finanzas.down.sql
 \echo 'FIN: prueba completada'
+\echo '== Conflicto sin reintento de PostgREST (PT409, nunca 40001)'
+\i supabase/migrations/20261126000000_politica_version_minima.sql
+\i supabase/migrations/20261226125144_conflicto_sin_reintento.sql
+set request.uid='00000000-0000-0000-0000-000000000001';
+do $$ begin
+  begin perform public.finance_apply_changes(-1, '[]'::jsonb, 99); raise exception 'debió fallar'; exception when sqlstate 'PT409' then raise notice 'OK conflicto = PT409'; end;
+  if pg_get_functiondef('public.finance_apply_changes(bigint,jsonb,integer)'::regprocedure) like '%40001%' then raise exception 'queda un 40001'; end if;
+end $$;
