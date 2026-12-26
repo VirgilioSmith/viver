@@ -7,7 +7,7 @@ const open=require('../harness');
  await p.evaluate(()=>window.__T.go('overview'));
  await p.evaluate(()=>{window.ViveWrappedHost.events=()=>[];window.ViveWrappedHost.editorial=()=>({});window.ViveWrappedHost.special=()=>[];window.ViveWrappedHost.amounts=()=>({count:14,income:12000,expense:8200,net:3800,byCategory:{Comida:4200,Transporte:2600,Otros:1400}})});
  await p.locator('[data-vn-open]:visible').first().click();
- const bell=p.locator('.vn-dialog');await bell.locator('[data-vn-tab="wrapped"]').click();
+ const bell=p.locator('.vn-dialog');await bell.locator('[data-vn-tab-jump="wrapped"]').click();
  assert.equal(await bell.locator('.vw-archive [data-vwrapped]').count(),5);
  assert.equal(await bell.locator('[data-v216="report"]').count(),0);
  const fresh=await p.evaluate(()=>window.ViveWrappedEngine.schedule().fresh.length);

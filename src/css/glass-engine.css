@@ -766,28 +766,25 @@ html body #modal-root#modal-root#modal-root#modal-root#modal-root section.modal.
 /* Wallet PC: el gráfico ocupa el ancho de «Mis productos» + «Estado del crédito», debajo de ambos; la columna derecha abarca las dos filas */
 /* V1410 · Ingresos anticipados (Bonificación y Doble sueldo) */
 .vxi{display:grid;gap:14px;padding:clamp(14px,1.6vw,22px)}
-.vxi-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
-.vxi-head h2{margin:0;font-size:clamp(18px,1.5vw,22px);font-weight:700;letter-spacing:-.02em;color:var(--vx-text,#10182e)}
-.vxi-head small,.vxi-empty{color:var(--vx-text-2,#3b4e69);font-size:13px;margin:2px 0 0}
-.vxi-list{display:grid;gap:10px}
-.vxi-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:10px 16px;align-items:center;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--vx-text,#10182e) 4%,transparent)}
-.vxi-main{display:grid;gap:4px;min-width:0}.vxi-main strong{font-size:15px;font-weight:700}.vxi-main small{color:var(--vx-text-2,#3b4e69);font-size:12.5px;overflow-wrap:anywhere}
-.vxi-chip{justify-self:start;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--vx-accent,#6d69f1) 14%,transparent);color:var(--vx-accent-strong,var(--vx-accent,#6d69f1))}
-.vxi-chip.is-received{background:color-mix(in srgb,#1f9d6b 16%,transparent);color:#117a50}.vxi-chip.is-cancelled{background:color-mix(in srgb,var(--vx-text,#10182e) 10%,transparent);color:var(--vx-text-2,#3b4e69)}
-.vxi-fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px 14px;margin:0}
+.vxi-empty{color:var(--vx-text-2,#3b4e69);font-size:13px;margin:8px 0 0}
+.vxi-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.vxi-top>div{display:grid;gap:2px}.vxi-top span,.vxi-top small{font-size:12.5px;color:var(--vx-text-2,#3b4e69)}.vxi-top b{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.vxi-list,.vxi-cons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.vxi-row,.vxi-con{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;background:color-mix(in srgb,var(--vx-text,#10182e) 5%,transparent);min-width:0}
+.vxi-row.is-cancelled{opacity:.6}
+.vxi-row>header{display:flex;align-items:center;gap:10px}.vxi-main{flex:1;display:grid;gap:2px;min-width:0}.vxi-main strong{font-size:15px;font-weight:700}.vxi-main small{color:var(--vx-text-2,#3b4e69);font-size:12.5px;overflow-wrap:anywhere}
+.vxi-amount{display:grid;gap:2px}.vxi-amount span,.vxi-amount small{font-size:12.5px;color:var(--vx-text-2,#3b4e69)}.vxi-amount b{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}.vxi-amount em{font-style:normal;font-weight:700;color:var(--vx-accent-strong,var(--vx-accent,#6d69f1))}.vxi-amount em.is-late{color:#c2414b}
+.vxi-chip{font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--vx-accent,#6d69f1) 14%,transparent);color:var(--vx-accent-strong,var(--vx-accent,#6d69f1))}
+.vxi-chip.is-received{background:color-mix(in srgb,#1f9d6b 16%,transparent);color:#117a50}.vxi-chip.is-cancelled{background:color-mix(in srgb,var(--vx-text,#10182e) 5%,transparent);color:var(--vx-text-2,#3b4e69)}
+.vxi-fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px 12px;margin:0;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--vx-text,#10182e) 10%,transparent)}
 .vxi-fig div{min-width:0}.vxi-fig dt{font-size:11.5px;color:var(--vx-text-2,#3b4e69);margin:0}.vxi-fig dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.vxi-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.vxi-hist{display:grid;gap:10px;border-top:1px solid color-mix(in srgb,var(--vx-text,#10182e) 10%,transparent);padding-top:12px}
-.vxi-filters{display:flex;align-items:flex-end;gap:10px 14px;flex-wrap:wrap}.vxi-filters h3{margin:0 auto 0 0;font-size:16px;font-weight:700}
-.vxi-scroll{overflow-x:auto;max-width:100%}
-.vxi-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-.vxi-table th,.vxi-table td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid color-mix(in srgb,var(--vx-text,#10182e) 8%,transparent)}
-.vxi-table thead th{font-size:11.5px;font-weight:600;color:var(--vx-text-2,#3b4e69)}.vxi-table th[scope="row"],.vxi-table thead th:first-child{text-align:left;font-weight:600}
-.vxi-table .is-total th,.vxi-table .is-total td{font-weight:700;border-bottom:0}
-.vxi-tax{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:0}
-.vxi-tax div{padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--vx-text,#10182e) 4%,transparent)}.vxi-tax dt{font-size:11.5px;color:var(--vx-text-2,#3b4e69);margin:0}.vxi-tax dd{margin:0;font-size:15px;font-weight:700}
+.vxi-act{display:flex;gap:8px;flex-wrap:wrap}.vxi-act .btn{flex:1;justify-content:center;min-height:42px}.vxi-act .vxi-go{flex:1 0 100%}
+html body #app#app#app#app .vxi .vxi-go:not(#vk-x):not(#vk-y):not(#vk-z):not(#vk-w){background-image:none!important;background:var(--v424-accent-strong,#4f4cb0)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:0!important}
+.vxi-con>header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px}.vxi-con>header strong{font-size:14px}.vxi-con>header b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.vxi-share{display:flex;align-items:center;gap:10px}.vxi-share .vexp-bar{flex:1}.vxi-share em{font-style:normal;font-size:12px;color:var(--vx-text-2,#3b4e69)}
+.vxi-tax{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0}
+.vxi-tax div{padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--vx-text,#10182e) 5%,transparent)}.vxi-tax dt{font-size:11.5px;color:var(--vx-text-2,#3b4e69);margin:0}.vxi-tax dd{margin:0;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .vxi-calc small{color:var(--vx-text-2,#3b4e69)}
-@media (max-width:790px){.vxi-row{grid-template-columns:1fr}.vxi-act{justify-content:flex-start}}
 .vxi-intro strong,.vxi-intro small{display:block}
 
 /* V1420 · Buscador inteligente (PC y móvil): sugerencias con datos reales, corrección ortográfica y conversación */
@@ -957,7 +954,6 @@ html body .v71-search-dialog input.v71-search-field#v71-search-input#v71-search-
 html body.theme-black .v71-search-dialog.v71-search-dialog:not(#vk-x):not(#vk-y){background:#0b0c10!important;border-color:#2a2d36!important}
 html body.theme-black .v71-search-dialog :is(.v71-search-top,.v71-search-close):not(#vk-x):not(#vk-y){background:#17181d!important;border-color:#2a2d36!important;color:#c3cad9!important}
 html body.theme-black .v71-search-dialog .v71-search-ico:not(#vk-x):not(#vk-y){background:#1d1e2b!important;color:#b9bdff!important}
-html body.theme-black :is(.vn-count,.vn-count *):not(#vk-x):not(#vk-y):not(#vk-z){color:#14151c!important;-webkit-text-fill-color:#14151c!important}
 /* Hojas de detalle e Intelligence: opacas para que no se lea la pantalla de atrás */
 html body .v361-pressure-overlay .v361-pressure-sheet.v361-pressure-sheet:not(#vk-x):not(#vk-y){background-color:#fbfbfe!important}
 html body .vi-layer .vi-sheet.vi-sheet:not(#vk-x):not(#vk-y){background-color:#f8f9fd!important}
@@ -966,3 +962,5 @@ html body.theme-black .v361-pressure-overlay .v361-pressure-sheet.v361-pressure-
 html body:not(.theme-black):not(.theme-dark) #modal-root#modal-root#modal-root .modal.v85-capacity-modal.v85-capacity-modal:not(#vk-x):not(#vk-y){background:#fbfbfe!important}
 html body.theme-black #modal-root#modal-root#modal-root#modal-root .flow-segment-surface[data-vop-icon][data-vop-icon]:not(#vk-x):not(#vk-y)::before{color:#c9ccff!important;-webkit-text-fill-color:#c9ccff!important}
 html body.theme-black #modal-root#modal-root#modal-root#modal-root .flow-segment-option input:checked+.flow-segment-surface small:not(#vk-x):not(#vk-y){color:#eef0ff!important;-webkit-text-fill-color:#eef0ff!important;opacity:1!important}
+body:is(.theme-black,.theme-dark) .vxi-chip.is-pending{color:var(--f360-accent-readable,#b9b6ff)}body:is(.theme-black,.theme-dark) .vxi-chip.is-received{color:#63d3a4}
+body:is(.theme-black,.theme-dark) .vxi-amount em{color:var(--f360-accent-readable,#b9b6ff)}

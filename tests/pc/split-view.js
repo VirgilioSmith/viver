@@ -46,7 +46,7 @@ const money=t=>(String(t).match(/(?:RD|US)\$\s?-?[\d,]+(?:\.\d+)?[KM]?/g)||[]).s
   ok(await p.evaluate(()=>getComputedStyle(document.querySelector('#app>.shell>main[data-vs-side=right]')).display==='none'),'maximizar oculta el otro panel');
   await p.evaluate(()=>window.__vsplit.maximize('left'));
   await p.evaluate(()=>window.__vsplit.ratio(60));await p.waitForTimeout(200);m=await mains();
-  ok(Math.abs(m.find(x=>x.side==='left').w-Math.round((1440-86-10)*.6))<=3,'distribución 60/40');
+  ok(Math.abs(m.find(x=>x.side==='left').w-Math.round((1440-68-10)*.6))<=3,'distribución 60/40');
   await p.evaluate(()=>window.__vsplit.ratio(50));await p.evaluate(()=>window.__vsplit.swap());
 
   /* Mismas cifras que la navegación convencional (RD$0.00 y US$0.00 de diferencia). */

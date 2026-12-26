@@ -33,9 +33,9 @@ let n=0;const ok=(c,m)=>{assert.ok(c,m);n++},eq=(a,b,m)=>{assert.equal(a,b,m);n+
     await launch.click();
     const d=p.locator('.vn-dialog[open]');await d.waitFor();await p.waitForTimeout(450);
     eq(await p.evaluate(()=>window.__T.unread()),before.u,'abrir el panel NO marca nada como leído');
-    const tabs=await d.locator('[role=tab]').allInnerTexts();eq(tabs.length,4,'cuatro pestañas');ok(/^Todo/.test(tabs[0])&&/^No leídas/.test(tabs[1])&&/^Alertas/.test(tabs[2])&&/^Wrapped/.test(tabs[3]),'pestañas Todo, No leídas, Alertas, Wrapped: '+tabs.join('|'));
-    const lay=await d.evaluate(el=>{const r=el.getBoundingClientRect(),rows=el.querySelector('.vn-rows');return {w:r.width,h:r.height,left:r.left,sx:el.scrollWidth-el.clientWidth,sy:el.scrollHeight-el.clientHeight,rowsOv:rows.scrollHeight-rows.clientHeight,tabsOv:el.querySelector('.vn-tabs').scrollWidth-el.querySelector('.vn-tabs').clientWidth}});
-    ok(lay.sx<=1&&lay.sy<=1&&lay.rowsOv<=1&&lay.tabsOv<=1,'sin scroll vertical ni horizontal '+JSON.stringify(lay));
+    eq(await d.locator('[role=tab]').count(),0,'sin pestañas: una sola lista');
+    const lay=await d.evaluate(el=>{const r=el.getBoundingClientRect(),rows=el.querySelector('.vn-rows');return {w:r.width,h:r.height,left:r.left,sx:el.scrollWidth-el.clientWidth,sy:el.scrollHeight-el.clientHeight,rowsOv:rows.scrollHeight-rows.clientHeight}});
+    ok(lay.sx<=1&&lay.sy<=1&&lay.rowsOv<=1,'sin scroll vertical ni horizontal '+JSON.stringify(lay));
     if(desk){
      const rail=await p.locator('.rail-sidebar').boundingBox();ok(lay.left>=rail.x+rail.width-2&&lay.left<=rail.x+rail.width+4,'panel pegado al borde derecho de la barra lateral');ok(lay.w<=480&&lay.h>=height-2,'panel lateral de altura completa: '+lay.w+'x'+lay.h);
      const mainAfter=await p.locator('#page').boundingBox();eq(Math.round(mainAfter.width),Math.round(mainBefore.width),'el módulo principal no cambia de ancho');
@@ -48,27 +48,23 @@ let n=0;const ok=(c,m)=>{assert.ok(c,m);n++},eq=(a,b,m)=>{assert.equal(a,b,m);n+
     await d.locator('.vn-item').first().locator('[data-vn-toggle]').click();
     eq(await p.evaluate(()=>window.__T.unread()),before.u-1,'marcar leída baja el contador');
     eq((await p.evaluate(()=>window.__T.reads()))[id],1,'estado de lectura guardado en la configuración sincronizada');
-    ok(/^No leídas/.test(await d.locator('[data-vn-tab="unread"]').innerText())&&(await d.locator('.vn-count').innerText())===String(before.u-1),'contador de la pestaña actualizado');
     ok((await p.evaluate(()=>[...document.querySelectorAll('[data-vn-open]')].map(b=>b.getAttribute('aria-label')))).every(l=>l.includes(String(before.u-1))),'contador de la campana actualizado');
     await d.locator('.vn-item').first().locator('[data-vn-toggle]').click();
     eq(await p.evaluate(()=>window.__T.unread()),before.u,'se puede volver a marcar como no leída');
     eq(await p.evaluate(()=>window.__T.total()),before.t,'leer no elimina notificaciones (historial completo)');
     eq(await p.evaluate(()=>window.__T.reload()),1,'la lectura sobrevive a recargar los datos (migrateData)');
-    /* pestañas */
-    await d.locator('[data-vn-tab="unread"]').click();ok(await d.locator('.vn-item').count()>=2,'No leídas lista pendientes');
-    await d.locator('[data-vn-tab="alerts"]').click();ok(await d.locator('.vn-item').count()>=2,'Alertas lista avisos');
-    await d.locator('[data-vn-tab="wrapped"]').click();ok(await d.locator('.vw-inbox').isVisible(),'Wrapped muestra estrenos y archivo');ok(await d.locator('.vw-archive summary').isVisible(),'archivo de Wrapped disponible');
+    /* Wrapped: vista propia con regreso a la lista */
+    await d.locator('[data-vn-tab-jump="wrapped"]').click();ok(await d.locator('.vw-inbox').isVisible(),'Wrapped muestra estrenos y archivo');ok(await d.locator('.vw-archive summary').isVisible(),'archivo de Wrapped disponible');
     eq(await d.locator('[data-vw-countdown]').innerText(),'23 h 00 min','cuenta regresiva dinámica');
-    await d.locator('[data-vn-tab="all"]').click();eq((await d.locator('.vn-quick button').allInnerTexts()).join('|'),'Ver Wrapped|Ver todo','accesos rápidos: Wrapped y Ver todo');
+    await d.locator('[data-vn-tab-jump="all"]').click();ok(await d.locator('.vn-item').count()>=2,'se vuelve a la lista');
     /* marcar todas y «Estás al día» */
     ok((await p.evaluate(()=>window.__badge)).some(v=>v>0),'insignia del icono con los avisos sin leer (Badging API)');
     await d.locator('[data-vn-markall]').click();eq(await p.evaluate(()=>window.__T.unread()),0,'marcar todas como leídas');
     eq(await p.evaluate(()=>window.__badge.at(-1)),0,'insignia del icono borrada al estar al día');
-    await d.locator('[data-vn-tab="unread"]').click();ok(/Estás al día/.test(await d.locator('.vn-rows').innerText()),'estado vacío «Estás al día»');
     eq(await p.evaluate(()=>window.__T.total()),before.t,'después de leer todo, el historial sigue completo');
     ok((await p.evaluate(()=>[...document.querySelectorAll('[data-vn-open]')].map(b=>b.getAttribute('aria-label')))).every(l=>l.includes('al día')),'campana sin contador al estar al día');
     /* continuar en el buscador con el contexto */
-    await d.locator('[data-vn-tab="alerts"]').click();await d.locator('.vn-ask').first().click();await d.waitFor({state:'detached'});
+    await d.locator('.vn-ask').first().click();await d.waitFor({state:'detached'});
     const q=desk?'#v71-search-input':'#v154-mobile-search-input';await p.waitForFunction(s=>{const e=document.querySelector(s);return e&&e.value.length>8},q,{timeout:5000}).catch(()=>{});ok((await p.locator(q).inputValue()).length>8,'el buscador recibe la consulta con el contexto de la notificación');
     if(desk){await p.keyboard.press('Escape');await p.locator('#v71-search-overlay').waitFor({state:'detached'})}
     /* cierre: Escape y clic fuera (PC) */

@@ -32,7 +32,6 @@
   }
 
   #app .vBanksPc-world > .topbar { align-items: center; gap: 16px; margin: 0 0 clamp(14px, 1.5vw, 24px); background: none; box-shadow: none; }
-  html body #app#app main.vBanksPc-world .topbar .top-title { color: var(--bank-ink) !important; -webkit-text-fill-color: var(--bank-ink) !important; }
   html body #app#app main.vBanksPc-world .topbar .top-sub { color: var(--bank-muted) !important; -webkit-text-fill-color: var(--bank-muted) !important; margin-top: 5px !important; }
 
   #app .vBanksPc { font-variant-numeric: tabular-nums; }

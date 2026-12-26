@@ -795,8 +795,7 @@ document.addEventListener('click',e=>{
 });
 /* Centro de notificaciones · un solo modelo (avisos financieros, Wrapped e Intelligence) con lectura persistida en db.settings.notifRead
    (se sincroniza con el resto de la configuración). Leer no elimina: el historial se conserva y cada aviso se puede volver a marcar como no leído. */
-const VN_TABS=[['all','Todo'],['unread','No leídas'],['alerts','Alertas'],['wrapped','Wrapped']];
-let vnTab='all',vnPage=0;
+let vnTab='all',vnPage=0; // «all» = lista única; «wrapped» = estrenos y archivo
 function vnReadState(){const s=db.settings=db.settings||{};if(!s.notifRead||typeof s.notifRead!=='object'||Array.isArray(s.notifRead))s.notifRead={};return s.notifRead}
 const vnIsRead=id=>vnReadState()[id]===1;
 function vnSetRead(ids,read){
@@ -903,10 +902,6 @@ function vnRow(it){
   +(it.ask?'<button type="button" class="vn-ask" data-vn-ask="'+id+'" aria-label="Continuar en el buscador" title="Continuar en el buscador">'+icon('search')+'</button>':'')
   +'<button type="button" class="vn-read" data-vn-toggle="'+id+'" aria-label="'+(read?'Marcar como no leída':'Marcar como leída')+'" title="'+(read?'Marcar como no leída':'Marcar como leída')+'"><i></i></button></article>';
 }
-function vnSelected(tab){
- const all=vnItems(),read=i=>vnIsRead(i.id);
- return tab==='unread'?all.filter(i=>!read(i)):tab==='alerts'?all.filter(i=>i.tab==='alerts'||i.tab==='intel'):tab==='wrapped'?[]:all.filter(i=>i.tab!=='wrapped'||true);
-}
 function vSearchAsk(q){
  const run=mode=>{const input=document.getElementById(mode==='mobile'?'v154-mobile-search-input':'v71-search-input');if(!input)return false;input.value=q;input.focus({preventScroll:true});if(mode==='mobile')v154SearchResultsUpdate();else v71SearchView(q);vSearchIntelAsk(mode);return true};
  if(isMobileViewport()){
@@ -916,27 +911,25 @@ function vSearchAsk(q){
 }
 function v36OpenCenter(opener){
  if(document.querySelector('.vn-dialog[open]'))return;
+ vnTab='all';vnPage=0;
  const side=!isMobileViewport()&&matchMedia('(min-width:791px)').matches;
  const dialog=document.createElement('dialog');
  dialog.className='vn-dialog'+(side?' vn-side':'');dialog.setAttribute('aria-labelledby','vn-title');
  dialog.innerHTML='<div class="vn-inner"><header class="vn-header"><div class="vn-grabber" aria-hidden="true"></div><div class="vn-heading"><div><h1 id="vn-title">Notificaciones</h1><p>Alertas, Wrapped y hallazgos de Intelligence</p></div><button type="button" class="vn-close" data-vn-close aria-label="Cerrar Notificaciones">×</button></div>'
-  +'<div class="vn-tabs" role="tablist" aria-label="Filtrar notificaciones">'+VN_TABS.map(([id,l])=>'<button type="button" role="tab" id="vn-tab-'+id+'" data-vn-tab="'+id+'" aria-selected="'+(id===vnTab)+'" tabindex="'+(id===vnTab?0:-1)+'">'+l+(id==='unread'?'<b class="vn-count" hidden></b>':'')+'</button>').join('')+'</div>'
   +'<div class="vn-tools"><span class="vn-status" role="status" aria-live="polite"></span><button type="button" class="vn-markall" data-vn-markall>Marcar todas como leídas</button></div></header>'
-  +'<div class="vn-body"><div class="vn-feature" aria-label="Wrapped y accesos rápidos"></div><div class="vn-rows" role="tabpanel" aria-labelledby="vn-tab-all"></div><nav class="vn-pager" aria-label="Páginas de notificaciones" hidden><button type="button" data-vn-prev aria-label="Página anterior">‹</button><span class="vn-pageinfo"></span><button type="button" data-vn-next aria-label="Página siguiente">›</button></nav></div></div>';
+  +'<div class="vn-body"><div class="vn-feature" aria-label="Wrapped y accesos rápidos"></div><div class="vn-rows"></div><nav class="vn-pager" aria-label="Páginas de notificaciones" hidden><button type="button" data-vn-prev aria-label="Página anterior">‹</button><span class="vn-pageinfo"></span><button type="button" data-vn-next aria-label="Página siguiente">›</button></nav></div></div>';
  const rowsEl=dialog.querySelector('.vn-rows'),feature=dialog.querySelector('.vn-feature'),pager=dialog.querySelector('.vn-pager'),status=dialog.querySelector('.vn-status');
- const quick='<nav class="vn-quick" aria-label="Accesos rápidos"><button type="button" data-vn-tab-jump="wrapped">'+icon('chart')+'<span>Ver Wrapped</span></button><button type="button" data-vn-tab-jump="alerts">'+icon('grid')+'<span>Ver todo</span></button></nav>';
+ const quick=(to,ico,label)=>'<nav class="vn-quick"><button type="button" data-vn-tab-jump="'+to+'">'+icon(ico)+'<span>'+label+'</span></button></nav>';
  let featureTab='';
  function paintFeature(){
-  const want=vnTab==='alerts'||vnTab==='unread'?'':vnTab;
-  feature.hidden=!want;
-  if(featureTab!==want){featureTab=want;feature.innerHTML=want?(window.ViveWrapped?.inbox()||'')+(want==='all'?quick:''):'';window.ViveWrapped?.sync()}
-  feature.dataset.mode=want;
+  if(featureTab!==vnTab){featureTab=vnTab;const inbox=window.ViveWrapped?.inbox()||'';feature.innerHTML=vnTab==='wrapped'?quick('all','arrow','Volver a notificaciones')+inbox:inbox+quick('wrapped','chart','Ver Wrapped');window.ViveWrapped?.sync()}
+  feature.dataset.mode=vnTab;
  }
  function paintRows(){
-  const items=vnSelected(vnTab),wrappedOnly=vnTab==='wrapped';
+  const items=vnItems(),wrappedOnly=vnTab==='wrapped';
   rowsEl.hidden=wrappedOnly;pager.hidden=true;
   if(wrappedOnly){status.textContent='';return}
-  if(!items.length){rowsEl.innerHTML='<div class="vn-empty"><span aria-hidden="true">'+icon('check')+'</span><strong>'+(vnTab==='unread'?'Estás al día':'Sin notificaciones')+'</strong><small>'+(vnTab==='unread'?'No tienes notificaciones pendientes de leer.':'Cuando haya algo relevante, aparecerá aquí.')+'</small></div>';return}
+  if(!items.length){rowsEl.innerHTML='<div class="vn-empty"><span aria-hidden="true">'+icon('check')+'</span><strong>Estás al día</strong><small>Cuando haya algo relevante, aparecerá aquí.</small></div>';return}
   const avail=rowsEl.clientHeight,rowH=62,headH=30,pages=[];
   const fit=(list,room)=>{let h=0,last='',n=0;for(const it of list){const add=rowH+(it.grp!==last?headH:0);if(n>=2&&h+add>room)break;h+=add;last=it.grp;n++}return n};
   const room=fit(items,avail)===items.length?avail:avail-42;
@@ -945,15 +938,12 @@ function v36OpenCenter(opener){
   let last='';rowsEl.innerHTML=pages[vnPage].map(it=>{const head=it.grp!==last?'<h2 class="vn-group">'+VN_GROUPS[it.grp]+'</h2>':'';last=it.grp;return head+vnRow(it)}).join('');
   pager.hidden=pages.length<2;pager.querySelector('.vn-pageinfo').textContent=(vnPage+1)+' / '+pages.length;
   pager.querySelector('[data-vn-prev]').disabled=vnPage===0;pager.querySelector('[data-vn-next]').disabled=vnPage>=pages.length-1;
-  pager.querySelector('[data-vn-prev]').disabled=vnPage===0;pager.querySelector('[data-vn-next]').disabled=vnPage>=pages-1;
  }
- function paintTabs(){
-  for(const b of dialog.querySelectorAll('[data-vn-tab]')){const on=b.dataset.vnTab===vnTab;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1}
-  rowsEl.setAttribute('aria-labelledby','vn-tab-'+vnTab);
+ function paintTools(){
   dialog.querySelector('[data-vn-markall]').disabled=!vnUnread();
   vnRefreshBadges();
  }
- function paint(){paintTabs();paintFeature();paintRows()}
+ function paint(){paintTools();paintFeature();paintRows()}
  function select(tab){if(tab===vnTab)return;vnTab=tab;vnPage=0;paint();rowsEl.scrollTop=0;feature.scrollTop=0}
  function close(){
   if(dialog.classList.contains('vn-closing'))return;
@@ -965,7 +955,6 @@ function v36OpenCenter(opener){
   if(e.target===dialog){const r=dialog.getBoundingClientRect();if(side&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))close();return}
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-vn-close'))close();
-  else if(b.dataset.vnTab)select(b.dataset.vnTab);
   else if(b.dataset.vnTabJump){select(b.dataset.vnTabJump);if(b.dataset.vnTabJump==='wrapped'){const a=feature.querySelector('.vw-archive');if(a){a.open=true;a.querySelector('summary')?.scrollIntoView({block:'nearest'})}}}
   else if(b.hasAttribute('data-vn-markall')){const ids=vnItems().filter(i=>!vnIsRead(i.id)).map(i=>i.id);if(ids.length&&vnSetRead(ids,true)){status.textContent='Todas las notificaciones quedaron como leídas.';paint()}}
   else if(b.dataset.vnToggle){const id=b.dataset.vnToggle,read=vnIsRead(id);if(vnSetRead([id],!read)){status.textContent=read?'Marcada como no leída.':'Marcada como leída.';paint()}}
@@ -983,11 +972,6 @@ function v36OpenCenter(opener){
    else{const id='wrapped:'+b.dataset.vwrapped+':'+(window.ViveWrapped?.items?.().find(w=>w.kind===b.dataset.vwrapped)?.date||'');vnSetRead([id],true);vnRefreshBadges()}
   }
  });
- dialog.querySelector('.vn-tabs').addEventListener('keydown',e=>{
-  const ids=VN_TABS.map(t=>t[0]),i=ids.indexOf(vnTab);
-  const n=e.key==='ArrowRight'?(i+1)%ids.length:e.key==='ArrowLeft'?(i+ids.length-1)%ids.length:e.key==='Home'?0:e.key==='End'?ids.length-1:-1;
-  if(n<0)return;e.preventDefault();select(ids[n]);dialog.querySelector('[data-vn-tab="'+ids[n]+'"]').focus();
- });
  const header=dialog.querySelector('.vn-header');let touch=null;
  header.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.target.closest('button'))touch={x:e.clientX,y:e.clientY}});
  header.addEventListener('pointercancel',()=>{touch=null});
@@ -1003,7 +987,7 @@ function v36OpenCenter(opener){
  /* Intelligence se carga bajo demanda: al estar listo se añaden sus hallazgos sin recargar el panel. */
  if(!window.ViveIntelligence)vIntelEnsure().then(()=>{v99Invalidate();if(dialog.isConnected){paint()}}).catch(()=>{});
  window.ViveWrapped?.sync();
- dialog.querySelector('[data-vn-tab="'+vnTab+'"]').focus({preventScroll:true});
+ dialog.querySelector('[data-vn-close]').focus({preventScroll:true});
 }
 document.addEventListener('click',e=>{
  const button=e.target.closest?.('[data-vn-open]');
@@ -4007,12 +3991,12 @@ function settings(){let s=db.settings;return `<div class="settings-layout">
 
 <div class="settings-group-title" id="v176-setting-02"><div><h3>Color de acento</h3></div></div>
 <div class="panel vive-palettes-panel v15-color-settings"><div class="vive-palettes-grid v15-three-choices">${[
- ['original','Original','#6d69f1','#96abef','El violeta de viver'],['emerald','Esmeralda','#087f75','#63cfb3','Verde petróleo sofisticado'],['coral','Coral','#bd4f70','#f56c83','Coral cálido y elegante']
+ ['original','Original','#6d69f1','#96abef','El violeta de viver'],['ocean','Océano','#306fdd','#7fb2f5','Azul profundo y sereno'],['garnet','Granate','#8a2344','#c9728f','Vino elegante y cálido']
 ].map(([key,name,a,b,desc])=>`<button type="button" class="vive-palette-choice ${((s.paletteChoice||'original')===key)?'selected':''}" data-act="paletteTheme" data-id="${key}" aria-pressed="${(s.paletteChoice||'original')===key}"><span class="vive-palette-art" style="background:linear-gradient(135deg,${a},${b})"><i></i><i></i><i></i></span><strong>${name}</strong><small>${desc}</small></button>`).join('')}</div>
 <div class="vive-custom-palette"><div><strong>Personalizado</strong></div><label for="viveCustomColor">Color</label><input type="color" id="viveCustomColor" value="${/^#[0-9a-f]{6}$/i.test(s.paletteHex||'')?s.paletteHex:'#6866f3'}" aria-label="Color de acento personalizado"><button class="btn sm soft" type="button" data-act="paletteCustom">Aplicar acento</button></div></div>
 <div class="settings-group-title" id="v176-setting-03"><div><h3>Fondo</h3></div></div>
 <div class="panel vive-palettes-panel v15-color-settings"><div class="vive-palettes-grid v15-three-choices">${[
- ['original','Nube original','#d9e7fa','#f4f6fd','La atmósfera original'],['glacier','Glaciar','#bceaf0','#dbf5e8','Azul hielo y agua marina'],['sunset','Atardecer','#f1cadd','#f8c4cd','Rosa suave y arena']
+ ['original','Nube original','#d9e7fa','#f4f6fd','La atmósfera original'],['lavender','Lavanda','#cfc0f5','#ece6fb','Violeta suave y tranquilo'],['sand','Arena','#efd3a4','#f8ecd8','Dorado cálido y luminoso']
 ].map(([key,name,a,b,desc])=>`<button type="button" class="vive-palette-choice v15-bg-choice ${((s.backgroundChoice||'original')===key)?'selected':''}" data-act="backgroundTheme" data-id="${key}" aria-pressed="${(s.backgroundChoice||'original')===key}"><span class="v15-bg-art" style="background:linear-gradient(135deg,${a},${b})"><i class="v15-bg-rail"></i><i class="v15-bg-card"></i><i class="v15-bg-card small"></i></span><strong>${name}</strong><small>${desc}</small></button>`).join('')}</div>
 <div class="vive-custom-palette"><div><strong>Personalizado</strong></div><label for="viveBackgroundColor">Color</label><input type="color" id="viveBackgroundColor" value="${/^#[0-9a-f]{6}$/i.test(s.backgroundHex||'')?s.backgroundHex:'#9db8ef'}" aria-label="Color personalizado del fondo"><button class="btn sm soft" type="button" data-act="backgroundCustom">Aplicar fondo</button></div></div>
 
@@ -7476,7 +7460,7 @@ function vRenderAppearance(){
  const choice=db.settings.paletteChoice||'original';
  document.body.dataset.vivePalette=choice;
  // Mantener colores elegidos en versiones anteriores sin alterar otros datos.
- const pal={original:'#6d69f1',ocean:'#306fdd',emerald:'#087f75',coral:'#bd4f70',plum:'#8b55c6',amber:'#b77c2f'};
+ const pal={original:'#6d69f1',ocean:'#306fdd',garnet:'#8a2344',emerald:'#087f75',coral:'#bd4f70',plum:'#8b55c6',amber:'#b77c2f'};
  const hex=/^#[0-9a-f]{6}$/i;
  const v424Accent=choice==='custom'&&hex.test(db.settings.paletteHex||'')?db.settings.paletteHex:(pal[choice]||pal.original);
  document.body.style.setProperty('--vive-theme-color',v424Accent);
@@ -7507,7 +7491,7 @@ function vRenderAppearance(){
 
  const bgChoice=db.settings.backgroundChoice||'original';
  document.body.dataset.viveBg=bgChoice;
- const backgrounds={original:'#d9e7fa',glacier:'#81cacc',sunset:'#e7a6b8'};
+ const backgrounds={original:'#d9e7fa',lavender:'#b7a2ec',sand:'#e6bf86',glacier:'#81cacc',sunset:'#e7a6b8'};
  document.body.style.setProperty('--vive-bg-color',bgChoice==='custom'&&hex.test(db.settings.backgroundHex||'')?db.settings.backgroundHex:(backgrounds[bgChoice]||backgrounds.original));
  if(!vCrackFrame)vCrackFrame=requestAnimationFrame(vCrackPaint);
 }
@@ -7747,9 +7731,9 @@ case 'productDelete':manageProduct(el.dataset.kind,id,'delete');break;
 
 case 'notifLead':{const [k,d]=String(id).split(':');if(VN_LEAD_KINDS.some(x=>x[0]===k)&&[1,3,7].includes(Number(d))){const st=db.settings;st.notifLead={...(st.notifLead||{}),[k]:Number(d)};persist();v99Invalidate();vnRefreshBadges();render()}break}
 case 'setTheme':if(['light','black'].includes(id)){db.settings.visualDesign='claridad';db.settings.theme=id;v333RememberTheme();persist();render()}break;
-case 'paletteTheme':if(['original','emerald','coral'].includes(id)){db.settings.paletteChoice=id;persist();render();toast('Color de acento actualizado.');}break;
+case 'paletteTheme':if(['original','ocean','garnet'].includes(id)){db.settings.paletteChoice=id;persist();render();toast('Color de acento actualizado.');}break;
 case 'paletteCustom':{const c=document.getElementById('viveCustomColor')?.value;if(/^#[0-9a-f]{6}$/i.test(c||'')){db.settings.paletteHex=c;db.settings.paletteChoice='custom';persist();render();toast('Color de acento personalizado aplicado.')}break;}
-case 'backgroundTheme':if(['original','glacier','sunset'].includes(id)){db.settings.backgroundChoice=id;persist();render();toast('Fondo actualizado.');}break;
+case 'backgroundTheme':if(['original','lavender','sand'].includes(id)){db.settings.backgroundChoice=id;persist();render();toast('Fondo actualizado.');}break;
 case 'backgroundCustom':{const c=document.getElementById('viveBackgroundColor')?.value;if(/^#[0-9a-f]{6}$/i.test(c||'')){db.settings.backgroundHex=c;db.settings.backgroundChoice='custom';persist();render();toast('Fondo personalizado aplicado.')}break;}
 case 'incDetail':ui.incDetail=id==='informal'?'informal':'formal';try{history.pushState({incDetail:ui.incDetail},'')}catch(_){}render();try{document.getElementById('page')?.scrollTo?.(0,0);window.scrollTo(0,0)}catch(_){}break; case 'incBack':if(history.state&&history.state.incDetail){history.back()}else{ui.incDetail=null;render()}break; case 'expenseRange':ui.expenseRange=id==='year'?'year':id==='all'?'all':'month';render();break; case 'flowChart':ui.vFlowChart=id==='trend'?'trend':'amounts';render();break; case 'incChart':ui.vIncChart=['cum','yoy'].includes(id)?id:'monthly';render();break; case 'expKind':ui.vExpKind=['fixed','var'].includes(id)?id:'all';render();break; case 'movementTab':ui.movementTab=id;render();break;
  case 'navigate':{
@@ -10564,7 +10548,7 @@ function vExpensesPc(){
     <div class="vexp-kind" role="group" aria-label="Tipo de gasto">${[['all','Todas'],['fixed','Fijas'],['var','Variables']].map(([k,l])=>`<button type="button" data-act="expKind" data-id="${k}" aria-pressed="${kind===k}" class="${kind===k?'is-on':''}">${l}</button>`).join('')}</div></header>
     ${isMobileViewport()?'':`<div class="vexp-cathead"><span></span><span>Categoría / Subcategoría</span><span></span><span>Monto</span><span>Part.</span><span></span></div>`}${cats}</section>
    <div class="vexp-side"><section class="vexp-panel vexp-evo"><header><span class="vexp-ico">${icon('analytics')}</span><div><h2>Evolución de egresos</h2><p>${S.mode==='all'?'Total por año':S.mode==='year'?'Tendencia mensual del año':'Tendencia mensual de tus gastos'}</p></div>${evoVar}</header>${vExpLine(M.series)}</section>
-    <section class="vexp-panel vexp-where"><header><span class="vexp-ico">${icon('wallet')}</span><div><h2>¿Dónde y cómo gastas?</h2><p>Conceptos e instrumentos de pago registrados</p></div></header><h3>Por instrumento o tipo de costo</h3>${inst}</section></div></div></div>`;
+    ${isMobileViewport()?vFold('where','wallet','¿Dónde y cómo gastas?','Tarjetas, cuentas y costos',`<div class="vexp-where">${inst}</div>`):`<section class="vexp-panel vexp-where"><header><span class="vexp-ico">${icon('wallet')}</span><div><h2>¿Dónde y cómo gastas?</h2><p>Conceptos e instrumentos de pago registrados</p></div></header><h3>Por instrumento o tipo de costo</h3>${inst}</section>`}</div></div></div>`;
 }
 
 /* ===== Flujo (Movimientos → Flujo → Flujo | Ingresos | Egresos) · motor compartido ===== */
@@ -11202,15 +11186,15 @@ function vIncSummary(S,d,exp){
  const lastInf=d.txs.filter(x=>x.c==='informal').map(x=>x.t.date).sort().pop()||(db.transactions||[]).filter(t=>t.type==='income'&&vIncClass(t)==='informal').map(t=>t.date).sort().pop();
  const informalCount=db.transactions.filter(t=>t.type==='income'&&vIncClass(t)==='informal'&&S.months.some(m=>String(t.date).startsWith(m))).length;
  const ded=exp.formalGross>0?(exp.ded/exp.formalGross*100):null;
- return `<section class="vinc-kpis">${kp}</section>
- <div class="vinc-grid"><section class="vexp-panel vinc-evo"><header><div><h2>Evolución de ingresos</h2></div><div class="vexp-kind" role="group" aria-label="Tipo de gráfico">${[['monthly','Mensual'],['cum','Acumulado'],['yoy','Interanual']].map(([k,l])=>`<button type="button" data-act="incChart" data-id="${k}" aria-pressed="${mode===k}" class="${mode===k?'is-on':''}">${l}</button>`).join('')}</div></header>${vIncChart(S,mode)}</section>
-  <section class="vexp-panel vinc-compsec"><header><div><h2>Composición por origen</h2></div></header>${vIncDonut(d)}</section></div>
- <div class="vinc-bottom">
+ const comp=`<section class="vexp-panel vinc-compsec"><header><div><h2>Composición por origen</h2></div></header>${vIncDonut(d)}</section>`,bottom=`<div class="vinc-bottom">
   <section class="vexp-panel vinc-card"><header><span class="vexp-ico">${icon('briefcase')}</span><h2>Trabajo formal</h2></header><div class="vinc-big"><strong>${money(d.formal,'DOP',2)}</strong><span class="vinc-pill ${formalScheds.some(s=>s.active!==false)?'on':''}">${formalScheds.some(s=>s.active!==false)?'ACTIVA':'SIN FUENTE'}</span></div><small>Nómina recibida</small>
    <div class="vinc-list"><div><span>${icon('briefcase')}Bruto mensual</span><b>${money(exp.formalGross,'DOP',2)}</b></div><div><span>${icon('percent')}Neto mensual</span><b>${money(exp.formalNet,'DOP',2)}</b></div><div><span>${icon('shield')}Deducciones${ded===null?'':' ('+ded.toFixed(1)+'%)'}</span><b>${money(exp.ded,'DOP',2)}</b></div></div></section>
   <section class="vexp-panel vinc-card"><header><span class="vexp-ico">${icon('up')}</span><h2>Trabajo informal · Joseo</h2></header><div class="vinc-big"><strong>${money(d.informal,'DOP',2)}</strong><span class="vinc-pill on">${infScheds.some(s=>s.active!==false)||d.informal>0?'ACTIVA':'SIN ACTIVIDAD'}</span></div><small>Ingresos adicionales (no garantizados)</small>
    <div class="vinc-list"><div><span>${icon('layers')}Actividades registradas</span><b>${informalCount}</b></div><div><span>${icon('target')}Previsto mensual</span><b>${money(exp.informalNet,'DOP',2)}</b></div><div><span>${icon('calendar')}Último ingreso</span><b>${lastInf?prettyDate(lastInf):'—'}</b></div></div></section>
   <section class="vexp-panel vinc-card vinc-activity"><header><span class="vexp-ico">${icon('receipt')}</span><h2>Actividad reciente</h2></header>${vIncRecent(S,3)}</section></div>`;
+ return `<section class="vinc-kpis">${kp}</section>
+ <div class="vinc-grid"><section class="vexp-panel vinc-evo"><header><div><h2>Evolución de ingresos</h2></div><div class="vexp-kind" role="group" aria-label="Tipo de gráfico">${[['monthly','Mensual'],['cum','Acumulado'],['yoy','Interanual']].map(([k,l])=>`<button type="button" data-act="incChart" data-id="${k}" aria-pressed="${mode===k}" class="${mode===k?'is-on':''}">${l}</button>`).join('')}</div></header>${vIncChart(S,mode)}</section>${isMobileViewport()?'':comp}</div>
+ ${isMobileViewport()?vFold('sources','layers','Fuentes y actividad','Composición, trabajo formal, informal y reciente',comp+bottom):bottom}`;
 }
 function vIncDetailPage(kind){
  const title=kind==='formal'?'Trabajo formal':'Trabajo informal · Joseo';
@@ -11365,27 +11349,35 @@ function vXiHistory(year,sourceId=''){
  const totalGross=rnd(rows.ordinary.gross+rows.bonus.gross+rows.christmas.gross),totalNet=rnd(rows.ordinary.net+rows.bonus.net+rows.christmas.net),totalIsr=rnd(rows.ordinary.isr+rows.bonus.isr+rows.christmas.isr);
  return {year,rows,totalGross,totalNet,totalIsr,isrMonth:rnd(isrMonth),rate:totalGross>0?rnd(totalIsr/totalGross*100):0,extraplan:rnd(rows.bonus.net+rows.christmas.net)};
 }
+function vFold(key,ico,title,sub,body,cls=''){return `<details class="vexp-panel vfold ${cls}" data-vxi-fold="${key}"${ui['xiOpen_'+key]?' open':''}><summary><span class="vexp-ico">${icon(ico)}</span><div><h2>${title}</h2><small>${sub}</small></div><span class="vxi-chev" aria-hidden="true">${icon('arrow')}</span></summary><div class="vxi-body">${body}</div></details>`}
 function vXiPanel(){
- const plans=vXiPlans(),sources=vXiSources(),year=Number(today().slice(0,4)),src='';
+ const plans=vXiPlans(),sources=vXiSources(),year=Number(today().slice(0,4));
  const order={pending:0,received:1,cancelled:2},rowsOf=plans.map(p=>({p,st:vXiState(p)})).sort((a,b)=>order[a.st]-order[b.st]||(a.st==='pending'?a.p.expectedDate.localeCompare(b.p.expectedDate):b.p.expectedDate.localeCompare(a.p.expectedDate)));
- const m=(n,ccy)=>money(n,ccy||'DOP',2),H=vXiHistory(year,src),P=vXiHistory(year-1,src);
+ const m=(n,ccy)=>money(n,ccy||'DOP',2),H=vXiHistory(year),P=vXiHistory(year-1);
  const chip=st=>`<span class="vxi-chip is-${st}">${st==='pending'?'Pendiente':st==='received'?'Recibido':'Cancelado'}</span>`;
+ const days=d=>Math.round((Date.parse(d+'T12:00:00')-Date.parse(today()+'T12:00:00'))/864e5);
+ const when=d=>{const n=days(d);return n===0?'Hoy':n===1?'Mañana':n>1?`En ${n} días`:n===-1?'Venció ayer':`Venció hace ${-n} días`};
  const list=rowsOf.map(({p,st})=>{const tx=st==='received'?vXiTx(p):null,rv=p.received;
-  return `<article class="vxi-row" data-vxi-id="${sanitize(p.id)}"><div class="vxi-main"><strong>${VXI_KINDS[p.kind].label}</strong>${chip(st)}<small>${sanitize(p.employer)} · Ejercicio ${p.year} · ${st==='received'&&tx?'Recibido '+prettyDate(tx.date):'Estimado '+prettyDate(p.expectedDate)}</small></div>
-   <dl class="vxi-fig"><div><dt>Bruto</dt><dd>${m(st==='received'&&tx?num(tx.grossAmount):p.gross,p.currency)}</dd></div><div><dt>ISR${p.kind==='christmas'?' · exento':''}</dt><dd>${m(st==='received'&&tx?num(tx.isrWithheld):p.isr,p.currency)}</dd></div><div><dt>Neto${st==='received'?' recibido':' esperado'}</dt><dd>${m(st==='received'&&tx?num(tx.amount):p.net,p.currency)}</dd></div>${st==='received'&&rv?`<div><dt>Frente a lo estimado</dt><dd>${rv.diffNet>0?'+':''}${m(rv.diffNet,p.currency)}</dd></div>`:`<div><dt>Tasa efectiva</dt><dd>${p.rate.toFixed(2)} %</dd></div>`}</dl>
-   <div class="vxi-act">${st==='pending'?`<button type="button" class="btn sm soft" data-vxi="confirm" data-id="${sanitize(p.id)}">Confirmar recepción</button><button type="button" class="btn sm ghost" data-vxi="edit" data-id="${sanitize(p.id)}">Editar</button><button type="button" class="btn sm ghost" data-vxi="cancel" data-id="${sanitize(p.id)}">Cancelar</button>`:st==='received'?`<button type="button" class="btn sm ghost" data-vxi="editReceived" data-id="${sanitize(p.id)}">Ajustar lo recibido</button><button type="button" class="btn sm ghost" data-act="v6WalletTransactionDetail" data-id="${sanitize(String(tx?.id||''))}">Ver movimiento</button>`:''}</div></article>`}).join('');
+  const gross=st==='received'&&tx?num(tx.grossAmount):p.gross,isr=st==='received'&&tx?num(tx.isrWithheld):p.isr,net=st==='received'&&tx?num(tx.amount):p.net;
+  const date=st==='received'&&tx?'Recibido '+prettyDate(tx.date):'Estimado '+prettyDate(p.expectedDate);
+  return `<article class="vxi-row is-${st}" data-vxi-id="${sanitize(p.id)}"><header><span class="vexp-ico">${icon(p.kind==='christmas'?'calendar':'up')}</span><div class="vxi-main"><strong>${VXI_KINDS[p.kind].label}</strong><small>${sanitize(p.employer)} · Ejercicio ${p.year}</small></div>${chip(st)}</header>
+   <div class="vxi-amount"><span>Neto${st==='received'?' recibido':' esperado'}</span><b>${m(net,p.currency)}</b><small>${st==='pending'?`<em class="${days(p.expectedDate)<0?'is-late':''}">${when(p.expectedDate)}</em> · `:''}${date}</small></div>
+   <dl class="vxi-fig"><div><dt>Bruto</dt><dd>${m(gross,p.currency)}</dd></div><div><dt>ISR${p.kind==='christmas'?' · exento':''}</dt><dd>${m(isr,p.currency)}</dd></div>${st==='received'&&rv?`<div><dt>Frente a lo estimado</dt><dd>${rv.diffNet>0?'+':''}${m(rv.diffNet,p.currency)}</dd></div>`:`<div><dt>Tasa efectiva</dt><dd>${p.rate.toFixed(2)} %</dd></div>`}</dl>
+   ${st==='cancelled'?'':`<div class="vxi-act">${st==='pending'?`<button type="button" class="btn sm vxi-go" data-vxi="confirm" data-id="${sanitize(p.id)}">Confirmar recepción</button><button type="button" class="btn sm ghost" data-vxi="edit" data-id="${sanitize(p.id)}">Editar</button><button type="button" class="btn sm ghost" data-vxi="cancel" data-id="${sanitize(p.id)}">Cancelar</button>`:`<button type="button" class="btn sm ghost" data-vxi="editReceived" data-id="${sanitize(p.id)}">Ajustar lo recibido</button><button type="button" class="btn sm ghost" data-act="v6WalletTransactionDetail" data-id="${sanitize(String(tx?.id||''))}">Ver movimiento</button>`}</div>`}</article>`}).join('');
  const lab={ordinary:'Salario ordinario',bonus:'Bonificación',christmas:'Doble sueldo (exento)'};
  const delta=(a,b)=>b>0?((a-b)/b*100):null,fmtD=d=>d===null?'—':(d>0?'+':'')+d.toFixed(1)+' %';
- const table=Object.keys(lab).map(k=>`<tr><th scope="row">${lab[k]}</th><td>${m(H.rows[k].gross)}</td><td>${m(H.rows[k].net)}</td><td>${m(H.rows[k].isr)}</td><td>${H.rows[k].rate.toFixed(2)} %</td><td>${H.totalNet>0?(H.rows[k].net/H.totalNet*100).toFixed(1)+' %':'—'}</td><td>${fmtD(delta(H.rows[k].net,P.rows[k].net))}</td></tr>`).join('');
- const pend=rowsOf.filter(x=>x.st==='pending'),next=pend[0]?.p;
- const fold=(key,ico,title,sub,body)=>`<details class="vexp-panel vxi vxi-fold" data-vxi-fold="${key}"${ui['xiOpen_'+key]?' open':''}><summary><span class="vexp-ico">${icon(ico)}</span><div><h2>${title}</h2><small>${sub}</small></div><span class="vxi-chev" aria-hidden="true">${icon('arrow')}</span></summary><div class="vxi-body">${body}</div></details>`;
- return fold('plans','calendar','Ingresos anticipados',next?`${pend.length} ${pend.length===1?'pendiente':'pendientes'} · próximo ${prettyDate(next.expectedDate)} · ${m(next.net,next.currency)}`:'Bonificación y Doble sueldo',
- `<p class="vxi-empty">Se registran antes, se proyectan y se acreditan solo al confirmar la recepción.</p>
- ${sources.length?`<button type="button" class="btn soft" data-vxi="new">+ Registrar previsión</button>`:`<p class="vxi-empty">Primero registra tu empleo formal en «Agregar fuente» para vincular una bonificación o el doble sueldo.</p>`}
- ${rowsOf.length?`<div class="vxi-list">${list}</div>`:(sources.length?`<p class="vxi-empty">Aún no hay previsiones.</p>`:'')}`)
- +fold('hist','receipt','Historial e impuestos',`${year} · Neto ${m(H.totalNet)} · ISR ${m(H.totalIsr)}`,
- `<dl class="vxi-tax"><div><dt>ISR del mes</dt><dd>${m(H.isrMonth)}</dd></div><div><dt>ISR del año</dt><dd>${m(H.totalIsr)}</dd></div><div><dt>ISR salarios ordinarios</dt><dd>${m(H.rows.ordinary.isr)}</dd></div><div><dt>ISR bonificaciones</dt><dd>${m(H.rows.bonus.isr)}</dd></div><div><dt>Tasa efectiva anual</dt><dd>${H.rate.toFixed(2)} %</dd></div></dl>
- <div class="vxi-scroll"><table class="vxi-table"><thead><tr><th>Concepto</th><th>Bruto</th><th>Neto</th><th>ISR retenido</th><th>Tasa efectiva</th><th>% del neto anual</th><th>vs ${year-1}</th></tr></thead><tbody>${table}<tr class="is-total"><th scope="row">Total laboral</th><td>${m(H.totalGross)}</td><td>${m(H.totalNet)}</td><td>${m(H.totalIsr)}</td><td>${H.rate.toFixed(2)} %</td><td>100 %</td><td>${fmtD(delta(H.totalNet,P.totalNet))}</td></tr></tbody></table></div>`);
+ const share=k=>H.totalNet>0?H.rows[k].net/H.totalNet*100:0;
+ const fig=(t,v)=>`<div><dt>${t}</dt><dd>${v}</dd></div>`;
+ const concepts=Object.keys(lab).map(k=>{const r=H.rows[k];return `<article class="vxi-con is-${k}"><header><strong>${lab[k]}</strong><b>${m(r.net)}</b></header><div class="vxi-share"><span class="vexp-bar"><i style="width:${share(k).toFixed(1)}%"></i></span><em>${H.totalNet>0?share(k).toFixed(1)+' % del neto':'—'}</em></div><dl class="vxi-fig">${fig('Bruto',m(r.gross))}${fig('ISR retenido',m(r.isr))}${fig('Tasa efectiva',r.rate.toFixed(2)+' %')}${fig('vs '+(year-1),fmtD(delta(r.net,P.rows[k].net)))}</dl></article>`}).join('');
+ const pend=rowsOf.filter(x=>x.st==='pending'),next=pend[0]?.p,due=rnd(pend.reduce((a,x)=>a+fx(num(x.p.net),x.p.currency),0));
+ return vFold('plans','calendar','Ingresos anticipados',next?`${pend.length} ${pend.length===1?'pendiente':'pendientes'} · próximo ${prettyDate(next.expectedDate)} · ${m(next.net,next.currency)}`:'Bonificación y Doble sueldo',
+ `<div class="vxi-top"><div><span>Por recibir</span><b>${m(due)}</b><small>Se acredita solo al confirmar la recepción.</small></div>${sources.length?`<button type="button" class="btn vxi-go" data-vxi="new">+ Registrar previsión</button>`:''}</div>
+ ${sources.length?'':`<p class="vxi-empty">Primero registra tu empleo formal en «Agregar fuente» para vincular una bonificación o el doble sueldo.</p>`}
+ ${rowsOf.length?`<div class="vxi-list">${list}</div>`:(sources.length?`<p class="vxi-empty">Aún no hay previsiones.</p>`:'')}`,'vxi vxi-fold')
+ +vFold('hist','receipt','Historial e impuestos',`${year} · Neto ${m(H.totalNet)} · ISR ${m(H.totalIsr)}`,
+ `<div class="vxi-top"><div><span>Neto laboral ${year}</span><b>${m(H.totalNet)}</b><small>Bruto ${m(H.totalGross)} · vs ${year-1}: ${fmtD(delta(H.totalNet,P.totalNet))}</small></div></div>
+ <dl class="vxi-tax">${fig('ISR del mes',m(H.isrMonth))}${fig('ISR del año',m(H.totalIsr))}${fig('ISR salarios ordinarios',m(H.rows.ordinary.isr))}${fig('ISR bonificaciones',m(H.rows.bonus.isr))}${fig('Tasa efectiva anual',H.rate.toFixed(2)+' %')}</dl>
+ <div class="vxi-cons">${concepts}</div>`,'vxi vxi-fold');
 }
 /* Previsiones (Bonificación / Doble sueldo): mismo diseño y dimensiones que «Registrar salario» (campos planos, etiqueta superior, pie fijo). */
 function vXiMobileStyle(f,lead){
@@ -17657,13 +17649,13 @@ function v300AppearancePane(){
 
 <div class="settings-group-title" id="v176-setting-02"><div><h3>Color de acento</h3></div></div>
 <div class="panel vive-palettes-panel v15-color-settings"><div class="vive-palettes-grid v15-three-choices">${[
- ['original','Original','#6d69f1','#96abef','El violeta de viver'],['emerald','Esmeralda','#087f75','#63cfb3','Verde petróleo sofisticado'],['coral','Coral','#bd4f70','#f56c83','Coral cálido y elegante']
+ ['original','Original','#6d69f1','#96abef','El violeta de viver'],['ocean','Océano','#306fdd','#7fb2f5','Azul profundo y sereno'],['garnet','Granate','#8a2344','#c9728f','Vino elegante y cálido']
 ].map(([key,name,a,b,desc])=>`<button type="button" class="vive-palette-choice ${((s.paletteChoice||'original')===key)?'selected':''}" data-act="paletteTheme" data-id="${key}" aria-pressed="${(s.paletteChoice||'original')===key}"><span class="vive-palette-art" style="background:linear-gradient(135deg,${a},${b})"><i></i><i></i><i></i></span><strong>${name}</strong><small>${desc}</small></button>`).join('')}</div>
 <div class="vive-custom-palette"><div><strong>Personalizado</strong></div><label for="viveCustomColor">Color</label><input type="color" id="viveCustomColor" value="${/^#[0-9a-f]{6}$/i.test(s.paletteHex||'')?s.paletteHex:'#6866f3'}" aria-label="Color de acento personalizado"><button class="btn sm soft" type="button" data-act="paletteCustom">Aplicar acento</button></div></div>
 
 <div class="settings-group-title" id="v176-setting-03"><div><h3>Fondo</h3></div></div>
 <div class="panel vive-palettes-panel v15-color-settings"><div class="vive-palettes-grid v15-three-choices">${[
- ['original','Nube original','#d9e7fa','#f4f6fd','La atmósfera original'],['glacier','Glaciar','#bceaf0','#dbf5e8','Azul hielo y agua marina'],['sunset','Atardecer','#f1cadd','#f8c4cd','Rosa suave y arena']
+ ['original','Nube original','#d9e7fa','#f4f6fd','La atmósfera original'],['lavender','Lavanda','#cfc0f5','#ece6fb','Violeta suave y tranquilo'],['sand','Arena','#efd3a4','#f8ecd8','Dorado cálido y luminoso']
 ].map(([key,name,a,b,desc])=>`<button type="button" class="vive-palette-choice v15-bg-choice ${((s.backgroundChoice||'original')===key)?'selected':''}" data-act="backgroundTheme" data-id="${key}" aria-pressed="${(s.backgroundChoice||'original')===key}"><span class="v15-bg-art" style="background:linear-gradient(135deg,${a},${b})"><i class="v15-bg-rail"></i><i class="v15-bg-card"></i><i class="v15-bg-card small"></i></span><strong>${name}</strong><small>${desc}</small></button>`).join('')}</div>
 <div class="vive-custom-palette"><div><strong>Personalizado</strong></div><label for="viveBackgroundColor">Color</label><input type="color" id="viveBackgroundColor" value="${/^#[0-9a-f]{6}$/i.test(s.backgroundHex||'')?s.backgroundHex:'#9db8ef'}" aria-label="Color personalizado del fondo"><button class="btn sm soft" type="button" data-act="backgroundCustom">Aplicar fondo</button></div></div>
 </div>`;
@@ -17676,7 +17668,7 @@ ICONS.edit='<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L9 17l-4 1 1
 let v726LinkedFilter='all';
 let v726ProfileEditing=false;
 const v726CleanText=(v,max=110)=>String(v??'').trim().slice(0,max);
-function v726AccentColor(){const s=db?.settings||{};const predefined={original:'#6866f3',emerald:'#087f75',coral:'#bd4f70'};return s.paletteChoice==='custom'&&/^#[0-9a-f]{6}$/i.test(s.paletteHex||'')?s.paletteHex:(predefined[s.paletteChoice]||predefined.original)}
+function v726AccentColor(){const s=db?.settings||{};const predefined={original:'#6866f3',ocean:'#306fdd',garnet:'#8a2344',emerald:'#087f75',coral:'#bd4f70'};return s.paletteChoice==='custom'&&/^#[0-9a-f]{6}$/i.test(s.paletteHex||'')?s.paletteHex:(predefined[s.paletteChoice]||predefined.original)}
 function v726ProfileInfo(){
  const user=(typeof f33User!=='undefined'&&f33User)||null;
  const m=user?.user_metadata||{};
