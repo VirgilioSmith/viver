@@ -49,8 +49,7 @@ async function run(browser,{theme,palhex,width=1440,height=900,shot}){
  assert.equal(num(k[1]),22578,`[${tag}] Flujo·Egresos = 13,000 + 9,578: ${k[1]}`);
  assert.equal(num(k[2]),88000,`[${tag}] Resultado neto = efectivo recibido − gasto en efectivo = 88,000: ${k[2]}`);
  ok(/79.6%/.test(await p.locator('.vflow-donut strong').innerText()),'tasa de ahorro = 88,000 / 110,578 = 79.6%');
- await p.locator('.vflow-evo .vexp-kind button',{hasText:'Tendencia'}).click();ok(await p.locator('.vflow-ln.is-inc').count()===1,'Tendencia dibuja líneas');
- await p.locator('.vflow-evo .vexp-kind button',{hasText:'Montos'}).click();ok(await p.locator('.vflow-inc').count()>=1,'Montos dibuja columnas');
+ ok(await p.locator('.vflow-evo .vexp-kind').count()===0&&await p.locator('.vflow-inc').count()>=1&&await p.locator('.vflow-evo rect.vflow-net').count()>=1&&await p.locator('.vflow-rate').count()===1,'un gráfico de montos, sin alternar Montos/Tendencia');
  // período compartido: Año en Flujo se conserva en Ingresos y Egresos
  await p.locator('.vexp-seg button',{hasText:'Año'}).click();
  await p.locator('.vflow-tabs button',{hasText:'Ingresos'}).click();await p.waitForSelector('.vinc-kpi');

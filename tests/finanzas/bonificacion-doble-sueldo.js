@@ -67,7 +67,9 @@ let n=0;const ok=(c,m)=>{assert.ok(c,m);n++};const eq=(a,b,m)=>{assert.equal(a,b
   {const tx=(await X('txs')).find(t=>t.extraIncomeId===plan.id);await X('openEdit',tx.id);await p.waitForSelector('#vXiConfirmForm');ok(true,'editar el movimiento abre el ajuste vinculado');await p.evaluate(()=>closeModal())}
   /* 11 · Interfaz: panel, formularios y lista (PC) */
   await p.evaluate(()=>{window.__T.go('income')});await p.waitForSelector('.vxi');
-  const txt=await p.evaluate(()=>document.querySelector('.vxi').innerText.replace(/\s+/g,' '));
+  ok(await p.locator('.vxi-fold').count()===2&&await p.locator('.vxi-fold[open]').count()===0&&await p.locator('[data-vxi-filter]').count()===0,'anticipados e historial plegados y sin filtros');
+  await p.evaluate(()=>document.querySelectorAll('.vxi-fold>summary').forEach(x=>x.click()));
+  const txt=await p.evaluate(()=>[...document.querySelectorAll('.vxi')].map(x=>x.innerText).join(' ').replace(/\s+/g,' '));
   ok(/Ingresos anticipados/.test(txt)&&/Bonificación/.test(txt)&&/Doble sueldo/.test(txt),'panel «Ingresos anticipados» visible');ok(/Salario ordinario/.test(txt)&&/ISR retenido/.test(txt)&&/Tasa efectiva anual/.test(txt),'historial anual e impuestos');
   ok(!/NaN|undefined|Infinity/.test(txt),'sin NaN/undefined');
   await p.click('[data-vxi="new"]');await p.waitForSelector('#vXiForm');
@@ -96,7 +98,7 @@ let n=0;const ok=(c,m)=>{assert.ok(c,m);n++};const eq=(a,b,m)=>{assert.equal(a,b
   process.env.TOUCH='1';{const {p:m,ctx:cm}=await open(b,390,844,CLOCK);const e2=[];m.on('pageerror',e=>e2.push(e.message));
    await m.evaluate(()=>window.__T.xi.setup());await m.evaluate(()=>window.__T.go('income'));await m.waitForSelector('.vxi');
    const w=await m.evaluate(()=>({ov:document.documentElement.scrollWidth-innerWidth}));ok(w.ov<=2,'móvil: sin desborde horizontal ('+w.ov+')');
-   await m.click('[data-vxi="new"]');await m.waitForSelector('#vXiForm');
+   await m.click('.vxi-fold>summary');await m.click('[data-vxi="new"]');await m.waitForSelector('#vXiForm');
    const fit=await m.evaluate(()=>{const mo=document.querySelector('#modal-root .modal').getBoundingClientRect();return mo.right<=innerWidth+1&&mo.left>=-1});ok(fit,'móvil: formulario dentro de la pantalla');
    ok(e2.length===0,'móvil: sin errores');await cm.close();}
   delete process.env.TOUCH;

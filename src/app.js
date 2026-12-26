@@ -10591,22 +10591,20 @@ function vFlowKpiVar(now,prev,priorLabel,inverse){
  if(prev===null||Math.abs(prev)<.01)return `<div class="vexp-var-row"><span class="vdelta-none">Sin base comparable</span></div>`;
  return `<div class="vexp-var-row">${vDeltaBadge(inverse?'expense':'income',now,prev,priorLabel||'vs mes anterior')}</div>`;
 }
-function vFlowChart(series,mode){
+const V_FLOW_KEYS=[['inc','Ingresos','vflow-inc','is-inc'],['exp','Egresos','vflow-exp','is-exp'],['net','Neto','vflow-net','is-net']];
+function vFlowChart(series){
  const live=series.filter(x=>x.inc!==null);if(!live.length)return '<p class="vexp-empty">Sin movimientos registrados en este período.</p>';
- const W=760,H=250,L=52,R=14,T=14,B=36,iw=W-L-R,ih=H-T-B,n=series.length,step=iw/n;
- const vals=live.flatMap(x=>[x.inc,x.exp,x.net]);const max=Math.max(1,...vals.map(v=>Math.max(0,v)))*1.12,min=Math.min(0,...vals.map(v=>v));
- let lo=min<0?min*1.12:0,span=max-lo,ticks=[0,.25,.5,.75,1].map(f=>lo+span*f);
- if(!isMobileViewport()){const raw=(max-lo)/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw)||raw;lo=Math.floor(lo/st)*st;const hi=Math.ceil(max/st)*st;span=hi-lo;ticks=[];for(let v=lo;v<=hi+st/2;v+=st)ticks.push(v)}
- const Y=v=>T+ih-(v-lo)/span*ih;
- const grid=ticks.map(v=>{const y=Y(v);return `<line x1="${L}" x2="${W-R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="vflow-g"/><text x="${L-8}" y="${(y+4).toFixed(1)}" text-anchor="end" class="vexp-ax">${shorten(v)}</text>`}).join('');
- const cx=i=>L+step*(i+.5);
- let body='';
- if(mode==='amounts'){const bw=Math.min(20,step*.28);body=series.map((x,i)=>x.inc===null?'':`<g><rect x="${(cx(i)-bw-1.5).toFixed(1)}" y="${Y(Math.max(0,x.inc)).toFixed(1)}" width="${bw}" height="${Math.max(1,Y(0)-Y(Math.max(0,x.inc))).toFixed(1)}" rx="4" class="vflow-inc" data-chart-tip="${sanitize(x.label)}|Ingresos: ${money(x.inc)}|Egresos: ${money(x.exp)}|Neto: ${money(x.net)}" tabindex="0"/><rect x="${(cx(i)+1.5).toFixed(1)}" y="${Y(Math.max(0,x.exp)).toFixed(1)}" width="${bw}" height="${Math.max(1,Y(0)-Y(Math.max(0,x.exp))).toFixed(1)}" rx="4" class="vflow-exp" data-chart-tip="${sanitize(x.label)}|Ingresos: ${money(x.inc)}|Egresos: ${money(x.exp)}|Neto: ${money(x.net)}" tabindex="0"/></g>`).join('')}
- const line=(key,cls)=>{const pts=series.map((x,i)=>x[key]===null?null:[cx(i),Y(x[key])]).filter(Boolean);if(!pts.length)return '';return `<path d="${pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ')}" class="vflow-ln ${cls}" fill="none"/>`+pts.map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.6" class="vflow-pt ${cls}"/>`).join('')};
- body+=mode==='amounts'?line('net','is-net'):line('inc','is-inc')+line('exp','is-exp')+line('net','is-net');
- const xl=series.map((x,i)=>`<text x="${cx(i).toFixed(1)}" y="${H-12}" text-anchor="middle" class="vexp-ax">${sanitize(x.label)}</text>`).join('');
- const legend=`<div class="vflow-legend"><span><i class="is-inc"></i>Ingresos</span><span><i class="is-exp"></i>Egresos</span><span><i class="is-net"></i>Resultado (neto)</span></div>`;
- return `<svg class="vexp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución de ingresos, egresos y resultado">${grid}${body}${xl}</svg>${legend}`;
+ const phone=isMobileViewport(),W=phone?360:760,H=phone?240:260,L=52,R=8,T=12,B=30,iw=W-L-R,ih=H-T-B,step=iw/series.length;
+ const vals=live.flatMap(x=>[x.inc,x.exp,x.net]),max=Math.max(1,...vals),min=Math.min(0,...vals);
+ const raw=(max-min)/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw)||raw;
+ const lo=Math.floor(min/st)*st,hi=Math.ceil(max/st)*st,ticks=[];for(let v=lo;v<=hi+st/2;v+=st)ticks.push(v);
+ const Y=v=>T+ih-(v-lo)/(hi-lo)*ih,cx=i=>L+step*(i+.5),bw=Math.min(18,step*.27);
+ const grid=ticks.map(v=>{const y=Y(v).toFixed(1);return `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" class="vflow-g"/><text x="${L-6}" y="${(+y+4).toFixed(1)}" text-anchor="end" class="vexp-ax">${shorten(v)}</text>`}).join('');
+ const bars=series.map((x,i)=>x.inc===null?'':`<g>${V_FLOW_KEYS.map(([k,,cls],n)=>`<rect x="${(cx(i)+(n-1.5)*(bw+1)).toFixed(1)}" y="${Y(Math.max(0,x[k])).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,Math.abs(Y(0)-Y(x[k]))).toFixed(1)}" rx="2.5" class="${cls}" data-chart-tip="${sanitize(x.label)}|Ingresos: ${money(x.inc)}|Egresos: ${money(x.exp)}|Neto: ${money(x.net)}" tabindex="0"/>`).join('')}</g>`).join('');
+ const every=phone&&series.length>8?2:1;
+ const xl=series.map((x,i)=>i%every?'':`<text x="${cx(i).toFixed(1)}" y="${H-10}" text-anchor="middle" class="vexp-ax">${sanitize(x.label)}</text>`).join('');
+ const legend=`<div class="vflow-legend">${V_FLOW_KEYS.map(([,l,,c])=>`<span><i class="${c}"></i>${l}</span>`).join('')}</div>`;
+ return `<svg class="vexp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ingresos, egresos y neto por período">${grid}${bars}${xl}</svg>${legend}`;
 }
 function vFlowTotals(months){
  return {income:months.reduce((sum,m)=>sum+vFlowIncomeMonth(m),0),
@@ -10617,7 +10615,6 @@ function vFlowPage(){
  const pInc=S.prior?S.prior.reduce((a,m)=>a+vFlowIncomeMonth(m),0):null,pExp=S.prior?S.prior.reduce((a,m)=>a+vExpMonth(m).total,0):null,pNet=pInc===null?null:pInc-pExp;
  const pl=S.mode==='month'?'vs mes anterior':S.mode==='year'?'vs '+(S.y-1):'';
  const rate=cur>.005?net/cur*100:null,pRate=pInc!==null&&pInc>.005?pNet/pInc*100:null;
- const mode=ui.vFlowChart==='trend'?'trend':'amounts';
  const series=vFlowSeries();
  const closeOf=m=>{if(!m)return null;const t=monthlyTotals(+m.slice(0,4),+m.slice(5,7));return Number.isFinite(Number(t.ending))?Number(t.ending):null};
  const endNow=closeOf(S.months[S.months.length-1])??0,endPrev=S.prior?closeOf(S.prior[S.prior.length-1]):null;
@@ -10633,7 +10630,7 @@ function vFlowPage(){
  const arc=rate===null?0:Math.max(0,Math.min(100,rate));
  return `<div class="vexp vflow" aria-label="Neto">${vFlowMobileTitle('Neto','Lo que te queda después de gastar.')}${vFlowTop('flow')}
   ${isMobileViewport()?heroM:`<section class="vflow-kpis">${kp}</section>`}
-  <div class="vflow-grid"><section class="vexp-panel vflow-evo"><header><span class="vexp-ico">${icon('chart')}</span><div><h2>Evolución ${S.mode==='all'?'anual':'mensual'}</h2><p>Ingresos, egresos y resultado • ${S.mode==='all'?'Histórico':S.y}</p></div><div class="vexp-kind" role="group" aria-label="Tipo de gráfico">${[['amounts','Montos'],['trend','Tendencia']].map(([k,l])=>`<button type="button" data-act="flowChart" data-id="${k}" aria-pressed="${mode===k}" class="${mode===k?'is-on':''}">${l}</button>`).join('')}</div></header>${vFlowChart(series,mode)}</section>
+  <div class="vflow-grid"><section class="vexp-panel vflow-evo"><header><span class="vexp-ico">${icon('chart')}</span><div><h2>Evolución ${S.mode==='all'?'anual':'mensual'}</h2><p>Ingresos, egresos y resultado • ${S.mode==='all'?'Histórico':S.y}</p></div></header>${vFlowChart(series)}</section>
    ${isMobileViewport()?'':`<section class="vexp-panel vflow-rate"><div class="vflow-donut" role="img" aria-label="Tasa de ahorro ${rate===null?'sin datos':rate.toFixed(1)+'%'}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="vflow-track"/><circle cx="60" cy="60" r="50" class="vflow-arc" pathLength="100" stroke-dasharray="${arc.toFixed(1)} 100" transform="rotate(-90 60 60)"/></svg><div><small>Tasa de ahorro</small><strong>${rate===null?'—':rate.toFixed(1)+'%'}</strong></div></div>
     <div class="vflow-rows"><div><span>${icon('analytics')}Ahorro ${noun}</span><b>${money(net)}</b></div>${S.mode==='all'?'':`<div><span>${icon('calendar')}${S.mode==='month'?'Mes anterior':'Mismo tramo '+(S.y-1)}</span><b>${pRate===null?'—':pRate.toFixed(1)+'%'}</b></div>`}${pp===null?'':`<div class="vflow-pp ${pp>=0?'good':'bad'}"><span>${pp>=0?'+':''}${pp.toFixed(1)} pp</span><small>${pl}</small></div>`}</div></section>`}</div>
  </div>`;
@@ -11369,7 +11366,7 @@ function vXiHistory(year,sourceId=''){
  return {year,rows,totalGross,totalNet,totalIsr,isrMonth:rnd(isrMonth),rate:totalGross>0?rnd(totalIsr/totalGross*100):0,extraplan:rnd(rows.bonus.net+rows.christmas.net)};
 }
 function vXiPanel(){
- const plans=vXiPlans(),sources=vXiSources(),year=ui.xiYear||Number(today().slice(0,4)),src=ui.xiSource||'';
+ const plans=vXiPlans(),sources=vXiSources(),year=Number(today().slice(0,4)),src='';
  const order={pending:0,received:1,cancelled:2},rowsOf=plans.map(p=>({p,st:vXiState(p)})).sort((a,b)=>order[a.st]-order[b.st]||(a.st==='pending'?a.p.expectedDate.localeCompare(b.p.expectedDate):b.p.expectedDate.localeCompare(a.p.expectedDate)));
  const m=(n,ccy)=>money(n,ccy||'DOP',2),H=vXiHistory(year,src),P=vXiHistory(year-1,src);
  const chip=st=>`<span class="vxi-chip is-${st}">${st==='pending'?'Pendiente':st==='received'?'Recibido':'Cancelado'}</span>`;
@@ -11380,14 +11377,15 @@ function vXiPanel(){
  const lab={ordinary:'Salario ordinario',bonus:'Bonificación',christmas:'Doble sueldo (exento)'};
  const delta=(a,b)=>b>0?((a-b)/b*100):null,fmtD=d=>d===null?'—':(d>0?'+':'')+d.toFixed(1)+' %';
  const table=Object.keys(lab).map(k=>`<tr><th scope="row">${lab[k]}</th><td>${m(H.rows[k].gross)}</td><td>${m(H.rows[k].net)}</td><td>${m(H.rows[k].isr)}</td><td>${H.rows[k].rate.toFixed(2)} %</td><td>${H.totalNet>0?(H.rows[k].net/H.totalNet*100).toFixed(1)+' %':'—'}</td><td>${fmtD(delta(H.rows[k].net,P.rows[k].net))}</td></tr>`).join('');
- const opts=['',...sources.map(s=>s.id)].map(id=>`<option value="${sanitize(id)}" ${id===src?'selected':''}>${id?sanitize(sources.find(s=>s.id===id).name):'Todas las empresas'}</option>`).join('');
- const years=[...new Set([Number(today().slice(0,4)),year,year-1,...(db.transactions||[]).filter(t=>t.extraIncomeId).map(t=>Number(String(t.date).slice(0,4)))])].sort((a,b)=>b-a);
- return `<section class="vexp-panel vxi" aria-label="Ingresos anticipados"><header class="vxi-head"><div><h2>Ingresos anticipados</h2><small>Bonificación y Doble sueldo: se registran antes, se proyectan y se acreditan solo al confirmar la recepción.</small></div>${sources.length?`<button type="button" class="btn soft" data-vxi="new">+ Registrar previsión</button>`:''}</header>
- ${sources.length?'':`<p class="vxi-empty">Primero registra tu empleo formal en «Agregar fuente» para vincular una bonificación o el doble sueldo.</p>`}
- ${rowsOf.length?`<div class="vxi-list">${list}</div>`:(sources.length?`<p class="vxi-empty">Aún no hay previsiones. Registra una bonificación o el doble sueldo con su monto bruto y neto.</p>`:'')}
- ${isMobileViewport()?'<details class="vxi-acc"><summary>Historial e impuestos</summary>':''}<div class="vxi-hist"><div class="vxi-filters"><h3>Historial e impuestos</h3><label><span class="filter-label">Año</span><select class="field" data-vxi-filter="year">${years.map(y=>`<option value="${y}" ${y===year?'selected':''}>${y}</option>`).join('')}</select></label><label><span class="filter-label">Empresa</span><select class="field" data-vxi-filter="source">${opts}</select></label></div>
- <div class="vxi-scroll"><table class="vxi-table"><thead><tr><th>Concepto</th><th>Bruto</th><th>Neto</th><th>ISR retenido</th><th>Tasa efectiva</th><th>% del neto anual</th><th>vs ${year-1}</th></tr></thead><tbody>${table}<tr class="is-total"><th scope="row">Total laboral</th><td>${m(H.totalGross)}</td><td>${m(H.totalNet)}</td><td>${m(H.totalIsr)}</td><td>${H.rate.toFixed(2)} %</td><td>100 %</td><td>${fmtD(delta(H.totalNet,P.totalNet))}</td></tr></tbody></table></div>
- <dl class="vxi-tax"><div><dt>ISR del mes</dt><dd>${m(H.isrMonth)}</dd></div><div><dt>ISR del año</dt><dd>${m(H.totalIsr)}</dd></div><div><dt>ISR salarios ordinarios</dt><dd>${m(H.rows.ordinary.isr)}</dd></div><div><dt>ISR bonificaciones</dt><dd>${m(H.rows.bonus.isr)}</dd></div><div><dt>Tasa efectiva anual</dt><dd>${H.rate.toFixed(2)} %</dd></div></dl></div>${isMobileViewport()?'</details>':''}</section>`;
+ const pend=rowsOf.filter(x=>x.st==='pending'),next=pend[0]?.p;
+ const fold=(key,ico,title,sub,body)=>`<details class="vexp-panel vxi vxi-fold" data-vxi-fold="${key}"${ui['xiOpen_'+key]?' open':''}><summary><span class="vexp-ico">${icon(ico)}</span><div><h2>${title}</h2><small>${sub}</small></div><span class="vxi-chev" aria-hidden="true">${icon('arrow')}</span></summary><div class="vxi-body">${body}</div></details>`;
+ return fold('plans','calendar','Ingresos anticipados',next?`${pend.length} ${pend.length===1?'pendiente':'pendientes'} · próximo ${prettyDate(next.expectedDate)} · ${m(next.net,next.currency)}`:'Bonificación y Doble sueldo',
+ `<p class="vxi-empty">Se registran antes, se proyectan y se acreditan solo al confirmar la recepción.</p>
+ ${sources.length?`<button type="button" class="btn soft" data-vxi="new">+ Registrar previsión</button>`:`<p class="vxi-empty">Primero registra tu empleo formal en «Agregar fuente» para vincular una bonificación o el doble sueldo.</p>`}
+ ${rowsOf.length?`<div class="vxi-list">${list}</div>`:(sources.length?`<p class="vxi-empty">Aún no hay previsiones.</p>`:'')}`)
+ +fold('hist','receipt','Historial e impuestos',`${year} · Neto ${m(H.totalNet)} · ISR ${m(H.totalIsr)}`,
+ `<dl class="vxi-tax"><div><dt>ISR del mes</dt><dd>${m(H.isrMonth)}</dd></div><div><dt>ISR del año</dt><dd>${m(H.totalIsr)}</dd></div><div><dt>ISR salarios ordinarios</dt><dd>${m(H.rows.ordinary.isr)}</dd></div><div><dt>ISR bonificaciones</dt><dd>${m(H.rows.bonus.isr)}</dd></div><div><dt>Tasa efectiva anual</dt><dd>${H.rate.toFixed(2)} %</dd></div></dl>
+ <div class="vxi-scroll"><table class="vxi-table"><thead><tr><th>Concepto</th><th>Bruto</th><th>Neto</th><th>ISR retenido</th><th>Tasa efectiva</th><th>% del neto anual</th><th>vs ${year-1}</th></tr></thead><tbody>${table}<tr class="is-total"><th scope="row">Total laboral</th><td>${m(H.totalGross)}</td><td>${m(H.totalNet)}</td><td>${m(H.totalIsr)}</td><td>${H.rate.toFixed(2)} %</td><td>100 %</td><td>${fmtD(delta(H.totalNet,P.totalNet))}</td></tr></tbody></table></div>`);
 }
 /* Previsiones (Bonificación / Doble sueldo): mismo diseño y dimensiones que «Registrar salario» (campos planos, etiqueta superior, pie fijo). */
 function vXiMobileStyle(f,lead){
@@ -11475,10 +11473,7 @@ document.addEventListener('click',e=>{
   else if(a==='cancel'&&confirm('¿Cancelar esta previsión? No afecta saldos y queda en el historial como cancelada.')){vXiCancel(id);render();toast('Previsión cancelada.')}
  }catch(err){showError(err.message||String(err))}
 },true);
-document.addEventListener('change',e=>{
- const s=e.target.closest?.('[data-vxi-filter]');if(!s)return;
- if(s.dataset.vxiFilter==='year')ui.xiYear=Number(s.value)||undefined;else ui.xiSource=s.value;render();
-});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset?.vxiFold)ui['xiOpen_'+d.dataset.vxiFold]=d.open},true);
 
 const V940_LABOR_EXTRA={
  salary:['Salario y nómina','Sueldo extraordinario'],commission:['Salario y nómina','Comisiones'],
@@ -15427,7 +15422,6 @@ function v71SearchEntries(){
  add('loan','loans',db.loans,l=>({title:l.name||'Préstamo',sub:bankOf(l)+' · '+(l.currency||'DOP'),ico:'receipt'}));
  add('certificate','certificates',db.certificates,c=>({title:c.name||c.title||'Certificado',sub:'Certificado · '+bankOf(c),ico:'building'}));
  add('recurring','recurring',db.recurring,r=>({title:r.name||'Servicio',sub:(r.category||'Servicio')+' · '+(r.subcategory||'')+' · '+(r.active===false?'Pausado':'Activo'),ico:'calendar',meta:r.currency||'DOP'}));
- add('transaction','register',(db.transactions||[]).slice().reverse(),t=>({title:transactionTitle(t)||'Movimiento',sub:[t.date,t.category,t.subcategory,t.note].filter(Boolean).join(' · '),ico:t.type==='income'?'up':'cycle',meta:t.currency||'DOP'}));
  add('contact','personal',db.personalContacts,p=>({title:[p.firstName||p.name||'',p.lastName||''].join(' ').trim()||'Contacto',sub:'Préstamos entre personas · '+(p.alias||''),ico:'wallet'}));
  add('budget','budget',db.budgets,b=>({title:b.name||b.category||'Presupuesto',sub:'Presupuesto · '+(b.period||b.month||''),ico:'chart'}));
  add('incomeSchedule','income',db.incomeSchedules,r=>({title:r.name||r.employer||r.source||'Ingreso programado',sub:'Ingreso recurrente · '+(r.frequency||''),ico:'up'}));
@@ -15506,7 +15500,6 @@ function v71SearchOpen(){
   <div class="v153-spotlight-shortcuts-items">
    <button type="button" data-v153-search-nav="accounts" title="Cuentas y efectivo" aria-label="Ir a Cuentas y efectivo">${v153DockIcon('folder')}<span>Cuentas</span></button>
    <button type="button" data-v153-search-nav="cards" title="Tarjetas" aria-label="Ir a Tarjetas">${v153DockIcon('layers')}<span>Tarjetas</span></button>
-   <button type="button" data-v153-search-nav="register" title="Movimientos" aria-label="Ir a Movimientos">${v153DockIcon('files')}<span>Movimientos</span></button>
   </div>
  </div><div class="v71-search-content" id="v71-search-results"></div><footer class="v149-spotlight-footer"><span>${index.length} registros y accesos disponibles</span><span class="v149-desktop-hint"><kbd>↑</kbd> <kbd>↓</kbd> navegar · <kbd>Enter</kbd> abrir · <kbd>Esc</kbd> cerrar</span></footer></section>`;
  document.body.appendChild(overlay);v71SearchView('');overlay.querySelector('input')?.focus({preventScroll:true});
