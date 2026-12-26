@@ -12,7 +12,7 @@ const ACENTOS=[['violeta','#6d69f1'],['rojo','#e5484d'],['verde','#16a34a'],['az
  for(const [w,h] of [[1280,900],[390,844]]){
   process.env.THEME='light';if(w<800)process.env.TOUCH='1';else delete process.env.TOUCH;
   const {ctx,p}=await open(b,w,h);const errs=[];p.on('pageerror',e=>errs.push(e.message));
-  await p.goto('http://localhost:8765/design-system.html',{waitUntil:'load'});await p.waitForSelector('#ds');
+  await p.goto('http://localhost:8765/tests/diseno/catalogos/design-system.html',{waitUntil:'load'});await p.waitForSelector('#ds');
   const tok=await p.evaluate(()=>{const s=getComputedStyle(document.body);const names=['--vx-accent','--vx-accent-soft','--vx-text','--vx-text-2','--vx-text-3','--vx-glass-1','--vx-glass-2','--vx-glass-raised','--vx-income','--vx-expense','--vx-warning','--vx-blur-card','--vx-blur-nav','--vx-gutter','--vx-h-control','--vx-r-lg','--vx-icon','--vx-fw-bold','--vx-fs-kpi','--vx-focus','--vx-disabled-fg'];return names.filter(n=>!s.getPropertyValue(n).trim())});
   assert.deepEqual(tok,[],`tokens sin definir: ${tok}`);
   const g=await p.evaluate(()=>getComputedStyle(document.body).getPropertyValue('--vx-gutter').trim());assert.equal(g,w<800?'16px':'24px','gutter propio por plataforma');

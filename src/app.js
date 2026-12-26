@@ -7562,7 +7562,7 @@ function render(){
   }
  try{window.__vsplitAfter?.()}catch(e){console.error('[split]',e)} // vista dividida PC: sincroniza el panel inactivo
  }
-/* Vista dividida PC: puente mínimo para src/split-view.js. Mismo objeto ui, mismo main() y mismas reglas; nada se duplica. */
+/* Vista dividida PC: puente mínimo para src/interfaz/split-view.js. Mismo objeto ui, mismo main() y mismas reglas; nada se duplica. */
 window.__vsplitCore=Object.freeze({ui,main:()=>main(),isMobile:()=>isMobileViewport(),reset:()=>v99ResetRenderCache(),newTx:type=>transactionForm({type}),assistant:()=>openRegisterAssistant(),icon:n=>icon(n),sanitize:x=>sanitize(x),paint:el=>{for(const f of [f04MarkMoney,vMesSelectores]){try{f(el)}catch(_){}}}});
 
 /* El render base permite recuperar el acceso si falla una extensión visual. */

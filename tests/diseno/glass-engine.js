@@ -14,7 +14,7 @@ function serve(){return new Promise(res=>{const s=http.createServer((q,r)=>{let 
  const accents=['#6d69f1','#0f9f8f','#e0527a','#d98a1c','#2d8cf0','#8a5cf6'];
  for(const theme of ['light','black']){
   const p=await b.newPage({viewport:{width:1280,height:900}});p.on('pageerror',e=>errs.push(e.message));
-  await p.goto(base+'/glass-catalog.html');await p.waitForTimeout(300);
+  await p.goto(base+'/tests/diseno/catalogos/glass-catalog.html');await p.waitForTimeout(300);
   if(theme==='black')await p.click('#t-black');
   const base0=theme==='black'?[0,0,0]:[255,255,255];
   // 1 · base pura
@@ -66,7 +66,7 @@ function serve(){return new Promise(res=>{const s=http.createServer((q,r)=>{let 
   await p.close();
  }
  // móvil
- for(const theme of ['light','black']){const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});p.on('pageerror',e=>errs.push(e.message));await p.goto(base+'/glass-catalog.html');if(theme==='black')await p.click('#t-black');await p.waitForTimeout(300);
+ for(const theme of ['light','black']){const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});p.on('pageerror',e=>errs.push(e.message));await p.goto(base+'/tests/diseno/catalogos/glass-catalog.html');if(theme==='black')await p.click('#t-black');await p.waitForTimeout(300);
   check(`[móvil ${theme}] sin desbordamiento horizontal (390)`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),await p.evaluate(()=>document.documentElement.scrollWidth));
   const bf=await p.evaluate(()=>getComputedStyle(document.querySelector('.lv.vg-l4')).backdropFilter);check(`[móvil ${theme}] desenfoque reducido en táctil (≤ 20px)`,/blur\((\d+(\.\d+)?)px/.test(bf)&&parseFloat(bf.match(/blur\((\d+(\.\d+)?)px/)[1])<=20,bf);await p.close()}
  // Resumen PC has its own glass surfaces; verify the slider reaches their actual paint.

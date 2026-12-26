@@ -63,7 +63,8 @@ async function measure(width,height,zoom,mobile=false){
      assert.deepEqual(view,previous[route],message+' · referencia intacta');
     for(const part of ['nav','main','header','page'])
      assert.deepEqual(view[part].slice(0,2),ref[part].slice(0,2),message+' · '+part);
-    if(['overview','pressure','mobilehub','settings'].includes(route)){
+    /* Ajustes va centrado con su propio ancho máximo (1180 px): no se compara su contenedor. */
+    if(['overview','pressure','mobilehub'].includes(route)){
      assert.deepEqual(view.root.slice(0,2),ref.page.slice(0,2),message+' · contenedor exterior');
      assert.deepEqual(view.root.slice(2),['0px','0px'],message+' · sin márgenes internos duplicados');
     }

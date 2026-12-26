@@ -46918,3 +46918,5 @@ html body:is(.theme-black,.theme-dark) #modal-root#modal-root .modal.v51-delete-
  html body #app#app#app :is(.vive-mobile-view-all,.v1500-link,.v273-personalize-link)::after{content:"";position:absolute;inset:-10px -8px;background:none}
 }
 html body:is(.theme-black,.theme-dark) #modal-root#modal-root .v51-delete-dialog .close:not(#vk-x):not(#vk-y){background:#1f1f22!important;color:#fff!important;border-color:rgba(255,255,255,.14)!important}
+/* Ingresos en pantallas muy estrechas: un importe enorme pasa a dos líneas en vez de cortarse */
+@media(max-width:360px){html body #app#app#app#app #page .vinc :is(.vinc-kpi,.vxi-top) :is(div,strong,b):not(#vk-x){min-width:0!important}html body #app#app#app#app #page .vinc :is(.vinc-kpi,.vxi-top)>div:not(#vk-x){grid-template-columns:minmax(0,1fr)!important}html body #app#app#app#app #page .vinc :is(.vinc-kpi,.vxi-top) .vx-money:not(#vk-x){white-space:normal!important;overflow-wrap:anywhere!important}}

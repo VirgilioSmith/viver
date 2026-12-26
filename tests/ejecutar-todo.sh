@@ -1,31 +1,33 @@
 #!/usr/bin/env bash
-# Ejecuta todas las pruebas automáticas y resume el resultado.  Uso: bash tests/ejecutar-todo.sh [salida.txt]
-# Variables: AXE=/ruta/axe.min.js (activa la prueba de accesibilidad)
+# Ejecuta TODAS las pruebas automáticas y resume el resultado. Toda prueba nueva en tests/<tema>/ se incluye sola.
+# Uso: bash tests/ejecutar-todo.sh [salida.txt]      EN_PARALELO=3 (por defecto) · AXE=/ruta/axe.min.js (activa la prueba de accesibilidad)
 cd "$(dirname "$0")/.." || exit 1
-OUT=${1:-/tmp/resultado-pruebas.txt}; : > "$OUT"; FALLOS=0
-correr() { local nombre="$1"; shift; local t0=$(date +%s); if timeout 900 "$@" > /tmp/prueba.log 2>&1; then r=APROBADA; else r=FALLIDA; FALLOS=$((FALLOS+1)); fi; printf '%s | %s | %ss | %s\n' "$r" "$nombre" "$(( $(date +%s)-t0 ))" "$(tail -1 /tmp/prueba.log | cut -c1-110)" | tee -a "$OUT"; }
-for f in ingest link shortcuts; do correr "Edge Function $f (unitaria)" node --test supabase/tests/$f.test.mjs; done
-correr "Reglas financieras (unitarias)" node --test tests/logica/reglas.test.js tests/logica/red.test.js
-correr "Paridad app/biblioteca, recorridos de lógica" node tests/logica/run.js
-for T in light black; do
-  export THEME=$T
-  for s in arranque/smoke seguridad/csp seguridad/xss seguridad/adversarial seguridad/remediacion-03 arranque/experiencia-04 rendimiento/rendimiento; do correr "${s##*/} [$T]" node tests/$s.js; done
-  for d in "390 844" "430 932" "768 1024" "1440 900"; do set -- $d; W=$1 H=$2 correr "pantallas-sin-scroll $1x$2 [$T]" node tests/diseno/pantallas-sin-scroll.js; done
-  [ -n "$AXE" ] && correr "auditoria-recorrido + axe [$T]" env AXE="$AXE" node tests/auditoria/auditoria-recorrido.js /tmp/recorrido-$T.json
-done
-unset THEME
-correr "flujos-ingresos (claro, Black y escritorio)" node tests/finanzas/flujos-ingresos.js
-for e in chromium webkit; do correr "vida-prioridades [$e]" env VP_BROWSER=$e node tests/finanzas/vida-prioridades.js; done
-correr "editar-movimientos" node tests/movimientos/editar-movimientos.js
-correr "categorias" node tests/finanzas/categorias.js
-correr "historial-atras" node tests/navegacion/historial-atras.js
-correr "prestamos" node tests/prestamos/prestamos.js
-for e in chromium webkit; do correr "horizonte [$e]" env ENGINE=$e node tests/finanzas/horizonte.js; done
-for t in seguridad/auth-sesion movimientos/detalles finanzas/suscripciones seguridad/red-team-seguridad seguridad/lectura-paginada seguridad/red-team-caos seguridad/red-team-carga diseno/red-team-visual finanzas/red-team-financiero; do correr "${t##*/}" node tests/$t.js; done
-# Pruebas que necesitan ventana real (zoom de página y demostración visual): xvfb-run las ejecuta con pantalla virtual
-if command -v xvfb-run >/dev/null 2>&1; then
-  correr "espacios-pc (zoom real, ventana virtual)" env ESPACIOS_VENTANA=1 xvfb-run -a node tests/pc/espacios-pc.js
-  correr "conciliar-selector-visual (ventana virtual)" env CI=1 xvfb-run -a node tests/movimientos/conciliar-selector-visual.js
-fi
-for sd in 1 2 3; do SEED=$sd STEPS=400 W=390 correr "red-team-monkey semilla $sd (390 px)" node tests/seguridad/red-team-monkey.js; done
-echo "FALLOS=$FALLOS" | tee -a "$OUT"; exit $FALLOS
+RESULTADO=${1:-/tmp/resultado-pruebas.txt}; : > "$RESULTADO"
+# Una línea del plan = [VARIABLES] orden. Aquí, las que se repiten con otra variante; el resto se descubre más abajo.
+plan() {
+  for f in supabase/tests/*.test.mjs tests/logica/*.test.js; do echo "node --test $f"; done
+  for t in light black; do
+    for s in arranque/smoke arranque/experiencia-04 seguridad/csp seguridad/xss seguridad/adversarial seguridad/remediacion-03 rendimiento/rendimiento; do echo "THEME=$t node tests/$s.js"; done
+    for d in "390 844" "430 932" "768 1024" "1440 900"; do echo "THEME=$t W=${d% *} H=${d#* } node tests/diseno/pantallas-sin-scroll.js"; done
+    [ -n "$AXE" ] && echo "THEME=$t AXE=$AXE node tests/auditoria/auditoria-recorrido.js /tmp/recorrido-$t.json"
+  done
+  for e in chromium webkit; do
+    echo "ARRANQUE_BROWSER=$e node tests/arranque/arranque.js"; echo "VP_BROWSER=$e node tests/finanzas/vida-prioridades.js"; echo "ENGINE=$e node tests/finanzas/horizonte.js"
+  done
+  for w in 390 1440; do for r in recorrido-pagos recorrido-registrar recorrido-selectores recurrente; do echo "W=$w node tests/logica/$r.js"; done; done
+  for s in 1 2 3; do echo "SEED=$s STEPS=400 W=390 node tests/seguridad/red-team-monkey.js"; done
+  # Necesitan ventana real (zoom de página y demostración visual): pantalla virtual
+  if command -v xvfb-run >/dev/null; then echo "ESPACIOS_VENTANA=1 xvfb-run -a node tests/pc/espacios-pc.js"; echo "CI=1 xvfb-run -a node tests/movimientos/conciliar-selector-visual.js"; fi
+}
+una() {
+  local log t0 r; log=$(mktemp); t0=$(date +%s)
+  if timeout 900 env $1 > "$log" 2>&1; then r=APROBADA; else r=FALLIDA; fi
+  printf '%s | %s | %ss | %s\n' "$r" "$1" "$(( $(date +%s)-t0 ))" "$(tail -1 "$log" | cut -c1-110)" | tee -a "$RESULTADO"; rm -f "$log"
+}
+export -f una; export RESULTADO
+FIJAS=$(plan)
+# No son pruebas sueltas: agrupadores y herramientas de medida que se lanzan a mano
+APOYO='logica/run\.js|diseno/huella-visual\.js|auditoria/auditoria-recorrido\.js|(espacios-pc|conciliar-selector-visual)\.js|\.test\.js'
+RESTO=$(for f in tests/*/*.js; do [[ $f =~ $APOYO || $FIJAS == *"$f"* ]] || echo "node $f"; done)
+printf '%s\n' "$FIJAS" "$RESTO" | xargs -P "${EN_PARALELO:-3}" -d '\n' -I{} bash -c 'una "$1"' _ {}
+FALLOS=$(grep -c '^FALLIDA' "$RESULTADO"); echo "FALLOS=$FALLOS de $(grep -c . "$RESULTADO")" | tee -a "$RESULTADO"; exit $(( FALLOS > 0 ))

@@ -8,20 +8,23 @@ Muestra cuánto tienes, cuánto debes y qué viene; registra gastos, ingresos, p
 
 ```text
 index.html · manifest.webmanifest   entrada (sin Service Worker, sin compilación)
-src/app.js                          lógica y vistas
-src/css/                            estilos globales (cascada por versión ?v= en index.html)
-src/early.js · glass-engine.js · liquid-glass.js · split-view.js · supabase-rpc-guard.js · …   scripts de apoyo
-src/intelligence/                   viver Intelligence (motor + interfaz, cálculo local)
-src/wrapped/                        viver Wrapped (historias de períodos cerrados)
-src/lib/finanzas/                   reglas financieras puras
-src/navigation/ · src/momentos/     navegación y momentos
 assets/icons/                       iconos de la app
 vendor/                             supabase-js (con su huella .sha384)
+src/
+  app.js · early.js                 lógica y vistas · arranque
+  supabase-rpc-guard.js             protección de la sincronización
+  css/                              base · vidrio · pc · inicio · bancos · wallet · movimientos
+  interfaz/                         vidrio, vista dividida, carrusel de Wallet, teclado numérico
+  intelligence/                     viver Intelligence y Frases (cálculo local)
+  wrapped/                          viver Wrapped (historias de períodos cerrados)
+  lib/finanzas/                     reglas financieras puras
+  navigation/ · momentos/           gestos y navegación · Centro Estratégico
 supabase/                           migrations · rollback · functions (Apple Pay) · tests
-tests/                              Playwright y Node por tema: arranque · seguridad · rendimiento · finanzas · prestamos · movimientos ·
-                                    intelligence · wrapped · movil · pc · navegacion · diseno · auditoria · logica (arnés: tests/harness.js)
-design-system.html · glass-catalog.html   catálogos de desarrollo
+tests/                              una carpeta por tema; en la raíz, solo el arnés y los simuladores
+  diseno/catalogos/                 catálogos de componentes (desarrollo)
 ```
+
+La carpeta de un estilo indica a qué pantalla pertenece; **el orden de carga lo fija `index.html`** y no se cambia al mover archivos.
 
 ## Ejecutar y probar
 
@@ -35,7 +38,7 @@ ARRANQUE_BROWSER=webkit node tests/arranque/arranque.js  # WebKit: los mismos 17
 npx playwright install webkit && npx playwright install-deps webkit   # una sola vez
 ```
 
-Otras suites útiles: `smoke.js` (recorrido general), `sincronizacion-v1.js` (sin reintentos infinitos, versión mínima), `coherencia-cruzada.js` y `integridad-escenario.js` (cálculos), `responsive-base.js` (26 vistas × 22 tamaños), `tests/ejecutar-todo.sh`. Las pruebas usan datos simulados. La CI (`.github/workflows/ci.yml`) corre las suites en ambos motores en cada push a `main`.
+Otras suites útiles: `smoke.js` (recorrido general), `sincronizacion-v1.js` (sin reintentos infinitos, versión mínima), `coherencia-cruzada.js` y `integridad-escenario.js` (cálculos), `responsive-base.js` (26 vistas × 22 tamaños), `bash tests/ejecutar-todo.sh` (todas; una prueba nueva en `tests/<tema>/` se incluye sola). Las pruebas usan datos simulados. La CI (`.github/workflows/ci.yml`) corre las suites en ambos motores en cada push a `main`.
 
 ## Responsive
 
@@ -50,7 +53,7 @@ GitHub Pages desde `main`. Cada cambio de un archivo servido sube su `?v=` en `i
 * Escritura **solo** por la RPC `finance_apply_changes(p_expected_revision, p_changes, p_client_version)`: control de revisión, límites de tamaño/importe y **versión mínima** (`app_policy.min_client_version`). Un cliente por debajo recibe el error terminal `VI001`: no guarda y no reintenta.
 * RLS en todas las tablas; el cliente nunca recibe permisos de escritura directa.
 * Versión mínima vigente: **2** (el cliente actual envía 2). Para exigir una nueva: `update public.app_policy set min_client_version = N;` (volver a 0 la revierte).
-* Cada migración tiene su `*.down.sql` en `supabase/rollback`. Sin *branches* ni servicios de pago.
+* La reversión de cada migración está en `supabase/rollback` (`*.down.sql`); las de `early_revision_conflict_preflight` y `remove_ios_widgets` se recuperan del historial de Git. Sin *branches* ni servicios de pago.
 
 ## Recuperación
 

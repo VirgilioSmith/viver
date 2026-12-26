@@ -1,5 +1,5 @@
 /* VIVE · inteligencia de Frases: deduplicación léxico-semántica, ritmo y diversidad (Node + app real). */
-const P=require('../../src/phrases-intel.js');const {chromium}=require('playwright');const open=require('../harness.js');
+const P=require('../../src/intelligence/phrases-intel.js');const {chromium}=require('playwright');const open=require('../harness.js');
 let ok=0,bad=0;const check=(n,c,x)=>{if(c){ok++;console.log('✓',n)}else{bad++;console.log('✗ FAIL',n,x===undefined?'':JSON.stringify(x).slice(0,400))}};
 /* --- unidad --- */
 check('una frase idéntica o casi idéntica se detecta (≥ 0,85)',P.similarity('¿Estoy ahorrando para vivir o dejando de vivir para ahorrar?','¿Estás ahorrando para vivir o dejando de vivir para ahorrar?')>=.85);
@@ -25,6 +25,6 @@ check('diversidad: sin datos suficientes devuelve null (no inventa métricas)',P
  let triple=0;for(let i=2;i<rot.length;i++)if(rot[i].th&&rot[i].th===rot[i-1].th&&rot[i].th===rot[i-2].th&&rot[i].th!=='bienestar'&&rot[i].th!=='joseo')triple++;
  check('sin el mismo tema tres veces seguidas (fuera de los espacios fijos)',triple===0,triple);
  const div=await p.evaluate(()=>window.__vivePhrases.diversity());check('diversidad medida con datos reales (temas distintos y similitud media baja)',div&&div.temas>=2&&div.similitudMedia<.25,div);
- check('las frases no dependen de datos financieros (el módulo no lee transacciones)',!/transactions|db\./.test(require('fs').readFileSync(__dirname+'/../../src/phrases-intel.js','utf8')));
+ check('las frases no dependen de datos financieros (el módulo no lee transacciones)',!/transactions|db\./.test(require('fs').readFileSync(__dirname+'/../../src/intelligence/phrases-intel.js','utf8')));
  check('sin errores de página',errs.length===0,errs);
  console.log(`\nFRASES INTELIGENCIA: ${ok} verificaciones aprobadas${bad?`, ${bad} FALLARON`:''}`);await b.close();process.exit(bad?1:0)})();
