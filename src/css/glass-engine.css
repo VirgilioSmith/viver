@@ -745,6 +745,9 @@ html body #modal-root#modal-root .v235-register-dialog :is(.vr-operation,.vr-gui
 html body #modal-root#modal-root .v235-register-dialog .vr-operation:hover:not(#vk-x){border-color:var(--vx-accent,#6d69f1)!important}
 html body #modal-root#modal-root#modal-root#modal-root#modal-root section.modal.v235-register-dialog:not(#vk-x){background-color:color-mix(in srgb,var(--rg-surface) 94%,transparent)!important;background-image:linear-gradient(145deg,transparent 44%,color-mix(in srgb,var(--vx-accent,#6d69f1) 6%,transparent))!important}
 
+/* La página se desplaza sin barra visible; solo las listas y tablas internas conservan la fina. */
+html:root,html:root body,html:root body .main{scrollbar-width:none;scrollbar-gutter:auto}
+:is(html:root,html:root body,html:root body .main)::-webkit-scrollbar{display:none}
 /* ==== Barras de desplazamiento (ratón): finas, sin flechas y con el acento elegido ====
    La barra nativa de Windows/Chromium mostraba flechas y un pulgar ancho lila que desentonaba con el cristal. En pantallas táctiles no se toca. */
 @media (hover:hover) and (pointer:fine){

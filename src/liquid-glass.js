@@ -34,7 +34,7 @@
  /* ---- Qué superficies llevan el material ----
     Una sola lista por tipo. JS marca con data-vlg solo los elementos cuyo ::before y ::after están libres (si un componente ya los usa,
     se respeta y no se toca). El CSS solo conoce [data-vlg]. */
- const FLOAT='.vive-mobile-dock,.v708-movements-fab,.v249-register-fab,.sidebar.rail-sidebar';
+ const FLOAT='.vive-mobile-dock,.v708-movements-fab,.v249-register-fab';   // el menú lateral de PC no es vidrio: es la misma superficie que la página
  const CTRL='.v990-month,.vxm-period,.v911-month,.v36-notifications>summary,.v402-sync';
  const SHEET='.modal.vsheet';
  const TILES='.vBanks-mobile-tiles>button,.vBanksPc-overview-tile';
@@ -49,15 +49,12 @@
    for(const el of scope.querySelectorAll(ALL))candidates.add(el);
   }
   const marks=new Map();
-  const desktop=mq('(min-width:791px)');
   for(const el of candidates){
    if(el.hasAttribute('data-vlg')||el.hasAttribute('data-vlg-skip'))continue;
    if(!free(getComputedStyle(el,'::after').content)){marks.set(el,null);continue}
    const aft=!free(getComputedStyle(el,'::before').content);
    const kind=el.matches(FLOAT)||el.matches(CTRL)?'refract press':el.matches(SHEET)?'sheet':el.matches(TILES)?'panel press':'panel';
-   // The desktop rail intentionally suppresses both pseudo-elements in styles.css.
-   const bare=desktop&&el.matches('body[data-menu-layout=rail] #app .sidebar.rail-sidebar');
-   marks.set(el,kind+(bare?' bare':aft?' aft':''));
+   marks.set(el,kind+(aft?' aft':''));
   }
   // Batch writes between style reads to avoid a restyle for each new surface.
   for(const [el,mark] of marks){if(mark)el.setAttribute('data-vlg',mark);else el.setAttribute('data-vlg-skip','1')}

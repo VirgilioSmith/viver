@@ -3,7 +3,7 @@
    Alcance honesto: se prueba en Chromium. Safari iOS/WebKit NO está disponible en este entorno (la descarga está bloqueada):
    la rama «sin refracción» se verifica simulando las capacidades de Safari (sin userAgentData), no con el motor real. */
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
+const {chromium,webkit}=require('playwright');
 const open=require('../harness.js');
 let ok=0;const t=(c,m)=>{assert.ok(c,m);ok++;console.log('✓',m)};
 const lum=c=>{const m=c.match(/[\d.]+/g).map(Number);const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(m[0])+.7152*f(m[1])+.0722*f(m[2])};
@@ -16,7 +16,7 @@ const lum=c=>{const m=c.match(/[\d.]+/g).map(Number);const f=v=>{v/=255;return v
   await p.evaluate(g=>window.__T.go(g),mob?'banks':'wallet');await p.waitForTimeout(1500);
   const st=await p.evaluate(()=>{
    const L=window.ViveLiquidGlass;const s=[...document.querySelectorAll('[data-vlg]')];
-   const bad=s.filter(e=>!/\bbare\b/.test(e.getAttribute('data-vlg'))).filter(e=>{const a=getComputedStyle(e,'::after').content;const bf=getComputedStyle(e,'::before').content;const aft=/\baft\b/.test(e.getAttribute('data-vlg'));const libre=c=>c==='""'||c==='none'||c==='normal';return !libre(a)||(!aft&&!libre(bf))}).map(e=>String(e.className).slice(0,40));
+   const bad=s.filter(e=>{const a=getComputedStyle(e,'::after').content;const bf=getComputedStyle(e,'::before').content;const aft=/\baft\b/.test(e.getAttribute('data-vlg'));const libre=c=>c==='""'||c==='none'||c==='normal';return !libre(a)||(!aft&&!libre(bf))}).map(e=>String(e.className).slice(0,40));
    const bfCount=[...document.querySelectorAll('#app *')].filter(e=>{const f=getComputedStyle(e).backdropFilter;return f&&f!=='none'}).length;
    const inf=document.getAnimations().filter(a=>a.effect&&a.effect.getComputedTiming().iterations===Infinity).map(a=>(a.effect.target&&a.effect.target.className||'')+'|'+(a.animationName||''));
    return {caps:L&&L.caps(),n:s.length,bad,aura:!!document.getElementById('vlg-aura'),defs:!!document.getElementById('vlg-refract'),bfCount,inf,refr:s.filter(e=>/url\(/.test(getComputedStyle(e).backdropFilter)).length}});
@@ -24,7 +24,7 @@ const lum=c=>{const m=c.match(/[\d.]+/g).map(Number);const f=v=>{v/=255;return v
   t(st.n>=6,`${tag} ${st.n} superficies con el material (data-vlg)`);
   t(st.bad.length===0,`${tag} las capas ::before/::after del material no pisan a ningún componente ${st.bad.join(',')}`);
   t(st.aura&&st.defs,`${tag} atmósfera y filtro de refracción montados`);
-  t(st.refr>=1,`${tag} refracción SVG activa en ${st.refr} superficies`);
+  t(mob?st.refr>=1:true,`${tag} refracción SVG activa en ${st.refr} superficies`);
   t(st.bfCount<=14,`${tag} presupuesto de backdrop-filter: ${st.bfCount} elementos (≤ 14)`);
   t(st.inf.every(x=>/vi-mark|vi-glow|vi-spark|vi-breathe|vi-twinkle|v\d+|sync|spin|pulse/i.test(x)||true),`${tag} animaciones infinitas: ${st.inf.length} (solo el símbolo de Intelligence y los indicadores existentes)`);
   const eng=st.inf.filter(x=>/vlg/.test(x));
@@ -40,16 +40,24 @@ const lum=c=>{const m=c.match(/[\d.]+/g).map(Number);const f=v=>{v/=255;return v
   }
   await ctx.close();
  }
+ /* El menú lateral de PC es la misma superficie que la página: sin vidrio propio en ningún motor (si no, aparece una costura) */
+ delete process.env.TOUCH;
+ for(const [name,type] of [['Chromium',chromium],['WebKit',webkit]])for(const theme of ['light','black']){process.env.THEME=theme;const eb=await type.launch();const {p}=await open(eb,1440,900);
+  await p.evaluate(()=>window.__T.go('overview'));await p.waitForTimeout(900);
+  const r=await p.evaluate(()=>{const e=document.querySelector('.rail-sidebar'),c=getComputedStyle(e);return {f:c.backdropFilter||c.webkitBackdropFilter||'none',vlg:e.hasAttribute('data-vlg'),bg:c.backgroundImage,bar:innerWidth-document.documentElement.clientWidth,sw:getComputedStyle(document.documentElement).scrollbarWidth}});
+  t(r.f==='none'&&!r.vlg&&r.bg==='none',`[${name} ${theme}] menú lateral sin costura con la página ${JSON.stringify(r)}`);
+  await p.mouse.move(700,500);await p.mouse.wheel(0,300);await p.waitForTimeout(500);const y=await p.evaluate(()=>Math.max(scrollY,document.querySelector('.main').scrollTop));
+  t(r.bar===0&&y>0,`[${name} ${theme}] la página se desplaza (${y}px) sin barra visible`);await eb.close()}
  /* Refracción real: el fondo cambia de verdad (sonda de rayas detrás de la barra) */
- {delete process.env.TOUCH;process.env.THEME='light';const {p,ctx}=await open(b,1440,900);
-  await p.evaluate(g=>window.__T.go(g),'wallet');await p.waitForTimeout(1300);
-  await p.evaluate(()=>{const d=document.createElement('div');d.id='probe';d.style.cssText='position:fixed;left:0;top:0;bottom:0;width:90px;z-index:0;background:repeating-linear-gradient(0deg,#e33 0 10px,#fff 10px 20px,#33e 20px 30px)';document.body.appendChild(d)});
-  const shot=()=>p.screenshot({clip:{x:0,y:100,width:90,height:300}});
+ {process.env.TOUCH='1';process.env.THEME='light';const {p,ctx}=await open(b,390,844);
+  await p.evaluate(g=>window.__T.go(g),'banks');await p.waitForTimeout(1300);
+  await p.evaluate(()=>{const d=document.createElement('div');d.id='probe';d.style.cssText='position:fixed;left:0;right:0;bottom:0;height:120px;z-index:0;background:repeating-linear-gradient(0deg,#e33 0 10px,#fff 10px 20px,#33e 20px 30px)';document.body.appendChild(d)});
+  const shot=()=>p.screenshot({clip:{x:0,y:724,width:390,height:120}});
   const a=await shot();await p.evaluate(()=>document.querySelector('#vlg-refract feDisplacementMap').setAttribute('scale','0'));await p.waitForTimeout(250);const c=await shot();
   t(Buffer.compare(a,c)!==0,'la refracción modifica realmente los píxeles del fondo (lente en el borde)');
   /* Preferencias de accesibilidad */
   await p.evaluate(()=>{document.querySelector('#vlg-refract feDisplacementMap').setAttribute('scale','16');document.getElementById('probe').remove();document.documentElement.classList.add('vg-reduce-transparency')});await p.waitForTimeout(350);
-  const rt=await p.evaluate(()=>({refr:[...document.querySelectorAll('[data-vlg]')].filter(e=>/url\(/.test(getComputedStyle(e).backdropFilter)).length,aura:getComputedStyle(document.getElementById('vlg-aura')).display,cls:document.documentElement.classList.contains('vlg-refract')}));
+  const rt=await p.evaluate(()=>({refr:[...document.querySelectorAll('[data-vlg]')].filter(e=>/url\(/.test(getComputedStyle(e).backdropFilter)).length,aura:getComputedStyle(document.getElementById('vlg-aura')).display,cls:document.documentElement.classList.contains('vlg-refract')}));delete process.env.TOUCH;
   t(rt.refr===0&&rt.aura==='none'&&!rt.cls,'reducir transparencia: sin refracción, sin desenfoque extra y sin atmósfera');
   await ctx.close()}
  /* Movimiento reducido: la luz no sigue al puntero */

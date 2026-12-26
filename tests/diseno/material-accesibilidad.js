@@ -4,8 +4,8 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');const open=require('../harness');
 (async()=>{
  const b=await chromium.launch();let hecho=[];
- for(const theme of ['light','black']){process.env.THEME=theme;delete process.env.TOUCH;
-  const {ctx,p}=await open(b,1440,900);await p.evaluate(()=>window.__T.go('overview'));await p.waitForTimeout(400);
+ for(const theme of ['light','black']){process.env.THEME=theme;process.env.TOUCH='1';
+  const {ctx,p}=await open(b,390,844);await p.evaluate(()=>window.__T.go('overview'));await p.waitForTimeout(400);
   const cuenta=()=>p.evaluate(()=>[...document.querySelectorAll('#app *')].filter(e=>{const s=getComputedStyle(e);return (s.backdropFilter&&s.backdropFilter!=='none')||(s.webkitBackdropFilter&&s.webkitBackdropFilter!=='none')}).length);
   const normal=await cuenta();assert.ok(normal>0,'en modo normal hay desenfoque de interacción');
   await p.emulateMedia({reducedMotion:'reduce'});

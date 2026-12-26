@@ -97,7 +97,7 @@ html.vg-reduce-motion [data-vlg]::after{transition:none}
 @media(prefers-contrast:more){:root{--vlg-rim:1;--vlg-spec:.3;--vlg-sheen:.12}#vlg-aura,.vn-dialog::after{display:none}}
 /* Sin backdrop-filter: el material pasa a ser más sólido para conservar la legibilidad */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
- :is(.vive-mobile-dock,.sidebar.rail-sidebar,.modal.vsheet)[data-vlg]{background-color:rgba(var(--vg-tint-rgb,255,255,255),.92)!important}
+ :is(.vive-mobile-dock,.modal.vsheet)[data-vlg]{background-color:rgba(var(--vg-tint-rgb,255,255,255),.92)!important}
 }
 /* Modo «aft»: el componente ya usa ::before (p. ej. el dock con su brillo propio). El volumen va en ::after y el rim se
    emula con luz interior direccional (arriba-izquierda intensa, abajo-derecha tenue) en lugar del degradado cónico. */
