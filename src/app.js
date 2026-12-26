@@ -7367,7 +7367,7 @@ function v394TrackPage(){
 window.ViveNavHost={
  isRoot:()=>['overview','wallet','banks','mobilehub'].includes(ui.page),
  canPageBack:()=>!window.ViveNavHost.isRoot()&&v394Stack.length>0,
- pageBack:()=>{if(!window.ViveNavHost.canPageBack())return false;const prev=v394Stack.pop();v394SkipNext=true;const b=document.createElement('button');b.type='button';b.dataset.act='navigate';b.dataset.id=prev;b.hidden=true;document.body.appendChild(b);b.click();b.remove();return true}
+ pageBack:()=>{if(!window.ViveNavHost.canPageBack())return false;if(window.vNavAtras&&window.vNavAtras())return true;const prev=v394Stack.pop();v394SkipNext=true;const b=document.createElement('button');b.type='button';b.dataset.act='navigate';b.dataset.id=prev;b.hidden=true;document.body.appendChild(b);b.click();b.remove();return true}
 };
 function v394DecorateNavigation(){
  // V4: removed the redundant automatic "Volver / Resumen / ..." breadcrumb.
@@ -7733,11 +7733,11 @@ case 'paletteTheme':if(['original','ocean','garnet'].includes(id)){db.settings.p
 case 'paletteCustom':{const c=document.getElementById('viveCustomColor')?.value;if(/^#[0-9a-f]{6}$/i.test(c||'')){db.settings.paletteHex=c;db.settings.paletteChoice='custom';persist();render();toast('Color de acento personalizado aplicado.')}break;}
 case 'backgroundTheme':if(['original','lavender','sand'].includes(id)){db.settings.backgroundChoice=id;persist();render();toast('Fondo actualizado.');}break;
 case 'backgroundCustom':{const c=document.getElementById('viveBackgroundColor')?.value;if(/^#[0-9a-f]{6}$/i.test(c||'')){db.settings.backgroundHex=c;db.settings.backgroundChoice='custom';persist();render();toast('Fondo personalizado aplicado.')}break;}
-case 'incDetail':ui.incDetail=id==='informal'?'informal':'formal';try{history.pushState({incDetail:ui.incDetail},'')}catch(_){}render();try{document.getElementById('page')?.scrollTo?.(0,0);window.scrollTo(0,0)}catch(_){}break; case 'incBack':if(history.state&&history.state.incDetail){history.back()}else{ui.incDetail=null;render()}break; case 'expenseRange':ui.expenseRange=id==='year'?'year':id==='all'?'all':'month';render();break; case 'flowChart':ui.vFlowChart=id==='trend'?'trend':'amounts';render();break; case 'incChart':ui.vIncChart=['cum','yoy'].includes(id)?id:'monthly';render();break; case 'expKind':ui.vExpKind=['fixed','var'].includes(id)?id:'all';render();break; case 'movementTab':ui.movementTab=id;render();break;
+case 'incDetail':ui.incDetail=id==='informal'?'informal':'formal';vNavPaso({incDetail:ui.incDetail});render();try{document.getElementById('page')?.scrollTo?.(0,0);window.scrollTo(0,0)}catch(_){}break; case 'incBack':if(history.state&&history.state.incDetail){history.back()}else{ui.incDetail=null;render()}break; case 'expenseRange':ui.expenseRange=id==='year'?'year':id==='all'?'all':'month';render();break; case 'flowChart':ui.vFlowChart=id==='trend'?'trend':'amounts';render();break; case 'incChart':ui.vIncChart=['cum','yoy'].includes(id)?id:'monthly';render();break; case 'expKind':ui.vExpKind=['fixed','var'].includes(id)?id:'all';render();break; case 'movementTab':ui.movementTab=id;render();break;
  case 'navigate':{
    if(id==='mobilesearch'){vExploreOpenSearch();break}
    if(id==='mobilehub'){ui.exploreSearch=false;ui.v154MobileSearchQuery='';v154MobileCategory=null}
-   v8SearchDestination=null;if(ui.incDetail&&history.state&&history.state.incDetail){try{history.back()}catch(_){}}ui.incDetail=null;
+   v8SearchDestination=null;ui.incDetail=null;
    ui.vWalletPcBenefits=false;
    if(id==='wallet'){ui.walletCardDetail=false;if(ui.cardId)ui.cardId=null}
    if(id==='settings' && ui.page!=='settings')v242SettingsPane='home';
@@ -17999,7 +17999,7 @@ document.addEventListener('click',event=>{
  const sect=event.target.closest('[data-v242-section]'),back=event.target.closest('[data-v242-back]');
  if(!sect&&!back)return;
  event.preventDefault();event.stopImmediatePropagation();
- if(sect){v242SettingsPane=sect.dataset.v242Section;if(isMobileViewport())try{history.pushState({v242:v242SettingsPane},'')}catch(_){}render();if(isMobileViewport())window.scrollTo({top:0,behavior:'instant'});return;}
+ if(sect){v242SettingsPane=sect.dataset.v242Section;if(isMobileViewport())vNavPaso({v242:v242SettingsPane});render();if(isMobileViewport())window.scrollTo({top:0,behavior:'instant'});return;}
  if(back){if(history.state&&history.state.v242){history.back();return}v242SettingsPane='home';render();window.scrollTo({top:0,behavior:'instant'});return;}
 },true);
 /* Atrás del sistema (gesto de iPhone, botón de Android): de una sección vuelve al menú de Configuración. */
@@ -18999,7 +18999,7 @@ window.__f360RecurringVisualAdapter={
   function header(title='Movimientos',subtitle='Consulta, filtra y gestiona tus transacciones.',back=false){return `<header class="v708-head"><div class="v708-heading">${back?`<button type="button" class="v708-back" data-v708="back" aria-label="Volver">${icon('arrow')}</button>`:''}<div><h1>${safe(title)}</h1><p>${safe(subtitle)}</p></div></div><button class="v708-head-icon" type="button" data-v708="calendar" aria-label="Seleccionar período" title="Período">${icon('calendar')}</button></header>`}
   function withTabs(view){const at=view.indexOf('</header>');return at<0?tabs()+view:view.slice(0,at+9)+tabs()+view.slice(at+9);}
   function tabs(){return `<nav class="v708-tabstrip" aria-label="Vistas de movimientos">${SHOW_TABS.map(([id,label,ic])=>`<button type="button" class="v708-tab ${state.view===id?'active':''}" data-v708="view" data-value="${id}" aria-pressed="${state.view===id}">${icon(ic)}<span>${safe(label)}</span></button>`).join('')}</nav>`;}
-  function searchBar(){return `<label class="v708-search"><span>${icon('search')}</span><input id="v708-search-input" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Comercio, tarjeta, categoría o monto…" value="${safe(state.query)}" aria-label="Buscar movimientos"/><button type="button" data-v708="filters" class="v708-search-filter" title="Filtros" aria-label="Abrir filtros">${icon('settings')}</button></label>`;}
+  function searchBar(){return `<label class="v708-search"><span>${icon('search')}</span><input id="v708-search-input" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Comercio, tarjeta o monto…" value="${safe(state.query)}" aria-label="Buscar movimientos"/><button type="button" data-v708="filters" class="v708-search-filter" title="Filtros" aria-label="Abrir filtros">${icon('settings')}</button></label>`;}
   // V722: accesos visuales compactos al estilo de la referencia móvil.
   // Cada acceso utiliza las mismas vistas y datos existentes; sin solicitudes extra.
   function quickFilters(){return `<nav class="v708-chips v725-history-pills" aria-label="Filtrar por tipo de movimiento">${labelChip('Todos',state.flow==='all','flow','data-value="all"')}${labelChip('Entradas',state.flow==='in','flow','data-value="in"')}${labelChip('Salidas',state.flow==='out','flow','data-value="out"')}</nav>`;}
@@ -19181,7 +19181,7 @@ window.__f360RecurringVisualAdapter={
     return `<div class="v708-detail">
       <div class="v708-detail-hero"><div class="v708-detail-bar"><button type="button" data-v708="back" aria-label="Volver al historial">${icon('arrow')}</button><span>${apple?'Apple Pay':'Movimiento'}</span><button type="button" data-v708="more" aria-label="Más opciones">${icon('settings')}</button></div><div class="v708-detail-merchant"><span class="v708-detail-logo">${iconMark(t)}</span><strong>${safe(v922MovementHeading(t))}</strong><small>${safe(source)}</small></div><b class="v708-detail-value ${positive?'plus':''}">${safe(typedAmount(t))}</b><div class="v708-detail-when">${safe(friendlyDate(t.date))}<span class="v708-status">${pending?'Sin clasificar':t.reviewed?'Conciliado':'Registrado'}</span></div></div>
       <div class="v708-detail-actions">${editable?`<button type="button" data-v708="edit" data-id="${safe(t.id)}">${icon('edit')}<span>Editar</span></button>`:''}<button type="button" class="v709-delete-action" data-act="deleteTransaction" data-id="${safe(t.id)}" title="Eliminar este movimiento definitivamente">${icon('trash')}<span>Eliminar</span></button><button type="button" data-v708="categorize" data-id="${safe(t.id)}">${icon('grid')}<span>Categoría</span></button><button type="button" data-v708="review" data-id="${safe(t.id)}">${icon('check')}<span>${t.reviewed?'Reabrir':'Conciliar'}</span></button><button type="button" data-v708="more" data-id="${safe(t.id)}">${icon('settings')}<span>Más</span></button></div>
-      <section class="v708-detail-lines">${lines.map(([label,value])=>`<div><span>${label}</span><strong>${value}</strong>${icon('arrow')}</div>`).join('')}</section>
+      <section class="v708-detail-lines">${lines.map(([label,value])=>`<div><span>${label}</span><strong>${value}</strong></div>`).join('')}</section>
       ${pending?`<button type="button" class="v708-classify big" data-v7-apple-id="${safe(t.id)}">Clasificar compra de Apple Pay ${icon('arrow')}</button>`:''}
       ${apple?'<p class="v708-footnote">Origen: compra importada de Apple Pay. Consultar o clasificar no genera nuevos cargos.</p>':''}
     </div>`;
@@ -19253,8 +19253,8 @@ window.__f360RecurringVisualAdapter={
     switch(op){
       case 'open':openMovements(value||'list');break;
       case 'view':state.view=value==='search'?'list':value;state.selected=null;state.limit=35;state.openFilters=false;redraw({focus:value==='search'});break;
-      case 'back':if(state.view==='detail'&&state.origin){const o=state.origin;state.origin=null;state.view=state.previous||'list';state.selected=null;ui.page=o;redraw();break}if(state.view==='detail'){state.view=state.previous||'list';state.selected=null;}else {state.view='list';state.query='';}redraw();break;
-      case 'detail':state.origin=null;state.previous=state.view;state.view='detail';state.selected=id;redraw();break;
+      case 'back':if(state.view==='detail'&&state.origin){const o=state.origin;state.origin=null;state.view=state.previous||'list';state.selected=null;ui.page=o;redraw();break}if(state.view==='detail'){state.view=state.previous||'list';state.selected=null;redraw();const y=state.listScroll||0;state.listScroll=0;requestAnimationFrame(()=>window.scrollTo(0,y));break}state.view='list';state.query='';redraw();break;
+      case 'detail':state.origin=null;state.listScroll=window.scrollY;state.previous=state.view;state.view='detail';state.selected=id;redraw();break;
       case 'calendar':if(!['list','search'].includes(state.view)){state.view='list';state.selected=null;state.openFilters=true;redraw();}else{state.openFilters=!state.openFilters;redraw({keepScroll:true});}break;
       case 'filters':state.openFilters=!state.openFilters;redraw({keepScroll:true});break;
       case 'flow':state.flow=value;state.limit=35;redraw({keepScroll:true});break;
@@ -21487,6 +21487,57 @@ window.viveIdleTest=(sec=30)=>new Promise(res=>{let busy=0,n=0;const ob='Perform
  const set=h=>{if(h===hid)return;hid=h;document.body.classList.toggle('v1273-fab-hide',h)};
  window.addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=window.scrollY||0,d=y-last;if(Math.abs(d)<8)return;set(d>0&&y>120);last=y})},{passive:true});
  document.addEventListener('touchstart',()=>{if(hid)setTimeout(()=>set(false),600)},{passive:true})}
+/* Atrás y Adelante del navegador: cada página es un paso del historial, así Atrás no saca de viver.
+   En iPhone/iPad no se añaden pasos: ahí ya retrocede el gesto propio y el del sistema lo haría dos veces. */
+const V_NAV_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+let vNavPaginas=[],vNavN=0,vNavDesdeHistorial=false,vNavVuelta=false;
+function vNavEscribe(n,st,nuevo){try{history[nuevo?'pushState':'replaceState']({vn:n,vp:ui.page,...st},'');vNavN=n;vNavPaginas.length=n;vNavPaginas[n]=ui.page}catch(_){}}
+function vNavPaso(st={}){if(V_NAV_IOS){try{history.pushState(st,'')}catch(_){}}else vNavEscribe(vNavN+1,st,true)}
+function vNavAnota(primera){
+ if(V_NAV_IOS||vNavDesdeHistorial)return;
+ if(primera){try{history.scrollRestoration='manual'}catch(_){}vNavEscribe(Number(history.state?.vn)||0,{},false)}
+ else vNavEscribe(document.body.classList.contains('vsplit-on')?vNavN:vNavN+1,{},!document.body.classList.contains('vsplit-on'));
+}
+/* Retroceso propio de la app: si el paso anterior del historial es el que toca, se usa ese. */
+window.vNavAtras=()=>{if(V_NAV_IOS||!vNavN||vNavPaginas[vNavN]!==ui.page||vNavPaginas[vNavN-1]!==v394Stack[v394Stack.length-1])return false;history.back();return true};
+window.addEventListener('popstate',()=>{
+ const st=history.state,modal=document.getElementById('modal-root');if(V_NAV_IOS||!st||!st.vp)return;
+ if(vNavVuelta){vNavVuelta=false;return}
+ if(modal?.firstElementChild){ // con una ventana abierta, Atrás la cierra y la página se queda
+  const d=vNavN-st.vn;if(d){vNavVuelta=true;history.go(d)}window.vCerrarVentana?.();return;
+ }
+ vNavN=st.vn;
+ if(st.vp===ui.page)return;
+ vNavDesdeHistorial=true;
+ try{
+  if(v394Stack[v394Stack.length-1]===st.vp)v394Stack.pop();v394SkipNext=true;
+  const b=document.createElement('button');b.type='button';b.dataset.act='navigate';b.dataset.id=st.vp;b.hidden=true;document.body.appendChild(b);b.click();b.remove();
+  if(st.incDetail&&ui.page==='income'){ui.incDetail=st.incDetail;render()}
+  if(st.v242&&ui.page==='settings'){v242SettingsPane=st.v242;render()}
+ }finally{vNavDesdeHistorial=false}
+});
+/* Ventanas: el cursor entra al abrir, vuelve a su sitio al cerrar, y no se pierde lo escrito por un Escape o un toque fuera. */
+{
+ const root=document.getElementById('modal-root');let escrito=false,origen=null,dentro=false;
+ const visible=e=>e.checkVisibility?.({visibilityProperty:true})!==false&&e.getClientRects().length>0;
+ const enfoca=()=>{
+  const d=[...root.querySelectorAll('[role="dialog"],[role="alertdialog"]')].filter(visible).pop();if(!d||root.contains(document.activeElement))return;
+  const campo=matchMedia('(hover:hover) and (pointer:fine)').matches?[...d.querySelectorAll('input[name="amount"]'),...d.querySelectorAll('input[type="text"],input:not([type])')].find(e=>visible(e)&&!e.disabled&&!e.readOnly&&e.name!=='tags'):null;
+  if(campo){campo.focus({preventScroll:true});if(campo.value)campo.select()}
+  else{if(!d.hasAttribute('tabindex'))d.setAttribute('tabindex','-1');d.focus({preventScroll:true})}
+ };
+ new MutationObserver(()=>{
+  if(root.firstElementChild){if(!dentro){dentro=true;escrito=false;if(!V_NAV_IOS&&!vNavN)vNavPaso(); // en la primera página, Atrás también cierra la ventana
+   const a=document.activeElement;origen=a&&a!==document.body&&!root.contains(a)?a:null}setTimeout(enfoca,80);setTimeout(enfoca,450)}
+  else if(dentro){dentro=false;escrito=false;const o=origen;origen=null;if(o?.isConnected&&document.activeElement===document.body)o.focus({preventScroll:true})}
+ }).observe(root,{childList:true});
+ root.addEventListener('input',e=>{if(e.isTrusted&&e.target.matches('input:not([type=search]):not([type=radio]):not([type=checkbox]),textarea')&&!/buscar/i.test(e.target.placeholder||''))escrito=true},true);
+ window.vCerrarVentana=()=>{if(escrito&&window.vConfirma)window.vConfirma({title:'¿Descartar lo escrito?',text:'Lo que escribiste en este formulario no se ha guardado.',cancel:'Seguir editando',ok:'Descartar'},closeModal);else closeModal()};
+ const pregunta=e=>{e.preventDefault();e.stopImmediatePropagation();window.vCerrarVentana()};
+ const lista=()=>[...root.querySelectorAll('[aria-expanded="true"]')].some(visible);
+ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&escrito&&!document.querySelector('.v1011-layer')&&!lista())pregunta(e)},true);
+ window.addEventListener('click',e=>{if(escrito&&e.isTrusted&&e.target.matches?.('#modal-root [data-backdrop]'))pregunta(e)},true);
+}
 /* V1279 · UX: título de pestaña por pantalla, inicio de pantalla al cambiar de vista, avisos accesibles y salto al contenido. */
 {
  let lastPage=null;const _r=render;
@@ -21496,7 +21547,7 @@ window.viveIdleTest=(sec=30)=>new Promise(res=>{let busy=0,n=0;const ob='Perform
   const out=_r.apply(this,arguments);
   const current=ui.page;
   if(current!==previous){
-   lastPage=current;document.title='viver';
+   lastPage=current;document.title='viver';vNavAnota(!previous);
    if(!isMobileViewport()){
     if(previous)scrollPositions.set(previous,scroll);
     if(previous&&!document.querySelector('#modal-root .modal'))window.scrollTo(0,scrollPositions.get(current)||0);
@@ -22104,7 +22155,7 @@ document.addEventListener('click',function(ev){
   btn.addEventListener('click',()=>{if(typeof closeModal==='function')closeModal();else root.innerHTML='';});modal.prepend(btn);
  };
  const watch=new MutationObserver(decorate);watch.observe(root,{childList:true,subtree:false});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&root.querySelector('[role="dialog"]')){event.preventDefault();if(typeof closeModal==='function')closeModal();else root.innerHTML='';}},true);
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&root.querySelector('[role="dialog"]')&&![...root.querySelectorAll('[role="combobox"][aria-expanded="true"],[aria-haspopup="listbox"][aria-expanded="true"]')].some(x=>x.getClientRects().length)){event.preventDefault();if(typeof closeModal==='function')closeModal();else root.innerHTML='';}},true);
  decorate();
 })();
 ;
@@ -24922,6 +24973,7 @@ window.__v866Runners.v865=run;
  const remember=type=>e=>{const el=e.target;if(el&&el.nodeType===1&&!el.closest('.v1011-layer'))last={el,type,at:Date.now()}};
  ['click','submit','change'].forEach(t=>document.addEventListener(t,remember(t),true));
  const replay=t=>{
+  if(t.run){t.run();return true}
   const {el,type}=t;if(!el.isConnected)return false;
   if(type==='click')el.click();
   else if(type==='submit'&&el.requestSubmit)el.requestSubmit();
@@ -24929,12 +24981,12 @@ window.__v866Runners.v865=run;
   return true;
  };
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- function show(message,trigger){
+ function show(message,trigger,txt={}){
   open=true;
-  const danger=/elimin|borr|vaci|descart|reemplaz|quit|cancelar/i.test(message);
+  const danger=!!txt.title||/elimin|borr|vaci|descart|reemplaz|quit|cancelar/i.test(message);
   const lines=String(message).split('\n').filter(Boolean);
   const layer=document.createElement('div');layer.className='v1011-layer';
-  layer.innerHTML=`<section class="v1011-dialog${danger?' is-danger':''}" role="alertdialog" aria-modal="true" aria-labelledby="v1011-t"><h2 id="v1011-t">${danger?'Confirma esta acción':'¿Continuar?'}</h2>${lines.map(l=>`<p>${esc(l)}</p>`).join('')}<div class="v1011-actions"><button type="button" class="v1011-cancel">Cancelar</button><button type="button" class="v1011-ok">${danger?'Sí, continuar':'Continuar'}</button></div></section>`;
+  layer.innerHTML=`<section class="v1011-dialog${danger?' is-danger':''}" role="alertdialog" aria-modal="true" aria-labelledby="v1011-t"><h2 id="v1011-t">${esc(txt.title||(danger?'Confirma esta acción':'¿Continuar?'))}</h2>${lines.map(l=>`<p>${esc(l)}</p>`).join('')}<div class="v1011-actions"><button type="button" class="v1011-cancel">${esc(txt.cancel||'Cancelar')}</button><button type="button" class="v1011-ok">${esc(txt.ok||(danger?'Sí, continuar':'Continuar'))}</button></div></section>`;
   const prevFocus=document.activeElement;
   const close=ok=>{
    document.removeEventListener('keydown',key,true);layer.remove();open=false;
@@ -24947,6 +24999,7 @@ window.__v866Runners.v865=run;
   document.body.appendChild(layer);
   layer.querySelector('.v1011-cancel').focus();
  }
+ window.vConfirma=(txt,run)=>{if(!open)show(txt.text,{run},txt)};
  window.confirm=function(message){
   const msg=String(message??'');
   if(approved!==null&&approved===msg){approved=null;return true}

@@ -46898,3 +46898,23 @@ html body:is(.theme-black,.theme-dark) #app#app#app .vbm-filters select:not(#vk-
 html body:is(.theme-black,.theme-dark) #app#app#app #page :is(.v919-pill,.v1170-pill,.v1170-pct).near:not(#vk-x){color:#f5b04c!important;-webkit-text-fill-color:#f5b04c!important}
 /* Negro: las tarjetas de contenido van lisas, sin el destello blanco arriba. */
 html body:is(.theme-black,.theme-dark) #app#app#app #page :is(.vexp-panel,.vexp-kpi,.vinc-kpi,.v144-benefit-world [data-vlg~="panel"]):not(#vk-x):not(#vk-y)::after{background-image:none!important;box-shadow:none!important}
+/* Ventanas: borde de enfoque sólo en los campos, no en la ventana entera. */
+html body #modal-root#modal-root [role="dialog"][tabindex="-1"]:focus:not(#vk-x):not(#vk-y){outline:none!important}
+html body #modal-root .fastx-form.fastx-form .fastx-amount-cap{margin-bottom:6px!important}
+/* Eliminar movimiento: opaca y del alto de su contenido. */
+html body #modal-root#modal-root .modal.v51-delete-dialog:not(#vk-x):not(#vk-y){height:auto!important;min-height:0!important;margin:auto!important;padding-bottom:12px!important;border-radius:26px!important;background-color:#fff!important}
+html body #modal-root#modal-root .v51-delete-dialog :is(.v51-delete-body,.modal-head):not(#vk-x){height:auto!important;min-height:0!important;flex:none!important;background:none!important;box-shadow:none!important}
+html body #modal-root#modal-root#modal-root#modal-root .v51-delete-buttons button:last-child:not(#vk-x):not(#vk-y){background:#b3263a!important;border-color:#b3263a!important;color:#fff!important}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root .v54-delete-final{background:rgba(244,100,130,.12)!important;border-color:rgba(244,100,130,.3)!important;color:#ffb3c2!important}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root .modal.v51-delete-dialog:not(#vk-x):not(#vk-y){background-color:#141416!important}
+@media(min-width:791px){
+ html body #modal-root .v1110-grid2:has(>.v1028-picker){grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:790px){
+ /* 16 px: por debajo, iPhone amplía la pantalla al tocar el campo. */
+ html body #app#app .v708-search input:not(#vk-x){font-size:16px!important;outline:none!important}
+ html body #app#app .v708-search:focus-within{box-shadow:0 0 0 2px var(--vx-accent-ink,#3f3da0)!important}
+ html body #app#app#app :is(.vive-mobile-view-all,.v1500-link,.v273-personalize-link){position:relative}
+ html body #app#app#app :is(.vive-mobile-view-all,.v1500-link,.v273-personalize-link)::after{content:"";position:absolute;inset:-10px -8px;background:none}
+}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root .v51-delete-dialog .close:not(#vk-x):not(#vk-y){background:#1f1f22!important;color:#fff!important;border-color:rgba(255,255,255,.14)!important}

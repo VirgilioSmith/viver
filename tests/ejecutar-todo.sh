@@ -18,6 +18,7 @@ correr "flujos-ingresos (claro, Black y escritorio)" node tests/finanzas/flujos-
 for e in chromium webkit; do correr "vida-prioridades [$e]" env VP_BROWSER=$e node tests/finanzas/vida-prioridades.js; done
 correr "editar-movimientos" node tests/movimientos/editar-movimientos.js
 correr "categorias" node tests/finanzas/categorias.js
+correr "historial-atras" node tests/navegacion/historial-atras.js
 correr "prestamos" node tests/prestamos/prestamos.js
 for e in chromium webkit; do correr "horizonte [$e]" env ENGINE=$e node tests/finanzas/horizonte.js; done
 for t in seguridad/auth-sesion movimientos/detalles finanzas/suscripciones seguridad/red-team-seguridad seguridad/lectura-paginada seguridad/red-team-caos seguridad/red-team-carga diseno/red-team-visual finanzas/red-team-financiero; do correr "${t##*/}" node tests/$t.js; done
