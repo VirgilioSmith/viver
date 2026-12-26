@@ -46834,3 +46834,67 @@ html body .vxi .vxi-top .vxi-go:not(#vk-x){flex:1 0 100%;justify-content:center;
  html body #app#app#app .rail-sidebar .rail-action.active:not(#vk-x){background:color-mix(in srgb,var(--v424-accent-strong,#4f4cad) 13%,transparent)!important;border-radius:14px!important}
  html body:is(.theme-dark,.theme-black) #app#app#app .rail-sidebar .rail-action.active:not(#vk-x){background:color-mix(in srgb,var(--v424-accent-strong,#4f4cad) 55%,transparent)!important}
 }
+/* Colores de los gráficos: ingresos con el acento, egresos en coral, en los dos temas. */
+#app{--vx-trend-in:var(--vx-accent-ink,#3f3da0);--vx-trend-out:#d9607f;--vx-ramp-end:#c3ccda}
+body:is(.theme-black,.theme-dark) #app{--vx-trend-out:#f58aa3;--vx-ramp-end:#23272e}
+#app .legend-line.income{background:var(--vx-trend-in)}
+#app .legend-line.expenses{background:var(--vx-trend-out)}
+#app#app .trend-svg :is(.trend-axis,.trend-month){fill:var(--vx-text-2,#46566f);font-size:12px;font-weight:600}
+#app#app .trend-svg .trend-month.current{fill:var(--vx-accent-ink,#3f3da0);font-weight:700}
+#app#app .trend-svg .trend-income-point{stroke:var(--vx-trend-in)}
+#app#app .trend-svg .trend-expense-point{stroke:var(--vx-trend-out)}
+#app#app .trend-legend span{color:var(--vx-text-2,#46566f)}
+.vx-flip{display:inline-flex;transform:scaleX(-1)}
+/* Cabeceras de Análisis, Patrimonio y Préstamos: el acento tal cual, sin tinte azul encima. */
+html body:not(.theme-black):not(.theme-dark) #app#app#app #page :is(.analytic-hero,.v12-wealth-metric.hero,.vBanks-kpi){background-image:none!important;background-color:var(--vx-accent-strong)!important}
+@media(max-width:790px){
+ #app#app#app .analytics-world .analytic-hero{padding:18px!important}
+ #app#app#app .analytics-world .analytic-hero-strip:not(#vk-x){margin-top:0!important;padding-top:0!important;border-top:0!important}
+}
+@media(min-width:791px){
+ #app#app#app .vinc-title{display:none}
+ #app#app#app #page .vflow-head .vflow-period{margin-left:auto}
+ html body #app#app #page .v1170-hero-cat{padding:64px 34px 22px}
+ html body #app#app #page .v1170-hero-cat .v1170-hero-main{min-height:92px}
+ html body #app#app#app#app main.vBanksPc-world:not(#vk-x):not(#vk-y) #page#page .vBanksPc-bank[data-id="__all_banks__"] :is(strong,span:has(>strong)){overflow:visible!important}
+ html body #app#app#app#app main.vBanksPc-world:not(#vk-x):not(#vk-y) #page#page .vBanksPc-bank[data-id="__all_banks__"] strong{white-space:nowrap!important}
+}
+/* Negro: acento legible en iconos y textos; sin restos azul marino, blancos ni recuadros. */
+html body:is(.theme-black,.theme-dark) #app#app#app :is(.v1170-ic,.v1170-ic svg,.v1170-bcard>svg,.v1170-card>svg,.v1170-row>svg,.v726-linked-icon svg,.v934-vive-mark,.v919-row-side>svg,.v919-row-side>i,.vBanks-net-art svg,.v144-filter-row label){color:var(--vx-accent-ink)!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page#page table.annual-table tr.v27-balance-income :is(th,td):first-child{color:#5fd3a6!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page#page table.annual-table tr.v27-balance-expense :is(th,td):first-child{color:#f58aa3!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page#page table.annual-table tr.v27-balance-payments :is(th,td):first-child{color:var(--vx-accent-ink)!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page#page table.v12-year-table :is(th,td).v12-total:not(#vk-x),html body:is(.theme-black,.theme-dark) #app#app#app #page#page table.v12-year-table :is(th,td).v12-total+:is(th,td).num:not(#vk-x),html body:is(.theme-black,.theme-dark) #app#app#app #page#page .year-control{background-color:#1a1a1c!important}
+html body:is(.theme-black,.theme-dark) #app#app#app .donut:after{background:#0b0b0c!important}
+html body:is(.theme-black,.theme-dark) #app#app#app .analytics-world .donut{box-shadow:none;border-color:transparent!important}
+html body:is(.theme-black,.theme-dark) #app#app#app :is(.category-row .bar,.panel>.progress,.v187-comp-track){background-color:rgba(255,255,255,.12)!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page .panel :is(.mini-row,.listitem){border-color:rgba(255,255,255,.1)!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page .activity-icon{background:var(--vx-accent-soft)!important;color:var(--vx-accent-ink)!important}
+html body:is(.theme-black,.theme-dark) #app#app#app .ff-due.overdue{background:rgba(244,100,130,.18)!important;color:#ff9db2!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page#page .movement-metric-icon:not(#vk-x){background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.12)!important;box-shadow:none!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page :is(.vinc-act,.vexp-inst):not(#vk-x){background:transparent!important;box-shadow:none!important;border-radius:0!important;border-width:0 0 1px!important;border-color:rgba(255,255,255,.08)!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page :is(.vinc-act,.vexp-inst):last-child:not(#vk-x){border-bottom-width:0!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page .v1170-search:not(#vk-x){background-image:none!important;box-shadow:none!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page .v1170-add-hero:not(#vk-x){background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.34)!important;color:#fff!important}
+html body:is(.theme-black,.theme-dark) #app#app#app :is(.v1247-hero,.vinc-k1,.v277-physical-card) small{color:rgba(255,255,255,.86)!important;-webkit-text-fill-color:rgba(255,255,255,.86)!important}
+html body:is(.theme-black,.theme-dark) #app#app#app .vinc-kpi:not(.vinc-k1) small{color:rgba(255,255,255,.78)!important;-webkit-text-fill-color:rgba(255,255,255,.78)!important}
+html body:is(.theme-black,.theme-dark) #app#app#app .v919-row-side .v919-pill.good:not(#vk-x){color:#5fd3a6!important;-webkit-text-fill-color:#5fd3a6!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page .v322-cal-grid button.v322-cal-cell.level-1{background:var(--v878-pressure-1)!important;color:#e9f0fa!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page .v322-cal-grid button.v322-cal-cell.level-2{background:var(--v878-pressure-2)!important;color:#e9f0fa!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page .v322-cal-grid button.v322-cal-cell.level-3{background:var(--v878-pressure-3)!important;color:#101b2b!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page .v322-cal-grid button.v322-cal-cell.level-4{background:var(--v878-pressure-4)!important;color:#101b2b!important}
+/* Claro: textos pequeños que quedaban pálidos. */
+html body:not(.theme-black):not(.theme-dark) #app#app#app :is(.v64-subdebt,.v317-heat-label span,.v317-heat-foot span,.vive-mobile-commitment-sub,.v290-ring small){color:#46566f!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app :is(.v985-delta.up:not(.v985-soft),.v315-positive,.v105-capacity-rate strong,.vx2-chip.is-good,.v919-pill.good:not(#vk-x),.v708-row-right .positive){color:#0b6b43!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app .v985-delta.v985-soft{color:var(--vx-accent-ink)!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app .v919-pill.near:not(#vk-x){color:#8a5200!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app .v82-late-pill.has-late{color:#b3263a!important}
+html body:not(.theme-black):not(.theme-dark) #app#app#app .v322-cal-cell.level-4{color:#0b1626!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page#page .movement-metric:is(.movement-metric-count,.movement-metric-ending) .movement-metric-icon svg:not(#vk-x){color:var(--vx-accent-ink)!important}
+html body #app#app#app :is(.vbm-kick,.vbm-filters .v144-filter-row label){font-size:11.5px!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page .analytics-world .analytic-hero{background-image:none!important;background-color:var(--vx-accent-strong)!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page .vbm-add:not(#vk-x){background:var(--vx-accent-strong)!important;color:#fff!important}
+html body:is(.theme-black,.theme-dark) #app#app#app .vbm-filters select:not(#vk-x){background-color:#1a1a1c!important;border:1px solid rgba(255,255,255,.14)!important}
+html body:is(.theme-black,.theme-dark) #app#app#app #page :is(.v919-pill,.v1170-pill,.v1170-pct).near:not(#vk-x){color:#f5b04c!important;-webkit-text-fill-color:#f5b04c!important}
+/* Negro: las tarjetas de contenido van lisas, sin el destello blanco arriba. */
+html body:is(.theme-black,.theme-dark) #app#app#app #page :is(.vexp-panel,.vexp-kpi,.vinc-kpi,.v144-benefit-world [data-vlg~="panel"]):not(#vk-x):not(#vk-y)::after{background-image:none!important;box-shadow:none!important}
