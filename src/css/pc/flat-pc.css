@@ -25,7 +25,7 @@
  html body #app#app#app#app main #page#page :is(.vBanksPc-bank,.vBanksPc-filters,.v61-profile-switch,.v187-composition-item,.ff-obligation-row):not(#vk-x){background:var(--fp-row)!important;background-image:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-bottom:1px solid var(--fp-line)!important;border-radius:0!important}
  html body #app#app#app#app main #page#page .vBanksPc-bank.is-selected:not(#vk-x){background:color-mix(in srgb,var(--vx-accent) 10%,transparent)!important;border-radius:8px!important;border-bottom-color:transparent!important}
  /* Etiquetas y chips: planos, sin relieve */
- html body #app#app#app#app main #page#page :is(.vBanksPc-share,.vWalletPc-round,.vBanksPc-stat-icon,.vWalletPc-symbol):not(#vk-x){box-shadow:none!important;background-image:none!important}
+ html body #app#app#app#app main #page#page :is(.vBanksPc-share,.vBanksPc-stat-icon):not(#vk-x){box-shadow:none!important;background-image:none!important}
  html body #app#app#app#app main #page#page .vBanksPc-overview-tile:not(#vk-x){background:var(--fp-row)!important;background-image:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-bottom:1px solid var(--fp-line)!important;border-radius:0!important}
  html body #app#app#app#app main.main>.topbar .vhd-ctl:not(#vk-x){background:transparent!important;box-shadow:none!important;border:1px solid var(--fp-line)!important}
  /* Resumen: burbujas y barras sin volumen 3D (esferas, brillos ni degradados) */

@@ -47,7 +47,7 @@
 
   #app .vBanksPc-metrics, #app .vBanksPc-grid { display: grid; gap: clamp(12px, 1.12vw, 19px); }
   #app .vBanksPc-metrics { grid-template-columns: 1.12fr repeat(3,minmax(0,1fr)); margin-bottom: clamp(16px, 1.8vw, 30px); }
-  #app .vBanksPc :is(.vBanksPc-metric,.vBanksPc-bank-list,.vBanksPc-institution-summary,.vBanksPc-lane,.vBanksPc-consolidated,.vBanksPc-benefits,.v371-card-return,.v1301-insight) {
+  #app .vBanksPc :is(.vBanksPc-metric,.vBanksPc-bank-list,.vBanksPc-institution-summary,.vBanksPc-lane,.vBanksPc-benefits,.v371-card-return,.v1301-insight) {
     min-width: 0; border: 1px solid var(--bank-line); border-radius: clamp(17px, 1.7vw, 28px);
     background: var(--bank-glass); box-shadow: var(--bank-shadow);
   }
@@ -107,7 +107,7 @@
   #app .vBanksPc-meter { height: 7px; flex: 1; display: block; min-width: 14px; border-radius: 99px; background: var(--bank-track); overflow: hidden; }
   #app .vBanksPc-meter i { display: block; height: 100%; width: var(--use); border-radius: inherit; background: linear-gradient(90deg,#076c62,#0e9280); }
 
-  #app .vBanksPc :is(.v371-card-return,.v1301-insight,.vBanksPc-consolidated,.vBanksPc-benefits) { padding: clamp(12px, 1.25vw, 21px); margin: 0; }
+  #app .vBanksPc :is(.v371-card-return,.v1301-insight,.vBanksPc-benefits) { padding: clamp(12px, 1.25vw, 21px); margin: 0; }
   #app .vBanksPc .v371-return-heading > div, #app .vBanksPc .v371-return-heading h2 { width: 100%; }
   #app .vBanksPc .v371-return-heading .v266-overline { display: none; }
   #app .vBanksPc-benefits-link { display: flex; align-items: center; gap: 9px; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }

@@ -301,12 +301,6 @@ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-d
 html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product strong{font-size:15px!important}
 
 /* ═══ Detalle de producto: mismo diseño (tarjeta de acento + cristal), organizado y sin marcos anidados ═══ */
-@media(max-width:790px){
- /* tarjeta de acento: jerarquía clara con espacios */
- /* acciones: tres botones iguales */
- /* secciones: un solo nivel de cristal, sin tarjeta dentro de tarjeta */
- /* actividad: fila ordenada (descripción · importe), sin partir el importe */
-}
 html body #app#app#app#app #page#page .vBanks-screen-detail .vBanks-detail,html body #app#app#app#app #page#page .vBanks-screen-detail .vBanks-detail:focus,html body #app#app#app#app #page#page .vBanks-screen-detail .vBanks-detail:focus-visible{outline:none!important}
 
 /* ═══ Tarjeta dentro de Bancos · referencia: Wallet móvil (dimensiones, rótulos, cristal y cápsulas) ═══ */
@@ -345,10 +339,7 @@ html body #app#app#app#app #page#page .vBanks-screen-detail .vBanks-detail,html 
  html body #app#app#app#app #page#page .vBanks-screen-detail .v1190-hero button.v1190-primary *{color:var(--vx-accent-ink,#3d37a8)!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:600!important}
 }
 /* Préstamo / certificado dentro de Bancos: mismo criterio de Wallet (rótulos 12px/700/.07em, acciones contenidas) */
-@media(max-width:790px){
- html body #app#app#app#app #page#page .vBanks-screen-detail :is(.v1246-top,.v1246-actions){max-width:100%;min-width:0;box-sizing:border-box}
-}
-@media(max-width:790px){html body #app#app#app#app #page#page .vBanks-screen-detail :is(.v1246,.v1190-card,.v239-mobile-root){grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:790px){html body #app#app#app#app #page#page .vBanks-screen-detail :is(.v1190-card){grid-template-columns:minmax(0,1fr)!important}}
 @media (max-width:790px){html body #app#app#app#app #page#page .vBanksPc-benefits-link{min-height:44px!important;height:auto!important;display:inline-flex;align-items:center}}
 /* Oscuro: contadores de «Mis productos» con fondo propio (se fundían con el borde de la tarjeta). */
 html body:is(.theme-black,.theme-dark) #app#app#app#app#app #page#page .vBanks-mobile:has(>.vBanks-mobile-hero) .vBanks-mobile-tiles>button>:is(small,em){background:var(--vx-accent-strong)!important;color:var(--vx-on-accent)!important;-webkit-text-fill-color:currentColor!important}

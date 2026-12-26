@@ -4171,7 +4171,7 @@ function overview(){
  const yoy=v64PositionComparison();
  const v64Totals=v64CommitmentTotals();
  const dueAll=v99PendingForPeriod(ui.month).filter(x=>['card','loan','recurring','personal'].includes(x.kind));
- const monthlyObligations=v89DebtCapacity();
+ 
  const duelist=[
   {key:'card',name:'Tarjetas de crédito',icon:'card',route:'cards'},
   {key:'loan',name:'Préstamos bancarios',icon:'receipt',route:'loans'},
@@ -4279,7 +4279,7 @@ function moneyRegister(mode="page"){
  const active=ui.movementTab;
  const selector=active==='register'?`<div class="vr-register-top-nav"><span>OPERACIONES / REGISTRO</span><nav class="movement-tabs" aria-label="Vistas del centro">${[['all','Movimientos','cycle']].map(([id,name,ic])=>`<button class="movement-tab ${active===id?'active':''}" data-act="movementTab" data-id="${id}" ${active===id?'aria-current="page"':''}>${icon(ic)}<span>${name}</span></button>`).join('')}</nav></div>`:`<div class="movement-tabs-shell"><div class="movement-title"><span class="summary-tag">REGISTRO Y CONTROL</span><h2>Centro de operaciones inteligente.</h2><p>Ingresos, gastos, tarjetas, transferencias, efectivo y pagos: cada flujo muestra solamente lo necesario.</p></div><nav class="movement-tabs" aria-label="Vistas del centro de movimientos">${[['all','Movimientos','cycle']].map(([id,name,ic])=>`<button class="movement-tab ${active===id?'active':''}" data-act="movementTab" data-id="${id}" ${active===id?'aria-current="page"':''}>${icon(ic)}<span>${name}</span></button>`).join('')}</nav></div>`;
   const cashD=db.accounts.find(a=>a.kind==='cash'&&a.currency==='DOP'),cashU=db.accounts.find(a=>a.kind==='cash'&&a.currency==='USD');
-  const cashDValue=cashD?getAccountBalance(cashD):0,cashUValue=cashU?getAccountBalance(cashU):0;
+  const cashUValue=cashU?getAccountBalance(cashU):0;
   const rg=ui.registrationGroup||'pay';
  const registerGroups={
   receive:{label:'Recibir',sub:'Ingresos que llegan a tus saldos',modes:['income'],sideTitle:'Cada ingreso, a su cuenta.',sideCopy:'Elige la cuenta de destino, la fuente del dinero y el importe. Tu efectivo en pesos y dólares también está disponible.',accent:'mint',symbol:'↙'},
@@ -10717,7 +10717,7 @@ function vCrScope(M,k,bankId,per){
 }
 const vCrAge=mo=>mo===null?'Sin fecha':mo>=12?Math.floor(mo/12)+(Math.floor(mo/12)===1?' año':' años')+(mo%12?' '+(mo%12)+' m':''):mo+(mo===1?' mes':' meses');
 function vCrKpis(S,k,per){
- const perLabel=(VCR_PERIODS.find(p=>p[0]===per)||[])[1],g=S.growth;
+ const g=S.growth;
  const kpi=(ico,label,value,foot,cls='')=>`<article class="vcr-kpi ${cls}"><span class="vcr-ico">${icon(ico)}</span><div><small>${label}</small><strong>${value}</strong><span class="vcr-foot">${foot}</span></div></article>`;
  return `<section class="vcr-kpis" aria-label="Indicadores de evolución de créditos">
   ${kpi('card','Capacidad actual',vCrMoney(S.current,k),'Límites sin duplicar compartidos','is-main')}

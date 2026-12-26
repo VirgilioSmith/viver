@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Ejecuta TODAS las pruebas automáticas y resume el resultado. Toda prueba nueva en tests/<tema>/ se incluye sola.
-# Uso: bash tests/ejecutar-todo.sh [salida.txt]      EN_PARALELO=3 (por defecto) · AXE=/ruta/axe.min.js (activa la prueba de accesibilidad)
+# Uso: bash tests/ejecutar-todo.sh [salida.txt] (detalle de los fallos en salida.txt.fallos)      EN_PARALELO=3 (por defecto) · AXE=/ruta/axe.min.js (activa la prueba de accesibilidad)
 cd "$(dirname "$0")/.." || exit 1
-RESULTADO=${1:-/tmp/resultado-pruebas.txt}; : > "$RESULTADO"
+RESULTADO=${1:-/tmp/resultado-pruebas.txt}; : > "$RESULTADO"; rm -f "$RESULTADO.fallos"
 # Una línea del plan = [VARIABLES] orden. Aquí, las que se repiten con otra variante; el resto se descubre más abajo.
 plan() {
   for f in supabase/tests/*.test.mjs tests/logica/*.test.js; do echo "node --test $f"; done
@@ -21,7 +21,7 @@ plan() {
 }
 una() {
   local log t0 r; log=$(mktemp); t0=$(date +%s)
-  if timeout 900 env $1 > "$log" 2>&1; then r=APROBADA; else r=FALLIDA; fi
+  if timeout 900 env $1 > "$log" 2>&1; then r=APROBADA; else r=FALLIDA; { echo "=== $1"; tail -40 "$log"; } >> "$RESULTADO.fallos"; fi
   printf '%s | %s | %ss | %s\n' "$r" "$1" "$(( $(date +%s)-t0 ))" "$(tail -1 "$log" | cut -c1-110)" | tee -a "$RESULTADO"; rm -f "$log"
 }
 export -f una; export RESULTADO

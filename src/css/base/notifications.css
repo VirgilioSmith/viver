@@ -23,7 +23,7 @@ body:is(.theme-black,.theme-dark) .vn-dialog {
 }
 .vn-dialog::backdrop {background:var(--vn-base,#202431);opacity:.58}
 body:has(.vn-dialog[open]) {overflow:hidden}
-body:has(.vn-dialog[open]:not(.vn-side)) :is(.vive-mobile-dock,.topbar,.vive-mobile-top,.mobile-bar,.sidebar) {visibility:hidden}
+body:has(.vn-dialog[open]:not(.vn-side)) :is(.vive-mobile-dock,.topbar,.vive-mobile-top,.sidebar) {visibility:hidden}
 .vn-inner {display:flex;flex-direction:column;height:100%;padding-top:env(safe-area-inset-top);box-sizing:border-box}
 .vn-header,.vn-body {box-sizing:border-box;width:min(100%,820px);margin-inline:auto;padding-inline:max(clamp(14px,4vw,28px),env(safe-area-inset-left)) max(clamp(14px,4vw,28px),env(safe-area-inset-right))}
 .vn-header {flex:none;padding-bottom:8px;touch-action:none}

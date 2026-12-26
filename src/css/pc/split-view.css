@@ -152,12 +152,12 @@ html body.vsplit-has-reg .v156-feedback-layer .v156-feedback-veil{display:none!i
 /* Tablas anuales (Categoría … Total, Prom.): en un panel la tabla se desplaza (desplazamiento horizontal propio); Total y Prom. dejan de ser columnas fijas
    (su desfase de 115 px supone un ancho que el panel no tiene) y la columna Categoría lleva fondo opaco para no
    superponerse a los meses (en la vista convencional la tabla cabe y no se nota). */
-html body.vsplit-on #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) #page#page :is(.v12-table-scroller,.v198-auto-category-scroll,.v198-auto-matrix-scroll){overflow-x:auto!important;overflow-y:hidden!important;max-width:100%!important}
-html body.vsplit-on #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) #page#page :is(table.v12-year-table,table.matrix-detail-table) :is(th,td):nth-last-child(-n+2){position:static!important}
-html body.vsplit-on #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) #page#page :is(table.v12-year-table,table.matrix-detail-table) :is(th,td).v12-sticky{background:#fff!important}
-html body.vsplit-on #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) #page#page :is(table.v12-year-table,table.matrix-detail-table) thead th.v12-sticky{z-index:6!important}
-html body.vsplit-on.theme-dark #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) #page#page :is(table.v12-year-table,table.matrix-detail-table) :is(th,td).v12-sticky{background:#141b2b!important}
-html body.vsplit-on.theme-black #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) #page#page :is(table.v12-year-table,table.matrix-detail-table) :is(th,td).v12-sticky{background:#000!important}
+html body.vsplit-on #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) #page#page :is(.v12-table-scroller,.v198-auto-category-scroll){overflow-x:auto!important;overflow-y:hidden!important;max-width:100%!important}
+html body.vsplit-on #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) #page#page :is(table.v12-year-table) :is(th,td):nth-last-child(-n+2){position:static!important}
+html body.vsplit-on #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) #page#page :is(table.v12-year-table) :is(th,td).v12-sticky{background:#fff!important}
+html body.vsplit-on #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) #page#page :is(table.v12-year-table) thead th.v12-sticky{z-index:6!important}
+html body.vsplit-on.theme-dark #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) #page#page :is(table.v12-year-table) :is(th,td).v12-sticky{background:#141b2b!important}
+html body.vsplit-on.theme-black #app#app#app#app#app#app main.main:not(#vk-x):not(#vk-y) #page#page :is(table.v12-year-table) :is(th,td).v12-sticky{background:#000!important}
 /* Paneles estrechos (≈520–760 px): se reorganizan los mismos componentes de escritorio, sin escalar ni ocultar datos.
    - Encabezado: el título no se parte letra a letra; las acciones bajan de línea cuando no caben.
    - Pestañas y filtros segmentados: una sola línea con desplazamiento horizontal propio.

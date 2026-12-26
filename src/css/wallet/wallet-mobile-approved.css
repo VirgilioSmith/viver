@@ -270,18 +270,10 @@
   html body #app#app main.world-wallet #page#page .v371-card-return .v371-return-tile > small{
     font-size:12px!important;
   }
-  html body #app#app main.world-wallet #page#page .wallet-consumption-hero{
-    display:grid!important;grid-template-columns:minmax(88px,35%) minmax(0,1fr)!important;
-    gap:clamp(10px,3vw,16px)!important;align-items:center!important;
-    margin:10px 0!important;
-  }
   html body #app#app main.world-wallet #page#page .v1301-distribution .v1301-total strong{
     font-size:clamp(19px,5.6vw,27px)!important;
     line-height:1.18!important;
     white-space:normal!important;overflow-wrap:break-word!important;
-  }
-  html body #app#app main.world-wallet #page#page .wallet-mobile-empty-consumption{
-    margin:9px 0;color:var(--wallet-ref-muted);font-size:12px;
   }
   /* Detalle de beneficios: botones iguales y lista de productos alineada. */
   html body #app#app main.world-wallet #page#page .wallet-benefits-mobile .wallet-benefits-mobile-header{

@@ -3,10 +3,10 @@
 @media(min-width:791px){
  html body #app#app #page{--lg-title:clamp(20px,1.5vw,26px);--lg-label:clamp(13px,.95vw,15px);--lg-value:clamp(18px,1.4vw,24px);--lg-text:clamp(13px,.95vw,15px)}
  /* Títulos: icono a la izquierda en el mismo lugar y del mismo tamaño */
- html body #app#app #page :is(.vWalletPc-right,.vBanksPc-insights) :is(.v371-return-heading h2,.vWalletPc-cuts h2,.vWalletPc-consumption h2,.vBanks-certificates-head h2,.v1301-insight summary h2){
+ html body #app#app #page :is(.vBanksPc-insights) :is(.v371-return-heading h2,.vBanks-certificates-head h2,.v1301-insight summary h2){
   display:flex!important;align-items:center;gap:12px;margin:0!important;font-size:var(--lg-title)!important;font-weight:700!important;letter-spacing:-.025em!important;line-height:1.15!important}
- html body #app#app #page :is(.vWalletPc-right,.vBanksPc-insights) :is(.v371-return-heading h2,.vWalletPc-cuts h2,.vWalletPc-consumption h2,.vBanks-certificates-head h2,.v1301-insight summary h2) button{display:inline-flex!important;align-items:center;gap:12px;font:inherit!important;letter-spacing:inherit!important}
- html body #app#app #page :is(.vWalletPc-right,.vBanksPc-insights) :is(.v371-return-heading h2,.vWalletPc-cuts h2,.vWalletPc-consumption h2,.vBanks-certificates-head h2,.v1301-insight summary h2) svg:first-child{width:28px!important;height:28px!important;flex:none;color:var(--wallet-accent,var(--vx-accent-ink))}
+ html body #app#app #page :is(.vBanksPc-insights) :is(.v371-return-heading h2,.vBanks-certificates-head h2,.v1301-insight summary h2) button{display:inline-flex!important;align-items:center;gap:12px;font:inherit!important;letter-spacing:inherit!important}
+ html body #app#app #page :is(.vBanksPc-insights) :is(.v371-return-heading h2,.vBanks-certificates-head h2,.v1301-insight summary h2) svg:first-child{width:28px!important;height:28px!important;flex:none;color:var(--wallet-accent,var(--vx-accent-ink))}
  /* Beneficios y retorno */
  html body #app#app #page :is(.vWalletPc-return,.vBanksPc-insights .v371-card-return) .v371-return-tile{gap:6px!important}
  html body #app#app #page :is(.vWalletPc-return,.vBanksPc-insights .v371-card-return) .v371-return-tile small{font-size:var(--lg-label)!important;font-weight:600!important;line-height:1.2!important;white-space:nowrap}

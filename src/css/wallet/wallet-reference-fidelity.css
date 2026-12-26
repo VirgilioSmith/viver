@@ -17,14 +17,14 @@ html body:is(.theme-black,.theme-dark) #app#app main:is(.world-wallet,.vBanksPc-
   --wallet-ref-highlight:radial-gradient(ellipse at 94% 0%,rgba(255,255,255,.11),transparent 48%);
   --wallet-ref-shadow:0 8px 25px rgba(0,0,0,.29),inset 0 1px 1px rgba(255,255,255,.10);
 }
-html body[data-vive-bg] #app#app main.world-wallet #page#page :is(.v266-wallet-panel,.vWalletPc-panel,.vWalletPc-stat,.v266-selected-balance,.v1244-cutpanel){
+html body[data-vive-bg] #app#app main.world-wallet #page#page :is(.v266-wallet-panel,.vWalletPc-panel,.v266-selected-balance,.v1244-cutpanel){
   background:var(--wallet-ref-highlight),var(--wallet-ref-surface)!important;
   border:1px solid var(--wallet-glass-edge,rgba(255,255,255,.78))!important;
   border-radius:23px!important;box-shadow:var(--wallet-ref-shadow)!important;
   -webkit-backdrop-filter:blur(28px) saturate(140%)!important;
   backdrop-filter:blur(28px) saturate(140%)!important;
 }
-html body #app#app main.world-wallet #page#page :is(.v1301-ranked,.vWalletPc-limits,.vWalletPc-legend) {
+html body #app#app main.world-wallet #page#page :is(.v1301-ranked) {
   background:transparent!important;box-shadow:none!important;
 }
 html body #app#app main.world-wallet #page#page :is(.v1301-rank,.vWalletPc-limit-row,.vWalletPc-legend button) {
@@ -198,9 +198,6 @@ html body #app#app main.world-wallet #page#page :is(.v1301-insight,.v371-card-re
   html body #app#app main.world-wallet #page#page .v1301-distribution summary p{
     display:none!important;
   }
-  html body #app#app main.world-wallet #page#page .v1301-distribution .v1301-distribution-body{
-    margin-top:8px!important;
-  }
   html body #app#app main.world-wallet #page#page .v1301-distribution .v1301-total{
     padding:0!important;border:0!important;
   }
@@ -335,12 +332,6 @@ html body #app#app main.world-wallet #page#page :is(.v1301-insight,.v371-card-re
   html body #app#app main.world-wallet #page#page .v1301-distribution{
     padding:clamp(14px,4vw,18px)!important;
   }
-  html body #app#app main.world-wallet #page#page .wallet-consumption-hero{
-    grid-template-columns:minmax(94px,36%) minmax(0,1fr)!important;
-    gap:clamp(12px,3.5vw,18px)!important;
-    align-items:center!important;
-    margin:10px 0 12px!important;
-  }
   html body #app#app main.world-wallet #page#page .v1301-distribution .v1301-total strong{
     font-size:clamp(18px,5.5vw,26px)!important;
     overflow-wrap:break-word!important;
@@ -390,23 +381,23 @@ html body #app#app main.world-wallet #page#page :is(.v1301-insight,.v371-card-re
   }
 }
 @media(min-width:791px){
-  html body #app#app main:is(.vWalletPc-world,.vBanksPc-world){
+  html body #app#app main:is(.vBanksPc-world){
     padding-top:14px!important;
     padding-inline:clamp(16px,1.65vw,28px)!important;
   }
-  html body #app#app main:is(.vWalletPc-world,.vBanksPc-world) #page#page :is(.vWalletPc-stats,.vBanksPc-metrics){
+  html body #app#app main:is(.vBanksPc-world) #page#page :is(.vBanksPc-metrics){
     gap:11px!important;margin-bottom:17px!important;
   }
-  html body #app#app main:is(.vWalletPc-world,.vBanksPc-world) #page#page :is(.vWalletPc-stat,.vBanksPc-metric){
+  html body #app#app main:is(.vBanksPc-world) #page#page :is(.vBanksPc-metric){
     padding:15px!important;min-height:101px!important;
     gap:11px!important;
   }
-  html body #app#app main:is(.vWalletPc-world,.vBanksPc-world) #page#page :is(.vWalletPc-grid,.vBanksPc-grid){
+  html body #app#app main:is(.vBanksPc-world) #page#page :is(.vBanksPc-grid){
     gap:12px!important;align-items:stretch!important;
   }
 }
 @media(min-width:1121px){
-  html body #app#app main:is(.vWalletPc-world,.vBanksPc-world) #page#page :is(.vWalletPc-grid,.vBanksPc-grid){
+  html body #app#app main:is(.vBanksPc-world) #page#page :is(.vBanksPc-grid){
     grid-template-columns:minmax(182px,.82fr) minmax(0,1.7fr) minmax(0,1.34fr)!important;
   }
 }
@@ -519,7 +510,7 @@ html body #app#app main.world-wallet #page#page :is(.v1301-insight,.v371-card-re
     font-size:clamp(12px,.98vw,15px)!important;font-weight:700!important;
     line-height:1.2;letter-spacing:-.025em;overflow-wrap:anywhere;
   }
-  html body #app#app main.vBanksPc-world #page#page :is(.vBanksPc-overview-name small,.vBanksPc-overview-foot,.vBanksPc-product small){
+  html body #app#app main.vBanksPc-world #page#page :is(.vBanksPc-overview-name small,.vBanksPc-product small){
     font-size:clamp(12px,.96vw,14px)!important;font-weight:400!important;line-height:1.25!important;
   }
   html body #app#app main.vBanksPc-world #page#page :is(.vBanksPc-overview-metric strong,.vBanksPc-product b){

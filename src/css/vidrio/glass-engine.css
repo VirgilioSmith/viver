@@ -289,13 +289,13 @@ html body #v361-pressure-day-dialog .v361-pressure-sheet::after,html body #v705-
 html body :is(#v361-pressure-day-dialog .v361-pressure-sheet,#v705-spent-dialog .v705-detail-sheet,#modal-root .vab-dialog,#modal-root .v-reconcile-dialog,[role="dialog"][aria-labelledby="v186-deep-title"],[role="dialog"][aria-labelledby="v187DetailTitle"],[role="dialog"][aria-labelledby="v187HistoryTitle"])>*{position:relative;z-index:1}
 html body #v361-pressure-day-dialog .v361-pressure-sheet::after,html body #v705-spent-dialog .v705-detail-sheet::after,html body #modal-root .vab-dialog::after,html body #modal-root .v-reconcile-dialog::after,html body [role="dialog"][aria-labelledby="v186-deep-title"]::after,html body [role="dialog"][aria-labelledby="v187DetailTitle"]::after,html body [role="dialog"][aria-labelledby="v187HistoryTitle"]::after{-webkit-mask-composite:source-in;mask-composite:intersect}
 /* El contenido queda por encima de la capa decorativa */
-:is(.vg-fracture,.vg-modal,.vg-sheet,.vg-strategic)>*{position:relative;z-index:1}
+:is(.vg-modal,.vg-sheet,.vg-strategic)>*{position:relative;z-index:1}
 /* Degradado de aparición: la rama se disuelve alejándose de la esquina iluminada */
 .vg-modal::after,.vg-sheet::after,.vg-strategic::after{
  -webkit-mask-composite:source-in;mask-composite:intersect;
 }
-html.vg-reduce-transparency :is(.vg-fracture,.vg-modal,.vg-sheet,.vg-strategic)::after{display:none}
-@media (forced-colors:active){:is(.vg-fracture,.vg-modal,.vg-sheet,.vg-strategic)::after{display:none}}
+html.vg-reduce-transparency :is(.vg-modal,.vg-sheet,.vg-strategic)::after{display:none}
+@media (forced-colors:active){:is(.vg-modal,.vg-sheet,.vg-strategic)::after{display:none}}
 
 /* ---------- R4 · Legibilidad: la opacidad del material nunca toca al contenido ---- */
 /* Deshabilitado y cargando: se atenúa el color/relleno, no el contenedor completo. */
@@ -304,7 +304,7 @@ html.vg-reduce-transparency :is(.vg-fracture,.vg-modal,.vg-sheet,.vg-strategic):
 @keyframes vg-glow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),var(--_sh)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),var(--_sh),0 0 0 3px color-mix(in srgb,var(--vg-accent) 22%,transparent)}}
 @media (prefers-reduced-motion:reduce){[aria-busy="true"].vg-card,[aria-busy="true"].vg-kpi,.vg-button.is-loading{animation:none}}
 /* Cifras financieras protegidas: nunca heredan transparencia ni desenfoque del contenedor */
-:is(.vg-kpi strong,.vg-table td,.vg-money){opacity:1;-webkit-backdrop-filter:none;backdrop-filter:none;font-variant-numeric:tabular-nums}
+:is(.vg-kpi strong,.vg-table td){opacity:1;-webkit-backdrop-filter:none;backdrop-filter:none;font-variant-numeric:tabular-nums}
 
 /* ---------- R5 · Ventanas de «zoom» (desgloses patrimoniales, tarjetas, liquidez, deudas, histórico) ---------- */
 html body :is(.v186-deep-close,.v187-modal-close){width:38px;height:38px;border-radius:50%;display:grid;place-items:center;padding:0;font-size:22px;line-height:1}
@@ -485,9 +485,9 @@ body:is(.theme-dark,.theme-black) #app#app#app .vive-mobile-view-all{color:var(-
 html body #app#app#app .v316-budget-orbit.over{
  border:1.5px solid color-mix(in srgb,#d9374f 55%,rgba(255,255,255,.4))!important;
  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px color-mix(in srgb,#d9374f 18%,transparent),0 0 0 4px color-mix(in srgb,#d9374f 10%,transparent),0 12px 28px -14px color-mix(in srgb,#d9374f 55%,transparent)!important}
-html body #app#app#app .v316-budget-orbit.over :is(strong,b,.v316-pct,span:nth-child(2)){color:#c62d45!important}
+html body #app#app#app .v316-budget-orbit.over :is(strong,b,span:nth-child(2)){color:#c62d45!important}
 html body #app#app#app .v316-budget-orbit.over small{color:#a7283d!important;font-weight:600}
-body:is(.theme-dark,.theme-black) #app#app#app .v316-budget-orbit.over :is(strong,b,.v316-pct,span:nth-child(2)){color:#ff7a8e!important}
+body:is(.theme-dark,.theme-black) #app#app#app .v316-budget-orbit.over :is(strong,b,span:nth-child(2)){color:#ff7a8e!important}
 body:is(.theme-dark,.theme-black) #app#app#app .v316-budget-orbit.over small{color:#ff9aa9!important}
 
 /* ============================================================================
@@ -569,8 +569,8 @@ html body #app#app#app#app#app main.vBanksPc-world #page#page .vBanksPc-mockup .
 html body #app#app#app#app#app main.vBanksPc-world #page#page .vBanksPc-mockup .vBanksPc-overview-name{white-space:nowrap}
 /* PC · el selector de mes de Suscripciones también flota sobre la franja de Intelligence */
 /* selector de mes: el texto «November 2026» ya no se recorta bajo el icono del calendario */
-html body #app#app :is(.v137-wealth-month-control,.v1170-date,.ff-month-filter){min-width:172px}
-html body #app#app :is(.v137-wealth-month-control,.v1170-date,.ff-month-filter) input{min-width:140px}
+html body #app#app :is(.v1170-date,.ff-month-filter){min-width:172px}
+html body #app#app :is(.v1170-date,.ff-month-filter) input{min-width:140px}
 /* R-fix · Préstamos (móvil): el contenedor de la lista (cuadrado) no es una tarjeta —lo es cada préstamo—; y en Black no hay bandas grises detrás del título de sección ni del nombre */
 /* R-fix · «Ampliar catálogo» / formularios en hoja (móvil): las filas no se estiran (hueco bajo el emoji) y el pie queda anclado al fondo de la hoja */
 html body #modal-root#modal-root#modal-root#modal-root .modal.vsheet .v900-cat,html body #modal-root#modal-root#modal-root#modal-root .modal.vsheet .form-grid{align-content:start!important;grid-auto-rows:auto!important}
@@ -597,14 +597,12 @@ html body #app#app .v242-settings-home .v242-settings-rows{-webkit-mask-image:-w
    Wallet y Bancos no se tocan (ya usan estos valores). Móvil no cambia. */
 @media (min-width:791px){
  :root{--vk-kpi:clamp(26px,2.2vw,36px);--vk-hero:clamp(40px,3.3vw,52px);--vk-w:700;--vk-track:-.035em;--vk-lh:1.08;--vk-label:clamp(14px,1.05vw,16px);--vk-radius:24px;--vk-em:.55}
- html body #app#app#app #page#page :is(.vinc-kpi,.vexp-kpi,.vflow-kpi,.matrix-top-kpis>.kpi,.movement-metric,.v1170-kpi,.v1200-kpi,.advanced-stat,.vPatrimony-position-part,.v12-wealth-metric,.ff-obligation-total,.v1170-hero-main,.v1200-hmain){container-type:inline-size}
+ html body #app#app#app #page#page :is(.vinc-kpi,.vexp-kpi,.vflow-kpi,.matrix-top-kpis>.kpi,.movement-metric,.v1170-kpi,.v1200-kpi,.vPatrimony-position-part,.v12-wealth-metric,.ff-obligation-total,.v1170-hero-main,.v1200-hmain){container-type:inline-size}
  /* espacio que ocupan icono, flecha o acompañantes junto a la cifra */
  html body #app#app#app #page#page :is(.vinc-kpi,.vexp-kpi,.vflow-kpi,.movement-metric){--vk-reserve:70px}
  html body #app#app#app #page#page :is(.v1170-kpi,.v1200-kpi){--vk-reserve:54px}
  html body #app#app#app #page#page .ff-obligation-total{--vk-reserve:205px}
- html body #app#app#app #page#page :is(
-   .vinc-kpi>div>strong,.vexp-kpi>div>strong,.vflow-kpi>div>strong,.movement-metric-content>strong,.v1170-kpi>div>b,.v1200-kpi>div>b,
-   .advanced-stat>strong,.vPatrimony-position-part:not(:first-child)>strong,.v12-wealth-metric:not(.hero)>strong,.ff-obligation-total>strong){
+ html body #app#app#app #page#page :is(.vinc-kpi>div>strong,.vexp-kpi>div>strong,.vflow-kpi>div>strong,.movement-metric-content>strong,.v1170-kpi>div>b,.v1200-kpi>div>b,.vPatrimony-position-part:not(:first-child)>strong,.v12-wealth-metric:not(.hero)>strong,.ff-obligation-total>strong){
   font-size:min(var(--vk-kpi),calc((100cqi - var(--vk-reserve,0px)) / (var(--vk-row-chars,var(--vx-chars,6)) * var(--vk-em))))!important;
   font-weight:var(--vk-w)!important;letter-spacing:var(--vk-track)!important;line-height:var(--vk-lh)!important;white-space:nowrap}
  html body #app#app#app #page#page :is(.v1170-big,.v1200-big,.vPatrimony-position-part:first-child>strong,.v12-wealth-metric.hero>strong,.ff-pos-amount){
@@ -760,12 +758,7 @@ html:root,html:root body,html:root body .main{scrollbar-width:none;scrollbar-gut
 }
 
 /* ==== Evolución del crédito utilizado (Wallet) · mismo sistema de tokens que el resto de la app ==== */
-.vce-delta:focus-visible,.vce-ranges button:focus-visible,.vce-plot:focus-visible{outline:2px solid var(--vce-line);outline-offset:2px}
-.vce-ylab,.vce-xlab{fill:var(--vx-text-2,#3b4e69);font-size:11px;font-weight:550;font-variant-numeric:tabular-nums}
-.vce-tip em.is-up{color:#ff9aa6}.vce-tip em.is-down{color:#7fe0b4}
 @keyframes vce-draw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.vce-line{animation:none;stroke-dashoffset:0}.vce-dot{transition:none}}
-@media (max-width:790px){.vce-plot{height:190px;min-height:170px}.vce-head h2{font-size:17px}.vce-ylab,.vce-xlab{font-size:10.5px}}
 /* Wallet PC: el gráfico ocupa el ancho de «Mis productos» + «Estado del crédito», debajo de ambos; la columna derecha abarca las dos filas */
 /* V1410 · Ingresos anticipados (Bonificación y Doble sueldo) */
 .vxi{display:grid;gap:14px;padding:clamp(14px,1.6vw,22px)}
@@ -797,8 +790,6 @@ html body #app#app#app#app .vxi .vxi-go:not(#vk-x):not(#vk-y):not(#vk-z):not(#vk
 .vs-group[data-vs-group]>.v71-search-section{padding-bottom:6px}
 
 /* Wallet móvil: «Evolución del crédito utilizado» como píldora plegable (cerrada) */
-.vce-fold>summary::-webkit-details-marker{display:none}.vce-fold>summary::marker{content:''}
-.vce-fold>summary .v1301-disclose-arrow svg{transition:transform .2s}.vce-fold[open]>summary .v1301-disclose-arrow svg{transform:rotate(90deg)}
 
 /* Explorar unificado (Buscar integrado): la barra se transforma en Inicio · centro estratégico · Buscar y, al buscar, en un campo. */
 html body #app#app#app .vive-mobile-dock:not(.is-compact) .vive-mobile-dock-item[aria-label="Buscar"]{display:none!important}

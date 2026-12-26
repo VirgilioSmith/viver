@@ -33,7 +33,7 @@ html body.theme-black[data-vive-bg][data-vive-bg],html body.theme-dark[data-vive
   radial-gradient(ellipse 80% 60% at 112% 22%,color-mix(in srgb,var(--lg-complement) 11%,transparent),transparent 74%),#000;
 }
 /* Nivel 02 · cristal translúcido (superficies principales) */
-html body #app#app #page :is(.panel,.v134-panel,.bank-card,.loan-product,.cert-card,.vWalletPc-panel,.v266-wallet-panel,.vBanksPc-bank-list,.vBanksPc-institution,.ff-tile:not(.ff-health-card),.v431-tile,.movement-metric,.summary-glass,.kpi,.v1170-panel,.v1170-bcard,.v290-budget-web,.v1301-insight,.vWalletPc-stat,.theme-settings){
+html body #app#app #page :is(.panel,.v134-panel,.loan-product,.vWalletPc-panel,.v266-wallet-panel,.vBanksPc-bank-list,.vBanksPc-institution,.ff-tile:not(.ff-health-card),.movement-metric,.summary-glass,.kpi,.v1170-panel,.v1170-bcard,.v290-budget-web,.v1301-insight,.theme-settings){
  background-image:var(--lg-shine),var(--lg-refract)!important;
  border-color:var(--lg-edge)!important;
  box-shadow:var(--lg-in-top),var(--lg-in-bot),var(--lg-shadow-1),var(--lg-shadow-2)!important;
@@ -41,12 +41,12 @@ html body #app#app #page :is(.panel,.v134-panel,.bank-card,.loan-product,.cert-c
 /* KPI de Bancos PC (conservan su tinte propio): solo iluminación y borde */
 html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-metric{border-color:var(--lg-edge)!important;box-shadow:var(--lg-in-top),var(--lg-in-bot),var(--lg-shadow-1),var(--lg-shadow-2)!important}
 /* Nivel 03 · cristal ligero (filas y desgloses): sin desenfoque propio */
-html body #app#app #page :is(.v1170-card,.v187-interactive-kpi,.v58-metric,.v1170-kpi,.vPatrimony-position-part,.vBanksPc-product,.vBanksPc-overview-tile,.v919-row,.advanced-stat,.vBanksPc-bank,.v12-table-scroller,.table-wrap.matrix-scroll,.v61-profile-switch){
+html body #app#app #page :is(.v1170-card,.v187-interactive-kpi,.v58-metric,.v1170-kpi,.vPatrimony-position-part,.vBanksPc-product,.vBanksPc-overview-tile,.v919-row,.vBanksPc-bank,.v12-table-scroller,.table-wrap.matrix-scroll,.v61-profile-switch){
  background-image:var(--lg-shine-soft)!important;
  border-color:var(--lg-edge-soft)!important;
  box-shadow:var(--lg-in-top),0 2px 8px rgba(28,39,59,.03)!important}
-body.theme-black #app#app #page :is(.v1170-card,.v187-interactive-kpi,.v58-metric,.v1170-kpi,.vPatrimony-position-part,.vBanksPc-product,.vBanksPc-overview-tile,.v919-row,.advanced-stat,.vBanksPc-bank,.v12-table-scroller,.table-wrap.matrix-scroll,.v61-profile-switch),
-body.theme-dark #app#app #page :is(.v1170-card,.v187-interactive-kpi,.v58-metric,.v1170-kpi,.vPatrimony-position-part,.vBanksPc-product,.vBanksPc-overview-tile,.v919-row,.advanced-stat,.vBanksPc-bank,.v12-table-scroller,.table-wrap.matrix-scroll,.v61-profile-switch){box-shadow:var(--lg-in-top),0 4px 12px rgba(0,0,0,.35)!important}
+body.theme-black #app#app #page :is(.v1170-card,.v187-interactive-kpi,.v58-metric,.v1170-kpi,.vPatrimony-position-part,.vBanksPc-product,.vBanksPc-overview-tile,.v919-row,.vBanksPc-bank,.v12-table-scroller,.table-wrap.matrix-scroll,.v61-profile-switch),
+body.theme-dark #app#app #page :is(.v1170-card,.v187-interactive-kpi,.v58-metric,.v1170-kpi,.vPatrimony-position-part,.vBanksPc-product,.vBanksPc-overview-tile,.v919-row,.vBanksPc-bank,.v12-table-scroller,.table-wrap.matrix-scroll,.v61-profile-switch){box-shadow:var(--lg-in-top),0 4px 12px rgba(0,0,0,.35)!important}
 /* Nivel 04 · cristal cromático (protagonistas): refracción y reflejo superior sobre el degradado del acento */
 /* Nivel 05 · cristal flotante (navegación móvil, menús, modales, FAB) */
 html body #app#app :is(.vive-mobile-dock,.v789-product-sheet,.v749-screen){
@@ -57,18 +57,18 @@ html body #app#app :is(.v249-register-fab,.v708-movements-fab){box-shadow:var(--
 body.theme-black #app#app :is(.vive-mobile-dock,.v789-product-sheet,.v749-screen),body.theme-dark #app#app :is(.vive-mobile-dock,.v789-product-sheet,.v749-screen){box-shadow:var(--lg-in-top),0 14px 40px rgba(0,0,0,.55)!important}
 /* Degradación progresiva y movimiento reducido */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
- html body #app#app #page :is(.panel,.v134-panel,.bank-card,.vWalletPc-panel,.v266-wallet-panel,.ff-tile,.v431-tile){background-color:rgba(255,255,255,.9)!important}
- body.theme-black #app#app #page :is(.panel,.v134-panel,.bank-card,.vWalletPc-panel,.v266-wallet-panel,.ff-tile,.v431-tile){background-color:rgba(24,27,34,.95)!important}
+ html body #app#app #page :is(.panel,.v134-panel,.vWalletPc-panel,.v266-wallet-panel,.ff-tile){background-color:rgba(255,255,255,.9)!important}
+ body.theme-black #app#app #page :is(.panel,.v134-panel,.vWalletPc-panel,.v266-wallet-panel,.ff-tile){background-color:rgba(24,27,34,.95)!important}
 }
 @media(prefers-reduced-motion:reduce){html body #app#app *{transition-duration:0s!important}}
 /* Inicio móvil y Matriz Jobs (viven fuera de #page) */
-html body #app#app :is(.v344-creative,.v342-creative-position,.v105-mobile-extra,.v273-overview-widget,.v105-capacity-widget,.vive-mobile-commitments,.vive-mobile-net-card,.v36-month-capsule,.v317-due-overview,.v316-budget-orbit){
+html body #app#app :is(.v344-creative,.v105-mobile-extra,.v273-overview-widget,.v105-capacity-widget,.vive-mobile-commitments,.v317-due-overview,.v316-budget-orbit){
  background-image:var(--lg-shine),var(--lg-refract)!important;border-color:var(--lg-edge)!important;
  box-shadow:var(--lg-in-top),var(--lg-in-bot),var(--lg-shadow-1),var(--lg-shadow-2)!important;
  -webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%)}
-html body #app#app :is(.v421-net,.v881-metric,.v421-mini-card,.v881-mini,.v421-meter,.v362-detail-stat,.v89-debt-breakdown,.v317-heat-summary,.vive-mobile-view-all){
+html body #app#app :is(.v421-net,.v421-mini-card,.v421-meter,.v362-detail-stat,.v89-debt-breakdown,.v317-heat-summary,.vive-mobile-view-all){
  background-image:var(--lg-shine-soft)!important;border-color:var(--lg-edge-soft)!important;box-shadow:var(--lg-in-top),0 2px 8px rgba(28,39,59,.03)!important}
-body.theme-black #app#app :is(.v421-net,.v881-metric,.v421-mini-card,.v881-mini,.v421-meter,.v362-detail-stat,.v89-debt-breakdown,.v317-heat-summary,.vive-mobile-view-all),body.theme-dark #app#app :is(.v421-net,.v881-metric,.v421-mini-card,.v881-mini,.v421-meter,.v362-detail-stat,.v89-debt-breakdown,.v317-heat-summary,.vive-mobile-view-all){box-shadow:var(--lg-in-top),0 4px 12px rgba(0,0,0,.35)!important}
+body.theme-black #app#app :is(.v421-net,.v421-mini-card,.v421-meter,.v362-detail-stat,.v89-debt-breakdown,.v317-heat-summary,.vive-mobile-view-all),body.theme-dark #app#app :is(.v421-net,.v421-mini-card,.v421-meter,.v362-detail-stat,.v89-debt-breakdown,.v317-heat-summary,.vive-mobile-view-all){box-shadow:var(--lg-in-top),0 4px 12px rgba(0,0,0,.35)!important}
 html body #app#app .vive-mobile-dock{background-image:var(--lg-shine),var(--lg-refract)!important}
 
 /* Nivel 04 · cristal cromático en Neto del mes (conserva su degradado de acento; añade reflejo superior y profundidad) */
@@ -82,9 +82,9 @@ html body #app#app #page .ff-bubble:not(.featured){background-image:radial-gradi
 html body #app#app #page .ff-bubble.featured{box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -2px 6px rgba(0,0,0,.12),0 16px 34px color-mix(in srgb,var(--lg-accent) 34%,transparent)!important;border:1px solid rgba(255,255,255,.4)!important}
 html body #app#app #page :is(.ff-bubble,.ff-bubbles button){transition:transform var(--vive-transition,200ms) ease,box-shadow 200ms ease}
 @media(hover:hover){html body #app#app #page .ff-bubble:hover{transform:translateY(-2px)}}
-html body #app#app #page :is(.ff-tile,.ff-balance) :is(a.btn,button.btn,.ff-link,.ff-actions button){border-color:var(--lg-edge)!important;box-shadow:var(--lg-in-top),0 3px 10px color-mix(in srgb,var(--lg-accent) 12%,rgba(28,39,59,.05))!important}
+html body #app#app #page :is(.ff-tile,.ff-balance) :is(a.btn,button.btn){border-color:var(--lg-edge)!important;box-shadow:var(--lg-in-top),0 3px 10px color-mix(in srgb,var(--lg-accent) 12%,rgba(28,39,59,.05))!important}
 /* Interactive Glass: iluminación localizada al pasar el cursor sobre superficies interactivas */
-@media(hover:hover){html body #app#app #page :is(button.vBanksPc-product,button.vBanksPc-bank,button.v431-tile,button.vWalletPc-limit-row,.ff-tile button):hover{box-shadow:var(--lg-in-top),0 8px 22px color-mix(in srgb,var(--lg-accent) 16%,rgba(28,39,59,.06))!important}}
+@media(hover:hover){html body #app#app #page :is(button.vBanksPc-product,button.vBanksPc-bank,.ff-tile button):hover{box-shadow:var(--lg-in-top),0 8px 22px color-mix(in srgb,var(--lg-accent) 16%,rgba(28,39,59,.06))!important}}
 
 /* ===== Calibración contra la referencia aprobada (SVG «Cristal translúcido / cromático») ===== */
 :root,body{
@@ -99,13 +99,13 @@ html body[data-vive-bg][data-vive-bg]{
 html body.theme-black[data-vive-bg][data-vive-bg],html body.theme-dark[data-vive-bg][data-vive-bg]{
  --ui-ambient:radial-gradient(ellipse 95% 70% at -10% -10%,color-mix(in srgb,var(--lg-accent) 26%,transparent),transparent 72%),radial-gradient(ellipse 85% 65% at 112% 20%,color-mix(in srgb,var(--lg-complement) 14%,transparent),transparent 74%),#000;
 }
-html body[data-vive-bg] #app#app#app main #page#page :is(.panel,.v134-panel,.bank-card,.loan-product,.cert-card,.vWalletPc-panel,.v266-wallet-panel,.vBanksPc-bank-list,.vBanksPc-institution,.ff-tile:not(.ff-health-card),.v431-tile,.movement-metric,.summary-glass,.kpi,.v1170-panel,.v1170-bcard,.v290-budget-web,.v1301-insight,.vWalletPc-stat,.theme-settings),
-html body[data-vive-bg] #app#app#app :is(.v344-creative,.v342-creative-position,.v105-mobile-extra,.v273-overview-widget,.v105-capacity-widget,.vive-mobile-commitments,.vive-mobile-net-card,.v36-month-capsule,.v317-due-overview,.v316-budget-orbit){
+html body[data-vive-bg] #app#app#app main #page#page :is(.panel,.v134-panel,.loan-product,.vWalletPc-panel,.v266-wallet-panel,.vBanksPc-bank-list,.vBanksPc-institution,.ff-tile:not(.ff-health-card),.movement-metric,.summary-glass,.kpi,.v1170-panel,.v1170-bcard,.v290-budget-web,.v1301-insight,.theme-settings),
+html body[data-vive-bg] #app#app#app :is(.v344-creative,.v105-mobile-extra,.v273-overview-widget,.v105-capacity-widget,.vive-mobile-commitments,.v317-due-overview,.v316-budget-orbit){
  background-color:rgba(255,255,255,.08)!important;
  background-image:var(--lg-shine),var(--lg-glass)!important;
  border:1.3px solid var(--lg-edge)!important;
  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
-body.theme-black #app#app #page :is(.panel,.v134-panel,.bank-card,.vWalletPc-panel,.v266-wallet-panel,.ff-tile:not(.ff-health-card),.v431-tile,.kpi),body.theme-dark #app#app #page :is(.panel,.v134-panel,.bank-card,.vWalletPc-panel,.v266-wallet-panel,.ff-tile:not(.ff-health-card),.v431-tile,.kpi){background-color:rgba(255,255,255,.03)!important}
+body.theme-black #app#app #page :is(.panel,.v134-panel,.vWalletPc-panel,.v266-wallet-panel,.ff-tile:not(.ff-health-card),.kpi),body.theme-dark #app#app #page :is(.panel,.v134-panel,.vWalletPc-panel,.v266-wallet-panel,.ff-tile:not(.ff-health-card),.kpi){background-color:rgba(255,255,255,.03)!important}
 /* Cristal cromático: reflejo diagonal amplio como en la referencia */
 html body #app#app #page :is(.ff-health-card,.vBanksPc-metric:nth-child(3))::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
  background:linear-gradient(115deg,transparent 0 55%,rgba(255,255,255,.16) 55% 100%),radial-gradient(ellipse 75% 55% at 88% 0%,rgba(255,255,255,.3),transparent 62%);clip-path:inset(0 round inherit)}
@@ -119,7 +119,7 @@ html body #app#app#app #page#page .analytic-hero.vPatrimony-vision{
 html body #app#app#app #page#page .vPatrimony-vision .v134-change{background:rgba(255,255,255,.92)!important}
 html body #app#app#app #page#page .vPatrimony-vision .v134-change-up{color:#0a6f5f!important;-webkit-text-fill-color:#0a6f5f!important}
 html body #app#app#app #page#page .vPatrimony-vision .v134-change-down{color:#b3283c!important;-webkit-text-fill-color:#b3283c!important}
-html body #app#app #page :is(.bank-hero,.v1170-hero,.v1200-hero,.v58-exec,.analytic-hero,.vBanks-kpi,.v148-benefit-hero,.v12-wealth-hero){
+html body #app#app #page :is(.v1170-hero,.v1200-hero,.v58-exec,.analytic-hero,.vBanks-kpi,.v12-wealth-hero){
  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.12),0 14px 34px color-mix(in srgb,var(--lg-accent) 26%,transparent)!important;
  border-color:rgba(255,255,255,.4)!important}
 html body #app#app :is(.vBanks-kpi)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
@@ -233,17 +233,17 @@ html body.theme-black[data-vive-bg][data-vive-bg],html body.theme-dark[data-vive
 body.theme-black,body.theme-dark{--lg-glass:linear-gradient(145deg,rgba(255,255,255,.065) 0%,rgba(255,255,255,.012) 58%,rgba(255,255,255,.03) 100%);--lg-shine:radial-gradient(ellipse 70% 60% at 90% 0%,rgba(255,255,255,.045),rgba(255,255,255,0) 62%);--lg-shine-soft:radial-gradient(ellipse 70% 70% at 92% 0%,rgba(255,255,255,.025),rgba(255,255,255,0) 60%);--lg-edge:rgba(255,255,255,.14)}
 html body.theme-black[data-vive-bg][data-vive-bg],html body.theme-dark[data-vive-bg][data-vive-bg]{--ui-ambient:var(--crack-img,none) var(--crack-pos,left top)/auto 78vh no-repeat,radial-gradient(ellipse 90% 50% at var(--amb-x) -10%,color-mix(in srgb,var(--lg-accent) 9%,transparent),transparent 70%),#000}
 html body.theme-black[data-vive-bg][data-vive-bg][data-vive-bg],html body.theme-dark[data-vive-bg][data-vive-bg][data-vive-bg]{background-color:#000!important}
-html body.theme-black[data-vive-bg] #app#app#app main #page#page :is(.panel,.v134-panel,.bank-card,.loan-product,.cert-card,.vWalletPc-panel,.v266-wallet-panel,.v1301-insight,.vBanksPc-bank-list,.movement-metric,.summary-glass,.kpi,.v1170-panel,.v290-budget-web),
-html body.theme-black[data-vive-bg] #app#app#app :is(.v344-creative,.v342-creative-position,.v105-mobile-extra,.v273-overview-widget,.v105-capacity-widget,.vive-mobile-commitments,.vive-mobile-net-card,.v317-due-overview,.v316-budget-orbit),
-html body.theme-dark[data-vive-bg] #app#app#app main #page#page :is(.panel,.v134-panel,.bank-card,.loan-product,.cert-card,.vWalletPc-panel,.v266-wallet-panel,.v1301-insight,.vBanksPc-bank-list,.movement-metric,.summary-glass,.kpi,.v1170-panel,.v290-budget-web){background-color:rgba(255,255,255,.018)!important}
+html body.theme-black[data-vive-bg] #app#app#app main #page#page :is(.panel,.v134-panel,.loan-product,.vWalletPc-panel,.v266-wallet-panel,.v1301-insight,.vBanksPc-bank-list,.movement-metric,.summary-glass,.kpi,.v1170-panel,.v290-budget-web),
+html body.theme-black[data-vive-bg] #app#app#app :is(.v344-creative,.v105-mobile-extra,.v273-overview-widget,.v105-capacity-widget,.vive-mobile-commitments,.v317-due-overview,.v316-budget-orbit),
+html body.theme-dark[data-vive-bg] #app#app#app main #page#page :is(.panel,.v134-panel,.loan-product,.vWalletPc-panel,.v266-wallet-panel,.v1301-insight,.vBanksPc-bank-list,.movement-metric,.summary-glass,.kpi,.v1170-panel,.v290-budget-web){background-color:rgba(255,255,255,.018)!important}
 /* Controles claros residuales (píldora de período, campana, flechas, variaciones) → cristal oscuro */
-html body:is(.theme-black,.theme-dark) #app#app#app :is(.v732-period,.vive-mobile-top button,.v711-category-arrow,.v36-month-capsule){background:rgba(255,255,255,.07)!important;background-image:none!important;border-color:rgba(255,255,255,.16)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)!important;color:#e9e8ff!important}
-html body:is(.theme-black,.theme-dark) #app#app#app :is(.v732-period,.v36-month-capsule) *{color:#e9e8ff!important}
+html body:is(.theme-black,.theme-dark) #app#app#app :is(.v732-period,.vive-mobile-top button){background:rgba(255,255,255,.07)!important;background-image:none!important;border-color:rgba(255,255,255,.16)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)!important;color:#e9e8ff!important}
+html body:is(.theme-black,.theme-dark) #app#app#app :is(.v732-period) *{color:#e9e8ff!important}
 html body:is(.theme-black,.theme-dark) #app#app#app .v134-change{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.16)!important}
 html body:is(.theme-black,.theme-dark) #app#app#app .v134-change.v134-change-up{color:#7ee8b0!important}
 html body:is(.theme-black,.theme-dark) #app#app#app .v134-change.v134-change-down{color:#ff9aa6!important}
 html body:is(.theme-black,.theme-dark) #app#app#app .vive-mobile-top .vive-mobile-brand{background:none!important;box-shadow:none!important;color:#f5f6fa!important}
-html body:is(.theme-black,.theme-dark) #app#app#app :is(.v36-notifications,.v36-notice,.v988-notice){background-image:none!important}
+html body:is(.theme-black,.theme-dark) #app#app#app :is(.v36-notifications,.v988-notice){background-image:none!important}
 html body:is(.theme-black,.theme-dark) #app#app#app .v36-notifications>[data-vn-open]{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.16)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)!important}
 html body:is(.theme-black,.theme-dark) #app#app#app .v708-movements-fab{background:rgba(255,255,255,.08)!important;background-image:none!important;border-color:rgba(255,255,255,.18)!important;color:#e9e8ff!important}
 

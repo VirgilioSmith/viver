@@ -25,13 +25,13 @@ html body[data-vive-bg] #app#app main.world-wallet #page#page :is(.vWalletPc-pan
   backdrop-filter: blur(28px) saturate(140%) !important;
 }
 
-#app#app main.world-wallet #page :is(.v266-panel-heading h2, .vWalletPc-state h2, .v371-return-heading h2, .v1301-insight summary h2, .v1244-cuthead strong, .vWalletPc-cuts h2, .vWalletPc-consumption h2) {
+#app#app main.world-wallet #page :is(.v266-panel-heading h2, .v371-return-heading h2, .v1301-insight summary h2, .v1244-cuthead strong) {
   display: flex;
   align-items: center;
   gap: 9px;
 }
 
-#app#app main.world-wallet #page :is(.v266-panel-heading h2, .vWalletPc-state h2, .v371-return-heading h2, .v1301-insight summary h2, .v1244-cuthead strong, .vWalletPc-cuts h2, .vWalletPc-consumption h2) > svg:first-child {
+#app#app main.world-wallet #page :is(.v266-panel-heading h2, .v371-return-heading h2, .v1301-insight summary h2, .v1244-cuthead strong) > svg:first-child {
   width: 22px;
   height: 22px;
   flex: none;
@@ -68,7 +68,6 @@ html body[data-vive-bg] #app#app main.world-wallet #page#page :is(.vWalletPc-pan
 #app#app main.world-wallet #page .wallet-return-actions button:focus-visible { outline: 2px solid var(--wallet-glass-accent); outline-offset: 2px; }
 
 @media (max-width: 790px) {
-  html body #app#app main.world-wallet #page .v68-wallet .v1301-distribution-body { margin-top: 10px; }
   html body #app#app main.world-wallet #page .v68-wallet .v1301-ranked { margin-top: 8px; }
   html body #app#app main.world-wallet #page .v68-wallet .v1301-rank { background: var(--wallet-glass-tint); }
   html body #app#app main.world-wallet #page .v68-wallet .v1244-pill-top { align-items: center !important; }
@@ -123,7 +122,7 @@ html body #app#app main.world-wallet #page#page .v371-return-tile:nth-child(4) {
 html body #app#app main.world-wallet #page#page .v371-return-tile:nth-child(3) strong {font-size:clamp(21px,2vw,30px)!important;letter-spacing:-.045em!important;}
 html body #app#app main.world-wallet #page#page .v371-return-tile:nth-child(4) strong {border-radius:999px;background:var(--wallet-glass-tint);padding:4px 8px;justify-self:center;font-size:clamp(15px,1.6vw,23px)!important;}
 html body #app#app main.world-wallet #page#page .wallet-return-actions button,
-html body #app#app main.world-wallet #page#page :is(.vWalletPc-round,.v371-return-action,.v266-panel-heading>button,.wallet-glass-round) {
+html body #app#app main.world-wallet #page#page :is(.v371-return-action,.v266-panel-heading>button,.wallet-glass-round) {
   background:linear-gradient(150deg,var(--wallet-glass-fill),var(--wallet-glass-tint))!important;
   border:1px solid var(--wallet-glass-edge)!important;box-shadow:var(--wallet-glass-shadow)!important;
 }
@@ -147,7 +146,6 @@ html body #app#app main.world-wallet #page#page .v371-return-note {font-size:12p
   html body #app#app main.world-wallet #page#page .v1244-cuthead strong {font-size:12px!important;text-transform:uppercase;letter-spacing:.09em!important;color:var(--wallet-glass-accent);}
   html body #app#app main.world-wallet #page#page .v1244-pill {background:transparent!important;box-shadow:none!important;min-width:0;}
   html body #app#app main.world-wallet #page#page .v371-return-tile:nth-child(1) strong,html body #app#app main.world-wallet #page#page .v371-return-tile:nth-child(2) strong {font-size:clamp(12px,3.6vw,17px)!important;}
-  html body #app#app main.world-wallet #page#page .wallet-consumption-hero {display:grid;}
   html body #app#app main.world-wallet #page#page .v1301-total {padding:5px 0!important;background:none!important;border:0!important;}
   html body #app#app main.world-wallet #page#page .v1301-total strong {font-size:clamp(23px,6.5vw,30px)!important;}
   html body #app#app main.world-wallet #page#page .v1301-total .v1301-split {display:grid;gap:3px;}

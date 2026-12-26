@@ -22,9 +22,9 @@ html body #app#app#app#app #page#page#page#page *{-webkit-backdrop-filter:none!i
 html body #app#app#app#app main.main>:not(#page):not(.v708-movements-fab):not(.v249-register-fab):not(.v65-settings-button),html body #app#app#app#app main.main>:not(#page) *:not(.v708-movements-fab):not(.v249-register-fab):not(.v65-settings-button){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
 /* ── INTERACCIÓN dentro de <main>: solo estos componentes llevan desenfoque real, uno por pieza y sin anidarse ── */
-html body #app#app#app#app #page#page#page#page :is(.vx-interact,.vflow-tabs,.vexp-seg,.module-switch-shell,.v975-tabs,details.vBanksPc-filters,.v206-banks-switch,.v708-movements-fab,.v249-register-fab,.v65-settings-button){
+html body #app#app#app#app #page#page#page#page :is(.vflow-tabs,.vexp-seg,.module-switch-shell,.v975-tabs,details.vBanksPc-filters,.v206-banks-switch,.v708-movements-fab,.v249-register-fab,.v65-settings-button){
  -webkit-backdrop-filter:blur(var(--vx-blur-sub)) saturate(var(--vx-sat-sub,var(--vx-sat)))!important;backdrop-filter:blur(var(--vx-blur-sub)) saturate(var(--vx-sat-sub,var(--vx-sat)))!important}
-html body #app#app#app#app #page#page#page#page :is(.vx-interact,.vflow-tabs,.vexp-seg,.module-switch-shell,.v975-tabs,.v206-banks-switch) *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #app#app#app#app #page#page#page#page :is(.vflow-tabs,.vexp-seg,.module-switch-shell,.v975-tabs,.v206-banks-switch) *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
 /* ── INTERACCIÓN global (fuera de la página): dock, navegación, modales, botones flotantes ── */
 /* El menú lateral no lleva desenfoque propio: es la misma superficie que la página. */
@@ -34,36 +34,32 @@ html body #app#app#app#app :is(.vive-mobile-dock,.rail-sidebar) *{-webkit-backdr
 html body #modal-root :is(.modal,.v789-product-sheet){-webkit-backdrop-filter:blur(var(--vx-blur-raised)) saturate(var(--vx-sat));backdrop-filter:blur(var(--vx-blur-raised)) saturate(var(--vx-sat))}
 
 /* ── Superficies de contenido que seguían opacas (auditoría F01/F03): ahora cristal translúcido legible ── */
-html body:not(.theme-black):not(.theme-dark) #app#app#app#app :is(.v105-capacity-rest,.v36-month-net,.v318-chart-content,.v421-meter,.v421-net,.v1170-card,.v919-row,.table-wrap,.v12-table-scroller,.v1170-search){
+html body:not(.theme-black):not(.theme-dark) #app#app#app#app :is(.v105-capacity-rest,.v318-chart-content,.v421-meter,.v421-net,.v1170-card,.v919-row,.table-wrap,.v12-table-scroller,.v1170-search){
  background-color:var(--vx-glass-1)!important;background-image:none!important;border-color:var(--vx-edge)!important}
-html body.theme-black #app#app#app#app :is(.v105-capacity-rest,.v36-month-net,.v318-chart-content,.v421-meter,.v421-net,.v1170-card,.v919-row,.table-wrap,.v12-table-scroller),
-html body.theme-dark #app#app#app#app :is(.v105-capacity-rest,.v36-month-net,.v318-chart-content,.v421-meter,.v421-net,.v1170-card,.v919-row,.table-wrap,.v12-table-scroller){
+html body.theme-black #app#app#app#app :is(.v105-capacity-rest,.v318-chart-content,.v421-meter,.v421-net,.v1170-card,.v919-row,.table-wrap,.v12-table-scroller),
+html body.theme-dark #app#app#app#app :is(.v105-capacity-rest,.v318-chart-content,.v421-meter,.v421-net,.v1170-card,.v919-row,.table-wrap,.v12-table-scroller){
  background-color:var(--vx-glass-1)!important;background-image:none!important;border-color:var(--vx-edge)!important;color:var(--vx-text)!important}
 html body.theme-black #app#app#app#app :is(.v421-meter,.v421-net,.v919-row) :is(strong,b,span,small,em,i){color:inherit!important}
 
 /* ── Black: envoltorios que conservaban un relleno #000 sólido dentro de superficies de cristal (rectángulos negros detrás del texto) ── */
-html body.theme-black #app#app#app#app :is(.v421-head,.v421-meter-grid,.v421-meter-top,.v421-bottom-strip,.v421-bottom-strip div,.v239-product-value,.v239-currency-tabs),
-html body.theme-dark #app#app#app#app :is(.v421-head,.v421-meter-grid,.v421-meter-top,.v421-bottom-strip,.v421-bottom-strip div,.v239-product-value,.v239-currency-tabs){background:transparent!important;background-image:none!important}
 
 /* ── Selector de período: cristal de interacción coherente en Claro y Black; «Noviembre de 2026» (solo la primera letra en mayúscula) ── */
-html body.theme-black #app#app#app#app :is(.v990-month,.v410-date),html body.theme-dark #app#app#app#app :is(.v990-month,.v410-date){background:var(--vx-glass-2)!important;border-color:var(--vx-edge)!important;color:var(--vx-text)!important}
-html body.theme-black #app#app#app#app :is(.v990-month,.v410-date) span,html body.theme-dark #app#app#app#app :is(.v990-month,.v410-date) span{color:var(--vx-accent-text)!important}
-html body #app#app#app#app :is(.v990-month,.v410-date) span{text-transform:lowercase!important}
-html body #app#app#app#app :is(.v990-month,.v410-date) span::first-letter{text-transform:uppercase!important}
+html body.theme-black #app#app#app#app :is(.v990-month),html body.theme-dark #app#app#app#app :is(.v990-month){background:var(--vx-glass-2)!important;border-color:var(--vx-edge)!important;color:var(--vx-text)!important}
+html body.theme-black #app#app#app#app :is(.v990-month) span,html body.theme-dark #app#app#app#app :is(.v990-month) span{color:var(--vx-accent-text)!important}
+html body #app#app#app#app :is(.v990-month) span{text-transform:lowercase!important}
+html body #app#app#app#app :is(.v990-month) span::first-letter{text-transform:uppercase!important}
 
 /* ── Texto sobre héroes de color: siempre claro y legible ── */
-html body #app#app #page :is(.bank-hero,.v1170-hero,.analytic-hero,.v1200-hero,.v12-wealth-hero) :is(p,small,.hero-explainer,.v134-delta,label,dt,em){color:rgba(255,255,255,.94)!important}
-html body #app#app #page :is(.bank-hero,.v1170-hero) :is(strong,.v187-interactive-kpi strong){color:#fff!important}
-html body #app#app #page :is(.bank-hero,.v1170-hero) .btn:not(.primary):not(.white):not([class*=primary]){color:#fff!important}
+html body #app#app #page :is(.v1170-hero,.analytic-hero,.v1200-hero,.v12-wealth-hero) :is(p,small,.hero-explainer,.v134-delta,label,dt,em){color:rgba(255,255,255,.94)!important}
+html body #app#app #page :is(.v1170-hero) :is(strong,.v187-interactive-kpi strong){color:#fff!important}
+html body #app#app #page :is(.v1170-hero) .btn:not(.primary):not(.white):not([class*=primary]){color:#fff!important}
 html body #app#app #page .v290-budget-head>button{color:var(--vx-on-accent)!important}
 
 /* ── Textos atenuados heredados ── */
-html body:not(.theme-black):not(.theme-dark) #app#app #page :is(.cert-bank,.cert-metrics span,.v256-cards-list-head p,.v1265-foot,.loan-card-grid p){color:var(--vx-text-3)!important}
+html body:not(.theme-black):not(.theme-dark) #app#app #page :is(.v1265-foot,.loan-card-grid p){color:var(--vx-text-3)!important}
 html body:not(.theme-black):not(.theme-dark) #app#app #page .v82-burden-ok small,html body:not(.theme-black):not(.theme-dark) #app#app #page .v82-burden small{color:var(--vx-positive)!important}
-html body.theme-black #app#app #page :is(.v371-return-values small,.v1170-kpi small,.vflow-vs),html body.theme-dark #app#app #page :is(.v371-return-values small,.v1170-kpi small,.vflow-vs){color:var(--vx-text-2)!important}
+html body.theme-black #app#app #page :is(.v371-return-values small,.v1170-kpi small),html body.theme-dark #app#app #page :is(.v371-return-values small,.v1170-kpi small){color:var(--vx-text-2)!important}
 html body.theme-black #app#app #page .movement-metric :is(span,small),html body.theme-dark #app#app #page .movement-metric :is(span,small){color:var(--vx-text-2)!important}
-html body.theme-black #app#app :is(.v154-category-title),html body.theme-dark #app#app :is(.v154-category-title){color:var(--vx-text)!important}
-html body.theme-black #app#app :is(.v154-category-sub),html body.theme-dark #app#app :is(.v154-category-sub){color:var(--vx-text-2)!important}
 html body.theme-black #app#app #page :is(summary,.account-balance-link,details summary span){color:var(--vx-accent-text)!important}
 html body.theme-black #app#app #page .pill,html body.theme-dark #app#app #page .pill{background:var(--vx-glass-2)!important;color:var(--vx-text)!important}
 
@@ -90,11 +86,11 @@ html body #app#app#app#app#app#app#app#app :is(.vexp-var.good,.vBanksPc-var.good
 html body #app#app#app#app#app#app#app#app :is(.vexp-var.bad,.vBanksPc-var.bad,.vBanksPc-var-abs.bad,.vflow-pp.bad){color:var(--vx-negative)!important;background-color:var(--vx-expense-soft)!important}
 html body #app#app#app#app#app#app#app#app :is(.vexp-var,.vBanksPc-var,.vflow-pp) :is(b,i,small){color:inherit!important}
 /* Mosaicos de KPI dentro de héroes de color: vidrio oscuro translúcido para que el texto blanco cumpla AA */
-html body #app#app#app#app#app#app#app#app :is(.bank-hero,.v1170-hero,.analytic-hero,.v1200-hero,.v12-wealth-hero) :is(.vPatrimony-position-part,.v187-interactive-kpi,.v1170-kpi,.vBanks-kpi){background-color:rgba(12,14,48,.26)!important;background-image:none!important}
+html body #app#app#app#app#app#app#app#app :is(.v1170-hero,.analytic-hero,.v1200-hero,.v12-wealth-hero) :is(.vPatrimony-position-part,.v187-interactive-kpi,.v1170-kpi,.vBanks-kpi){background-color:rgba(12,14,48,.26)!important;background-image:none!important}
 /* Textos atenuados (Black): jerarquía legible sobre vidrio oscuro */
 html body.theme-black #app#app#app#app#app#app#app#app :is(small,.vBanksPc-var i,.hint,.muted){color:var(--vx-text-2)}
 html body #app#app#app#app#app#app#app#app :is(.module-switch-tab.active,.module-switch-tab[aria-current=page]){background-color:var(--vx-accent-strong)!important;color:#fff!important}
-html body.theme-black #app#app#app#app#app#app#app#app :is(.v1170-hero,.bank-hero,.analytic-hero) small{color:rgba(255,255,255,.92)!important}
+html body.theme-black #app#app#app#app#app#app#app#app :is(.v1170-hero,.analytic-hero) small{color:rgba(255,255,255,.92)!important}
 
 /* Iconos dentro de botones: nunca se comprimen (el buscador de Wallet PC mostraba su lupa de 10×19 px) */
 html body #app#app#app#app button>svg,html body #app#app#app#app .btn>svg,html body #app#app#app#app summary>svg{flex:0 0 auto!important;min-width:0}

@@ -40,8 +40,7 @@
  /* Variaciones */
  .vexp .vexp-var-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
  .vexp .vexp-var{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:13px;font-weight:600}
- .vexp .vexp-var i,.vexp .vflow-vs{font-style:normal;font-weight:400;font-size:12px}
- .vexp .vexp-var-abs{font-size:13px;font-weight:600}
+ .vexp .vexp-var i{font-style:normal;font-weight:400;font-size:12px}
  /* Gráficos */
  .vexp svg.vexp-svg{display:block;width:100%;height:auto;max-width:100%}
  .vexp .vflow-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--m-mut)}
@@ -104,7 +103,7 @@
  .vincd .vincd-back svg{width:16px;height:16px;transform:scaleX(-1)}
  .vincd .vincd-crumb{font-size:13px;color:var(--m-mut)}
  .vincd .v55-shell{display:grid;gap:var(--vx-gap-card);min-width:0}
- .vincd .v55-shell :is(.v55-grid,.v55-two,.v55-metrics,.v55-payroll-grid,.v55-general-grid){grid-template-columns:minmax(0,1fr)!important}
+ .vincd .v55-shell :is(.v55-two,.v55-metrics,.v55-payroll-grid,.v55-general-grid){grid-template-columns:minmax(0,1fr)!important}
  /* EGRESOS */
  .vexp .vexp-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--vx-gap-card)}
  .vexp .vexp-kpi{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;min-height:0;border-radius:22px;background:var(--m-glass)!important;box-shadow:var(--vx-shadow-1),inset 0 0 0 1px var(--m-edge)!important;border:0!important}
@@ -176,14 +175,6 @@
  #page .vflow-g{stroke:rgba(120,130,160,.22);stroke-dasharray:3 5}
  #page .vflow-inc{fill:#3fbf86}
  #page .vflow-exp{fill:#f47c9c}
- #page .vflow-ln{stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
- #page .vflow-ln.is-net{stroke:#3b8ff0}
- #page .vflow-ln.is-inc{stroke:#3fbf86}
- #page .vflow-ln.is-exp{stroke:#f47c9c}
- #page .vflow-pt{fill:#fff;stroke-width:2.2}
- #page .vflow-pt.is-net{stroke:#3b8ff0}
- #page .vflow-pt.is-inc{stroke:#3fbf86}
- #page .vflow-pt.is-exp{stroke:#f47c9c}
  #page .vflow-legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;background:#3fbf86}
  #page .vflow-legend i.is-exp{background:#f47c9c}
  #page .vflow-legend i.is-net{background:#3b8ff0;border-radius:99px;height:4px;vertical-align:middle}

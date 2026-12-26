@@ -40,10 +40,9 @@ html body[data-vive-bg] #app#app main:is(.vBanksPc-world,.vBanksMobile-world) {
   --bank-accent:var(--ui-readable);--bank-hover:var(--ui-tint);--bank-track:var(--ui-track);
   --bank-glass:var(--ui-surface);--bank-line:var(--ui-line);
 }
-html body[data-vive-bg] #app#app #page :is(.vBanksPc-kicker,.vBanksPc-stat-icon,.vBanksPc-category-icon,.vBanks-mobile-head > span,.vBanks-mobile-head button,.vBanks-mobile-tiles > button > svg,.vBanks-mobile-tiles > button > small,.vBanksPc-benefits-link svg:first-child) {
+html body[data-vive-bg] #app#app #page :is(.vBanksPc-stat-icon,.vBanksPc-category-icon,.vBanks-mobile-head > span,.vBanks-mobile-head button,.vBanks-mobile-tiles > button > svg,.vBanks-mobile-tiles > button > small,.vBanksPc-benefits-link svg:first-child) {
   color:var(--ui-readable)!important;-webkit-text-fill-color:currentColor!important;
 }
-html body[data-vive-bg] #app#app main :is(.vBanksPc-kicker,.vWalletPc-kicker) {color:var(--ui-readable)!important;-webkit-text-fill-color:currentColor!important;}
 html body[data-vive-bg] #app#app #page .vBanksPc-stat-icon {background:var(--ui-tint)!important;}
 html body[data-vive-bg] #app#app #page :is(.vBanks-mobile-selector,.vBanks-consolidated-mark),
 html body[data-vive-bg] #app#app main.vBanksPc-world .vBanksPc-product-filter button[aria-pressed="true"] {
@@ -56,34 +55,30 @@ html body[data-vive-bg] #app#app #page#page .vBanks-mobile-selector {
 html body[data-vive-bg] #app#app main.vBanksPc-world .vBanksPc-meter i {background:linear-gradient(90deg,var(--ui-solid),var(--ui-readable))!important;}
 html body[data-vive-bg] #app#app main.vBanksPc-world .vBanksPc-metric:first-child {background:linear-gradient(25deg,var(--ui-tint),var(--bank-glass) 60%);}
 /* Wallet: PC and mobile use the same accent, not the selected institution's color. */
-html body[data-vive-bg] #app#app :is(.vWalletPc-world,.vBanksPc-workspace > .vWalletPc) {
+html body[data-vive-bg] #app#app :is(.vBanksPc-workspace > .vWalletPc) {
   --wallet-accent:var(--ui-solid);--wallet-deep:var(--ui-readable);--wallet-mint:var(--ui-tint);
   --wallet-line:var(--ui-line);--wallet-track:var(--ui-track);--wallet-glass:var(--ui-surface);--wallet-hover:var(--ui-tint);
 }
-html body[data-vive-bg]:is(.theme-black,.theme-dark) #app#app :is(.vWalletPc-world,.vBanksPc-workspace > .vWalletPc) {
+html body[data-vive-bg]:is(.theme-black,.theme-dark) #app#app :is(.vBanksPc-workspace > .vWalletPc) {
   --wallet-ink:#f2f4f8;--wallet-muted:#b6c0ce;--wallet-shadow:0 7px 18px #0003;
 }
-html body[data-vive-bg] #app#app #page .vWalletPc :is(.vWalletPc-stat.is-available,.vWalletPc-stat.is-debt,.vWalletPc-stat.is-limit,.vWalletPc-product-list button[aria-pressed="true"]) {background:linear-gradient(145deg,var(--ui-surface),var(--ui-tint))!important;}
-html body[data-vive-bg] #app#app #page .vWalletPc :is(.vWalletPc-symbol,.vWalletPc-product-mark.is-global,.vWalletPc-card-actions button,.vWalletPc-round,.vWalletPc-cuts button,.vWalletPc-consumption-toggle,.vWalletPc-legend button[aria-pressed="true"]) {background:var(--ui-tint)!important;color:var(--ui-readable)!important;}
-html body[data-vive-bg] #app#app #page .vWalletPc :is(.vWalletPc-product-list button,.vWalletPc-product-links button,.vWalletPc-limit-row,.vWalletPc-legend button):hover {background:var(--ui-tint);}
-html body[data-vive-bg] #app#app #page .vWalletPc :is(.vWalletPc-ring > div,.vWalletPc-menu > div,.vWalletPc-chart) {background:var(--ui-surface)!important;}
 html body[data-vive-bg] #app#app #page .v68-wallet {--v900-wallet-tone:var(--ui-readable)!important;--v1301-accent:var(--ui-readable);--v1301-tint:color-mix(in srgb,var(--ui-accent) 23%,var(--ui-base));}
 html body[data-vive-bg] #app#app #page .v68-wallet :is(.v1301-insight,.v1301-limit-breakdown) {--v1301-accent:var(--ui-readable);--v1301-tint:color-mix(in srgb,var(--ui-accent) 23%,var(--ui-base));}
 html body[data-vive-bg] #app#app #page .v68-wallet [aria-label="Seleccionar Créditos generales"] {--accent:var(--ui-solid)!important;}
 html body[data-vive-bg] #app#app #page .v68-wallet [data-id="__vive_wallet_credit_global__"] .v266-physical-card,
 html body[data-vive-bg] #app#app #page .v68-wallet [aria-label="Seleccionar Créditos generales"] .v266-physical-card {background:var(--ui-hero)!important;}
-html body[data-vive-bg] #app#app #page#page .v68-wallet :is(.v266-wallet-panel,.v371-card-return,.v371-return-widget) {background-color:var(--ui-surface)!important;}
+html body[data-vive-bg] #app#app #page#page .v68-wallet :is(.v266-wallet-panel,.v371-card-return) {background-color:var(--ui-surface)!important;}
 html body[data-vive-bg] #app#app #page#page .v68-wallet .v266-selected-balance {background:transparent!important;}
 html body[data-vive-bg] #app#app #page#page .v68-wallet .v266-wallet-add {color:var(--ui-readable)!important;-webkit-text-fill-color:currentColor!important;}
 html body[data-vive-bg] #app#app #page#page .v68-wallet .v266-wallet-actions > button > span {background:var(--ui-tint)!important;color:var(--ui-readable)!important;border-color:var(--ui-line)!important;}
 html body[data-vive-bg] #app#app #page .v68-wallet .v266-dots button.active {background-color:var(--ui-readable)!important;}
 html body[data-vive-bg] #app#app #page .v68-wallet .v1244-gauge:not(.is-mid,.is-high) {background:conic-gradient(var(--ui-solid) calc(var(--u)*1%),var(--ui-track) 0)!important;}
 html body[data-vive-bg] #app#app #page .v68-wallet .v1244-gauge > div {background:var(--ui-base)!important;}
-html body[data-vive-bg]:is(.theme-black,.theme-dark) #app#app :is(.vWalletPc-world,.vBanksPc-workspace > .vWalletPc) {--wallet-accent:var(--ui-readable);}
+html body[data-vive-bg]:is(.theme-black,.theme-dark) #app#app :is(.vBanksPc-workspace > .vWalletPc) {--wallet-accent:var(--ui-readable);}
 html body[data-vive-bg]:is(.theme-black,.theme-dark) #app#app #page .v68-wallet .v1244-gauge:not(.is-mid,.is-high) {background:conic-gradient(var(--ui-readable) calc(var(--u)*1%),var(--ui-track) 0)!important;}
 
 /* Primary panels share the Wallet treatment across layouts. */
-html body[data-vive-bg] #app#app main:is(.world-income,.world-expenses,.world-advanced,.world-patrimony,.world-projection,.world-analytics,.world-annual,.world-register,.world-transactions) #page#page :is(.panel,.summary-glass),html body[data-vive-bg] #app#app main.world-patrimony #page#page .v134-panel,html body[data-vive-bg] #app#app main.world-pressure #page#page .v360-pressure-calendar,html body[data-vive-bg] #app#app main.world-register #page#page .v708-movements :is(.v708-row-stack,.v708-empty,.v708-category-card,.v708-detail-lines),html body[data-vive-bg] #app#app main.world-overview #page#page :is(.ff-tile:not(.ff-health-card),.vive-mobile-commitments,.vive-mobile-dues,.vive-mobile-net-card,.v105-mobile-extra),html body[data-vive-bg] #app#app main:is(.world-budget,.world-categories,.world-recurring) #page#page .v911 :is(.v911-kpi,.v911-grp,.v911-card:not(.v911-grp > .v911-card)),html body[data-vive-bg] #app#app main.world-recurring #page#page :is(.v1170-panel,.v1170-bcard,.v1170-card:not(.is-open)),html body[data-vive-bg] #app#app main.world-personal #page#page .v1200-row,html body[data-vive-bg] #app#app main:is(.world-settings,.world-personalize) #page#page :is(.theme-settings,.v975-panel > .panel),html body[data-vive-bg] #app#app main.vBanksPc-world #page#page :is(.vBanksPc-overview,.vBanksPc-metric,.vBanks-certificates,.vBanksPc-insights > .v371-card-return) {
+html body[data-vive-bg] #app#app main:is(.world-income,.world-expenses,.world-advanced,.world-patrimony,.world-projection,.world-analytics,.world-annual,.world-register,.world-transactions) #page#page :is(.panel,.summary-glass),html body[data-vive-bg] #app#app main.world-patrimony #page#page .v134-panel,html body[data-vive-bg] #app#app main.world-pressure #page#page .v360-pressure-calendar,html body[data-vive-bg] #app#app main.world-register #page#page .v708-movements :is(.v708-row-stack,.v708-empty,.v708-category-card,.v708-detail-lines),html body[data-vive-bg] #app#app main.world-overview #page#page :is(.ff-tile:not(.ff-health-card),.vive-mobile-commitments,.vive-mobile-dues,.v105-mobile-extra),html body[data-vive-bg] #app#app main:is(.world-budget,.world-categories,.world-recurring) #page#page .v911 :is(.v911-kpi,.v911-grp,.v911-card:not(.v911-grp > .v911-card)),html body[data-vive-bg] #app#app main.world-recurring #page#page :is(.v1170-panel,.v1170-bcard,.v1170-card:not(.is-open)),html body[data-vive-bg] #app#app main.world-personal #page#page .v1200-row,html body[data-vive-bg] #app#app main:is(.world-settings,.world-personalize) #page#page :is(.theme-settings,.v975-panel > .panel),html body[data-vive-bg] #app#app main.vBanksPc-world #page#page :is(.vBanksPc-overview,.vBanksPc-metric,.vBanks-certificates,.vBanksPc-insights > .v371-card-return) {
   background-color:var(--ui-glass-fill)!important;
   background-image:var(--ui-glass-image)!important;
   border-color:var(--ui-glass-edge)!important;
@@ -117,7 +112,7 @@ html body[data-vive-bg] #app#app #page #v920-search {
   html body[data-vive-bg] #app#app #page#page .v279-wallet :is(.v277-card-head > small,.v277-card-footer > small) {
     font-size:12px!important;
   }
-  html body[data-vive-bg] #app#app main.main :is(.v881-metric-copy,.v560-cs-head,.v315-credit-hero,.v421-net,.v421-meter-top,.v881-meter-side,.v1244-ccy,.v1244-gauge,.v1245-sub,.v1245-ring,.v1245-next) :is(small,em),html body[data-vive-bg] #app#app main.main :is(.v881-metric-copy,.v560-cs-head,.v421-meter-top,.v1244-ccy,.v1245-sub) > span {
+  html body[data-vive-bg] #app#app main.main :is(.v421-net,.v1244-ccy,.v1244-gauge) :is(small,em),html body[data-vive-bg] #app#app main.main :is(.v1244-ccy) > span {
     font-size:clamp(12px,.85em,13px)!important;
   }
   html body[data-vive-bg] #app#app #page .vBanks-mobile .vBanksPc-benefits-link {
@@ -182,9 +177,6 @@ html body[data-vive-bg] #app#app #page #v920-search {
     background:var(--ui-readable);
   }
   html body[data-vive-bg] #app#app #page#page :is(.v708-row-right > small,.v371-return-tile > small,.v550-balance-column > span,.v550-balance-column > small,.v1244-limits > small,.v1245-figs > small > small,.v266-wallet-note,.v46-hero-foot > span) {
-    font-size:12px!important;
-  }
-  html body[data-vive-bg] #app#app :is(.v315-credit-row-foot > span) {
     font-size:12px!important;
   }
 }

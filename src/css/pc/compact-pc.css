@@ -23,6 +23,6 @@
  html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-mp-head:not(#vk-x){min-height:0!important;height:30px!important}
 }
 @media (min-width:791px){
- html body #app#app#app main:is(.vWalletPc-world,.vBanksPc-world) #page#page:not(#vk-x){padding-bottom:0!important}
- html body #app#app#app main:is(.vWalletPc-world,.vBanksPc-world):not(#vk-x){padding-bottom:6px!important}
+ html body #app#app#app main:is(.vBanksPc-world) #page#page:not(#vk-x){padding-bottom:0!important}
+ html body #app#app#app main:is(.vBanksPc-world):not(#vk-x){padding-bottom:6px!important}
 }

@@ -31,7 +31,6 @@
   #app #page .v1301-disclose-arrow{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--v1301-accent)!important;background:color-mix(in srgb,var(--v1301-accent) 10%,transparent)}
   #app #page .v1301-disclose-arrow svg{width:17px;height:17px;transition:transform .18s ease}
   #app #page .v1301-distribution[open] .v1301-disclose-arrow svg{transform:rotate(90deg)}
-  #app #page .v1301-distribution-body{margin-top:14px;min-width:0}
   #app #page .v1301-total{border:1px solid var(--v1301-border);border-radius:14px;background:var(--v1301-inset);padding:12px;display:grid;gap:3px;min-width:0}
   #app #page .v1301-total small{font-size:12px;font-weight:700;color:var(--v1301-muted)!important;letter-spacing:.02em}
   #app #page .v1301-total>strong{font-size:clamp(24px,7vw,32px);font-weight:700;line-height:1.15;letter-spacing:-.04em;color:var(--v1301-ink)!important;overflow-wrap:anywhere}

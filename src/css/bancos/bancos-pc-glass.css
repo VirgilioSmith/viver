@@ -365,12 +365,12 @@ html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-mp-detail .vBank
  html body #app#app#app#app #page#page .vBanksPc-grid{align-items:stretch!important;height:auto!important;min-height:0!important}
  html body #app#app#app#app #page#page .vBanksPc-grid>*{height:auto!important;min-height:0!important}
  html body #app#app#app#app #page#page .vBanksPc-institution{height:auto!important;min-height:0!important}
- html body #app#app#app#app #page#page .vBanksPc-institution :is(.vBanksPc-products,.vBanksPc-lanes,[class*=product-list],.vBanksPc-summary-rows){display:grid;grid-auto-rows:minmax(112px,auto);gap:14px;align-content:start}
+ html body #app#app#app#app #page#page .vBanksPc-institution :is(.vBanksPc-lanes,[class*=product-list]){display:grid;grid-auto-rows:minmax(112px,auto);gap:14px;align-content:start}
  html body #app#app#app#app #page#page .vBanksPc-bank-list button,html body #app#app#app#app #page#page .vBanksPc-bank-list .vBanksPc-bank{min-height:64px}
  html body #app#app#app#app #page#page .vBanksPc-bank-list strong{font-size:16px}
  html body #app#app#app#app #page#page .vBanksPc-bank-list small{font-size:13.5px}
  html body #app#app#app#app #page#page .vBanksPc-insights .v1301-rank{min-height:56px}
- html body #app#app#app#app #page#page .vBanksPc-insights :is(.v1301-ranked,.wallet-consumption-list){justify-content:flex-start!important;align-content:start!important;gap:10px!important}
+ html body #app#app#app#app #page#page .vBanksPc-insights :is(.v1301-ranked){justify-content:flex-start!important;align-content:start!important;gap:10px!important}
 }
 @media (min-width:1440px){html body #app#app#app#app #page#page .vBanksPc-insights .vBanksPc-consumption-rows{justify-content:flex-start!important;align-content:start!important;gap:14px!important;flex:0 0 auto!important}html body #app#app#app#app #page#page .vBanksPc-insights .vBanksPc-crow{min-height:58px}}
 
