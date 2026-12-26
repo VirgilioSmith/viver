@@ -803,11 +803,12 @@ html body #app#app#app .vive-mobile-dock.vx-explore-dock{transform:translateY(ca
 html body #app#app#app .vive-mobile-dock.vx-explore-dock .vive-mobile-dock-center{order:1}
 html body #app#app#app .vive-mobile-dock.vx-explore-dock .vive-mobile-dock-item[aria-label="Buscar"]{order:3}
 html body #app#app#app .vive-mobile-dock.vx-explore-dock :is(.vive-mobile-dock-center,.vive-mobile-dock-item[aria-label="Buscar"]){display:none!important}
-html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field{order:2;display:flex;flex:1 1 0;min-width:0;align-items:center;gap:10px;height:54px;padding:0 8px 0 16px;margin:0;border-radius:999px;color:var(--vx-text-1,#0b1220);animation:vxFieldIn .28s cubic-bezier(.2,.8,.2,1) both}
-html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field>svg{width:22px;height:22px;flex:none;color:var(--lg-accent-deep,#4f5bd5)}
+html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field{order:2;display:flex;flex:1 1 0;min-width:0;align-items:center;gap:10px;height:54px;padding:0 8px 0 7px;margin:0;border-radius:999px;color:var(--vx-text-1,#0b1220);animation:vxFieldIn .28s cubic-bezier(.2,.8,.2,1) both}
+html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-lens{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--v424-accent-strong,#6d69f1);color:var(--vx-on-accent,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-lens svg{width:19px;height:19px;stroke-width:2.3;color:inherit;stroke:currentColor}
 html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field input{flex:1 1 0;min-width:0;height:100%;border:0;outline:0;background:transparent;box-shadow:none;color:inherit;font:inherit;font-size:17px;-webkit-appearance:none;appearance:none;padding:0}
 html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field input::placeholder{color:color-mix(in srgb,currentColor 52%,transparent)}
-html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-send{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;color:var(--lg-accent-deep,#4f5bd5);cursor:pointer}
+html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-send{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;color:var(--f360-accent-readable,#4f5bd5);cursor:pointer}
 html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-send svg{width:22px;height:22px;transform:rotate(-90deg)}
 @keyframes vxFieldIn{from{opacity:0;transform:scaleX(.82)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field{animation:none}html body #app#app#app .vive-mobile-dock.vx-explore-dock{transition:none}}

@@ -11,7 +11,7 @@
  const KEY='viver.split.v1';
  const SECTIONS=[
   ['overview','Inicio'],['register','Movimientos'],['vsRegister','Registrar'],['banks','Bancos'],['accounts','Cuentas'],['cards','Tarjetas'],
-  ['credit','Evolución crediticia'],['patrimony','Patrimonio'],['pressure','Compromisos'],['budget','Presupuestos'],['income','Ingresos'],
+  ['credit','Evolución de créditos'],['patrimony','Patrimonio'],['pressure','Compromisos'],['budget','Presupuestos'],['income','Ingresos'],
   ['expenses','Gastos'],['categories','Categorías'],['recurring','Suscripciones'],['personal','Entre personas'],['advanced','Analítica avanzada'],
   ['analytics','Analítica temporal'],['flow','Neto'],['benefits','Beneficios'],
   ['loans','Préstamos'],['certificates','Certificados'],['settings','Configuración']

@@ -103,10 +103,8 @@ html.vg-reduce-transparency .vn-dialog {background:var(--vn-base);-webkit-backdr
  .vn-dialog.vn-side{
   inset:0 auto 0 var(--vn-left,76px);margin:0;width:clamp(380px,29vw,470px);height:100dvh;max-height:100dvh;
   border-radius:0 26px 26px 0;border-left:0;
-  --vn-glass:color-mix(in srgb,var(--vn-base) 90%,transparent);
   box-shadow:24px 0 70px -34px color-mix(in srgb,var(--vn-ink) 50%,transparent),inset 0 1px 0 var(--vn-edge);
  }
- body:is(.theme-black,.theme-dark) .vn-dialog.vn-side{--vn-glass:color-mix(in srgb,color-mix(in srgb,var(--vn-base) 92%,var(--vn-ink)) 96%,transparent)}
  .vn-dialog.vn-side::backdrop{background:transparent;opacity:1}
  .vn-dialog.vn-side[open]{animation:vn-side-in .26s cubic-bezier(.2,.8,.2,1)}
  .vn-dialog.vn-side.vn-closing{animation:vn-side-out .2s ease-in forwards}
@@ -126,3 +124,18 @@ html.vg-reduce-transparency .vn-dialog {background:var(--vn-base);-webkit-backdr
 .vn-group:first-child {margin-top:2px}
 .vn-lead-row {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--vn-line,rgba(120,130,160,.18))}
 .vn-lead-row .theme-choice-row {margin:0}
+/* El panel pinta el mismo fondo de la página, medido y alineado con la ventana: menú, panel y contenido son una sola superficie.
+   El adorno del borde solo entra cuando la página lo dibuja a la izquierda (data-vive-side="right"). */
+.vn-dialog{--vn-pos:calc(-1*var(--vn-x,0px)) 0;--vn-doc:calc(-1*var(--vn-x,0px)) var(--vn-page-y,0px);--vn-crack:200vw 0;isolation:isolate;-webkit-backdrop-filter:none;backdrop-filter:none}
+body[data-vive-side="right"] .vn-dialog{--vn-crack:var(--vn-doc)}
+.vn-dialog::before,.vn-dialog::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none}
+body .vn-dialog::after{background-size:100vw 100vh;background-position:var(--vn-pos)}
+.vn-inner{background:var(--vn-world,none) var(--vn-pos)/100vw 100vh no-repeat}
+body:not(.theme-black):not(.theme-dark) .vn-dialog{--vn-glass:rgba(255,255,255,.58);--vn-light:rgba(255,255,255,.82);background:var(--ui-base,#f6f7fb)}
+body:not(.theme-black):not(.theme-dark) .vn-dialog::before{background:var(--ui-ambient);background-attachment:scroll;background-size:auto 78vh,100vw var(--vn-page-h,100vh),100vw var(--vn-page-h,100vh),100vw 100vh;background-position:var(--vn-crack),var(--vn-doc),var(--vn-doc),var(--vn-pos)}
+body[data-vive-bg]:not([data-vive-bg="original"]):not(.theme-black):not(.theme-dark) .vn-dialog::before{
+ background:radial-gradient(ellipse 60vw 48vw at 85% 0%,color-mix(in srgb,var(--vive-bg-color) 42%,transparent),transparent 72%),radial-gradient(ellipse 40vw 50vw at 2% 92%,color-mix(in srgb,var(--vive-bg-color) 35%,transparent),transparent 76%),linear-gradient(145deg,color-mix(in srgb,var(--vive-bg-color) 23%,#fafbff),color-mix(in srgb,var(--vive-bg-color) 37%,#ebf3fc));
+ background-size:100vw 100vh;background-position:var(--vn-pos)}
+body:is(.theme-black,.theme-dark) .vn-dialog{--vn-glass:#ffffff12;background:#000}
+body:is(.theme-black,.theme-dark) .vn-dialog::after{display:none}
+@media (min-width:791px){.vn-dialog.vn-side{--vn-x:var(--vn-left,76px);clip-path:inset(0 -90px 0 0);border-block-width:0;box-shadow:24px 0 70px -34px color-mix(in srgb,var(--vn-ink) 50%,transparent)}}

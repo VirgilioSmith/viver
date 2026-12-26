@@ -41,8 +41,9 @@ body.theme-black,body.theme-dark{
 }
 
 /* ---------- Atmósfera: algo que refractar y absorber (estática, sin animación) ---------- */
-#vlg-aura{position:fixed;inset:0;z-index:-1;pointer-events:none;contain:strict;
- background:
+#vlg-aura{position:fixed;inset:0;z-index:-1;pointer-events:none;contain:strict;}
+/* También en el panel de notificaciones, para que comparta la luz de la página. */
+#vlg-aura,.vn-dialog::after{background:
   radial-gradient(62% 50% at 6% -4%,color-mix(in srgb,var(--vg-accent,#6d69f1) calc(var(--vlg-aura-a) * 100%),transparent),transparent 70%),
   radial-gradient(48% 44% at 104% 26%,rgba(96,190,255,var(--vlg-aura-b)),transparent 70%),
   radial-gradient(56% 44% at 28% 112%,rgba(255,176,128,var(--vlg-aura-c)),transparent 72%)}
@@ -89,11 +90,11 @@ html.vlg-refract:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) body [data-vlg~
 [data-vlg~=press]:active{--vlg-press:1}
 
 /* ---------- Accesibilidad y degradación ---------- */
-html.vg-reduce-transparency #vlg-aura{display:none}
+html.vg-reduce-transparency #vlg-aura,html.vg-reduce-transparency .vn-dialog::after{display:none}
 html.vg-reduce-transparency [data-vlg~=refract]{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.vg-reduce-motion [data-vlg]::after{transition:none}
 @media(prefers-reduced-motion:reduce){[data-vlg]::after{transition:none}}
-@media(prefers-contrast:more){:root{--vlg-rim:1;--vlg-spec:.3;--vlg-sheen:.12}#vlg-aura{display:none}}
+@media(prefers-contrast:more){:root{--vlg-rim:1;--vlg-spec:.3;--vlg-sheen:.12}#vlg-aura,.vn-dialog::after{display:none}}
 /* Sin backdrop-filter: el material pasa a ser más sólido para conservar la legibilidad */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  :is(.vive-mobile-dock,.sidebar.rail-sidebar,.modal.vsheet)[data-vlg]{background-color:rgba(var(--vg-tint-rgb,255,255,255),.92)!important}

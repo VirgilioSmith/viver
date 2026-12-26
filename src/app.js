@@ -979,6 +979,8 @@ function v36OpenCenter(opener){
  let ro=null,lastH=0;
  dialog.addEventListener('close',()=>{ro?.disconnect();dialog.remove();window.ViveWrapped?.sync();vnRefreshBadges();if(!document.querySelector('dialog[open],.modal-layer'))opener?.focus?.({preventScroll:true})});
  document.body.append(dialog);
+ const doc=document.documentElement.getBoundingClientRect();dialog.style.setProperty('--vn-page-h',Math.max(doc.height,innerHeight)+'px');dialog.style.setProperty('--vn-page-y',doc.top+'px'); // el fondo de la página se mide sobre todo el documento
+ const main=document.querySelector('main.main'),glow=main?getComputedStyle(main,'::before'):null;if(glow&&glow.position==='fixed'&&glow.content!=='none')dialog.style.setProperty('--vn-world',glow.backgroundImage); // resplandor propio del mundo abierto
  const rail=document.querySelector('.rail-sidebar');if(side&&rail)dialog.style.setProperty('--vn-left',Math.round(rail.getBoundingClientRect().right)+'px');
  dialog.showModal();
  paint();
@@ -995,8 +997,8 @@ document.addEventListener('click',e=>{
 });
 function mobileHeader(){
  if(ui.page!=='overview')return '';
- const pageName={horizon:'Horizonte financiero',credit:'Evolución crediticia',pressure:'Presión financiera',overview:'Inicio',cards:'Tarjetas',mobilehub:'Explorar',settings:'Ajustes',banks:'Instituciones',accounts:'Cuentas',register:'Movimientos',payments:'Compromisos',income:'Ingresos',budget:'Presupuestos',recurring:'Suscripciones',personal:'Entre personas',loans:'Préstamos',certificates:'Certificados',benefits:'Beneficios',advanced:'Analítica',kpis:'Indicadores',patrimony:'Patrimonio',categories:'Categorías'};
- return `<header class="vive-mobile-top" aria-label="Encabezado móvil"><button class="vive-mobile-brand" type="button" aria-label="viver">${brandMark()}</button><span class="vive-mobile-location">${ui.page==='cards'?'Wallet':ui.page==='banks'?'Bancos':(ui.page==='wallet'?'Wallet':pageName[ui.page])||'Tus finanzas'}</span><div class="v65-header-tools v146-mobile-actions">${v402SyncButton()}${v36Bell()}${window.VIVE_ENABLED===false?'':`<button type="button" class="vive-mobile-head-access" data-vive-open="mobile" aria-label="Abrir viver" title="viver"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg></button>`}<button type="button" class="v65-settings-button v271-settings-access ${ui.page==='settings'?'active':''}" data-act="navigate" data-id="settings" aria-label="Abrir Configuración" title="Configuración"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-1.91 1.91-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.52V20h-3v-.08a1.65 1.65 0 0 0-1-1.52 1.65 1.65 0 0 0-1.82.33l-.06.06-1.91-1.91.06-.06A1.65 1.65 0 0 0 7.6 15a1.65 1.65 0 0 0-1.52-1H6v-3h.08A1.65 1.65 0 0 0 7.6 10a1.65 1.65 0 0 0-.33-1.82l-.06-.06 1.91-1.91.06.06A1.65 1.65 0 0 0 11 6.6a1.65 1.65 0 0 0 1-1.52V5h3v.08A1.65 1.65 0 0 0 16 6.6a1.65 1.65 0 0 0 1.82-.33l.06-.06 1.91 1.91-.06.06A1.65 1.65 0 0 0 19.4 10a1.65 1.65 0 0 0 1.52 1H21v3h-.08A1.65 1.65 0 0 0 19.4 15Z" transform="translate(-1.5 -0.5) scale(1.05)"/></svg></button></div></header>`;
+ const pageName={horizon:'Horizonte financiero',credit:'Evolución de créditos',pressure:'Presión financiera',overview:'Inicio',cards:'Tarjetas',mobilehub:'Explorar',settings:'Ajustes',banks:'Instituciones',accounts:'Cuentas',register:'Movimientos',payments:'Compromisos',income:'Ingresos',budget:'Presupuestos',recurring:'Suscripciones',personal:'Entre personas',loans:'Préstamos',certificates:'Certificados',benefits:'Beneficios',advanced:'Analítica',kpis:'Indicadores',patrimony:'Patrimonio',categories:'Categorías'};
+ return `<header class="vive-mobile-top" aria-label="Encabezado móvil"><button class="vive-mobile-brand" type="button" aria-label="viver">${brandMark()}</button><span class="vive-mobile-location">${ui.page==='cards'?'Wallet':ui.page==='banks'?'Bancos':(ui.page==='wallet'?'Wallet':pageName[ui.page])||'Tus finanzas'}</span><div class="v65-header-tools v146-mobile-actions">${v402SyncButton()}${v36Bell()}${window.VIVE_ENABLED===false?'':`<button type="button" class="vive-mobile-head-access" data-vive-open="mobile" aria-label="Abrir viver" title="viver"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg></button>`}<button type="button" class="v65-settings-button v271-settings-access ${ui.page==='settings'?'active':''}" data-act="navigate" data-id="settings" aria-label="Abrir Configuración" title="Configuración"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></div></header>`;
 }
 /* Centro estratégico · adaptador: convierte el estado financiero ya cargado en un snapshot para el motor (sin red ni consultas). */
 function vMomentosSnapshot(){
@@ -1107,7 +1109,7 @@ function mobileBottomNavigation(){
  const hints=explore?vxExploreHints():[],vxHint=hints.length?hints[vxHintIndex%hints.length]:'Explora';
  if(explore&&!vxHintTimer&&hints.length>1)vxHintTimer=setInterval(vxHintTick,4000);
  if(explore)requestAnimationFrame(()=>{const el=document.getElementById('v154-mobile-search-input');if(el&&!el.value){const fit=vxFitHint(el,el.placeholder);if(fit&&fit!==el.placeholder)el.placeholder=fit;else if(!fit)el.placeholder='Explora'}});
- const field=explore?`<label class="vx-dock-field" data-vx-field="1">${icon('search')}<input type="search" id="v154-mobile-search-input" placeholder="${sanitize(vxHint)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Explora tus finanzas" aria-controls="v154-mobile-search-results" value="${sanitize(ui.v154MobileSearchQuery||'')}"><button type="button" class="vx-dock-send" data-vx-submit="1" aria-label="Buscar o preguntar a viver Intelligence">${icon('arrow')}</button></label>`:'';
+ const field=explore?`<label class="vx-dock-field" data-vx-field="1"><span class="vx-dock-lens" aria-hidden="true">${icon('search')}</span><input type="search" id="v154-mobile-search-input" placeholder="${sanitize(vxHint)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Explora tus finanzas" aria-controls="v154-mobile-search-results" value="${sanitize(ui.v154MobileSearchQuery||'')}"><button type="button" class="vx-dock-send" data-vx-submit="1" aria-label="Buscar o preguntar a viver Intelligence">${icon('arrow')}</button></label>`:'';
  return `<nav class="vive-mobile-dock${vDockCompact||explore?' is-compact':''}${explore?' vx-explore-dock':''}${explore&&ui.exploreSearch?' is-searching':''}" data-current="${current}" aria-label="Navegación móvil">${items.map(([id,label,ic])=>`<button type="button" class="vive-mobile-dock-item ${current===id?'active':''}" data-act="navigate" data-id="${id}" ${current===id?'aria-current="page"':''} aria-label="${label}" title="${label}"><span class="vive-mobile-dock-icon">${icon(ic)}</span><span class="vive-mobile-dock-label">${label}</span></button>${id==='overview'?vDockCenter():''}`).join('')}${field}</nav><button type="button" class="v249-register-fab" data-act="newTransaction" aria-label="Registrar una operación" title="Registrar ingresos, egresos, transferencias y pagos"><span class="v249-fab-surface" aria-hidden="true">${icon('plus')}</span></button>`;
 }
 
@@ -1149,10 +1151,6 @@ function v64PositionComparison(){
 
 /* V985 · Matriz Jobs (antes Matriz de simplificación): widget de Personalización con cuatro tarjetas (Entender · Actuar · Anticipar · Decidir).
    Solo lectura de datos existentes; los botones reutilizan acciones ya existentes. */
-function v985Preview(){
- const t=[['#22b45e','#8ff0b0'],['#2f7bf2','#9cc4ff'],['#f51f43','#ff8a9d'],['#9a3be8','#dca8ff']];
- return `<svg class="v747-preview-svg v752-illustration" viewBox="0 0 170 118" aria-hidden="true" focusable="false">${t.map((c,i)=>{const x=14+(i%2)*80,y=12+Math.floor(i/2)*50;return `<defs><linearGradient id="v985p${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[0]}"/></linearGradient></defs><rect x="${x}" y="${y}" width="72" height="42" rx="12" fill="#fff" fill-opacity=".72" stroke="${c[0]}" stroke-opacity=".28"/><rect x="${x+7}" y="${y+7}" width="17" height="17" rx="6" fill="url(#v985p${i})"/><rect x="${x+30}" y="${y+10}" width="30" height="5" rx="2.5" fill="${c[0]}" opacity=".7"/><rect x="${x+7}" y="${y+29}" width="56" height="5" rx="2.5" fill="${c[0]}" opacity=".25"/>`}).join('')}</svg>`;
-}
 function v985Svg(d,w=22){return `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${d}</svg>`;}
 const V985_ICO={
  wallet:'<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="3.5" y="8" width="17" height="11.5" rx="3"/><path d="M16 13.8h2.2"/>',
@@ -1799,7 +1797,7 @@ function main(){
  }
  if(isMobileViewport()&&ui.page==='kpis')ui.page='overview';
  if(ui.page==='personalize' && !isMobileViewport()){ui.page='settings';v242SettingsPane='home';}
- const heads={horizon:['Horizonte financiero','Cortes, capacidad de pago y faltante'],credit:['Evolución crediticia','Cómo has construido tu capacidad crediticia'],flow:['Neto','Ingresos, egresos y resultado neto'],pressure:['Presión financiera','El mismo calendario de Inicio, ampliado'],wallet:['Wallet','Tus tarjetas, sin distracciones'],mobilehub:['Explorar','Tus módulos financieros'],projection:['Proyección','Escenarios orientativos del patrimonio'],patrimony:['Patrimonio','Activos, obligaciones y posición neta'],register:['Movimientos','Registro, historial y conciliación de operaciones'],income:['Ingresos','Trabajo, emprendimiento, joseo y beneficios'],expenses:['Egresos','Categorías, Pareto, tendencias y gastos reales'],personal:['Entre personas','Préstamos y devoluciones de capital'],benefits:['Beneficios y cashback','Beneficios realmente registrados por tarjeta'],certificates:['Certificados','Capital, vencimientos y rendimientos'],advanced:['Analítica avanzada','Matriz anual, categorías y análisis'],banks:['Instituciones','Productos y balances por entidad'],categories:['Categorías','Organización de tus registros'],overview:['Resumen','Tu vida financiera, en claro'],accounts:['Cuentas bancarias','Saldo y disponibilidad'],cards:['Tarjetas','Crédito, cortes y beneficios registrados'],loans:['Préstamos bancarios','Contratos, pagos y amortizaciones'],transactions:['Actividad','Libro de operaciones'],recurring:['Suscripciones','Servicios y pagos recurrentes'],budget:['Presupuestos','Control de cumplimiento'],annual:['Resumen anual','Ingresos, egresos, neto y saldo'],kpis:['Indicadores avanzados','Métricas detalladas'],analytics:['Resumen detallado','Visión financiera completa'],settings:['Configuración','Privacidad y reglas'],personalize:['Personalización','Tu Resumen y Liquid Glass móvil']};
+ const heads={horizon:['Horizonte financiero','Cortes, capacidad de pago y faltante'],credit:['Evolución de créditos','Cómo has construido tu capacidad crediticia'],flow:['Neto','Ingresos, egresos y resultado neto'],pressure:['Presión financiera','El mismo calendario de Inicio, ampliado'],wallet:['Wallet','Tus tarjetas, sin distracciones'],mobilehub:['Explorar','Tus módulos financieros'],projection:['Proyección','Escenarios orientativos del patrimonio'],patrimony:['Patrimonio','Activos, obligaciones y posición neta'],register:['Movimientos','Registro, historial y conciliación de operaciones'],income:['Ingresos','Trabajo, emprendimiento, joseo y beneficios'],expenses:['Egresos','Categorías, Pareto, tendencias y gastos reales'],personal:['Entre personas','Préstamos y devoluciones de capital'],benefits:['Beneficios y cashback','Beneficios realmente registrados por tarjeta'],certificates:['Certificados','Capital, vencimientos y rendimientos'],advanced:['Analítica avanzada','Matriz anual, categorías y análisis'],banks:['Instituciones','Productos y balances por entidad'],categories:['Categorías','Organización de tus registros'],overview:['Resumen','Tu vida financiera, en claro'],accounts:['Cuentas bancarias','Saldo y disponibilidad'],cards:['Tarjetas','Crédito, cortes y beneficios registrados'],loans:['Préstamos bancarios','Contratos, pagos y amortizaciones'],transactions:['Actividad','Libro de operaciones'],recurring:['Suscripciones','Servicios y pagos recurrentes'],budget:['Presupuestos','Control de cumplimiento'],annual:['Resumen anual','Ingresos, egresos, neto y saldo'],kpis:['Indicadores avanzados','Métricas detalladas'],analytics:['Resumen detallado','Visión financiera completa'],settings:['Configuración','Privacidad y reglas'],personalize:['Personalización','Tu Resumen y Liquid Glass móvil']};
  let h=heads[ui.page]||heads.overview;
  // V363: marca unificada en la segunda línea del encabezado de cada sección.
  h=desktopBanks?['Bancos','']:[h[0],'viver'];   /* PC: el título es solo el nombre de la sección; debajo va la línea de viver Intelligence */
@@ -7348,7 +7346,7 @@ document.addEventListener('focusout',ev=>{if(ev.target.closest?.('[data-chart-ti
 document.addEventListener('pointerleave',hideChartTip);
 
 /* V394 · Pila de navegación de interfaz, sin mutaciones financieras. */
-const V394_TITLES={horizon:'Horizonte financiero',credit:'Evolución crediticia',flow:'Neto',overview:'Inicio',banks:'Instituciones',accounts:'Cuentas',cards:'Tarjetas',loans:'Préstamos',certificates:'Certificados',register:'Movimientos',income:'Ingresos',expenses:'Egresos',budget:'Presupuestos',categories:'Categorías',recurring:'Suscripciones',personal:'Entre personas',pressure:'Presión financiera',advanced:'Analítica',patrimony:'Patrimonio',settings:'Configuración',mobilehub:'Explorar',wallet:'Wallet',analytics:'Análisis',vision:'Visión global'};
+const V394_TITLES={horizon:'Horizonte financiero',credit:'Evolución de créditos',flow:'Neto',overview:'Inicio',banks:'Instituciones',accounts:'Cuentas',cards:'Tarjetas',loans:'Préstamos',certificates:'Certificados',register:'Movimientos',income:'Ingresos',expenses:'Egresos',budget:'Presupuestos',categories:'Categorías',recurring:'Suscripciones',personal:'Entre personas',pressure:'Presión financiera',advanced:'Analítica',patrimony:'Patrimonio',settings:'Configuración',mobilehub:'Explorar',wallet:'Wallet',analytics:'Análisis',vision:'Visión global'};
 let v394PreviousPage=null;
 let v394Stack=[];
 let v394SkipNext=false;
@@ -7407,7 +7405,7 @@ function vCrackSvg(c,dark,side){
   hi+=`<path d="M${pts[1][0].toFixed(1)} ${pts[1][1].toFixed(1)} L${pts[2][0].toFixed(1)} ${pts[2][1].toFixed(1)} L${pts[3][0].toFixed(1)} ${pts[3][1].toFixed(1)}" fill="none" stroke-width=".5" stroke-linecap="round"/>`;
  }
  const t=side==='right'?'transform="translate(180 0) scale(-1 1)"':'';
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 600"><defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="e" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c}" stop-opacity="${dark?.16:.09}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient><mask id="m"><rect width="180" height="600" fill="url(#v)"/></mask><filter id="s"><feGaussianBlur stdDeviation=".35"/></filter></defs><g ${t} mask="url(#m)"><rect x="0" y="40" width="34" height="480" fill="url(#e)"/><g fill="${c}" filter="url(#s)">${specks}${chips}</g><g stroke="#fff" stroke-opacity="${dark?.28:.55}">${hi}</g></g></svg>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 600"><defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="e" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c}" stop-opacity="${dark?.16:.09}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient><mask id="m"><rect width="180" height="600" fill="url(#v)"/></mask><filter id="s"><feGaussianBlur stdDeviation=".35"/></filter></defs><g ${t} mask="url(#m)"><rect width="34" height="600" fill="url(#e)"/><g fill="${c}" filter="url(#s)">${specks}${chips}</g><g stroke="#fff" stroke-opacity="${dark?.28:.55}">${hi}</g></g></svg>`;
 }
 function vCrackPaint(){
  vCrackFrame=0;
@@ -7743,7 +7741,7 @@ case 'incDetail':ui.incDetail=id==='informal'?'informal':'formal';try{history.pu
    ui.vWalletPcBenefits=false;
    if(id==='wallet'){ui.walletCardDetail=false;if(ui.cardId)ui.cardId=null}
    if(id==='settings' && ui.page!=='settings')v242SettingsPane='home';
-  const fromCredit=ui.page==='credit'&&ui.credFrom==='banks'; // Evolución crediticia vuelve a Tarjetas de Bancos
+  const fromCredit=ui.page==='credit'&&ui.credFrom==='banks'; // Evolución de créditos vuelve a Tarjetas de Bancos
   ui.page=id==='kpis'?'overview':id==='transactions'?'register':['projection','vision','payments'].includes(id)?'patrimony':id;
   if(id==='accounts')ui.accountId=null;if(id==='loans')ui.loanId=null;if(id==='cards'){ui.cardId=null;ui.cardDetailTab='status'} // volver a la lista al entrar desde el menú
   if(ui.page==='register'){ui.movementTab='all';if(window.v708MovementState)window.v708MovementState.life=null} // Movimientos conserva su historial; el botón Registrar abre el asistente.
@@ -7958,17 +7956,18 @@ document.addEventListener('click',e=>{let b=e.target.closest('[data-act]');if(b)
 document.addEventListener('click',e=>{const el=e.target.closest('[data-mqr-act]');if(!el)return;e.preventDefault();const act=el.dataset.mqrAct,st=mqrState();if(act==='mode'){st.mode=el.dataset.id;st.preset=mqrFirstCategory(st.mode);st.showCategories=false;renderMobileQuickRegister();}else if(act==='transferKind'){st.transferKind=el.dataset.id;renderMobileQuickRegister();}else if(act==='transferSpeed'){st.transferSpeed=el.dataset.id==='instant'?'instant':'normal';renderMobileQuickRegister();}else if(act==='moreCategories'){st.showCategories=!st.showCategories;renderMobileQuickRegister();}else if(act==='preset'){st.preset=el.dataset.id;st.showCategories=false;renderMobileQuickRegister();}else if(act==='continue')mqrContinue();else if(act==='back')renderMobileQuickRegister();});
 document.addEventListener('input',e=>{if(e.target?.id!=='mqrAmountInput')return;mqrAcceptAmount(e.target.value);if(e.target.value!==mqrState().amount)e.target.value=mqrState().amount;});
 
-/* V28 · Ingreso de logotipo (preparación local, sin envío a servidores). */
+/* V28 · Ingreso de logotipo (preparación local, sin envío a servidores): formulario de banco y tarjeta anterior. */
+const bankLogoFields=f=>({name:(f.elements.bankName||f.elements.name).value||'Banco',color:f.elements.color?.value});
 document.addEventListener('click',e=>{
  const choose=e.target.closest('[data-act="bankLogoChoose"]');
  const remove=e.target.closest('[data-act="bankLogoRemove"]');
  if(choose){e.preventDefault();e.stopImmediatePropagation();document.getElementById('bankLogoFile')?.click();}
- if(remove){e.preventDefault();e.stopImmediatePropagation();const f=document.getElementById('bankForm');if(!f)return;f.dataset.logo='';const n=f.querySelector('#bankLogoPreview');if(n)n.innerHTML=bankLogoMark({name:f.elements.name.value,color:f.elements.color.value},'bank-logo-upload-preview');remove.hidden=true;}
+ if(remove){e.preventDefault();e.stopImmediatePropagation();const f=remove.closest('form');if(!f)return;f.dataset.logo='';const n=f.querySelector('#bankLogoPreview');if(n)n.innerHTML=bankLogoMark(bankLogoFields(f),'bank-logo-upload-preview');remove.hidden=true;}
 },true);
 document.addEventListener('change',async e=>{
  if(e.target.id!=='bankLogoFile')return;
  const f=e.target.closest('form'),file=e.target.files?.[0];if(!f||!file)return;
- try {const data=await compressBankImage(file);if(!f.isConnected)return;f.dataset.logo=data;const preview=f.querySelector('#bankLogoPreview');if(preview)preview.innerHTML=bankLogoMark({name:f.elements.name.value||'Banco',color:f.elements.color.value,logo:data},'bank-logo-upload-preview');const remove=f.querySelector('#bankLogoRemove');if(remove)remove.hidden=false;}
+ try {const data=await compressBankImage(file);if(!f.isConnected)return;f.dataset.logo=data;const preview=f.querySelector('#bankLogoPreview');if(preview)preview.innerHTML=bankLogoMark({...bankLogoFields(f),logo:data},'bank-logo-upload-preview');const remove=f.querySelector('#bankLogoRemove');if(remove)remove.hidden=false;}
  catch(error){toast(error.message||'No se pudo cargar el logo.');}
  finally{e.target.value='';}
 },true);
@@ -10619,13 +10618,13 @@ function vFlowPage(){
     <div class="vflow-rows"><div><span>${icon('analytics')}Ahorro ${noun}</span><b>${money(net)}</b></div>${S.mode==='all'?'':`<div><span>${icon('calendar')}${S.mode==='month'?'Mes anterior':'Mismo tramo '+(S.y-1)}</span><b>${pRate===null?'—':pRate.toFixed(1)+'%'}</b></div>`}${pp===null?'':`<div class="vflow-pp ${pp>=0?'good':'bad'}"><span>${pp>=0?'+':''}${pp.toFixed(1)} pp</span><small>${pl}</small></div>`}</div></section>`}</div>
  </div>`;
 }
-/* Evolución crediticia (módulo Tarjetas).
+/* Evolución de créditos (módulo Tarjetas).
    Motor: src/intelligence/credito.js (ViveCredito, puro y sin red). Aquí solo: adaptador de datos, vista y formularios.
    Fuentes: vigencias de límites que viver ya guarda al editar una tarjeta (tarjeta.condiciones), cambios de categoría del
    registro de auditoría, historial manual (db.creditEvents). Nada se envía fuera. */
 const VCR_PERIODS=[['3m','3 M'],['6m','6 M'],['1y','1 A'],['annual','Anual'],['all','Inicio']];
 let vCrMemo={sig:'',model:null};
-/* Tarjetas anteriores (canceladas) que el titular registra en Evolución crediticia: solo historia, nunca entran en Wallet ni en saldos. */
+/* Tarjetas anteriores (canceladas) que el titular registra en Evolución de créditos: solo historia, nunca entran en Wallet ni en saldos. */
 const vCrPastBankId=p=>p.bankId&&bank(p.bankId)?p.bankId:'past-bank:'+String(p.bankName||'Entidad').trim().toLowerCase();
 function vCrPastInput(){
  const list=(db.creditPastCards||[]).filter(p=>p&&!p.deleted&&p.opened&&p.closed);
@@ -10672,7 +10671,9 @@ function vCrCompact(v,k,signed){
 }
 const vCrMoney=(v,k,signed)=>`<span title="${sanitize(vCrFull(v,k))}">${vCrCompact(v,k,signed)}</span>`;
 const vCrPct=v=>v===null||v===undefined||!Number.isFinite(v)?'—':(v>0?'+':'')+(Math.round(v*10)/10).toLocaleString('es-DO')+' %';
-const vCrBank=(M,id)=>bank(id)||{name:(M.banks.find(b=>b.id===id)||M.formerBanks.find(b=>b.id===id)||{}).name||'Entidad'};
+/* El logo de un banco que ya no usas se guarda una sola vez, en una de sus tarjetas anteriores (también si luego la quitas). */
+const vCrPastLogo=id=>bankLogoSafe((db.creditPastCards||[]).find(p=>p&&p.bankLogo&&vCrPastBankId(p)===id)?.bankLogo);
+const vCrBank=(M,id)=>bank(id)||{logo:vCrPastLogo(id),name:(M.banks.find(b=>b.id===id)||M.formerBanks.find(b=>b.id===id)||{}).name||'Entidad'};
 /* Serie escalonada: límites horizontales con un salto vertical en cada aumento. */
 function vCrNice(max){const raw=max/4,e=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/e,m=[1,1.2,1.5,2,2.5,3,4,5,6,8,10].find(x=>x>=f-1e-9)||10;return 4*m*e} /* 4 intervalos con pasos «redondos» (1, 1.2, 1.5, 2, 2.5…): el tope ajusta sin dejar aire de más */
 /* Eje: símbolo de moneda y hasta 2 decimales (RD$1.25M, RD$850K). */
@@ -10715,7 +10716,7 @@ const vCrAge=mo=>mo===null?'Sin fecha':mo>=12?Math.floor(mo/12)+(Math.floor(mo/1
 function vCrKpis(S,k,per){
  const perLabel=(VCR_PERIODS.find(p=>p[0]===per)||[])[1],g=S.growth;
  const kpi=(ico,label,value,foot,cls='')=>`<article class="vcr-kpi ${cls}"><span class="vcr-ico">${icon(ico)}</span><div><small>${label}</small><strong>${value}</strong><span class="vcr-foot">${foot}</span></div></article>`;
- return `<section class="vcr-kpis" aria-label="Indicadores de evolución crediticia">
+ return `<section class="vcr-kpis" aria-label="Indicadores de evolución de créditos">
   ${kpi('card','Capacidad actual',vCrMoney(S.current,k),'Límites sin duplicar compartidos','is-main')}
   ${kpi('up','Crecimiento',g?vCrMoney(g.delta,k,true):'—',g?(Math.abs(g.delta)<.005?'Sin cambios '+(per==='all'?'desde que empezaste':'en el período'):`${vCrPct(g.pct)} · de ${vCrMoney(g.start,k)} a ${vCrMoney(g.end,k)}`):'Sin historial suficiente')}
   ${kpi('chart','Máximo histórico',vCrMoney(S.peak,k),S.peak>S.current+.005?'Llegó a ser mayor':'Estás en tu máximo')}
@@ -10876,9 +10877,9 @@ function vCrStrategist(M,k){
 }
 function vCreditPage(){
  const M=vCrModel();
- const title=`<header class="vcr-hero"><button type="button" class="vcr-back" data-act="navigate" data-id="${ui.credFrom==='banks'||!isMobileViewport()?'banks':'wallet'}">${icon('arrow')}<span>${ui.credFrom==='banks'||!isMobileViewport()?'Bancos':'Wallet'}</span></button><h1 data-vi-title>Evolución crediticia</h1></header>`;
- if(!M)return `<div class="vcr">${title}<section class="vcr-panel"><p class="vcr-empty">Cargando Evolución crediticia…</p></section></div>`;
- if(!M.cards.length)return `<div class="vcr">${title}<section class="vcr-panel"><p class="vcr-empty">Añade tus tarjetas en Wallet para conocer tu evolución crediticia.</p><button type="button" class="vcr-btn" data-act="addCard">${icon('plus')}<span>Añadir tarjeta</span></button></section></div>`;
+ const title=`<header class="vcr-hero"><button type="button" class="vcr-back" data-act="navigate" data-id="${ui.credFrom==='banks'||!isMobileViewport()?'banks':'wallet'}">${icon('arrow')}<span>${ui.credFrom==='banks'||!isMobileViewport()?'Bancos':'Wallet'}</span></button><h1 data-vi-title>Evolución de créditos</h1></header>`;
+ if(!M)return `<div class="vcr">${title}<section class="vcr-panel"><p class="vcr-empty">Cargando Evolución de créditos…</p></section></div>`;
+ if(!M.cards.length)return `<div class="vcr">${title}<section class="vcr-panel"><p class="vcr-empty">Añade tus tarjetas en Wallet para conocer tu evolución de créditos.</p><button type="button" class="vcr-btn" data-act="addCard">${icon('plus')}<span>Añadir tarjeta</span></button></section></div>`;
  const k=vCrKey(M),per=VCR_PERIODS.some(p=>p[0]===ui.credPeriod)?ui.credPeriod:'all';
  const sel=M.banks.some(b=>b.id===ui.credBank)||M.formerBanks.some(b=>b.id===ui.credBank)?ui.credBank:'';
  const S=vCrScope(M,k,sel,per),last=S.series.at(-1);
@@ -10906,7 +10907,7 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-cred-fro
  document.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()},{passive:true,capture:true});
 }
 function vCrEntry(from='wallet'){
- return `<button type="button" class="vcr-entry" data-act="navigate" data-id="credit" data-cred-from="${from}"><span class="vcr-entry-ico" aria-hidden="true">${icon('chart')}</span><span><strong>Evolución crediticia</strong><small>Límites, entidades y crecimiento</small></span>${icon('arrow')}</button>`;
+ return `<button type="button" class="vcr-entry" data-act="navigate" data-id="credit" data-cred-from="${from}"><span class="vcr-entry-ico" aria-hidden="true">${icon('chart')}</span><span><strong>Evolución de créditos</strong><small>Límites, entidades y crecimiento</small></span>${icon('arrow')}</button>`;
 }
 /* ---- formularios (hoja estándar de viver) ---- */
 function vCrSheet(id,title,sub,body,submit){
@@ -10954,12 +10955,13 @@ function vCrPastForm(id,bankId){
  const C=window.ViveCredito,banks=(db.banks||[]).filter(b=>!b.systemCash);
  const sel=p.bankId&&bank(p.bankId)?p.bankId:(p.bankName?'__new':(banks[0]?.id||'__new'));
  const tiers=Object.keys(C.TIER_NAME).filter(t=>t!=='other').map(t=>[t,C.tierName(t)]);
- const raised=(p.increases||[]).length>0,tierCh=!!p.tierChange;
+ const raised=(p.increases||[]).length>0,tierCh=!!p.tierChange,logo=p.bankName?vCrPastLogo(vCrPastBankId(p)):'';
  const yn=(name,on)=>`<div class="vcr-yn" role="radiogroup"><label><input type="radio" name="${name}" value="yes" ${on?'checked':''}><span>Sí</span></label><label><input type="radio" name="${name}" value="no" ${on?'':'checked'}><span>No</span></label></div>`;
  vCrSheet('credPastForm',id?'Editar tarjeta anterior':'Agregar tarjeta anterior','Tarjetas que ya cancelaste: completan la historia real de cada entidad',
   `<input type="hidden" name="pastId" value="${sanitize(id||'')}">`+
-  vCrField('Entidad',vCrSelect('bankId',[...banks.map(b=>[b.id,b.name]),['__new','Otra entidad (ya no soy cliente)']],sel,'required'))+
-  `<div class="vcr-past-sec" data-past-newbank ${sel==='__new'?'':'hidden'}>${vCrField('Nombre de la entidad',`<input class="field" name="bankName" type="text" maxlength="60" autocomplete="off" value="${sanitize(p.bankName||'')}" placeholder="Ej. Banco Popular">`)}</div>`+
+  vCrField('Banco de la tarjeta',vCrSelect('bankId',[...banks.map(b=>[b.id,b.name]),['__new','Registrar otro banco…']],sel,'required'))+
+  `<div class="vcr-past-sec" data-past-newbank ${sel==='__new'?'':'hidden'}><div class="vcr-bank-new"><button type="button" class="vcr-bank-photo" data-act="bankLogoChoose" aria-label="Subir el logo del banco"><span id="bankLogoPreview">${bankLogoMark({name:p.bankName||'Banco',logo},'bank-logo-upload-preview')}</span><i aria-hidden="true">${icon('plus')}</i></button>${vCrField('Nombre del banco',`<input class="field" name="bankName" type="text" maxlength="60" autocomplete="off" value="${sanitize(p.bankName||'')}" placeholder="Ej. Banco Popular">`)}
+  <p class="vcr-note">Toca el círculo para subir su logo (PNG, JPG o WebP). <button type="button" class="vcr-bank-clear" id="bankLogoRemove" data-act="bankLogoRemove" ${logo?'':'hidden'}>Quitar logo</button></p><input id="bankLogoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Seleccionar logo del banco"></div></div>`+
   vCrField('Nombre de la tarjeta',`<input class="field" name="name" type="text" maxlength="60" required autocomplete="off" value="${sanitize(p.name||'')}" placeholder="Ej. Visa Clásica">`)+
   vCrField('Categoría con la que la abriste',vCrSelect('tier',tiers,p.tier||'classic'))+
   `<div class="vcr-form-2">${vCrField('Mes de apertura',`<input class="field" name="opened" type="month" required max="${today().slice(0,7)}" value="${sanitize(p.opened||'')}">`)}${vCrField('Mes de cancelación',`<input class="field" name="closed" type="month" required max="${today().slice(0,7)}" value="${sanitize(p.closed||'')}">`)}</div>`+
@@ -10971,6 +10973,7 @@ function vCrPastForm(id,bankId){
   `<div class="vcr-past-sec vcr-form-2" data-past-tier ${tierCh?'':'hidden'}>${vCrField('Mes del cambio',`<input class="field" name="tierDate" type="month" max="${today().slice(0,7)}" value="${sanitize(p.tierChange?.date||'')}">`)}${vCrField('Nueva categoría',vCrSelect('tierNew',tiers,p.tierChange?.tier||'gold'))}</div>`+
   vCrField('¿Qué tan seguros son estos datos?',vCrSelect('status',[['confirmed','Confirmados (estados de cuenta, cartas o app del banco)'],['approx','Aproximados (los recuerdo, sin documento)']],p.status||'confirmed'))+
   vCrField('Nota (opcional)',`<input class="field" name="note" type="text" maxlength="160" autocomplete="off" value="${sanitize(p.note||'')}" placeholder="Ej. La cancelé al recibir la Platinum">`),id?'Guardar cambios':'Agregar a mi historia');
+ Object.assign(document.getElementById('credPastForm').dataset,{logo,hadLogo:logo?'1':''});
 }
 document.addEventListener('change',e=>{
  const f=e.target.closest?.('#credPastForm');if(!f)return;
@@ -11015,8 +11018,12 @@ document.addEventListener('submit',e=>{
    const prev=v.pastId&&db.creditPastCards.find(x=>x.id===v.pastId&&!x.deleted);
    const same=x=>!x.deleted&&x.id!==v.pastId&&x.name.toLowerCase()===name.toLowerCase()&&x.opened===entry.opened&&(x.bankId||x.bankName.toLowerCase())===(entry.bankId||entry.bankName.toLowerCase());
    if(db.creditPastCards.some(same))throw Error('Esa tarjeta ya está registrada en tu historia.');
-   if(prev){const {rev,...snap}=prev;Object.assign(prev,entry,{updatedAt:new Date().toISOString(),rev:[...(rev||[]),snap].slice(-20)})}   /* trazabilidad: se conserva la versión anterior */
+   if(prev){const {rev,bankLogo:_logo,...snap}=prev;Object.assign(prev,entry,{updatedAt:new Date().toISOString(),rev:[...(rev||[]),snap].slice(-20)})}   /* trazabilidad: se conserva la versión anterior */
    else db.creditPastCards.push({id:uuid(),...entry,createdAt:new Date().toISOString()});
+   const logo=bankLogoSafe(f.dataset.logo);
+   if(!known&&(logo||f.dataset.hadLogo)){const own=prev||db.creditPastCards.at(-1),bid=vCrPastBankId(own);
+    for(const x of db.creditPastCards)if(x.bankLogo&&vCrPastBankId(x)===bid)delete x.bankLogo;
+    if(logo)own.bankLogo=logo}
    persist();closeModal();ui.credBank=vCrPastBankId(entry);render();toast(prev?'Tarjeta anterior actualizada.':'Tarjeta anterior agregada a tu historia crediticia.');return;
   }
   if(f.id==='credCardHistForm'){
@@ -16492,27 +16499,44 @@ function v288ShortcutUrl(original){
  }catch(_){return ''}
 }
 
+/* La tarjeta elegida se ve como tarjeta y, al tocarla, despliega el menú con las demás. */
+function v212CardArt(c,extra=''){return `<span class="vap-art ${extra}" aria-hidden="true">${c?cardNetworkMark(c):icon('card')}</span>`}
+const v212Last4=c=>String(c?.last4||c?.number||'').replace(/\D/g,'').slice(-4);
+const v212CardLine=c=>sanitize([bankOf(c),v212Last4(c)?'•••• '+v212Last4(c):''].filter(Boolean).join(' · '));
+function v212CardMenu(cards,selected){
+ if(!selected)return `<button type="button" class="vap-card is-empty" data-act="addCard"><b>${icon('plus')} Registra tu primera tarjeta</b></button>`;
+ const linked=id=>v212State.links.filter(x=>x.active&&x.instrument_id===id).map(x=>x.currency==='USD'?'US$':'RD$');
+ return `<div class="vap-pick"><button type="button" class="vap-card" data-vap="menu" aria-haspopup="listbox" aria-expanded="false" aria-label="Cambiar tarjeta: ${sanitize(selected.name)}">
+  <span class="vap-card-top"><span class="vap-card-bank">${bankLogoInline(selected.bankId)}<b>${sanitize(bankOf(selected))}</b></span><span class="v880-pay-mark">${icon('apple')}<b>Pay</b></span></span>
+  <strong>${sanitize(selected.name)}</strong><span class="vap-card-foot"><span>•••• ${sanitize(v212Last4(selected)||'••••')}</span>${cardNetworkMark(selected)}</span></button>
+  <button type="button" class="vap-change" data-vap="menu" aria-haspopup="listbox" aria-expanded="false"><span>Cambiar tarjeta</span>${icon('arrow')}</button>
+  <div class="vap-menu" role="listbox" aria-label="Tarjetas" hidden>${cards.map(c=>{const on=c.id===selected.id,l=linked(c.id);return `<button type="button" role="option" aria-selected="${on}" class="vap-opt" data-vap="card" data-id="${sanitize(c.id)}">${v212CardArt(c)}<span class="vap-id"><strong>${sanitize(c.name)}</strong><small>${v212CardLine(c)}</small></span>${l.length?`<em>${l.join(' · ')}</em>`:''}<i aria-hidden="true">${on?icon('check'):''}</i></button>`}).join('')}</div></div>`;
+}
+/* Posible duplicado: la compra que llegó de Apple Pay frente al movimiento que ya existe. */
+function v212DuplicateRow(x){
+ const c=card(x.instrument_id),date=v212Date(x.transaction_time||x.received_at),t=v212PossibleDuplicate(x,date);
+ const side=(label,name,d,sub)=>`<div><small>${label}</small><strong>${sanitize(name)}</strong><span>${prettyDate(d)}${sub?' · '+sanitize(sub):''}</span></div>`;
+ return `<article class="vap-dup"><header>${v212CardArt(c)}<span class="vap-id"><strong>${sanitize(x.merchant||'Comercio')}</strong><small>${sanitize(c?.name||'Tarjeta archivada')}</small></span><b>${money(x.amount,x.currency,2)}</b></header>
+ <div class="vap-dup-vs">${side('Llegó de Apple Pay',x.merchant||'Comercio',date,'')}${t?side('Ya registrado',t.payee||t.note||'Movimiento',t.date,t.category):'<div><small>Ya registrado</small><strong>Sin coincidencia exacta</strong><span>Revísala antes de registrarla</span></div>'}</div>
+ <footer><button class="vap-btn is-main" type="button" data-v212="ignore" data-id="${sanitize(x.id)}">Es la misma</button><button class="vap-btn" type="button" data-v212="force" data-id="${sanitize(x.id)}">Es otra, registrar</button></footer></article>`;
+}
 function v212SettingsPanel(){
  const cards=(db.cards||[]).filter(c=>!c.archived);
  const selected=cards.find(c=>c.id===v212State.selectedCard)||cards[0];
- const linkRows=v212State.links.filter(x=>x.active).map(x=>{
-   const c=card(x.instrument_id);
-   return `<div class="v212-linked"><div><strong>${sanitize(c?.name||x.card_label||'Tarjeta')}</strong><small>${sanitize(bankOf(c))} · ${sanitize(x.currency)}</small></div><button type="button" class="v212-small" data-v212="revoke" data-id="${sanitize(x.id)}" ${v212State.busy?'disabled':''}>Quitar</button></div>`;
- }).join('');
- const oldRows=v212State.links.filter(x=>!x.active).map(x=>{
-   const c=card(x.instrument_id);
-   return `<div class="v212-linked"><div><strong>${sanitize(c?.name||x.card_label||'Tarjeta')}</strong><small>${sanitize(x.currency)} · Vínculo antiguo inactivo</small></div><button type="button" class="v212-small" data-v212="revoke" data-id="${sanitize(x.id)}" ${v212State.busy?'disabled':''}>Eliminar definitivamente</button></div>`;
- }).join('');
- const eventRows=v212State.events.filter(x=>x.status==='review').slice().sort((a,b)=>String(b.received_at||'').localeCompare(String(a.received_at||''))).slice(0,3).map(x=>{
-   const c=card(x.instrument_id);
-   return `<div class="v212-event"><div><strong>${sanitize(x.merchant||'Comercio')}</strong><small>${sanitize(c?.name||'Tarjeta archivada')} · ${prettyDate(String(x.received_at||'').slice(0,10))} </small></div><b>${money(x.amount,x.currency,2)}</b><span class="v212-acts"><button class="v212-small" type="button" data-v212="force" data-id="${sanitize(x.id)}">Registrar</button><button class="v212-small" type="button" data-v212="ignore" data-id="${sanitize(x.id)}">Ignorar</button></span></div>`;
- }).join('');
- return `<section class="v212-panel" aria-label="Apple Pay y Atajos"><div class="v212-head"><div><h3>Apple Pay</h3></div></div>
- <div class="v212-setup"><div><label class="filter-label" for="v212-card">Tarjeta en viver</label><button type="button" class="v1233-card-pick" data-v1233-pick="1" ${cards.length?'':'disabled'}><span class="v1233-pick-name">${selected?sanitize(selected.name)+' · '+sanitize(bankOf(selected)):'Primero registra una tarjeta'}</span><span class="v1233-pick-chev" aria-hidden="true">⌄</span></button><select class="field v1233-hidden" id="v212-card" tabindex="-1" aria-hidden="true">${cards.length?cards.map(c=>`<option value="${sanitize(c.id)}" ${c.id===v212State.selectedCard?'selected':''}>${sanitize(c.name)} · ${sanitize(bankOf(c))}</option>`).join(''):'<option value="">Primero registra una tarjeta</option>'}</select></div><div><label class="filter-label" for="v212-currency">Moneda del atajo</label><select class="field" id="v212-currency"><option value="DOP" ${v212State.currency==='DOP'?'selected':''}>RD$</option><option value="USD" ${v212State.currency==='USD'?'selected':''}>US$</option></select></div><button type="button" class="btn primary" data-v212="pair" ${!cards.length||v212State.busy?'disabled':''}>${v212State.busy?'Conectando…':'Vincular tarjeta'}</button></div>
- ${v212State.secret||v212State.health==='error'?`<div class="v274-apple-health ${v212State.health==='ok'?'ready':v212State.health==='error'?'fail':'neutral'}" role="status" aria-live="polite"><div><strong>${v212State.health==='ok'?'Receptor verificado · sin registrar gastos':v212State.health==='testing'?'Comprobando receptor…':v212State.health==='error'?'Receptor pendiente de reparar':'Conexión sin verificar'}</strong><p>${sanitize(v212State.healthMessage||'')}</p></div>${v212State.secret?`<button type="button" class="v212-small" data-v212="test-ingest" ${v212State.health==='testing'?'disabled':''}>Probar conexión</button>`:''}</div>`:''}
- ${v212State.secret?`<div class="v212-secret"><strong>Conexión creada: guarda estos datos en tu Atajo</strong><p>La clave solo se muestra ahora. No la compartas ni la coloques en capturas.</p><div class="v212-secretline"><span>URL de Apple Pay para Atajos</span><button class="v212-small" data-v212="copy-url" type="button">Copiar URL</button></div><code>${sanitize(v288ShortcutUrl(v212State.webhook)||"Publica primero apple-pay-shortcuts")}</code><div class="v212-secretline"><span>Encabezado: X-Vive-Token</span><button class="v212-small" data-v212="copy-token" type="button">Copiar clave</button></div><input type="password" autocomplete="off" readonly aria-label="Clave del atajo" value="${sanitize(v212State.secret)}"/></div>`:''}
+ const link=(x,active)=>{const c=card(x.instrument_id);
+  return `<div class="vap-link${active?'':' is-old'}">${v212CardArt(c)}<span class="vap-id"><strong>${sanitize(c?.name||x.card_label||'Tarjeta')}</strong><small>${active?v212CardLine(c):'Vínculo antiguo, inactivo'}</small></span><em>${x.currency==='USD'?'US$':'RD$'}</em><button type="button" class="vap-x" data-v212="revoke" data-id="${sanitize(x.id)}" aria-label="${active?'Desvincular':'Eliminar vínculo antiguo de'} ${sanitize(c?.name||x.card_label||'tarjeta')}" ${v212State.busy?'disabled':''}>${icon('trash')}</button></div>`};
+ const active=v212State.links.filter(x=>x.active),old=v212State.links.filter(x=>!x.active);
+ const dups=v212State.events.filter(x=>x.status==='review').sort((a,b)=>String(b.received_at||'').localeCompare(String(a.received_at||'')));
+ return `<section class="v212-panel vap" aria-label="Apple Pay y Atajos">
+ <div class="vap-box vap-setup"><header><h3>Conectar una tarjeta</h3></header>${v212CardMenu(cards,selected)}
+  <div class="vap-cur" role="radiogroup" aria-label="Moneda de la compra">${[['DOP','Pesos · RD$'],['USD','Dólares · US$']].map(([k,l])=>`<button type="button" role="radio" aria-checked="${v212State.currency===k}" data-vap="cur" data-id="${k}">${l}</button>`).join('')}</div>
+  <button type="button" class="btn primary" data-v212="pair" ${!cards.length||v212State.busy?'disabled':''}>${v212State.busy?'Conectando…':'Vincular con Apple Pay'}</button></div>
+ <div class="vap-box vap-links"><header><h3>Conectadas${active.length?` <span class="vap-n">${active.length}</span>`:''}</h3><button type="button" class="vap-refresh" data-v212="refresh">${icon('cycle')}<span>Actualizar</span></button></header>
+  ${active.map(x=>link(x,true)).join('')||`<p class="vap-empty">${icon('card')}<span>Aún no hay tarjetas vinculadas.</span></p>`}${old.map(x=>link(x,false)).join('')}</div>
+ ${dups.length?`<div class="vap-box vap-dups"><header><div><h3>Posibles duplicados <span class="vap-n">${dups.length}</span></h3><p>Se parecen a algo que ya registraste. Tú decides.</p></div></header><div class="vap-dup-list">${dups.map(v212DuplicateRow).join('')}</div></div>`:''}
+ ${v212State.secret||v212State.health==='error'?`<div class="v274-apple-health ${v212State.health==='ok'?'ready':v212State.health==='error'?'fail':'neutral'}" role="status" aria-live="polite"><div><strong>${v212State.health==='ok'?'Receptor verificado · sin registrar gastos':v212State.health==='testing'?'Comprobando receptor…':v212State.health==='error'?'Receptor pendiente de reparar':'Conexión sin verificar'}</strong><p>${sanitize(v212State.healthMessage||'')}</p></div>${v212State.secret?`<button type="button" class="vap-btn" data-v212="test-ingest" ${v212State.health==='testing'?'disabled':''}>Probar conexión</button>`:''}</div>`:''}
+ ${v212State.secret?`<div class="v212-secret"><strong>Conexión creada: guarda estos datos en tu Atajo</strong><p>La clave solo se muestra ahora. No la compartas ni la coloques en capturas.</p><div class="v212-secretline"><span>URL de Apple Pay para Atajos</span><button class="vap-btn" data-v212="copy-url" type="button">Copiar URL</button></div><code>${sanitize(v288ShortcutUrl(v212State.webhook)||"Publica primero apple-pay-shortcuts")}</code><div class="v212-secretline"><span>Encabezado: X-Vive-Token</span><button class="vap-btn" data-v212="copy-token" type="button">Copiar clave</button></div><input type="password" autocomplete="off" readonly aria-label="Clave del atajo" value="${sanitize(v212State.secret)}"/></div>`:''}
  ${v212State.secret?`<details class="v212-guide"><summary>Apple Pay · Configuración de Atajos</summary><ol><li>En Atajos → Automatización → Transacción, selecciona la tarjeta y habilita ejecución inmediata, cuando iOS lo permita.</li><li>Obtén <b>Comercio</b> y <b>Importe</b> directamente de la Entrada del atajo. No los conviertas en una nota. Si el importe aparece como <code>DOP 140.00</code>, envía ese texto completo.</li><li>En Obtener contenido de URL usa la URL de este panel, método <b>POST</b>, formato <b>JSON</b> y encabezado <b>X-Vive-Token</b> con la clave privada de la tarjeta.</li><li>Campos JSON: <code>merchant</code> = comercio; <code>amount_raw</code> = importe dinámico tal como viene de Wallet; <code>currency</code> = DOP o USD (opcional cuando ya viene en el texto); <code>event_id</code> = identificador estable de esa transacción o una fecha capturada una sola vez por ejecución.</li><li>Pulsa <b>Probar conexión</b> en esta pantalla para ejecutar <code>dry_run</code> sin contabilizar. Las compras reales se reciben en Supabase y se importan a la app al sincronizar.</li></ol><p>Si Apple Wallet no suministra el importe, el servidor no puede recuperarlo desde Notas automáticamente. Si el valor se obtiene de un archivo .txt, primero extrae su contenido en Atajos y envíalo como texto en <code>amount_raw</code>. No compartas tu clave privada.</p></details>`:''}
- <div class="v212-sections"><div><div class="v212-title"><strong>Conectadas</strong><button type="button" class="v212-small" data-v212="refresh">Actualizar</button></div>${linkRows||'<p class="v212-muted">Sin tarjetas vinculadas.</p>'}${oldRows?`<div class="v212-title" style="margin-top:12px"><strong>Vínculos anteriores</strong></div>${oldRows}`:''}</div>${eventRows?`<div><div class="v212-title"><strong>Posibles duplicados</strong></div>${eventRows}</div>`:''}</div>
  ${(v212State.error||v212State.syncError)?`<p class="v212-error" role="status">${sanitize(v212State.error||v212State.syncError)}</p>`:''}</section>`;
 }
 function v212Show(){const target=document.querySelector('.v212-panel');if(target)target.outerHTML=v212SettingsPanel();}
@@ -16567,8 +16591,8 @@ async function v212LinkCall(method, body){
 }
 async function v212Pair(){
  if(!v212Enabled())throw Error('Inicia sesión para conectar tarjetas');
- const id=document.getElementById('v212-card')?.value||v212State.selectedCard||db.cards.find(c=>!c.archived)?.id;
- const currency=document.getElementById('v212-currency')?.value||v212State.currency;
+ const id=v212State.selectedCard||db.cards.find(c=>!c.archived)?.id;
+ const currency=v212State.currency;
  if(!card(id)||!['DOP','USD'].includes(currency))throw Error('Selecciona una tarjeta y su moneda');
  if(v212State.busy)return;
  v212State.selectedCard=id;v212State.currency=currency;
@@ -16641,9 +16665,9 @@ function v212Date(iso){
  const out=`${f('year')}-${f('month')}-${f('day')}`;
  return out>today()?today():out;
 }
-function v212PossibleDuplicate(e,date){
+function v212PossibleDuplicate(e,date){ // devuelve el movimiento parecido, si existe
  const amount=Number(e.amount),merchant=String(e.merchant||'').toLocaleLowerCase('es').trim();
- return db.transactions.some(t=>t.cardId===e.instrument_id&&t.type==='card_charge'&&t.currency===e.currency&&t.date===date&&Math.abs(num(t.amount)-amount)<0.01&&(String(t.payee||'').toLocaleLowerCase('es').includes(merchant)||String(t.note||'').toLocaleLowerCase('es').includes(merchant)));
+ return db.transactions.find(t=>t.cardId===e.instrument_id&&t.type==='card_charge'&&t.currency===e.currency&&t.date===date&&Math.abs(num(t.amount)-amount)<0.01&&(String(t.payee||'').toLocaleLowerCase('es').includes(merchant)||String(t.note||'').toLocaleLowerCase('es').includes(merchant)));
 }
 
 
@@ -16921,7 +16945,18 @@ document.addEventListener('click',async ev=>{
   }
  }catch(err){v212State.error=err.message||'No se pudo completar la operación';v212Show();toast(v212State.error);}
 });
-document.addEventListener('change',ev=>{if(ev.target.id==='v212-card')v212State.selectedCard=ev.target.value;if(ev.target.id==='v212-currency')v212State.currency=ev.target.value;});
+const v212Menu=open=>{const m=document.querySelector('.vap-menu');if(!m||m.hidden===!open)return false;m.hidden=!open;document.querySelectorAll('[data-vap="menu"]').forEach(b=>b.setAttribute('aria-expanded',String(open)));if(open)m.querySelector('[aria-selected="true"]')?.focus({preventScroll:true});return true};
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('[data-vap]');if(!el){v212Menu(false);return}
+ if(el.dataset.vap==='menu'){v212Menu(!!document.querySelector('.vap-menu')?.hidden);return}
+ if(el.dataset.vap==='card')v212State.selectedCard=el.dataset.id;else v212State.currency=el.dataset.id;
+ v212Show();document.querySelector(el.dataset.vap==='card'?'.vap-card':`[data-vap="cur"][data-id="${el.dataset.id}"]`)?.focus({preventScroll:true});
+});
+document.addEventListener('keydown',ev=>{
+ const m=document.querySelector('.vap-menu:not([hidden])');if(!m)return;
+ if(ev.key==='Escape'){ev.preventDefault();v212Menu(false);document.querySelector('.vap-card')?.focus({preventScroll:true})}
+ if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();const o=[...m.querySelectorAll('.vap-opt')],i=o.indexOf(document.activeElement);o[(i+(ev.key==='ArrowDown'?1:-1)+o.length)%o.length].focus()}
+});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&v212Enabled()){v212Sync();}});
 window.addEventListener('online',()=>{if(v212Enabled())v212Sync();});
 // V733: el canal Realtime ya recibe eventos de Apple Pay inmediatamente.
@@ -17345,299 +17380,52 @@ function v443NavApply(raw){
 
 
 
-/* V747 · Familia visual única para los indicadores de Personalización.
- * Solo presentación: conservar V105_WIDGETS, v105Config, IDs y acciones.
- * La misma plantilla se usa en las 26 filas; los SVG son previews abstractas,
- * sin cifras simuladas ni solicitudes a Supabase. */
-/* V752: each premium illustration has its own scene and reserved grid cell.
-   SVG resources are inline and local; capacity value comes from the existing
-   financial engine. No fetches, generated illustrations, or mock figures. */
-const V752_PREMIUM_IDS=new Set(['applePayInbox','patrimonyTrend','capacity','payments','commitments','chart','net','premiumCredit','premiumCommitments','budgetPulse','cashPressure','futureCalendar','futureCostKpi']);
-function v752PremiumWidgetArt(id){
- const g=`v752-${id}`;
- const defs=`<defs>
- <linearGradient id="${g}-steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--v876-preview-highlight,#e5dcff)"/><stop offset=".22" stop-color="var(--v876-preview-base,#7f6fc9)"/><stop offset=".6" stop-color="#251e46"/><stop offset="1" stop-color="var(--v876-preview-base,#8a7cc4)"/></linearGradient>
- <linearGradient id="${g}-glass" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="var(--v876-preview-highlight,#bcbaff)" stop-opacity=".90"/><stop offset=".4" stop-color="var(--v876-preview-base,#5558b7)" stop-opacity=".80"/><stop offset="1" stop-color="#141b42" stop-opacity=".95"/></linearGradient>
- <linearGradient id="${g}-pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb5ff"/><stop offset=".45" stop-color="#9f69f9"/><stop offset="1" stop-color="#5842b4"/></linearGradient>
- <linearGradient id="${g}-cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#adffff"/><stop offset=".45" stop-color="#55f0d5"/><stop offset="1" stop-color="#128e9e"/></linearGradient>
- <linearGradient id="${g}-coin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dbd0ff"/><stop offset=".38" stop-color="#886ad8"/><stop offset="1" stop-color="#3a236b"/></linearGradient>
- <linearGradient id="${g}-area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--v876-preview-area,#a8a0ff)" stop-opacity=".52"/><stop offset="1" stop-color="var(--v876-preview-area-end,#6f6aff)" stop-opacity="0"/></linearGradient>
- <radialGradient id="${g}-halo"><stop stop-color="var(--v876-preview-halo,#9a7dff)" stop-opacity=".64"/><stop offset="1" stop-color="var(--v876-preview-halo,#9a7dff)" stop-opacity="0"/></radialGradient>
- <filter id="${g}-shadow" x="-50%" y="-50%" width="210%" height="220%"><feDropShadow dx="0" dy="9" stdDeviation="6" flood-color="#050413" flood-opacity=".6"/></filter>
- <filter id="${g}-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4"/></filter>
- </defs>`;
- const apple=`<path d="M14.6 9.3c-2.1 0-3.4 1.3-5.1 1.3-1.8 0-2.8-1.3-5-1C1 11.5.1 15.1.5 18.5c.6 4.2 3.2 9.4 6.3 9.4 1.5 0 2.2-1 4.2-1 1.9 0 2.5 1 4.2 1 2.7 0 4.5-3.4 5.9-6.7-3.3-1.2-4.3-5.4-1.1-7.8-1.3-2-3.3-2.8-6-2.9Z"/><path d="M11.9 7.8c.1-3.4 2.3-5.6 5.7-6.4.2 3.4-2 5.9-5.7 6.4Z"/>`;
- const card=(x,y,w,h,rotate,fill=`url(#${g}-glass)`)=>`<g transform="rotate(${rotate} ${x+w/2} ${y+h/2})" filter="url(#${g}-shadow)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${fill}" stroke="#c6baff" stroke-opacity=".4"/><path d="M${x+8} ${y+13}h${w*.45}" stroke="#fff" stroke-opacity=".38" stroke-width="3" stroke-linecap="round"/><rect x="${x+9}" y="${y+h*.6}" width="${w*.24}" height="${h*.18}" rx="2" fill="#d2c2ff" opacity=".74"/></g>`;
- let art='';
- switch(id){
- case 'applePayInbox':
-   art=`<ellipse cx="116" cy="66" rx="62" ry="54" fill="url(#${g}-halo)" opacity=".65"/>${card(66,72,78,42,-14,`url(#${g}-pink)`)}${card(60,82,80,38,2,`url(#${g}-glass)`)}<g transform="rotate(15 103 52)" filter="url(#${g}-shadow)"><rect x="74" y="4" width="68" height="105" rx="16" fill="#090b14" stroke="url(#${g}-steel)" stroke-width="4"/><rect x="79" y="11" width="58" height="91" rx="12" fill="url(#${g}-glass)"/><rect x="95" y="13" width="25" height="5" rx="3" fill="#10101b"/><g transform="translate(93 35) scale(.64)" fill="#fff">${apple}</g><text x="111" y="53" fill="#fff" font-weight="700" font-size="15">Pay</text><path d="M98 63q10-9 20 0m-16 4q6-5 12 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="87" y="80" width="44" height="17" rx="5" fill="#a493fe" opacity=".8"/></g>`;break;
- case 'patrimonyTrend':
-   art=`<path d="M7 104h151M17 18v87M49 18v87M81 18v87M113 18v87M145 18v87" stroke="var(--v876-preview-area,#b9b0fa)" stroke-opacity=".12" stroke-width="1"/><path d="M8 104C31 100 40 88 52 89S70 78 81 77 99 60 109 64 139 39 154 15V108H8Z" fill="url(#${g}-area)"/><path d="M8 104C31 100 40 88 52 89S70 78 81 77 99 60 109 64 139 39 154 15" stroke="var(--v876-preview-base,#9c86ff)" stroke-width="8" fill="none" opacity=".55" filter="url(#${g}-glow)"/><path d="M8 104C31 100 40 88 52 89S70 78 81 77 99 60 109 64 139 39 154 15" stroke="var(--v876-preview-highlight,#cabfff)" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="154" cy="15" r="12" fill="var(--v876-preview-highlight,#b6a4ff)" opacity=".5" filter="url(#${g}-glow)"/><circle cx="154" cy="15" r="5.5" fill="#faf9ff" stroke="var(--v876-preview-base,#9a87ff)" stroke-width="2"/>`;break;
- case 'capacity': case 'creditUtil': case 'budgetPulse': case 'cashPressure': {
-   const ratio=(()=>{try{const n=Number(v89DebtCapacity()?.ratio);return Number.isFinite(n)?Math.round(n):null;}catch(_){return null}})();
-   const pct=ratio===null?'—':`${ratio}%`;
-   const progress=ratio===null?0:Math.max(0,Math.min(100,ratio));
-   const length=(248*progress/100).toFixed(1);
-   art=`<ellipse cx="89" cy="61" rx="61" ry="57" fill="#15b8a7" opacity=".22" filter="url(#${g}-glow)"/><circle cx="88" cy="60" r="39" fill="#091925" fill-opacity=".72" stroke="#4bd5c2" stroke-opacity=".2" stroke-width="1"/><circle cx="88" cy="60" r="39" fill="none" stroke="#586176" stroke-opacity=".63" stroke-width="10"/><circle cx="88" cy="60" r="39" fill="none" stroke="url(#${g}-cyan)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${length} 248" transform="rotate(-90 88 60)"/><circle cx="88" cy="60" r="28" fill="#0b1c26" opacity=".55"/><text x="88" y="65" font-family="system-ui,sans-serif" font-size="${pct.length>=5?18:22}" fill="#fff" font-weight="700" text-anchor="middle">${pct}</text><text x="88" y="80" font-size="8.5" fill="#c8f9f1" text-anchor="middle">CAPACIDAD</text>`;
-   break;
- }
- case 'payments': case 'premiumCommitments': case 'futureCalendar':
-   art=`<ellipse cx="92" cy="68" rx="56" ry="50" fill="url(#${g}-halo)" opacity=".45"/><g transform="rotate(8 95 59)" filter="url(#${g}-shadow)"><rect x="42" y="15" width="103" height="94" rx="14" fill="#110f28" stroke="#a591ff" stroke-opacity=".65" stroke-width="2"/><rect x="45" y="18" width="98" height="90" rx="13" fill="url(#${g}-glass)"/><path d="M46 47h97" stroke="#b4a8f8" stroke-opacity=".55" stroke-width="1.6"/><g fill="#dcd9ff" font-size="9.5" font-weight="600">${['L','M','M','J','V','S','D'].map((c,i)=>`<text x="${56+i*12.5}" y="39">${c}</text>`).join('')}</g>${Array.from({length:14},(_,i)=>`<circle cx="${56+(i%7)*12.5}" cy="${60+Math.floor(i/7)*22}" r="2.4" fill="#f8f4ff" opacity="${i===8?1:.55}"/>`).join('')}<rect x="55" y="74" width="17" height="15" rx="4" fill="url(#${g}-pink)"/><path d="m59 81 3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>`;
-   break;
- case 'commitments': case 'premiumCredit':
-   art=`<ellipse cx="97" cy="80" rx="69" ry="32" fill="url(#${g}-halo)" opacity=".45"/>${card(32,27,102,65,-16,`url(#${g}-steel)`)}${card(54,37,107,64,10,`url(#${g}-glass)`)}<g transform="translate(109 68)" stroke="#fff" stroke-opacity=".7" fill="none" stroke-width="2"><path d="m0 9 7 7 13-17"/></g>`;
-   break;
- case 'chart':
-   art=`<ellipse cx="92" cy="82" rx="74" ry="35" fill="url(#${g}-halo)" opacity=".42"/><g filter="url(#${g}-shadow)"><rect x="18" y="31" width="59" height="55" rx="14" fill="url(#${g}-cyan)"/><path d="M33 62l16-17m-10 0h10v10" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="88" y="42" width="58" height="55" rx="14" fill="url(#${g}-pink)"/><path d="M103 57l16 19m-10 0h10V66" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
-   break;
- case 'net': case 'futureCostKpi':
-   art=`<ellipse cx="90" cy="87" rx="69" ry="29" fill="url(#${g}-halo)" opacity=".32"/>${[0,1,2,3].map((i)=>{const x=32+i*3,y=73-i*12;return `<g><rect x="${x}" y="${y}" width="56" height="14" rx="6" fill="url(#${g}-coin)" stroke="#cfbaf7" stroke-opacity=".55"/><ellipse cx="${x+28}" cy="${y}" rx="28" ry="5.5" fill="#a99aec" stroke="#ded6ff" stroke-opacity=".5"/></g>`}).join('')}<g filter="url(#${g}-shadow)"><circle cx="120" cy="79" r="33" fill="url(#${g}-coin)" stroke="#d9c8ff" stroke-width="2"/><circle cx="120" cy="79" r="25" fill="none" stroke="#e5dcff" opacity=".55"/><text x="120" y="89" font-size="32" font-weight="700" text-anchor="middle" fill="#fff">$</text></g>`;break;
- }
- return `<svg class="v747-preview-svg v752-illustration" viewBox="0 0 170 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">${defs}${art}</svg>`;
-}
-
-/* V755 · Mismo componente visual de las primeras tarjetas para todas las demás.
-   Cambia únicamente la ilustración SVG. Los atributos de los controles, el
-   drag-and-drop y la escritura de las preferencias permanecen originales. */
-const V755_EXTRA_PREMIUM_IDS=new Set([
- 'people','activity','banks','accounts','loans','certificates',
- 'spendingFingerprint','futureFlow','futureBubbles'
-]);
-function v755ExtraPremiumVisual(id){
- const g='v755-'+id;
- const defs=`<defs>
-  <linearGradient id="${g}-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--v876-preview-highlight,#f7efff)"/><stop offset=".23" stop-color="var(--v876-preview-highlight,#aea4ee)"/><stop offset=".55" stop-color="var(--v876-preview-base,#53498f)"/><stop offset="1" stop-color="#231b46"/></linearGradient>
-  <linearGradient id="${g}-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--v876-preview-highlight,#d0bdff)" stop-opacity=".96"/><stop offset=".42" stop-color="var(--v876-preview-base,#7567d7)" stop-opacity=".90"/><stop offset="1" stop-color="#21234e"/></linearGradient>
-  <linearGradient id="${g}-ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9fdff"/><stop offset=".55" stop-color="#65acef"/><stop offset="1" stop-color="#4261c1"/></linearGradient>
-  <linearGradient id="${g}-mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8ffea"/><stop offset=".5" stop-color="#2bd8b3"/><stop offset="1" stop-color="#086e86"/></linearGradient>
-  <linearGradient id="${g}-pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc5ff"/><stop offset=".52" stop-color="var(--v876-preview-highlight,#af72ff)"/><stop offset="1" stop-color="var(--v876-preview-base,#563caa)"/></linearGradient>
-  <linearGradient id="${g}-area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--v876-preview-area,#aaa6ff)" stop-opacity=".6"/><stop offset="1" stop-color="var(--v876-preview-area-end,#847aff)" stop-opacity="0"/></linearGradient>
-  <radialGradient id="${g}-halo"><stop stop-color="var(--v876-preview-halo,#aa89ff)" stop-opacity=".55"/><stop offset="1" stop-color="var(--v876-preview-halo,#aa89ff)" stop-opacity="0"/></radialGradient>
-  <filter id="${g}-shadow" x="-35%" y="-50%" width="170%" height="210%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#060316" flood-opacity=".65"/></filter>
-  <filter id="${g}-soft" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="3.5"/></filter>
- </defs>`;
- const shadow=`filter="url(#${g}-shadow)"`;
- const card=(x,y,w,h,rot,fill=`url(#${g}-glass)`)=>`<g transform="rotate(${rot} ${x+w/2} ${y+h/2})" ${shadow}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="#e4dbff" stroke-opacity=".56"/><path d="M${x+9} ${y+13}h${w*.37}" stroke="#fff" stroke-opacity=".65" stroke-linecap="round" stroke-width="3"/><rect x="${x+10}" y="${y+h*.60}" width="${w*.25}" height="${h*.18}" rx="2.5" fill="#e6d2ff" opacity=".65"/></g>`;
- const coin=(x,y,r,fill=`url(#${g}-glass)`)=>`<g ${shadow}><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="#e6d8ff" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="${r-5}" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="1.5"/></g>`;
- let art='';
- switch(id){
-  case 'people':
-   art=`<ellipse cx="91" cy="83" rx="68" ry="34" fill="url(#${g}-halo)"/>${coin(52,45,23,`url(#${g}-ice)`)}${coin(115,52,25,`url(#${g}-pink)`)}<path d="M45 39q7-11 15 0M41 53q11-13 23 0M106 47q9-12 17 0M102 60q13-13 26 0" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"/><path d="M74 37h19m-7-7 7 7-7 7M97 78H78m7-7-7 7 7 7" stroke="#bafbf0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;break;
-  case 'activity':
-   art=`<ellipse cx="92" cy="96" rx="65" ry="25" fill="url(#${g}-halo)"/> <g transform="rotate(9 91 59)" ${shadow}><path d="M53 12h78v88l-10-7-9 7-10-7-11 7-10-7-10 7-9-7-9 7Z" fill="url(#${g}-metal)" stroke="#e7ddff" stroke-opacity=".7"/><path d="M67 35h48M67 47h41M67 59h34" stroke="#f4efff" stroke-width="4" stroke-linecap="round" opacity=".7"/><rect x="70" y="72" width="9" height="17" rx="3" fill="#70e2ca"/><rect x="85" y="64" width="9" height="25" rx="3" fill="#76c5ff"/><rect x="100" y="54" width="9" height="35" rx="3" fill="#967bff"/></g>`;break;
-  case 'banks':
-   art=`<ellipse cx="85" cy="89" rx="69" ry="26" fill="url(#${g}-halo)"/> <g ${shadow}><path d="M84 13 26 45h116L84 13Z" fill="url(#${g}-metal)" stroke="#e6ddff" stroke-width="2" stroke-linejoin="round"/><path d="M33 48h102v9H33Z" fill="url(#${g}-ice)"/>${[47,69,91,113].map(x=>`<rect x="${x}" y="57" width="11" height="43" rx="3" fill="url(#${g}-glass)" stroke="#d7c9ff" stroke-opacity=".6"/>`).join('')}<rect x="27" y="99" width="113" height="10" rx="3" fill="url(#${g}-metal)"/></g>`;break;
-  case 'accounts':
-   art=`<ellipse cx="89" cy="94" rx="73" ry="31" fill="url(#${g}-halo)"/>${card(26,28,97,63,-14,`url(#${g}-ice)`)}${card(41,38,97,65,7)}<path d="M70 80h26" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".72"/><circle cx="116" cy="58" r="12" fill="#c7fff1" opacity=".88"/>`;break;
-  case 'loans':
-   art=`<ellipse cx="90" cy="90" rx="70" ry="25" fill="url(#${g}-halo)"/>${card(39,23,87,68,-7,`url(#${g}-ice)`)}${coin(116,77,27)}<path d="M112 65h9m-9 6h10m-7-14v25" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M53 49h35M53 61h28M53 74h23" stroke="#fff" stroke-opacity=".75" stroke-linecap="round" stroke-width="3"/>`;break;
-  case 'certificates':
-   art=`<ellipse cx="87" cy="96" rx="67" ry="25" fill="url(#${g}-halo)"/><g transform="rotate(-8 84 56)" ${shadow}><rect x="36" y="14" width="99" height="88" rx="10" fill="url(#${g}-metal)" stroke="#e9dfff" stroke-opacity=".75"/><path d="M52 32h54M52 43h45M52 54h36" stroke="#f1ebff" opacity=".72" stroke-width="3" stroke-linecap="round"/><circle cx="113" cy="77" r="17" fill="url(#${g}-pink)" stroke="#f6e4ff"/><path d="m107 93-4 18 11-7 10 7-4-18" fill="#7665c9" stroke="#e7d7ff" stroke-width="1.5"/></g>`;break;
-  case 'spendingFingerprint':
-   art=`<ellipse cx="90" cy="73" rx="66" ry="53" fill="url(#${g}-halo)"/><g fill="none" stroke="url(#${g}-mint)" stroke-linecap="round" ${shadow}><path d="M52 82V62c0-48 77-48 77 0v21" stroke-width="5"/><path d="M61 96V63c0-35 59-35 59 0v35" stroke-width="4"/><path d="M72 101V63c0-22 37-22 37 0v36" stroke-width="4"/><path d="M90 70v35" stroke-width="5"/></g>`;break;
-  case 'futureFlow':
-   art=`<ellipse cx="90" cy="67" rx="71" ry="49" fill="url(#${g}-halo)"/><path d="M18 35C43 18 67 19 84 46S128 73 151 35" stroke="#76e6cb" stroke-width="12" fill="none" opacity=".28" filter="url(#${g}-soft)"/><path d="M18 35C43 18 67 19 84 46S128 73 151 35" stroke="url(#${g}-mint)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M18 83C49 101 68 92 88 72S124 42 151 78" stroke="url(#${g}-pink)" stroke-width="7" fill="none" stroke-linecap="round"/>${coin(26,35,9,`url(#${g}-mint)`)}${coin(141,78,9,`url(#${g}-pink)`)} `;break;
-  case 'futureWaterfall':
-   art=`<ellipse cx="92" cy="91" rx="73" ry="27" fill="url(#${g}-halo)"/>${[0,1,2,3].map((i)=>{const x=24+i*34,y=33+i*12;return `<g ${shadow}><rect x="${x}" y="${y}" width="28" height="${78-y}" rx="5" fill="url(#${g}-${i%2?'pink':'glass'})" stroke="#d7ceff" stroke-opacity=".6"/><path d="M${x+5} ${y+6}h17" stroke="#fff" stroke-opacity=".4" stroke-width="2.5"/></g>`}).join('')}<path d="M24 24h38v17h33v12h34" stroke="#b2e9ff" stroke-width="3" fill="none" stroke-linecap="round"/>`;break;
-  case 'futureBubbles':
-   art=`<ellipse cx="92" cy="75" rx="74" ry="42" fill="url(#${g}-halo)"/>${coin(62,68,33,`url(#${g}-ice)`)}${coin(113,47,35,`url(#${g}-pink)`)}${coin(116,94,20,`url(#${g}-mint)`)}<circle cx="108" cy="32" r="10" fill="#fff" opacity=".29"/>`;break;
-  default: return '';
- }
- return `<svg class="v747-preview-svg v752-illustration v755-illustration" viewBox="0 0 170 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">${defs}${art}</svg>`;
-}
-
-function v747WidgetVisual(id){
- if(id==='simplification')return v985Preview();
- if(V752_PREMIUM_IDS.has(id))return v752PremiumWidgetArt(id);
- if(V755_EXTRA_PREMIUM_IDS.has(id))return v755ExtraPremiumVisual(id);
- const g=`v747-${id}`;
- const rect=(x,y,w,h,r=8,opacity=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#${g}-grad)" opacity="${opacity}"/>`;
- const line=(points,opacity=1,wide=3)=>`<polyline points="${points}" stroke="url(#${g}-line)" stroke-width="${wide}" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="${opacity}"/>`;
- const path=(d,opacity=1,wide=3)=>`<path d="${d}" stroke="url(#${g}-line)" stroke-width="${wide}" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="${opacity}"/>`;
- const bars=(values,x=26,base=102,w=12,gap=8)=>values.map((h,i)=>`<rect x="${x+i*(w+gap)}" y="${base-h}" width="${w}" height="${h}" rx="4" fill="url(#${g}-grad)" opacity="${.45+i*.09}"/>`).join('');
- const dots=(positions)=>positions.map(([x,y,r=4])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g}-line)" stroke="rgba(255,255,255,.5)" stroke-width="1"/>`).join('');
- const card=(x,y,w,h,angle=0)=>`<g transform="rotate(${angle} ${x+w/2} ${y+h/2})">${rect(x,y,w,h,9,.85)}<rect x="${x+7}" y="${y+10}" width="${w*.22}" height="${h*.18}" rx="3" fill="#fff" opacity=".5"/><path d="M${x+8} ${y+h-13}h${w*.4}" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></g>`;
- const cal=(x=49,y=17)=>`<rect x="${x}" y="${y}" width="76" height="79" rx="11" fill="url(#${g}-grad)" opacity=".88"/><path d="M${x} ${y+23}h76" stroke="#fff" opacity=".55" stroke-width="2"/><path d="M${x+15} ${y-5}v14M${x+58} ${y-5}v14" stroke="#f5eaff" stroke-width="5" stroke-linecap="round"/>${Array.from({length:9},(_,i)=>`<circle cx="${x+17+(i%3)*20}" cy="${y+38+Math.floor(i/3)*15}" r="3.2" fill="#fff" opacity="${i===4?'.95':'.47'}"/>`).join('')}`;
- const ring=(x=95,y=60,r=35)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="rgba(188,211,255,.18)" stroke-width="12" fill="none"/><circle cx="${x}" cy="${y}" r="${r}" stroke="url(#${g}-line)" stroke-width="12" stroke-linecap="round" stroke-dasharray="148 220" transform="rotate(-110 ${x} ${y})" fill="none"/>`;
- const wave=line('12,88 30,83 43,89 62,67 82,73 101,52 119,54 145,23',1,3.5)+dots([[145,23,5]]);
- const sheet=`<path d="M50 8h66l8 11v83l-9-7-10 7-11-7-9 7-10-7-11 7-14-7Z" fill="url(#${g}-grad)" opacity=".78"/><path d="M66 38h41M66 51h33M66 64h27" stroke="#fff" stroke-opacity=".68" stroke-linecap="round" stroke-width="4"/>${bars([16,25,34],73,91,8,6)}`;
- const bank=`<path d="M84 18 38 43h92Z" stroke="url(#${g}-line)" stroke-width="7" stroke-linejoin="round" fill="none"/>${[47,70,93,116].map(x=>`<path d="M${x} 53v39" stroke="url(#${g}-line)" stroke-width="9" stroke-linecap="round"/>`).join('')}<path d="M35 100h100" stroke="url(#${g}-line)" stroke-width="6" stroke-linecap="round"/>`;
- const money=`<circle cx="110" cy="42" r="29" fill="url(#${g}-grad)" opacity=".65"/><circle cx="87" cy="74" r="30" fill="url(#${g}-grad)" opacity=".55"/><path d="M77 65h25m-12-14v42" stroke="#fff" stroke-width="5" opacity=".85" stroke-linecap="round"/>`;
- const motifs={
-  applePayInbox:`${card(57,15,73,97,12)}<path d="M74 39c9-10 23-10 32 0m-26 6c6-6 15-6 21 0m-16 7c3-3 7-3 10 0" stroke="#fff" opacity=".75" fill="none" stroke-width="3" stroke-linecap="round"/><rect x="43" y="78" width="76" height="28" rx="7" fill="url(#${g}-line)" opacity=".72"/>`,
-  capacity:`${ring(98,58,36)}<circle cx="98" cy="58" r="22" fill="rgba(20,33,37,.37)"/>${path('M88 68l10-22 10 22M91 60h14',.82,3)}`,
-  commitments:`${card(30,35,70,54,-8)}${card(67,19,70,63,8)}${path('M95 43l8 8 17-19',1,4)}`,
-  chart:`${bars([22,39,25,51,57],30,104,15,10)}${line('30,69 53,64 81,73 109,39 137,26')}`,
-  net:`${bars([46,25,61,35],35,101,18,13)}${path('M25 56h99m-19-12 19 12-19 12',.92,3.7)}`,
-  payments:`${cal()}<rect x="105" y="64" width="29" height="24" rx="8" fill="url(#${g}-line)" opacity=".8"/>`,
-  people:`${dots([[53,40,16],[113,43,16],[83,85,15]])}${path('M66 47 78 73m25-26L88 73',.85,4)}`,
-  activity:sheet,
-  banks:bank,
-  accounts:`${card(37,27,101,67,-3)}${money}`,
-  loans:`${money}${line('22,38 48,46 72,54 94,71 134,89',.8,3.5)}`,
-  certificates:`${bank}<circle cx="83" cy="74" r="14" fill="url(#${g}-line)" opacity=".88"/>`,
-  premiumCredit:`${card(33,25,110,62,7)}${card(43,39,99,56,-8)}`,
-  premiumCommitments:`${cal(51,20)}${path('M101 74l7 7 17-18',.95,4)}`,
-  creditUtil:`${ring(99,61,34)}${card(28,46,55,39,-10)}`,
-  patrimonyTrend:`${wave}<path d="M12 101V88L30 83 43 89 62 67 82 73 101 52 119 54 145 23V101Z" fill="url(#${g}-grad)" opacity=".21"/>`,
-  budgetPulse:`${ring(95,58,34)}${path('M21 59h32l10-13 10 27 10-20 13 6h35',.93,3.7)}`,
-  cashPressure:`${[22,40].map(r=>`<circle cx="95" cy="58" r="${r}" fill="none" stroke="url(#${g}-grad)" stroke-width="2.5" opacity=".53"/>`).join('')}${path('M95 58 124 31M95 58 137 82',.8,2)}${dots([[124,31,7],[137,82,6]])}`,
-  spendingFingerprint:`${Array.from({length:20},(_,i)=>`<rect x="${28+(i%5)*24}" y="${18+Math.floor(i/5)*22}" width="18" height="16" rx="4" fill="url(#${g}-grad)" opacity="${.25+((i*7)%9)*.075}"/>`).join('')}`,
-  futureCostKpi:`${money}${path('M27 24v73m-10-10 10 10 10-10',.85,4)}`,
-  futureCalendar:`${cal(50,16)}${dots([[119,39,6],[119,57,6],[119,75,6]])}`,
-  futureFlow:`${path('M24 30C68 30 61 59 84 59S108 89 142 89',1,8)}${path('M24 90C49 90 54 57 84 57S121 31 143 31',.54,6)}`,
-  futureWaterfall:`${bars([22,53,32,71,40],27,103,16,10)}${path('M27 34h27v23h26v-27h26v33h27',.65,3)}`,
-  futureBubbles:`${dots([[46,61,22],[101,38,28],[116,88,20]])}`
- };
- const graphic=motifs[id]||money;
- return `<svg class="v747-preview-svg" viewBox="0 0 165 115" aria-hidden="true" focusable="false"><defs><linearGradient id="${g}-grad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".90"/><stop offset=".18" stop-color="var(--v747-art, #b6b5ff)" stop-opacity=".93"/><stop offset="1" stop-color="var(--v747-art-deep, #6054d9)" stop-opacity=".75"/></linearGradient><linearGradient id="${g}-line" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5faff"/><stop offset="1" stop-color="var(--v747-art, #c8b6ff)"/></linearGradient></defs>${graphic}</svg>`;
-}
-
-function v767Icon(id){
- const shapes={
- applePayInbox:`<g transform="rotate(-12 50 50)"><rect x="19" y="13" width="74" height="81" rx="14" fill="url(#glass)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stroke-width="1.5"/><path d="M29 38h52" stroke="#eee8ff" opacity=".18"/><g transform="translate(35 31) scale(.86)" fill="#fff"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.33 3.51 7.8 8.77 7.52c1.27.07 2.16.7 2.9.75 1.1-.22 2.16-.86 3.34-.78 1.42.11 2.49.68 3.19 1.7-2.93 1.76-2.24 5.63.45 6.71-.51 1.34-1.17 2.67-1.61 3.39h.01ZM12.03 7.43c-.15-2.13 1.59-3.88 3.57-4.05.28 2.45-2.23 4.27-3.57 4.05Z"/></g><text x="64" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Pay</text><path d="M44 65q12 10 24 0M49 71q7 5 14 0" fill="none" stroke="#eee6ff" stroke-width="2" stroke-linecap="round"/></g>`,
- patrimonyTrend:`<path d="M10 88V72L30 59 46 65 65 38 80 45 101 13v75Z" fill="url(#area)" opacity=".75"/><path d="M10 72 30 59 46 65 65 38 80 45 101 13" fill="none" stroke="url(#stroke)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="101" cy="13" r="4" fill="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" filter="url(#glow)"/>`,
- capacity:`<circle cx="55" cy="55" r="38" fill="none" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 65%,#27263c)" stroke-width="13"/><circle cx="55" cy="55" r="38" fill="none" stroke="url(#stroke)" stroke-width="13" stroke-linecap="round" stroke-dasharray="164 239" transform="rotate(143 55 55)"/><circle class="v782-capacity-center" cx="55" cy="55" r="25" fill="#202336"/><text class="v782-capacity-value" x="55" y="63" text-anchor="middle" fill="#fff" font-weight="700" font-size="26">38%</text>`,
- commitments:`<g transform="rotate(-15 48 54)"><rect x="10" y="37" width="77" height="45" rx="8" fill="url(#glass)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><path d="M18 52h61" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stroke-width="5" opacity=".5"/></g><g transform="rotate(12 58 46)"><rect x="28" y="19" width="74" height="47" rx="8" fill="url(#glass)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><rect x="40" y="43" width="16" height="11" rx="3" fill="#eda5b1"/><path d="M70 51h22" stroke="#e9dbff" opacity=".7"/></g>`,
- chart:`<rect x="9" y="25" width="53" height="53" rx="11" fill="url(#mint)" stroke="#71d8cf" opacity=".95"/><path d="M23 58 46 37m-15 0h15v15" stroke="#f7ffff" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="49" y="48" width="53" height="53" rx="11" fill="url(#pink)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><path d="M64 64 87 87m-15 0h15V72" stroke="#fff" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
- net:`${[0,1,2,3].map(i=>`<ellipse cx="39" cy="${77-i*14}" rx="27" ry="9" fill="url(#glass)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><path d="M12 ${77-i*14}v8q27 18 54 0v-8" fill="url(#glass)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/>`).join('')}<circle cx="78" cy="78" r="26" fill="url(#pink)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stroke-width="2"/><text x="78" y="88" fill="#fff" text-anchor="middle" font-size="32" font-weight="700">$</text>`,
- priorities:`<rect x="14" y="14" width="36" height="36" rx="11" fill="url(#glass)" stroke="url(#stroke)" stroke-width="3"/><rect x="60" y="14" width="36" height="36" rx="11" fill="url(#glass)" stroke="url(#stroke)" stroke-width="3" opacity=".8"/><rect x="14" y="60" width="36" height="36" rx="11" fill="url(#glass)" stroke="url(#stroke)" stroke-width="3" opacity=".8"/><rect x="60" y="60" width="36" height="36" rx="11" fill="url(#glass)" stroke="url(#stroke)" stroke-width="3"/>`,
- lifeMirror:`<ellipse cx="55" cy="52" rx="31" ry="41" fill="url(#glass)" stroke="url(#stroke)" stroke-width="4"/><path d="M39 64h12M39 52h24M39 40h18" stroke="url(#stroke)" stroke-width="5" stroke-linecap="round"/><path d="M55 93v10M42 103h26" stroke="url(#stroke)" stroke-width="5" stroke-linecap="round"/>`,
- payments:`<g transform="rotate(8 55 55)"><rect x="14" y="21" width="84" height="72" rx="11" fill="url(#glass)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stroke-width="2"/><rect x="14" y="21" width="84" height="21" rx="9" fill="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" opacity=".65"/><path d="M34 14v15m43-15v15" stroke="#eee3ff" stroke-width="7" stroke-linecap="round"/><circle cx="55" cy="64" r="19" fill="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><path d="m44 64 8 8 16-17" stroke="#fff" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>`,
- };
- /* V772: each available indicator gets an independent, offline SVG thumbnail.
-    Decorative previews are never derived from live financial numbers. */
- Object.assign(shapes,{
-  certificates:`<rect x="26" y="18" width="59" height="76" rx="8" fill="url(#glass)" stroke="url(#stroke)" stroke-width="2"/><path d="M37 35h35M37 45h27M37 55h30" stroke="#cdc9ee" stroke-width="3" opacity=".7"/><circle cx="72" cy="77" r="15" fill="url(#pink)" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><path d="m64 89-5 16 13-6 10 6-3-17" fill="url(#stroke)"/>`,
-  premiumCredit:`<rect x="17" y="31" width="74" height="49" rx="9" fill="url(#glass)" stroke="url(#stroke)" stroke-width="2"/><path d="M25 49h58" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stroke-width="7" opacity=".6"/><path d="M27 70h40" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stroke-width="5" stroke-linecap="round"/><path d="M27 70h25" stroke="url(#stroke)" stroke-width="5" stroke-linecap="round"/>`,
-  premiumCommitments:`<rect x="18" y="21" width="74" height="75" rx="11" fill="url(#glass)" stroke="url(#stroke)" stroke-width="2"/><path d="M18 40h74M36 17v12m39-12v12" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stroke-width="4"/><circle cx="42" cy="57" r="5" fill="url(#stroke)"/><circle cx="61" cy="57" r="5" fill="url(#stroke)"/><path d="m35 78 9 8 15-17" stroke="#e8e7ff" stroke-width="4" fill="none"/>`,
-  creditUtil:`<rect x="12" y="24" width="82" height="59" rx="10" fill="url(#glass)" stroke="url(#stroke)" stroke-width="2"/><rect x="22" y="36" width="20" height="13" rx="3" fill="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><path d="M23 65h59" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 65%,#27263c)" stroke-width="8" stroke-linecap="round"/><path d="M23 65h35" stroke="url(#stroke)" stroke-width="8" stroke-linecap="round"/><path d="M72 42h12" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stroke-width="3" stroke-linecap="round"/>`,
-  budgetPulse:`<path d="M13 94V62h13v32M34 94V47h13v47M55 94V52h13v42M76 94V22h13v72" fill="url(#glass)" stroke="url(#stroke)" stroke-width="2"/><path d="M13 49 36 35 58 41 86 14" fill="none" stroke="url(#stroke)" stroke-width="4" stroke-linecap="round"/><circle cx="86" cy="14" r="5" fill="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/>`,
-  cashPressure:`<circle cx="55" cy="58" r="34" fill="none" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 65%,#27263c)" stroke-width="6"/><circle cx="55" cy="58" r="22" fill="none" stroke="url(#stroke)" stroke-width="3"/><path d="M55 58 82 30M55 58 29 79M55 58 64 93" stroke="url(#stroke)" stroke-width="3"/><circle cx="82" cy="30" r="6" fill="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><circle cx="29" cy="79" r="5" fill="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><circle cx="64" cy="93" r="5" fill="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/>`,
-  spendingFingerprint:`<path d="M22 93V48c0-21 16-34 33-34s33 13 33 34v37M31 93V49c0-16 10-25 24-25s24 9 24 25v32M41 93V51c0-10 6-16 14-16s14 6 14 16v24M51 93V53c0-3 2-5 4-5s4 2 4 5v24" fill="none" stroke="url(#stroke)" stroke-width="5" stroke-linecap="round"/>`,
-  futureCostKpi:`<g>${[20,35,50].map((v,i)=>`<ellipse cx="43" cy="${82-i*17}" rx="28" ry="10" fill="url(#glass)" stroke="url(#stroke)"/>`).join('')}<circle cx="77" cy="73" r="22" fill="url(#pink)" stroke="url(#stroke)" stroke-width="3"/><path d="M77 57v32m10-23q-10-8-18-1t16 14q-10 9-18 0" fill="none" stroke="#f6eaff" stroke-width="3"/></g>`,
-  futureCalendar:`<rect x="17" y="22" width="79" height="72" rx="12" fill="url(#glass)" stroke="url(#stroke)" stroke-width="2"/><path d="M17 42h79M38 15v16m38-16v16" stroke="#e0d7ff" stroke-width="4"/>${[0,1,2].map((y)=>[0,1,2,3].map(x=>`<circle cx="${31+17*x}" cy="${56+14*y}" r="3.6" fill="${(x+y)%3===0?'color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)':'color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)'}"/>`).join('')).join('')}`, 
-  futureFlow:`<path d="M8 75C36 15 62 96 101 34" fill="none" stroke="url(#stroke)" stroke-width="7" stroke-linecap="round"/><path d="M8 39C36 97 66 15 101 77" fill="none" stroke="url(#pink)" stroke-width="5" stroke-linecap="round"/><circle cx="9" cy="75" r="6" fill="#83e8dd"/><circle cx="101" cy="77" r="6" fill="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/>`,
-  futureWaterfall:`${[21,37,28,49,41].map((h,i)=>`<rect x="${12+i*19}" y="${94-h}" width="13" height="${h}" rx="3" fill="url(#stroke)" opacity="${.6+i*.09}"/>`).join('')}<path d="M10 100h93" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 65%,#27263c)" stroke-width="2"/>`,
-  futureBubbles:`${[[24,33,10],[54,28,17],[82,49,13],[33,78,20],[74,81,15]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#glass)" stroke="url(#stroke)" stroke-width="2"/>`).join('')}`,
-  people:`<circle cx="39" cy="35" r="14" fill="url(#glass)" stroke="url(#stroke)" stroke-width="3"/><circle cx="77" cy="40" r="12" fill="url(#pink)" stroke="url(#stroke)" stroke-width="2"/><path d="M14 89c0-37 49-39 50 0m-1-2c0-29 34-31 36 0" fill="none" stroke="url(#stroke)" stroke-width="6"/>`,
-  activity:`<rect x="25" y="16" width="61" height="80" rx="9" fill="url(#glass)" stroke="url(#stroke)" stroke-width="2"/><path d="M37 38h38M37 55h38M37 72h26" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="38" r="3" fill="#b5f4ed"/>`,
-  banks:`<path d="M12 41 55 16 98 41zM18 92h75M25 43v43m19-43v43m20-43v43m20-43v43" fill="none" stroke="url(#stroke)" stroke-width="6" stroke-linejoin="round"/><path d="M12 96h87" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stroke-width="4"/>`,
-  accounts:`<rect x="14" y="29" width="82" height="63" rx="10" fill="url(#glass)" stroke="url(#stroke)" stroke-width="2"/><path d="M14 44h82" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stroke-width="5"/><rect x="63" y="58" width="30" height="21" rx="7" fill="url(#pink)" stroke="url(#stroke)"/><circle cx="77" cy="69" r="4" fill="#fff"/>`,
-  loans:`<rect x="21" y="17" width="67" height="80" rx="10" fill="url(#glass)" stroke="url(#stroke)" stroke-width="3"/><path d="M35 37h39M35 49h26M36 69h39M36 81h32" stroke="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stroke-width="3"/><circle cx="78" cy="57" r="9" fill="url(#pink)"/>`
- });
- const inner=shapes[id]||`<g opacity=".95">${v747WidgetVisual(id)}</g>`;
- const unique='v772-'+String(id).replace(/[^a-zA-Z0-9_-]/g,'');
- const scoped=inner.replace(/url\(#(glass|stroke|area|mint|pink|glow)\)/g,(_,name)=>`url(#${unique}-${name})`);
- return `<svg viewBox="0 0 110 110" class="v767-icon-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${unique}-glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="var(--vive-theme-color,color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white))"/><stop offset=".55" stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 24%,#080814)"/><stop offset="1" stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 24%,#080814)"/></linearGradient><linearGradient id="${unique}-stroke" x1="0" y1="1" x2="1" y2="0"><stop stop-color="var(--vive-theme-color,color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white))"/><stop offset=".55" stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/><stop offset="1" stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)"/></linearGradient><linearGradient id="${unique}-area" x1="0" x2=".1" y1="0" y2="1"><stop stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white)" stop-opacity=".8"/><stop offset="1" stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 65%,#27263c)" stop-opacity=".13"/></linearGradient><linearGradient id="${unique}-mint" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#48dfbe"/><stop offset="1" stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 65%,#27263c)"/></linearGradient><linearGradient id="${unique}-pink" x1="0" x2="1" y1="0" y2="1"><stop stop-color="var(--vive-theme-color,color-mix(in srgb,var(--vive-theme-color,#a881ff) 64%,white))"/><stop offset="1" stop-color="color-mix(in srgb,var(--vive-theme-color,#a881ff) 65%,#27263c)"/></linearGradient><filter id="${unique}-glow"><feGaussianBlur stdDeviation="2"/></filter></defs>${scoped}</svg>`;
-}
-function v747PersonalizationCard(w,id,index,enabled,total){
- const v784ShortTitles={"applePayInbox": "Apple Pay", "capacity": "Endeudamiento", "commitments": "Compromisos", "chart": "Ingresos / gastos", "net": "Neto del mes", "payments": "Próximos pagos", "people": "Entre personas", "activity": "Actividad", "banks": "Bancos", "accounts": "Cuentas", "loans": "Préstamos", "certificates": "Certificados", "premiumCredit": "Uso de tarjetas Pro", "premiumCommitments": "Compromisos del mes", "creditUtil": "Uso de tarjetas", "patrimonyTrend": "Patrimonio", "budgetPulse": "Pulso presupuestario", "cashPressure": "Vencimientos", "spendingFingerprint": "Huella de gastos", "futureCostKpi": "Costo de mañana", "futureCalendar": "Calendario financiero", "futureFlow": "Flujo de dinero", "futureWaterfall": "Dinero reservado", "futureBubbles": "Importes urgentes", "priorities": "Cuatro prioridades", "lifeMirror": "Espejo financiero"};
- const title=sanitize(v784ShortTitles[id]||w.title);
- const dots='<i></i>'.repeat(6);
- const arrow=(up)=>`<button type="button" class="v766-move-btn v767-arrow" data-act="${up?'v273-up':'v273-down'}" data-id="${id}" ${up&&index===0||!up&&index===total-1?'disabled':''} aria-label="Mover ${title} ${up?'arriba':'abajo'}"><svg class="v782-direction-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" aria-hidden="true"><path d="${up?'M12 19V5 M5 12l7-7 7 7':'M12 5v14 M5 12l7 7 7-7'}"/></svg></button>`;
- return `<article class="v766-indicator v767-row ${enabled?'':'v766-disabled'}" data-id="${id}" data-v316-row="${id}"><button type="button" class="v766-drag-handle" data-v342-drag="${id}" aria-label="Arrastrar ${title}"><span class="v766-drag-dots">${dots}</span></button><div class="v767-icon">${v767Icon(id)}</div><div class="v766-info"><h2>${title}</h2></div><div class="v766-controls"><button type="button" class="v766-switch" data-act="v273-toggle" data-id="${id}" role="switch" aria-checked="${enabled}" aria-label="${enabled?'Ocultar':'Mostrar'} ${title}"><span class="v766-switch-thumb"></span></button>${arrow(true)}${arrow(false)}</div></article>`;
-}
-
-function v273SettingsWidgetEditor(){
- const cfg=v105Config(),visible=new Set(cfg.visible);
- const rows=cfg.order.filter(id=>!v1118Skip(id)).map((id,i)=>{
-  const w=V105_WIDGETS.find(x=>x.id===id);
-  return w?v747PersonalizationCard(w,id,i,visible.has(id),cfg.order.length):'';
- }).join('');
- return `<section class="v273-settings-customizer v766-stage" aria-label="Personalizar indicadores de Resumen"><div class="v766-app"><main class="v766-content"><section class="v766-cards" aria-label="Orden y visibilidad de indicadores">${rows}</section></main></div></section>`;
-}
-
-/* V772 · Personalización real: flechas, switches y persistencia, sin un estado paralelo. */
-document.addEventListener('click',function v772PersonalizationActions(event){
- const control=event.target.closest?.('.v766-stage [data-act="v273-up"],.v766-stage [data-act="v273-down"],.v766-stage [data-act="v273-toggle"]');
- if(!control)return;
- event.preventDefault();event.stopImmediatePropagation();
- if(control.disabled)return;
- const id=control.dataset.id,act=control.dataset.act;
- const before=v105Config();
- if(!before.order.includes(id))return;
- const cfg={order:before.order.slice(),visible:before.visible.slice()};
- if(act==='v273-toggle'){
-  if(cfg.visible.includes(id))cfg.visible=cfg.visible.filter(x=>x!==id);
-  else cfg.visible.push(id);
- }else{
-  const a=cfg.order.indexOf(id),b=a+(act==='v273-up'?-1:1);
-  if(b<0||b>=cfg.order.length)return;
-  [cfg.order[a],cfg.order[b]]=[cfg.order[b],cfg.order[a]];
- }
+/* Personalización de Inicio: una sola lista en el orden real del Resumen; lo oculto va aparte.
+   Guarda en db.settings.v105OverviewWidgets a través de v105Config/persist, sin estado paralelo. */
+const VPZ_ROWS={applePayInbox:['card','Apple Pay','Compras por clasificar'],patrimonyTrend:['landmark','Patrimonio','Tu avance mes a mes'],capacity:['shield','Endeudamiento','Cuánto puedes asumir'],commitments:['receipt','Compromisos','Tarjetas y préstamos'],priorities:['grid','Cuatro prioridades','Lo que más importa'],lifeMirror:['sparkles','Espejo financiero','Dinero y bienestar'],budgetPulse:['chart','Presupuesto','Tu ritmo del mes'],cashPressure:['clock','Vencimientos','Próximos 30 días'],futureCalendar:['calendar','Calendario','Días con más pagos'],spendingFingerprint:['analytics','Huella de gastos','Tus últimos 28 días'],net:['money','Neto del mes','Lo que te queda']};
+function vPzSave(cfg){
  const prior=db.settings.v105OverviewWidgets;
- db.settings.v105OverviewWidgets=cfg;
- if(persist()===false){
-  db.settings.v105OverviewWidgets=prior;
-  toast('No se pudo guardar. Comprueba la conexión con Supabase.');
-  return;
- }
- v105ApplyWidgetPreferences();
- render();
-},true);
-
-/* V772 · Touch drag lives in the SAME application scope as v105Config/persist.
-   This replaces the inaccessible legacy drag handler, without affecting page scrolling. */
-(function v772DragFix(){
- let state=null,timer=null;
- const reset=()=>{
-  if(timer){clearTimeout(timer);timer=null;}
-  if(state?.node)state.node.classList.remove('v772-is-dragging');
-  document.querySelectorAll('.v772-drop-hint').forEach(e=>e.classList.remove('v772-drop-hint'));
-  state=null;
- };
- document.addEventListener('pointerdown',event=>{
-  const handle=event.target.closest?.('.v766-stage [data-v342-drag]');
-  if(!handle||event.button>0)return;
-  event.stopImmediatePropagation();
-  reset();
-  const node=handle.closest('[data-v316-row]');if(!node)return;
-  state={id:handle.dataset.v342Drag,node,pointer:event.pointerId,x:event.clientX,y:event.clientY,ready:false,target:null};
-  timer=setTimeout(()=>{if(state){state.ready=true;state.node.classList.add('v772-is-dragging');}},390);
- },true);
- document.addEventListener('pointermove',event=>{
-  if(!state||state.pointer!==event.pointerId)return;
-  if(!state.ready){
-   if(Math.hypot(event.clientX-state.x,event.clientY-state.y)>12)reset();
-   return;
-  }
-  if(event.cancelable)event.preventDefault();
-  document.querySelectorAll('.v772-drop-hint').forEach(e=>e.classList.remove('v772-drop-hint'));
-  const dest=document.elementFromPoint(event.clientX,event.clientY)?.closest('.v766-stage [data-v316-row]');
-  state.target=dest&&dest!==state.node?dest:null;
-  state.target?.classList.add('v772-drop-hint');
- },{capture:true,passive:false});
- document.addEventListener('pointerup',event=>{
-  if(!state||state.pointer!==event.pointerId)return;
-  const {id,ready,target}=state;reset();
-  if(!ready||!target||!target.dataset.v316Row)return;
-  const cfg=v105Config(),a=cfg.order.indexOf(id),b=cfg.order.indexOf(target.dataset.v316Row);
-  if(a<0||b<0||a===b)return;
-  const updated={order:cfg.order.slice(),visible:cfg.visible.slice()};
-  updated.order.splice(a,1);updated.order.splice(b,0,id);
-  const old=db.settings.v105OverviewWidgets;
-  db.settings.v105OverviewWidgets=updated;
-  if(persist()===false){db.settings.v105OverviewWidgets=old;toast('No se pudo guardar el orden.');return;}
-  v105ApplyWidgetPreferences();render();
- },true);
- document.addEventListener('pointercancel',reset,true);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()});
-})();
-
-/* V296 · Personalización desde Inicio, no desde Configuración.
-   Reutiliza los controles originales, sus atributos data-act y los ajustes
-   persistentes sin modificar lógica financiera. */
-
-function v296PersonalizePage(){
- // V778: una sola página de Personalización, encabezado único + cuatro KPI + indicadores.
- // Se conservan los controles, las preferencias y la persistencia existentes.
- return `<div class="v296-personalize v766-page v776-personalization v778-personalization" aria-label="Personalización de viver"><div class="v296-settings-body">
- <header class="v778-page-heading"><span class="v778-overline">TU INICIO · PERSONALIZACIÓN</span><h1>Tu espacio, a tu manera</h1><p>Mantén presionado el control de bloques para mover cualquier indicador, incluso entre áreas. También puedes usar las flechas. Tu orden se conserva en este Resumen.</p></header>
- <section id="v296-widgets" class="v296-block v776-widgets-block" aria-label="Organizar los indicadores de Inicio">${v273SettingsWidgetEditor()}</section>
- </div></div>`;
+ db.settings.v105OverviewWidgets={order:cfg.order.slice(),visible:cfg.visible.slice()};
+ if(persist()===false){db.settings.v105OverviewWidgets=prior;toast('No se pudo guardar. Comprueba la conexión.');render();return}
+ v105ApplyWidgetPreferences();render();
 }
+const vPzIds=cfg=>cfg.order.filter(id=>!v1118Skip(id)&&V105_WIDGETS.some(w=>w.id===id));
+/* Coloca los visibles en el orden pedido y deja cada oculto en su sitio. */
+function vPzReorder(cfg,shown){const q=shown.slice(),set=new Set(shown);return {order:cfg.order.map(id=>set.has(id)?q.shift():id),visible:cfg.visible}}
+function vPzRow(id,on,i,n){
+ const w=V105_WIDGETS.find(x=>x.id===id),[ico,title,hint]=VPZ_ROWS[id]||['chart',w.title,w.hint];
+ const move=(dir,off,label)=>`<button type="button" data-vpz="${dir}" data-id="${id}" ${off?'disabled':''} aria-label="${label} ${sanitize(title)}">${icon('arrow')}</button>`;
+ return `<li class="vpz-row${on?'':' is-off'}" data-vpz-row="${id}">${on?`<span class="vpz-grip" data-vpz-grip="1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>`:''}<span class="vpz-ico" aria-hidden="true">${icon(ico)}</span><span class="vpz-id"><strong>${sanitize(title)}</strong><small>${sanitize(hint)}</small></span>${on?`<span class="vpz-move">${move('up',i===0,'Subir')}${move('down',i===n-1,'Bajar')}</span>`:''}<button type="button" class="vpz-switch" role="switch" aria-checked="${on}" data-vpz="toggle" data-id="${id}" aria-label="Mostrar ${sanitize(title)} en Inicio"><i></i></button></li>`;
+}
+function vPersonalizePage(){
+ const cfg=v105Config(),vis=new Set(cfg.visible),ids=vPzIds(cfg),on=ids.filter(id=>vis.has(id)),off=ids.filter(id=>!vis.has(id));
+ return `<div class="vpz" aria-label="Personalización de viver"><header class="vpz-head"><button type="button" class="vpz-back" data-v296-back="1">${icon('arrow')}<span>Inicio</span></button><h1>Personaliza tu Inicio</h1><p>Decide qué ves y en qué orden.</p></header>
+ <div class="vpz-sum"><b>${on.length}<small> de ${ids.length}</small></b><span>secciones en tu Inicio</span><i class="vpz-map" aria-hidden="true">${ids.map((id,i)=>`<u class="${i<on.length?'is-on':''}"></u>`).join('')}</i></div>
+ <section class="vpz-sec" aria-label="En tu Inicio"><h2>En tu Inicio</h2>${on.length?`<ul class="vpz-list" data-vpz-list="1">${on.map((id,i)=>vPzRow(id,true,i,on.length)).join('')}</ul>`:'<p class="vpz-empty">No hay secciones visibles. Activa alguna de abajo.</p>'}</section>
+ ${off.length?`<section class="vpz-sec" aria-label="Ocultas"><h2>Ocultas</h2><ul class="vpz-list">${off.map(id=>vPzRow(id,false)).join('')}</ul></section>`:''}</div>`;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest?.('[data-vpz]');if(!b||b.disabled)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const id=b.dataset.id,act=b.dataset.vpz,cfg=v105Config();
+ if(act==='toggle')cfg.visible=cfg.visible.includes(id)?cfg.visible.filter(x=>x!==id):[...cfg.visible,id];
+ else{const on=vPzIds(cfg).filter(x=>cfg.visible.includes(x)),a=on.indexOf(id),z=a+(act==='up'?-1:1);if(a<0||z<0||z>=on.length)return;[on[a],on[z]]=[on[z],on[a]];vPzSave(vPzReorder(cfg,on));document.querySelector(`[data-vpz="${act}"][data-id="${id}"]`)?.focus({preventScroll:true});return}
+ vPzSave(cfg);document.querySelector(`[data-vpz="toggle"][data-id="${id}"]`)?.focus({preventScroll:true});
+},true);
+/* Arrastre desde el asa: la fila se mueve en vivo y se guarda al soltar. */
+(()=>{
+ let d=null;
+ const end=save=>{if(!d)return;const {row,list,before}=d;d=null;row.classList.remove('is-drag');const now=[...list.children].map(x=>x.dataset.vpzRow);
+  if(save&&list.isConnected&&now.join()!==before.join())vPzSave(vPzReorder(v105Config(),now));else if(!save&&list.isConnected)render()};
+ document.addEventListener('pointerdown',e=>{const g=e.target.closest?.('[data-vpz-grip]');if(!g||e.button>0)return;e.preventDefault();const row=g.closest('[data-vpz-row]'),list=row.parentElement;d={row,list,id:e.pointerId,before:[...list.children].map(x=>x.dataset.vpzRow)};row.classList.add('is-drag')},true);
+ document.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;e.preventDefault();
+  if(e.clientY>innerHeight-150)scrollBy(0,8);else if(e.clientY<110)scrollBy(0,-8);
+  const to=[...d.list.children].find(x=>{const r=x.getBoundingClientRect();return x!==d.row&&e.clientY>r.top&&e.clientY<r.bottom});if(!to)return;
+  const r=to.getBoundingClientRect(),down=!!(d.row.compareDocumentPosition(to)&Node.DOCUMENT_POSITION_FOLLOWING);
+  if(down&&e.clientY>r.top+r.height/2)to.after(d.row);else if(!down&&e.clientY<r.top+r.height/2)to.before(d.row)},{capture:true,passive:false});
+ document.addEventListener('pointerup',e=>{if(d&&e.pointerId===d.id)end(true)},true);
+ document.addEventListener('pointercancel',e=>{if(d&&e.pointerId===d.id)end(false)},true);
+})();
 
 /* V300 · One shared appearance controller for desktop and mobile. All fields
    reuse the original persisted db.settings values and data-act events. */
@@ -17753,24 +17541,9 @@ ${f34FxPanel()}${vnLeadPanel()}<div class="panel settings-finance"><div class="p
 }
 
 document.addEventListener('click',event=>{
- const opener=event.target.closest('[data-v273-open-personalization]');
- const toggle=event.target.closest('[data-v273-toggle]');
- const move=event.target.closest('[data-v273-move]');
- const reset=event.target.closest('[data-v273-reset]');
- const resetAll=event.target.closest('[data-v883-reset-all]');
- if(!opener&&!toggle&&!move&&!reset&&!resetAll)return;
+ if(!event.target.closest('[data-v273-open-personalization]'))return;
  event.preventDefault();event.stopImmediatePropagation();
- if(opener){ui.page=isMobileViewport()?'personalize':'settings';if(!isMobileViewport())v242SettingsPane='appearance';render();window.scrollTo(0,0);return}
- const cfg=v105Config();
- if(toggle){const id=toggle.dataset.v273Toggle;if(!cfg.order.includes(id))return;cfg.visible=cfg.visible.includes(id)?cfg.visible.filter(x=>x!==id):[...cfg.visible,id]}
- else if(move){const id=move.dataset.id,i=cfg.order.indexOf(id),j=i+(move.dataset.v273Move==='up'?-1:1);if(i<0||j<0||j>=cfg.order.length)return;[cfg.order[i],cfg.order[j]]=[cfg.order[j],cfg.order[i]]}
- else if(reset){const ids=V105_WIDGETS.map(x=>x.id);cfg.order=[...ids.filter(id=>cfg.order.includes(id)),...cfg.order.filter(id=>!ids.includes(id))]}
- else if(resetAll){const ids=V105_WIDGETS.map(x=>x.id);cfg.order=['applePayInbox',...v316OrderDefaults(ids).filter(id=>id!=='applePayInbox')];cfg.visible=ids.slice()}
- const old=db.settings.v105OverviewWidgets;
- db.settings.v105OverviewWidgets={order:cfg.order.slice(),visible:cfg.visible.slice()};
- if(!persist()){db.settings.v105OverviewWidgets=old;toast('No se pudieron guardar los cambios de personalización.');return}
- render();
- if(resetAll)toast('Restaurados todos los indicadores y su orden inicial.');
+ ui.page=isMobileViewport()?'personalize':'settings';if(!isMobileViewport())v242SettingsPane='appearance';render();window.scrollTo(0,0);
 },true);
 
 
@@ -18211,7 +17984,7 @@ document.addEventListener('submit',async function(event){
 },true);
 
 pages.settings=v242Settings;
-pages.personalize=v296PersonalizePage;
+pages.personalize=vPersonalizePage;
 document.addEventListener('click',event=>{
  const back=event.target.closest?.('[data-v296-back]');if(!back)return;
  event.preventDefault();event.stopImmediatePropagation();
@@ -21646,19 +21419,6 @@ const G=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
  queue();
 })();
 
-/* V1233 · Apple Pay: la tarjeta se elige con el selector universal de productos (el mismo de los formularios). */
-(()=>{
- 'use strict';
- const sync=()=>{const sel=document.getElementById('v212-card'),b=document.querySelector('[data-v1233-pick]');if(!sel||!b)return;const o=sel.selectedOptions[0];const n=b.querySelector('.v1233-pick-name');const label=o?.textContent||'Primero registra una tarjeta';if(n&&n.textContent!==label)n.textContent=label};
- document.addEventListener('click',e=>{
-  const b=e.target.closest?.('[data-v1233-pick]');if(!b)return;
-  e.preventDefault();
-  const sel=document.getElementById('v212-card');if(!sel||typeof window.openFinancialProductPicker!=='function')return;
-  const list=db.cards.filter(c=>!c.archived);
-  window.openFinancialProductPicker('cardId',list,v=>{sel.value=v;sel.dispatchEvent(new Event('change',{bubbles:true}));sync()});
- });
-})();
-
 /* V1243 · Origen predeterminado: en todo registro nuevo (pago, egreso, ingreso, transferencia) se propone la cuenta o tarjeta de mayor uso.
    Uso = movimientos que la tocan + servicios/préstamos que la tienen vinculada. Nunca pisa una elección explícita ni un registro en edición. */
 function v1243Usage(){
@@ -22590,35 +22350,13 @@ document.addEventListener('click',function(ev){
  .v322-cal-legend{display:flex;justify-content:space-between;gap:10px;color:#93a7d1;font-size:12px;margin-top:12px}
  .v316-secondary-head{margin-top:16px}
  .v316-secondary-rows{margin-top:10px}
- body.theme-black :is(.v296-personalize,.v296-hero,.v296-settings-body,.v296-block,.v273-settings-customizer){background-color:#050608!important;color:#eef3ff}
- body.theme-black :is(.v296-block,.v273-settings-customizer,.v250-dock-settings){border-color:rgba(118,138,181,.18)!important;box-shadow:0 18px 50px rgba(0,0,0,.28)}
- body.theme-black .v296-nav a{background:rgba(11,14,22,.9);border-color:rgba(115,134,176,.22);color:#eaf0ff}
+ body.theme-black .v250-dock-settings{border-color:rgba(118,138,181,.18)!important;box-shadow:0 18px 50px rgba(0,0,0,.28)}
  body.theme-black :is(.v242-settings-home,.v242-settings-section,.v242-settings-profile,.v300-appearance-pane){background-color:transparent}
  `;
  const st=document.createElement('style');st.id='v322-overrides';st.textContent=css;document.head.appendChild(st);
 })();
 ;
-/* ==== script: v342-reorder-script ==== */
-(function(){
- let active=null,timer=null;
- function clear(){if(timer)clearTimeout(timer);timer=null;if(active){active.node?.classList.remove('v342-dragging');document.querySelectorAll('.v342-drop-target').forEach(x=>x.classList.remove('v342-drop-target'));active=null}}
- function saveMove(from,to){if(!from||!to||from===to)return;const cfg=v105Config();const a=cfg.order.indexOf(from),b=cfg.order.indexOf(to);if(a<0||b<0)return;
-  const old=db.settings.v105OverviewWidgets;cfg.order.splice(a,1);cfg.order.splice(b,0,from);db.settings.v105OverviewWidgets={order:cfg.order.slice(),visible:cfg.visible.slice()};
-  if(!persist()){db.settings.v105OverviewWidgets=old;toast('No se pudo guardar el orden.');return}render();toast('Orden actualizado en Personalización.');}
- document.addEventListener('pointerdown',e=>{const handle=e.target.closest('[data-v342-drag]');if(!handle||e.button>0)return;clear();const node=handle.closest('[data-v316-row]');if(!node)return;
-  active={id:handle.dataset.v342Drag,node,ready:false,pointer:e.pointerId,x:e.clientX,y:e.clientY,target:null};
-  timer=setTimeout(()=>{if(active){active.ready=true;active.node.classList.add('v342-dragging');}},420);
- },{passive:true});
- document.addEventListener('pointermove',e=>{if(!active||active.pointer!==e.pointerId)return;
-  if(!active.ready){if(Math.hypot(e.clientX-active.x,e.clientY-active.y)>14)clear();return;}
-  document.querySelectorAll('.v342-drop-target').forEach(x=>x.classList.remove('v342-drop-target'));
-  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-v316-row]');
-  if(target&&target!==active.node){active.target=target;target.classList.add('v342-drop-target')}
- },{passive:true});
- document.addEventListener('pointerup',e=>{if(!active||active.pointer!==e.pointerId)return;const from=active.id,ready=active.ready,target=active.target?.dataset.v316Row;clear();if(ready&&target)saveMove(from,target)},true);
- document.addEventListener('pointercancel',clear,true);
-})();
-/* Do not navigate backwards when swiping a horizontal card gallery. */
+/* ==== script: carrusel, deslizar no es tocar ==== */
 (function(){
  let touch=null,blockUntil=0;
  const railSelector='.v266-gallery-track,.v68-wallet-gallery,.v144-card-rail,.v58m-cardrail';

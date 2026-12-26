@@ -27,7 +27,9 @@ html body #app#app#app#app #page#page#page#page :is(.vx-interact,.vflow-tabs,.ve
 html body #app#app#app#app #page#page#page#page :is(.vx-interact,.vflow-tabs,.vexp-seg,.module-switch-shell,.v975-tabs,.v206-banks-switch) *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
 /* ── INTERACCIÓN global (fuera de la página): dock, navegación, modales, botones flotantes ── */
-html body #app#app :is(.vive-mobile-dock,.rail-sidebar){-webkit-backdrop-filter:blur(var(--vx-blur-nav)) saturate(var(--vx-sat))!important;backdrop-filter:blur(var(--vx-blur-nav)) saturate(var(--vx-sat))!important}
+/* El menú lateral no lleva desenfoque propio: es la misma superficie que la página. */
+html body #app#app .rail-sidebar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #app#app .vive-mobile-dock{-webkit-backdrop-filter:blur(var(--vx-blur-nav)) saturate(var(--vx-sat))!important;backdrop-filter:blur(var(--vx-blur-nav)) saturate(var(--vx-sat))!important}
 html body #app#app#app#app :is(.vive-mobile-dock,.rail-sidebar) *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body #modal-root :is(.modal,.v789-product-sheet){-webkit-backdrop-filter:blur(var(--vx-blur-raised)) saturate(var(--vx-sat));backdrop-filter:blur(var(--vx-blur-raised)) saturate(var(--vx-sat))}
 

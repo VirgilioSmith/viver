@@ -109,6 +109,17 @@ html body #app #page .vcr-seg button.is-on:not(#vk-x){background:var(--vx-accent
 }
 
 #modal-root .vcr-past-sec[hidden]{display:none!important}
+#modal-root .vcr-bank-new{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin:2px 0 8px}
+#modal-root .vcr-bank-new>.vcr-note{grid-column:1/-1;margin:2px 0 6px}
+#modal-root .vcr-bank-photo{position:relative;width:64px;height:64px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+#modal-root .vcr-bank-photo .bank-photo-mark{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;overflow:hidden;background:var(--vx-accent-strong,#4f46e5);color:var(--vx-on-accent,#fff);font-size:19px;font-weight:700}
+#modal-root .vcr-bank-photo .bank-photo-mark img{width:100%;height:100%;object-fit:cover;background:#fff}
+#modal-root .vcr-bank-photo>i{position:absolute;right:-2px;bottom:-2px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--vx-accent-strong,#4f46e5);color:var(--vx-on-accent,#fff);box-shadow:0 0 0 2px #fff}
+body:is(.theme-black,.theme-dark) #modal-root .vcr-bank-photo>i{box-shadow:0 0 0 2px #101114}
+#modal-root .vcr-bank-photo>i svg{width:14px;height:14px}
+#modal-root .vcr-bank-photo:focus-visible{outline:2px solid var(--vx-accent-strong,#4f46e5);outline-offset:3px}
+#modal-root .vcr-bank-clear{border:0;background:none;padding:4px 6px;color:var(--f360-accent-readable,#4f46e5);font:inherit;font-weight:600;cursor:pointer}
+#modal-root .vcr-bank-clear[hidden]{display:none}
 #modal-root .vcr-form-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #modal-root .vcr-yn{display:flex;gap:8px;margin-top:6px}
 #modal-root .vcr-yn label{flex:1;display:flex}
