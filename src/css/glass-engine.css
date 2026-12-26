@@ -846,6 +846,7 @@ html body.theme-black #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-fi
 .vx2-go{position:static!important;grid-area:4/2/6/3;align-self:end;justify-self:end}
 .vx2-prog{grid-area:5/1/6/2;margin:8px 0 0!important;width:auto!important}
 html body:is(.theme-black,.theme-dark) .vx2-card{color:#f5f6f8;border-color:rgba(255,255,255,.12);background:linear-gradient(158deg,rgba(255,255,255,.085),rgba(255,255,255,.02)),#0b0b0f;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 30px -14px rgba(0,0,0,.8)}
+html body:is(.theme-black,.theme-dark) .vx2-chip.is-good{color:#5fd49a}html body:is(.theme-black,.theme-dark) .vx2-chip.is-bad{color:#ff8fa6}
 html body:is(.theme-black,.theme-dark) .vx2-go{background:rgba(255,255,255,.12);color:#fff}
 html body #app#app #page#page .vx2-card{display:grid!important;align-items:start!important;justify-items:stretch;text-align:left!important}
 

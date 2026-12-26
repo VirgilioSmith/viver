@@ -10312,7 +10312,7 @@ button[aria-current="page"],
   background:linear-gradient(180deg, color-mix(in srgb, var(--v913-accent) 82%, #ffffff), color-mix(in srgb, var(--v913-accent) 94%, #3a44de)) !important;
   color:#fff !important;
   border-color:transparent !important;
-  box-shadow:0 14px 26px color-mix(in srgb, var(--v913-accent) 22%, transparent) !important;
+  box-shadow:0 6px 14px color-mix(in srgb, var(--v424-accent-strong,var(--v913-accent)) 22%, transparent) !important;
 }
 .module-switch-tab.active svg,
 .subnav .active svg,
@@ -41167,6 +41167,7 @@ body:is(.theme-black,.theme-dark) .v985-card{background:radial-gradient(130% 90%
 body:is(.theme-black,.theme-dark) .v985-head h3,body:is(.theme-black,.theme-dark) .v985-figure>strong,body:is(.theme-black,.theme-dark) .v985-stat strong,body:is(.theme-black,.theme-dark) .v985-ring strong,body:is(.theme-black,.theme-dark) .v985-mini{color:#f2f4f8}
 body:is(.theme-black,.theme-dark) .v985-head p,body:is(.theme-black,.theme-dark) .v985-cap,body:is(.theme-black,.theme-dark) .v985-stat small,body:is(.theme-black,.theme-dark) .v985-mini small,body:is(.theme-black,.theme-dark) .v985-ring small{color:#aab4cc}
 body:is(.theme-black,.theme-dark) .v985-mini{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08);box-shadow:none}
+body:is(.theme-black,.theme-dark) .v985-delta.up{background:rgba(52,211,130,.16);color:#5fd49a}
 body:is(.theme-black,.theme-dark) .v985-go{background:#1a1c23;border-color:rgba(255,255,255,.12);color:#f2f4f8;box-shadow:none}
 @media(max-width:380px){.v985-mini strong{font-size:12px}.v985-tile{flex-basis:46px;width:46px;height:46px}.v985-head h3{font-size:20px}}
 /* ==== v986-tomorrow-css ==== */
@@ -42755,7 +42756,7 @@ html body:is(.theme-black,.theme-dark) #app#app .v985-matrix .v985-grid .v985-ca
 html body:is(.theme-black,.theme-dark) #app#app .v985-matrix .v985-cap{color:#b8c1d8!important}
 
 /* V1120 · Matriz Jobs: sin subtítulo ni numeración, tipografía menor, todo en tonos del acento (fuerte → suave). */
-html body #app#app .v985-matrix{--ac:var(--v424-accent-strong,#5b57d6)}
+html body #app#app .v985-matrix{--ac:var(--vx-accent-ink,var(--v424-accent-strong,#5b57d6))}
 html body #app#app .v985-matrix .v985-grid .v985-card{background:radial-gradient(130% 90% at 100% -10%,color-mix(in srgb,var(--t) 20%,transparent),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.76))!important;box-shadow:0 18px 34px -28px color-mix(in srgb,var(--t) 70%,transparent),inset 0 1px 0 #fff!important}
 html body:is(.theme-black,.theme-dark) #app#app .v985-matrix .v985-grid .v985-card{background:radial-gradient(130% 90% at 100% -10%,color-mix(in srgb,var(--t) 22%,transparent),transparent 55%),#101116!important;box-shadow:none!important}
 html body #app#app .v985-matrix .v985-chip{display:none!important}
@@ -44581,7 +44582,7 @@ body.theme-black .v1231-ccy-seg button:not(.is-on){background:rgba(255,255,255,.
 html body #modal-root .studio-fields>.v1231-ccy{order:25!important;margin:2px 0 6px}
 html body #modal-root#modal-root form.studio-form.vop-cardpay .studio-step[data-step="1"] .studio-fields>.v1231-ccy{order:25!important}
 /* Acento dinámico · Bancos móvil («Mis productos») y Movimientos móvil (pestañas y filtros activos) */
-html body #app#app :is(.v708-tab.active,.v708-chip.is-selected){background:var(--v424-accent-strong)!important;border-color:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 8px 20px color-mix(in srgb,var(--v424-accent-strong) 30%,transparent)!important}
+html body #app#app#app :is(.v708-tab.active,.v708-chip.is-selected){background:var(--v424-accent-strong)!important;border-color:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 8px 20px color-mix(in srgb,var(--v424-accent-strong) 30%,transparent)!important}
 /* Acento dinámico · detalle de productos (web) y listas de Bancos/Cuentas/Tarjetas (móvil): sin azules fijos */
 html body #app#app #page :is(.v239-currency,.v244-currency){color:var(--vx-accent-ink)!important;border-color:color-mix(in srgb,var(--v424-accent-strong) 30%,transparent)!important}
 html body #app#app #page .bank-photo-fallback{color:var(--vx-accent-ink)!important}
@@ -45880,7 +45881,7 @@ html body #app#app#app #page .vBanksPc-benefits-link{min-height:24px}
 .v315-wealth-unit{font-weight:700}
 body.theme-black .v315-chart-widget .v315-wealth-grid{stroke:#2a2a2a}
 body.theme-black .v315-chart-widget :is(.v315-wealth-ytick,.v315-wealth-xtick){fill:#a8a8a8}
-body.theme-black .v315-chart-widget .v315-wealth-path path{stroke:#9d97ff}
+body.theme-black .v315-chart-widget .v315-wealth-path path{stroke:var(--vx-accent-ink,#9d97ff)}
 /* Flujo: Ingresos · Egresos · Neto · Saldo final */
 @media (min-width:791px){
  html body #app#app#app #page#page .vflow-kpis:not(#vk-x){grid-template-columns:repeat(4,minmax(0,1fr))}

@@ -7,7 +7,7 @@
   html body #app#app .v985-matrix .v985-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
   html body #app#app .v985-matrix .v985-title .v273-personalize-link{
     margin:0!important;min-height:0!important;padding:6px 4px!important;background:transparent!important;border:0!important;box-shadow:none!important;
-    color:var(--v424-accent-strong,#4f4cad)!important;-webkit-text-fill-color:var(--v424-accent-strong,#4f4cad)!important;flex:0 0 auto;
+    color:var(--vx-accent-ink,#4f4cad)!important;-webkit-text-fill-color:currentColor!important;flex:0 0 auto;
   }
   html body #app#app .v985-matrix .v985-title .v273-personalize-link svg{stroke:currentColor!important}
   html body #app main.world-overview .vive-mobile-home .v1302-home-controls .v732-period{

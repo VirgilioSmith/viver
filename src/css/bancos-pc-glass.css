@@ -310,7 +310,7 @@ html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-mockup .vBanksPc
 @media(min-width:791px){
  html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-center{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
  body.theme-black #app#app#app main.vBanksPc-world #page#page .vBanksPc-mockup .vBanksPc-overview-tile,body.theme-black #app#app#app main.vBanksPc-world #page#page .vBanksPc-mp-detail .vBanksPc-product,body.theme-black #app#app#app main.vBanksPc-world #page#page .vBanksPc-totals-strip>div{background:rgba(255,255,255,.06)!important;background-image:none!important;border-color:rgba(255,255,255,.14)!important}
- html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-mp-detail .vBanksPc-product-filter{background:rgba(255,255,255,.2)!important;padding:4px!important;gap:4px!important}
+ html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-mp-detail .vBanksPc-product-filter{background:var(--fp-panel,rgba(255,255,255,.2))!important;padding:4px!important;gap:4px!important}
  html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-mp-detail .vBanksPc-product-filter button svg{width:34px!important;height:34px!important}
  html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-mp-detail .vBanksPc-lane .vBanksPc-product{padding:6px 14px!important;margin-bottom:6px;min-height:0!important}
  html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-mp-detail .vBanksPc-product-mark{width:42px;height:42px}
@@ -404,7 +404,7 @@ html body #app#app#app#app main.vBanksPc-world:not(#vk-x) #page#page .vBanksPc-i
 html body #app#app#app#app main.vBanksPc-world:not(#vk-x) #page#page .vBanksPc-insights .vBanks-consumption-body{justify-content:flex-start!important}
 
 /* Consumo por tipo: el nombre de la categoría nunca se parte letra a letra («Tecn/olog/ía»); el desglose DOP·USD es el que cede línea. */
-html body #app#app#app#app main.vBanksPc-world:not(#vk-x) #page#page .vBanksPc-consumption-rows>.vBanksPc-crow:has(.vBanksPc-meter){grid-template-columns:30px minmax(min-content,1fr) minmax(26px,.9fr) auto auto!important}
+html body #app#app#app#app main.vBanksPc-world:not(#vk-x) #page#page .vBanksPc-consumption-rows>.vBanksPc-crow:has(.vBanksPc-meter){grid-template-columns:34px minmax(min-content,1fr) minmax(26px,.9fr) auto auto!important;column-gap:10px!important}
 html body #app#app#app#app main.vBanksPc-world:not(#vk-x) #page#page .vBanksPc-consumption-rows .vBanksPc-crow>strong{overflow-wrap:normal!important;word-break:normal!important;min-width:min-content}
 html body #app#app#app#app main.vBanksPc-world:not(#vk-x) #page#page .vBanksPc-consumption-rows .vBanksPc-consumption-amount small{word-break:normal!important}
 
@@ -461,7 +461,7 @@ html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-mp-all:not(#vk-x
 
 /* 1280–1439 px (tres columnas): «Consumo por tipo» con barra más corta y el desglose DOP·USD en dos líneas, para que no se salga del panel ni pise el porcentaje. */
 @media (min-width:1280px) and (max-width:1439px){
- html body #app#app#app#app main.vBanksPc-world:not(#vk-x) #page#page .vBanksPc-consumption-rows>.vBanksPc-crow:has(.vBanksPc-meter){grid-template-columns:30px minmax(min-content,1fr) minmax(20px,.5fr) minmax(0,auto) auto!important;column-gap:14px!important}
+ html body #app#app#app#app main.vBanksPc-world:not(#vk-x) #page#page .vBanksPc-consumption-rows>.vBanksPc-crow:has(.vBanksPc-meter){grid-template-columns:34px minmax(min-content,1fr) minmax(20px,.5fr) minmax(0,auto) auto!important;column-gap:14px!important}
  html body #app#app#app#app main.vBanksPc-world:not(#vk-x) #page#page .vBanksPc-consumption-rows .vBanksPc-consumption-amount{text-align:right!important;min-width:0!important}
  html body #app#app#app#app main.vBanksPc-world:not(#vk-x) #page#page .vBanksPc-consumption-rows .vBanksPc-consumption-amount small{white-space:normal!important;display:block!important;max-width:13ch!important;min-width:0!important;width:auto!important;margin-left:auto!important}
 }
@@ -476,6 +476,7 @@ html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-mockup .vBanksPc
 html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-mockup .vBanksPc-overview-tile .vBanksPc-overview-icon svg{stroke:currentColor!important;fill:none}
 html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-mockup .vBanksPc-overview-tile .vBanksPc-overview-icon svg{width:26px!important;height:26px!important;max-width:100%}
 html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-mp-head h2>svg:first-child{background:color-mix(in srgb,var(--v424-accent-strong,#4f4cad) 14%,#fff)!important;color:var(--v424-accent-strong,#4f4cad)!important}
+html body.theme-black #app#app#app#app main.vBanksPc-world #page#page :is(.vBanksPc-mp-head,.v1301-insight) h2>svg:first-child{background:rgba(255,255,255,.1)!important;box-shadow:none!important;color:var(--vx-accent-ink)!important}
 /* Cabeceras alineadas: Mis bancos · Mis productos · Beneficios y retorno (misma altura, icono y botón con el mismo tamaño). */
 html body #app#app#app main.vBanksPc-world #page#page :is(.vBanksPc-bank-list>header,.vBanksPc-mp-head){min-height:30px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important}
 html body #app#app#app main.vBanksPc-world #page#page .vBanksPc-institution>.vBanksPc-mp-head{margin-top:-2px!important}

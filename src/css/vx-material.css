@@ -23,7 +23,7 @@ html body #app#app#app#app main.main>:not(#page):not(.v708-movements-fab):not(.v
 
 /* ── INTERACCIÓN dentro de <main>: solo estos componentes llevan desenfoque real, uno por pieza y sin anidarse ── */
 html body #app#app#app#app #page#page#page#page :is(.vx-interact,.vflow-tabs,.vexp-seg,.module-switch-shell,.v975-tabs,details.vBanksPc-filters,.v206-banks-switch,.v708-movements-fab,.v249-register-fab,.v65-settings-button){
- -webkit-backdrop-filter:blur(var(--vx-blur-sub)) saturate(var(--vx-sat))!important;backdrop-filter:blur(var(--vx-blur-sub)) saturate(var(--vx-sat))!important}
+ -webkit-backdrop-filter:blur(var(--vx-blur-sub)) saturate(var(--vx-sat-sub,var(--vx-sat)))!important;backdrop-filter:blur(var(--vx-blur-sub)) saturate(var(--vx-sat-sub,var(--vx-sat)))!important}
 html body #app#app#app#app #page#page#page#page :is(.vx-interact,.vflow-tabs,.vexp-seg,.module-switch-shell,.v975-tabs,.v206-banks-switch) *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
 /* ── INTERACCIÓN global (fuera de la página): dock, navegación, modales, botones flotantes ── */
