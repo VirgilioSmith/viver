@@ -45940,14 +45940,8 @@ html body:is(.theme-black,.theme-dark) #app#app#app main.world-settings:not(#vk-
 .vdelta{display:inline-flex;align-items:center;gap:9px;padding:4px 11px;border-radius:9px;font-size:14px;font-weight:700;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
 .vdelta b{font-weight:700}
 .vdelta u{display:inline-block;width:1px;height:14px;background:currentColor;opacity:.35;text-decoration:none}
-.vdelta.good{background:#e6f7ee;color:#1d7a4b}
-.vdelta.bad{background:#fdebee;color:#b3263e}
-.vdelta.flat{background:#eef0f5;color:#596277}
 .vdelta-lbl{font-size:14px;font-weight:500;color:#5b6475;white-space:nowrap}
 .vdelta-none{font-size:13px;color:#667085}
-body:is(.theme-black,.theme-dark) .vdelta.good{background:rgba(52,199,120,.16);color:#6fe0a8}
-body:is(.theme-black,.theme-dark) .vdelta.bad{background:rgba(255,90,110,.16);color:#ff93a2}
-body:is(.theme-black,.theme-dark) .vdelta.flat{background:rgba(255,255,255,.08);color:#b9c0d0}
 body:is(.theme-black,.theme-dark) .vdelta-lbl,body:is(.theme-black,.theme-dark) .vdelta-none{color:#aab2c3}
 @media(max-width:790px){.vdelta,.vdelta-lbl{font-size:13px}}
 .vBanksPc-metrics .vdelta-lbl,.vBanksPc-metrics .vdelta-none{color:rgba(255,255,255,.82)!important}
@@ -46272,3 +46266,12 @@ html body #app#app#app#app #page#page#page#page .vBanksPc-kpi .vBanksPc-var-row>
 /* Con columnas anchas cabe siempre al lado: las cuatro en una línea */
 @media(min-width:1680px){html:not(.vsplit-on) body:not(.vsplit-on) #app#app#app .vBanksPc-kpi .vdelta-row{flex-direction:row;align-items:center;gap:10px}}
 html body #app#app#app #page .v1170-hero .v1170-vs{margin-top:6px}html body #app#app#app #page .v1170-hero :is(.vdelta-lbl,.vdelta-none){color:rgba(255,255,255,.86)!important}
+/* Variación: verde si es favorable, rojo si es desfavorable, gris si no cambia. Fondo sólido: se distingue sobre cualquier acento, en Claro y Oscuro */
+html body{--vd-good:#1d7a4b;--vd-good-bg:#e6f7ee;--vd-bad:#b3263e;--vd-bad-bg:#fdebee;--vd-flat:#596277;--vd-flat-bg:#eef0f5}
+html body:is(.theme-black,.theme-dark){--vd-good:#6ee7a8;--vd-good-bg:#0d3b27;--vd-bad:#ffa3b0;--vd-bad-bg:#541624;--vd-flat:#c9cfdd;--vd-flat-bg:#2a2d36}
+html body #app#app#app#app #page#page :is(.vdelta.good,.vexp-var.good,.vflow-pp.good>span):not(#vk-x):not(#vk-y):not(#vk-z){background:var(--vd-good-bg)!important;color:var(--vd-good)!important}
+html body #app#app#app#app #page#page :is(.vdelta.bad,.vexp-var.bad,.vflow-pp.bad>span):not(#vk-x):not(#vk-y):not(#vk-z){background:var(--vd-bad-bg)!important;color:var(--vd-bad)!important}
+html body #app#app#app#app #page#page :is(.vdelta.flat,.vexp-var.flat,.vflow-pp.flat>span):not(#vk-x):not(#vk-y):not(#vk-z){background:var(--vd-flat-bg)!important;color:var(--vd-flat)!important}
+html body #app#app#app#app #page#page :is(.vdelta,.vexp-var) b:not(#vk-x):not(#vk-y):not(#vk-z){color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html body #app#app#app#app #page#page .vdelta u:not(#vk-x){background:currentColor!important}
+html body #app#app#app#app #page#page .vflow-hero :is(.vdelta-lbl,.vdelta-none):not(#vk-x):not(#vk-y){color:rgba(255,255,255,.88)!important;-webkit-text-fill-color:currentColor!important}
