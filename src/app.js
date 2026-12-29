@@ -81,7 +81,7 @@ const subcategoryOptions=(kind,category)=>categoryMap(kind)[category]||[];
 const subSelect=(kind,cat,value)=>{
  const opts=subcategoryOptions(kind,cat).map(x=>[x,v255TaxonomyOptionLabel(kind,cat,x)]);
  if(value&&!opts.some(([v])=>v===value))opts.push([value,v255TaxonomyOptionLabel(kind,cat,value)+' · histórica']);
- return `<label><span class="filter-label">Subcategoría</span><select class="field" id="subCategory" name="subcategory"><option value="">Sin subcategoría</option>${opts.map(([x,label])=>`<option value="${sanitize(x)}" ${value===x?'selected':''}>${sanitize(label)}</option>`).join('')}</select></label>`;
+ return `<label><span class="filter-label">Subcategoría</span><select class="field" id="subCategory" name="subcategory"><option value="">Ninguna</option>${opts.map(([x,label])=>`<option value="${sanitize(x)}" ${value===x?'selected':''}>${sanitize(label)}</option>`).join('')}</select></label>`;
 };
 
 function v922MovementHeading(t){
@@ -4366,13 +4366,17 @@ function universeSwitch(active){
 function cashWalletForm(){
  const aD=db.accounts.find(a=>a.kind==='cash'&&a.currency==='DOP');
  const aU=db.accounts.find(a=>a.kind==='cash'&&a.currency==='USD');
- const body=`<div class="form-full form-section">EFECTIVO PERSONAL · DOS MONEDAS</div>
- ${formItem('openingDOP','Efectivo inicial en pesos · RD$',aD?.opening??0,'number','required min="0" step="0.01"')}
- ${formItem('openingUSD','Efectivo inicial en dólares · US$',aU?.opening??0,'number','required min="0" step="0.01"')}
- ${formItem('openedDOP','Fecha inicial del efectivo RD$',aD?.opened||today(),'date','required max="'+today()+'"')}
- ${formItem('openedUSD','Fecha inicial del efectivo US$',aU?.opened||today(),'date','required max="'+today()+'"')}
- ${para('Efectivo es permanente, independiente de cualquier banco y funciona en pesos y dólares. Modifica aquí únicamente el saldo de apertura: para registrar entradas o salidas, utiliza el Centro de operaciones. Cambiar un saldo inicial no crea ingresos ni gastos.')}`;
- modal(aD||aU?'Editar efectivo en RD$ y US$':'Registrar efectivo en RD$ y US$',body,'cashWalletForm',true);
+ const amount=(ccy,a)=>formItem('opening'+ccy,ccy==='USD'?'Efectivo inicial en dólares · US$':'Efectivo inicial en pesos · RD$',a?.opening??0,'number','required min="0" step="0.01" inputmode="decimal"');
+ const date=(ccy,a)=>formItem('opened'+ccy,'Fecha inicial del efectivo '+(ccy==='USD'?'US$':'RD$'),a?.opened||today(),'date','required max="'+today()+'"');
+ const note='Es el saldo de partida: cambiarlo no crea ingresos ni gastos. Para entradas o salidas de efectivo, usa Registrar.';
+ const mobile=isMobileViewport();
+ const row=(ico,title,small,field)=>`<div class="vaf-row"><span class="vaf-ico">${icon(ico)}</span><span class="vaf-lab"><strong>${title}</strong><small>${small}</small></span><span class="vaf-field">${field}</span></div>`;
+ const list=(ccy,a)=>`<section class="form-full vaf-list" aria-label="Efectivo en ${ccy==='USD'?'dólares':'pesos'}">${row('cash',ccy==='USD'?'Dólares':'Pesos',ccy==='USD'?'US$':'RD$',amount(ccy,a))}${row('calendar','Desde','Fecha del saldo',date(ccy,a))}</section>`;
+ const body=mobile?`${list('DOP',aD)}${list('USD',aU)}<p class="form-full vaf-note">${note}</p>`:`${amount('DOP',aD)}${date('DOP',aD)}${amount('USD',aU)}${date('USD',aU)}${para(note)}`;
+ modal('Efectivo inicial',body,'cashWalletForm',true);
+ const f=document.getElementById('cashWalletForm');
+ f.classList.toggle('vaf-form',mobile);
+ f.addEventListener('focusin',e=>{if(e.target.type==='number'&&!num(e.target.value))e.target.select()});
 }
 
 
@@ -5041,7 +5045,7 @@ const pages={horizon:vHorizonPage,pressure:v360PressurePage,wallet:v68Wallet,pro
 const formItem=(name,label,value='',type='text',attrs='')=>`<label><span class="filter-label">${label}</span><input class="field" type="${type}" name="${name}" value="${sanitize(value)}" ${attrs}/></label>`;
 const formSelect=(name,label,opts,val='',attrs='')=>`<label><span class="filter-label">${label}</span><select class="field" name="${name}" ${attrs}>${opts.map(o=>{let [v,l]=Array.isArray(o)?o:[o,o];return `<option value="${sanitize(v)}" ${String(v)===String(val)?'selected':''}>${sanitize(l)}</option>`}).join('')}</select></label>`;
 const para=(s)=>`<p class="form-note form-full">${s}</p>`;
-function modal(title,body,formid,wide=false){const support=['transactionForm','annualFeeForm','rewardReceivedForm','benefitLedgerForm','recurringPaymentConfirmForm'].includes(formid);const mobileNative=['transactionForm','accountForm','cardForm','loanForm','certificateForm','personalLoanForm','personalPaymentForm','manualBenefitForm','benefitLedgerForm','benefitRuleForm','annualFeeForm','rewardReceivedForm','perkUsageForm','cashWalletForm'].includes(formid);const submitLabel=mobileNative&&isMobileViewport()?'Completar':'Guardar registro';document.getElementById('modal-root').innerHTML=`<div class="modal-layer" data-backdrop="true"><div class="modal v204-form-dialog ${wide?'wide':''} ${mobileNative?'mobile-native-modal':''}" data-v204-form="${sanitize(formid)}" role="dialog" aria-modal="true" aria-label="${sanitize(title)}"><div class="modal-head"><h2>${sanitize(title)}</h2><button class="close" data-act="closeModal" type="button" aria-label="Cerrar">×</button></div><form id="${formid}"><div class="form-grid">${body}</div><div id="formError" class="input-error"></div><div class="form-foot"><button class="btn ghost" type="button" data-act="closeModal">Cancelar</button><button class="btn" type="submit">${icon('check')} ${submitLabel}</button></div></form></div></div>`}
+function modal(title,body,formid,wide=false){const support=['transactionForm','annualFeeForm','rewardReceivedForm','benefitLedgerForm','recurringPaymentConfirmForm'].includes(formid);const mobileNative=['transactionForm','accountForm','cardForm','loanForm','certificateForm','personalLoanForm','personalPaymentForm','manualBenefitForm','benefitLedgerForm','benefitRuleForm','annualFeeForm','rewardReceivedForm','perkUsageForm','cashWalletForm'].includes(formid);const submitLabel=mobileNative&&isMobileViewport()?'Guardar':'Guardar registro';document.getElementById('modal-root').innerHTML=`<div class="modal-layer" data-backdrop="true"><div class="modal v204-form-dialog ${wide?'wide':''} ${mobileNative?'mobile-native-modal':''}" data-v204-form="${sanitize(formid)}" role="dialog" aria-modal="true" aria-label="${sanitize(title)}"><div class="modal-head"><h2>${sanitize(title)}</h2><button class="close" data-act="closeModal" type="button" aria-label="Cerrar">×</button></div><form id="${formid}"><div class="form-grid">${body}</div><div id="formError" class="input-error"></div><div class="form-foot"><button class="btn ghost" type="button" data-act="closeModal">Cancelar</button><button class="btn" type="submit">${icon('check')} ${submitLabel}</button></div></form></div></div>`}
 /* F04 · Importes: todo elemento hoja con una cifra RD$/US$ recibe .vx-money (nunca se encoge ni se recorta; cifras tabulares). Una pasada por render, sin observadores. */
 const F04_MONEY=/^\s*[-−+]?\s?(RD\$|US\$|\$)\s?[-−+]?\s?\d[\d.,]*\s?[KMB]?\s*(%|↗|↘)?(\s*(·|de|\/)\s*[-−+]?\s?(RD\$|US\$|\$)\s?\d[\d.,]*\s?[KMB]?)?\s*(%|↗|↘)?\s*$/;
 /* Selector de mes único (móvil y PC). Todos los <input type=month> existentes muestran «Mes actual» cuando el valor es el mes en curso
@@ -12622,7 +12626,7 @@ let v55DetailHtml=null;
   certificateForm:{title:'Nuevo certificado',steps:['Datos y capital','Condiciones','Confirmación'],submit:'Crear certificado',stepper:true,cards:true,heads:[['Datos del certificado','Completa la información de tu inversión.'],['Condiciones del certificado','Define los rendimientos y la vigencia.']],
    build(f){
     const cur=v1110El(f,'currency');if(cur)[...cur.options].forEach(o=>{o.textContent=o.value==='USD'?'USD':'DOP'});
-    const s1=[v1110Field(f,'name','Nombre del certificado'),v1110Row(v1110BankPicker(f,'bankId','Banco emisor'),v1110Field(f,'currency','Moneda')),v1110Field(f,'principal','Capital',{num:{pre:()=>v1110Ccy(cur.value),dec:0}}),
+    const s1=[v1110Field(f,'name','Nombre del certificado'),v1110BankPicker(f,'bankId','Banco emisor'),v1110Row(v1110Field(f,'principal','Capital',{num:{pre:()=>v1110Ccy(cur.value),dec:0}}),v1110Field(f,'currency','Moneda')),
      v1110Choice(f,'capitalMode','Situación del capital',[['already','Ya constituido'],['pending','Pendiente de constituir']],v=>v==='pending'?'Aún debes trasladarlo desde una cuenta.':'Ya descontado de mi saldo.')];
     cur.addEventListener('change',()=>v1110El(f,'principal')?._v1110r?.());
     const s2=[v1110Row(v1110Field(f,'rate','Tasa anual',{num:{suffix:'%'}}),v1110Field(f,'taxPct','Retención sobre intereses',{num:{suffix:'%'}})),v1110Row(v1110Field(f,'startDate','Fecha de constitución',{cls:'v1110-date'}),v1110Field(f,'maturityDate','Fecha de vencimiento',{cls:'v1110-date'})),v1110Field(f,'payoutFrequency','Pago de intereses'),v1110Field(f,'note','Referencia opcional')];
@@ -22752,7 +22756,7 @@ document.addEventListener('click',function(ev){
       form.classList.add('v349-register-flow');
       // Legacy selectors can out-rank theme rules on selected studio labels.
       // An inline *visual-only* override prevents white tiles in Black mode.
-      if((document.body.classList.contains('theme-black')||document.body.classList.contains('theme-dark'))&&!form.classList.contains('v700-express')){
+      if((document.body.classList.contains('theme-black')||document.body.classList.contains('theme-dark'))&&!form.classList.contains('v700-express')&&form.id!=='loanForm'){
         for(const label of form.querySelectorAll('label:has(select),label:has(input:not([type=radio]):not([type=checkbox]))')){
           label.style.setProperty('background','#111','important');
           label.style.setProperty('background-image','none','important');
