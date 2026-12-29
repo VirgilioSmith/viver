@@ -42761,6 +42761,82 @@ html body :is(.v789-picker-row,.v787-product-row).is-unavailable small{font-styl
 html body #app#app .vive-mobile-top>.vive-mobile-brand{display:inline-flex;align-items:center;padding:0 2px 8px;min-height:28px;background:none!important;border:0!important;box-shadow:none!important}
 html body #app#app .vive-mobile-top>.vive-mobile-brand{min-width:0!important;flex:0 0 auto!important}
 html body.theme-black #modal-root#modal-root .v-reconcile-submit{background:var(--vx-accent-strong)!important;color:var(--vx-on-accent,#fff)!important}
+.v85-capacity-modal .v85-capacity-metrics.v85-mini{grid-template-columns:1fr!important}
+/* Capacidad, Prioridades y Detalle del día en móvil: misma lista que los formularios (vaf-*) */
+@media(max-width:790px){
+ html body #modal-root#modal-root#modal-root#modal-root .modal:is(.v85-capacity-modal,.v1500-modal){box-sizing:border-box!important;width:100%!important;max-width:none!important;height:auto!important;max-height:92dvh!important;margin:auto 0 0!important;padding:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;border:0!important;border-radius:28px 28px 0 0!important;color:var(--rg2-ink)!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal:is(.v85-capacity-modal,.v1500-modal)>.modal-head{flex:none!important;margin:0!important;padding:18px 16px 10px!important;border:0!important;background:none!important;box-shadow:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal:is(.v85-capacity-modal,.v1500-modal) h2{margin:0!important;font-size:20px!important;font-weight:700!important;letter-spacing:-.02em!important;color:var(--rg2-ink)!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal:is(.v85-capacity-modal,.v1500-modal) .modal-head p{margin:3px 0 0!important;font-size:13px!important;line-height:1.4!important;color:var(--rg2-mute)!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal:is(.v85-capacity-modal,.v1500-modal)>:is(.v85-capacity-body,.v1500-form){flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:0!important;overflow:hidden auto!important;scrollbar-width:none;padding:6px 16px calc(20px + env(safe-area-inset-bottom,0px))!important;background:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v85-capacity-modal .v85-capacity-body>*{flex:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v85-capacity-modal .v89-capacity-feature{margin:0 0 14px!important;padding:16px!important;border:0!important;border-radius:20px!important;background:color-mix(in srgb,var(--vx-accent-strong) 10%,transparent)!important;box-shadow:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v85-capacity-modal .v89-capacity-feature span{font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--rg2-mute)!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v85-capacity-modal .v85-capacity-metrics{display:block!important;margin:0!important;padding:0 14px!important;border:1px solid var(--rg2-line);border-bottom-width:0;border-radius:20px 20px 0 0;background:var(--rg2-surface)}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v85-capacity-modal .v85-capacity-metrics.v85-mini{margin:0 0 14px!important;border-width:0 1px 1px;border-radius:0 0 20px 20px}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v85-capacity-modal .v85-capacity-metrics>div{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:2px 12px!important;min-height:58px!important;padding:9px 0!important;border:0!important;border-bottom:1px solid var(--rg2-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v85-capacity-modal .v85-mini>div{border-bottom:0!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v85-capacity-modal .v85-capacity-metrics span{font-size:15px!important;font-weight:600!important;color:var(--rg2-ink)!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v85-capacity-modal .v85-capacity-metrics strong:not(#vk-y){grid-column:2!important;grid-row:1/span 2!important;font-size:18px!important;letter-spacing:-.02em!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v85-capacity-modal .v85-capacity-metrics small{font-size:12px!important;color:var(--rg2-mute)!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v1500-modal .v1500-form h3{margin:12px 4px 6px!important;font-size:15px!important;font-weight:700!important;color:var(--rg2-ink)!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v1500-modal .v1500-hint{margin:8px 4px!important;font-size:13px!important;line-height:1.45!important;opacity:1!important;color:var(--rg2-mute)!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v1500-modal .v1500-field{grid-template-columns:minmax(0,1fr) 130px!important;min-height:56px;padding:0 14px;border:1px solid var(--rg2-line);border-bottom-width:0;background:var(--rg2-surface);font-size:15px;font-weight:600}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v1500-modal h3+.v1500-field{border-radius:20px 20px 0 0}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v1500-modal .v1500-field:has(+.v1500-hint){border-bottom-width:1px;border-radius:0 0 20px 20px}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v1500-modal .v1500-field input:not(#vk-x){width:100%!important;min-height:44px!important;padding:0 4px!important;border:0!important;background:none!important;box-shadow:none!important;text-align:right!important;font-size:18px!important;font-weight:650!important;color:var(--rg2-ink)!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v1500-modal .v1500-checks{flex:none;gap:0!important;max-height:none!important;overflow:visible!important;padding:0 14px;border:1px solid var(--rg2-line);border-radius:20px;background:var(--rg2-surface)}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v1500-modal .v1500-check{flex-direction:row-reverse;justify-content:space-between;min-height:56px;box-sizing:border-box;padding:8px 0!important;border:0!important;border-bottom:1px solid var(--rg2-line)!important;border-radius:0!important;background:none!important;font-size:15px!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v1500-modal .v1500-check:last-child{border-bottom:0!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v1500-modal .v1500-check input{width:22px!important;height:22px!important;accent-color:var(--vx-accent-strong)}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v1500-modal .v105-config-actions{flex:none!important;display:block!important;margin:0!important;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px))!important;border:0!important;background:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v1500-modal .v105-config-actions :is(span:empty,.soft){display:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v1500-modal .v105-config-actions .btn{width:100%!important;min-height:52px!important;border-radius:16px!important;font-size:16px!important;font-weight:700!important}
+ html body #modal-root#modal-root#modal-root .modal-layer:has(>:is(.v85-capacity-modal,.v1500-modal)){padding:0!important;align-items:flex-end!important;place-items:end center!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal:is(.v85-capacity-modal,.v1500-modal)>.modal-head{align-items:flex-start!important}
+ html body #modal-root#modal-root#modal-root#modal-root .modal.v1500-modal .v105-config-actions .btn:not(.soft):not(#vk-x){background:var(--vx-accent-strong)!important;border-color:transparent!important;color:var(--vx-on-accent,#fff)!important}
+ html body .v705-detail-overlay .v705-detail-sheet:not(#vk-x):not(#vk-y):not(#vk-z){background-color:#fbfbfe!important}
+ html body:is(.theme-black,.theme-dark) .v705-detail-overlay .v705-detail-sheet:not(#vk-x):not(#vk-y):not(#vk-z){background-color:#0b0c10!important}
+ html body .v361-pressure-overlay{place-items:end center!important;padding:0!important}
+ html body .v361-pressure-overlay .v361-pressure-sheet:not(#vk-x){width:100%!important;max-width:none!important;border-radius:28px 28px 0 0!important;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}
+ html body :is(.v361-pressure-overlay .v361-pressure-sheet,.v705-detail-overlay .v705-detail-sheet) header small:not(#vk-x){font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+ html body :is(.v361-pressure-overlay .v361-pressure-sheet,.v705-detail-overlay .v705-detail-sheet) header button:not(#vk-x){border-radius:50%!important}
+}
+.v900-campos{display:contents}
+@media(max-width:790px){
+ #app .vBanksPc-filters>summary{display:none!important}
+ html body #app#app#app#app #page .vBanksPc-filters button[aria-pressed=true]:not(#vk-x){background:var(--vx-accent-strong)!important;border-color:transparent!important;color:var(--vx-on-accent,#fff)!important}
+}
+/* Avance de efectivo y filtro de Movimientos en móvil: mismo estilo que los demás formularios */
+@media(max-width:790px){
+ html body #modal-root#modal-root#modal-root#modal-root .v900-advance-layer:not(#vk-x){padding:0!important;align-items:flex-end!important;place-items:end center!important}
+ html body #modal-root#modal-root#modal-root#modal-root .v900-advance-modal:not(#vk-x):not(#vk-y){background-color:#fbfbfe!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;max-height:94dvh!important;margin:0!important;padding:16px 16px 0!important;gap:12px!important;overflow:hidden auto!important;border:0!important;border-radius:28px 28px 0 0!important;color:var(--rg2-ink)!important}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root .v900-advance-modal:not(#vk-x):not(#vk-y){background-color:#06080c!important}
+ html body #modal-root#modal-root#modal-root#modal-root .v900-advance-modal .v901-advance-header{position:absolute;margin:0!important}
+ html body #modal-root#modal-root#modal-root#modal-root .v900-advance-modal .v901-money-art{display:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root .v900-advance-modal .v901-advance-intro{padding:0 0 0 56px!important}
+ html body #modal-root#modal-root#modal-root#modal-root .v900-advance-modal .v901-advance-intro h2{margin:0 0 2px!important;font-size:20px!important;letter-spacing:-.02em!important;color:var(--rg2-ink)!important}
+ html body #modal-root#modal-root#modal-root#modal-root .v900-advance-modal .v901-advance-intro p{font-size:13px!important;line-height:1.4!important;color:var(--rg2-mute)!important}
+ html body #modal-root#modal-root#modal-root#modal-root .v900-advance-modal .v900-form{display:flex!important;flex-direction:column!important;gap:12px!important;padding:0!important}
+ html body #modal-root#modal-root#modal-root#modal-root .v900-advance-modal .v901-product-field>span:first-child{font-size:13px!important;letter-spacing:0!important;font-weight:600!important;color:var(--rg2-mute)!important}
+ html body #modal-root#modal-root#modal-root#modal-root .v900-advance-modal .v901-product-trigger{border:1px solid var(--rg2-line)!important;border-radius:18px!important;background:var(--rg2-surface)!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .v900-advance-modal form .v900-campos{display:block;padding:0 14px;border:1px solid var(--rg2-line);border-radius:20px;background:var(--rg2-surface)}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .v900-advance-modal form .v900-campos .v900-field{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;gap:10px!important;min-height:54px;margin:0!important;font-size:15px!important;font-weight:600!important;color:var(--rg2-ink)!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .v900-advance-modal form .v900-campos .v900-field+.v900-field{border-top:1px solid var(--rg2-line)!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .v900-advance-modal form .v900-campos :is(input,select):not(#vk-x):not(#vk-y):not(#vk-z){outline:0!important;-moz-appearance:textfield;-webkit-appearance:none!important;appearance:none!important;width:100%!important;height:46px!important;min-height:46px!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important;color:var(--rg2-ink)!important;font-size:17px!important;font-weight:600!important;text-align:right!important;text-align-last:right}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .v900-advance-modal form .v900-campos select:not(#vk-x):not(#vk-y):not(#vk-z){padding-right:26px!important;background:linear-gradient(45deg,transparent 50%,var(--rg2-mute) 50%) calc(100% - 18px) 54%/6px 6px no-repeat,linear-gradient(135deg,var(--rg2-mute) 50%,transparent 50%) calc(100% - 12px) 54%/6px 6px no-repeat!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .v900-advance-modal form .v900-campos input[type=date]:not(#vk-x):not(#vk-y):not(#vk-z){display:block;width:auto!important;justify-self:end}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .v900-advance-modal form .v900-campos input::-webkit-inner-spin-button{display:none}
+ html body #modal-root#modal-root#modal-root#modal-root .v900-advance-modal .v900-preview{margin:0!important;padding:12px 14px!important;border:0!important;border-radius:20px!important;background:color-mix(in srgb,var(--vx-accent-strong) 9%,transparent)!important}
+ html body #modal-root#modal-root#modal-root#modal-root .v900-advance-modal .v900-form-footer{position:sticky;bottom:0;display:block!important;margin:0 -16px!important;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px))!important;border:0!important;background:inherit}
+ html body #modal-root#modal-root#modal-root#modal-root .v900-advance-modal .v900-form-footer .ghost{display:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root .v900-advance-modal .v900-form-footer .v900-confirm:not(#vk-x){width:100%!important;min-height:52px!important;border:0!important;border-radius:16px!important;background:var(--vx-accent-strong)!important;color:var(--vx-on-accent,#fff)!important;font-size:16px!important;font-weight:700!important}
+ html body #app#app#app .v708-filter-grid :is(select,input):not(#vk-x){-webkit-appearance:none!important;appearance:none!important;height:46px!important;border:1px solid var(--v708-line)!important;border-radius:14px!important;font-size:15px!important;font-weight:600!important;background:var(--v708-card-strong)!important}
+ html body #app#app#app .v708-filter-grid select:not(#vk-x){padding-right:30px!important;text-overflow:ellipsis;background:linear-gradient(45deg,transparent 50%,var(--v708-muted) 50%) calc(100% - 18px) 54%/6px 6px no-repeat,linear-gradient(135deg,var(--v708-muted) 50%,transparent 50%) calc(100% - 12px) 54%/6px 6px no-repeat,var(--v708-card-strong)!important}
+ html body #app#app#app .v708-filters .v708-apply:not(#vk-x){min-height:48px!important;border:0!important;border-radius:14px!important;background:var(--vx-accent-strong)!important;color:var(--vx-on-accent,#fff)!important}
+ html body #app#app#app .v708-filter-grid label:last-child:nth-child(odd){grid-column:1/-1}
+ html body #app#app#app .v708-filters .v708-panel-head button{background:none!important;border:0!important;box-shadow:none!important}
+}
 /* Listas desplegables de los formularios en móvil: el mismo fondo que los demás campos, con una flecha discreta */
 @media(max-width:790px){
  html body #modal-root#modal-root#modal-root#modal-root .modal form:not(.vaf-form) select.field:not([multiple]){
@@ -42987,6 +43063,7 @@ html body #app#app #page .v911 :is(.v911-primary,.v911-ghost){min-height:44px;fo
 #modal-root .v827-picker-sheet .v789-picker-mini.v869-service{display:grid!important;place-items:center;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
 #modal-root .v827-picker-sheet .v789-picker-mini.v869-service .v41-service-mark{width:100%;height:100%;min-width:0;border-radius:14px}
 /* Presupuesto: íconos de categoría en el selector universal */
+#modal-root .v827-picker-sheet .v789-picker-mini.v869-service:has(>.v918-cat-ico){grid-template-columns:100%!important}
 #modal-root .v827-picker-sheet .v789-picker-mini.v869-service .v918-cat-ico{width:100%;height:100%;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--v424-accent-strong,#5b57d6) 12%,transparent);color:var(--vx-accent-ink)}
 #modal-root .v827-picker-sheet .v789-picker-mini.v869-service .v918-cat-ico svg{width:22px;height:22px}
 /* v919 · Presupuesto simplificado (comparte tokens y tipografía con Suscripciones) */

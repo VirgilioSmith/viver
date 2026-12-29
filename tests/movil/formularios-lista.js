@@ -2,7 +2,7 @@
 /* Formularios en lista del móvil (vafLista): caben a lo ancho, sin controles tapados, y guardan lo mismo que en PC. Uso: node tests/movil/formularios-lista.js */
 const assert=require('node:assert/strict');const pw=require('playwright');const open=require('../harness.js');
 process.env.TOUCH='1';process.env.FREEZE='2026-12-29T12:00:00Z';
-process.env.EXTRA_T='F:{budgetForm,v40BenefitForm,v144CashbackForm,v144CostForm,personalTransactionEditor,quickPaymentPicker,transactionForm,cashWalletForm,vXiForm}';
+process.env.EXTRA_T='F:{budgetForm,v40BenefitForm,v144CashbackForm,v144CostForm,personalTransactionEditor,quickPaymentPicker,transactionForm,cashWalletForm,vXiForm,v900AdvanceForm}';
 (async()=>{for(const motor of ['chromium','webkit'])for(const [w,tema] of [[320,'light'],[390,'black']]){
  process.env.THEME=tema;const b=await pw[motor].launch();const {p}=await open(b,w,844);const errores=[];p.on('pageerror',e=>errores.push(e.message));
  await p.evaluate(()=>{const d=window.__T.dbg(),a=d.accounts.find(x=>x.kind!=='cash').id;
@@ -28,5 +28,15 @@ process.env.EXTRA_T='F:{budgetForm,v40BenefitForm,v144CashbackForm,v144CostForm,
  await abrir('v56:editLoan','PL');await guardar({principal:'9000'});assert.equal(await db(()=>window.__T.dbg().personalLoans[0].principal),9000);
  await abrir('v56:contactForm');await guardar({firstName:'Nombre',lastName:'Demo',phone:'8090000000'});
  await abrir('cashWalletForm');await guardar({openingDOP:'1234.5',openedDOP:'2026-12-01'});assert.equal(await db(()=>window.__T.dbg().accounts.find(a=>a.kind==='cash'&&a.currency==='DOP').opening),1234.5);
+ /* Avance de efectivo: hoja a todo el ancho y guardado con su comisión */
+ await p.evaluate(()=>{const T=window.__T;document.getElementById('modal-root').innerHTML='';document.querySelector('#v10-sync-veil')?.remove();T.F.v900AdvanceForm(T.dbg().cards[0].id)});await p.waitForTimeout(700);
+ const av=await p.evaluate(()=>{const f=document.querySelector('#v900AdvanceForm'),m=f.closest('.modal').getBoundingClientRect(),h=[...f.querySelectorAll('.v900-campos input,.v900-campos select')].map(e=>e.getBoundingClientRect());f.elements.advanceNet.value='1000';f.elements.advanceFeePct.value='6.5';f.querySelector('.v900-confirm').click();return [m.left,Math.round(m.width)===innerWidth,Math.round(m.bottom)<=innerHeight,h.every(r=>r.height>=44&&r.right<=innerWidth)]});await p.waitForTimeout(500);
+ assert.deepEqual(av,[0,true,true,true],motor+' '+w+' avance');
+ assert.deepEqual(await db(()=>{const t=window.__T.dbg().transactions.filter(t=>t.type==='card_advance').pop();return [t.advanceNet,t.advanceFee,t.amount]}),[1000,65,1065]);
+ /* Prioridades: guarda la meta; Bancos: el embudo muestra los filtros de una vez */
+ const tocar=async(pg,q)=>{await p.evaluate(pg=>{document.getElementById('modal-root').innerHTML='';window.__T.go(pg)},pg);await p.waitForTimeout(250);await p.evaluate(q=>document.querySelector(q).click(),q);await p.waitForTimeout(400)};
+ await tocar('overview','[data-v1500-edit]');await p.evaluate(()=>{document.querySelector('.v1500-field input').value='5000';document.querySelector('[data-v1500-save]').click()});await p.waitForTimeout(300);
+ assert.equal(await db(()=>window.__T.dbg().settings.lifeGoals?.salud),5000);
+ await tocar('banks','.vBanks-filter-btn');assert.equal(await p.evaluate(()=>!!document.querySelector('[data-v42-filter]')?.getClientRects().length),true,'filtros de Bancos');
  assert.deepEqual(errores,[]);await b.close();console.log('✓',motor,w,tema);
 }console.log('OK: formularios en lista del móvil, medidas y guardado')})().catch(e=>{console.error(e.message||e);process.exit(1)});
