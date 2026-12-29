@@ -42744,7 +42744,15 @@ html body #app#app :is(header>div>span,header>div>p,.v318-chart-note,.v266-overl
 /* Puntos del wallet: el punto visible conserva 7 px también en Black (la caja de 24 px es solo el área táctil). */
 html body:is(.theme-black,.theme-dark) #app#app#app .v266-wallet .v266-dots.v68-wallet-dots button,html body:is(.theme-black,.theme-dark) #app#app#app .v266-wallet .v266-dots.v68-wallet-dots button.active{background-clip:content-box!important;-webkit-background-clip:content-box!important;border:0!important;box-shadow:none!important;outline-offset:-2px}
 /* Edición de un movimiento con la pantalla nueva: el tipo no se cambia (sin selector de tipo ni «Más operaciones»). */
-.v749-layer[data-v749-edit="1"] :is(.v749-segment,.v749-impact){display:none!important}
+html body #modal-root#modal-root#modal-root .v749-layer[data-v749-edit="1"] :is(.v749-segment,.v749-impact){display:none!important}
+/* Edición: la × queda en la línea del título */
+html body #modal-root#modal-root .v749-layer[data-v749-edit="1"] .v749-screen{position:relative}
+html body #modal-root#modal-root .v749-layer[data-v749-edit="1"][data-v749-stage="entry"] .v749-head{position:absolute!important;top:max(12px,env(safe-area-inset-top,0px));right:16px;z-index:2;background:none!important}
+html body #modal-root#modal-root .v749-layer[data-v749-edit="1"][data-v749-stage="entry"] .v749-title{padding-top:12px!important}
+html body #modal-root#modal-root#modal-root .v749-layer[data-v749-edit="1"][data-v749-stage="entry"] .v749-scroll{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:12px!important}
+html body #modal-root#modal-root#modal-root .v749-layer[data-v749-edit="1"][data-v749-stage="entry"] .v749-scroll>*{flex:none!important}
+html body #modal-root#modal-root .v749-layer[data-v749-edit="1"][data-v749-stage="entry"] :is(.v749-title,.v749-subtitle){padding-right:58px!important}
+html body #modal-root#modal-root .v749-layer .v749-fieldline :is([data-v749="source"],[data-v749="destination"]){max-width:none!important}
 /* Selector universal: los productos que la operación no admite se muestran atenuados con su motivo. */
 html body :is(.v789-picker-row,.v787-product-row).is-unavailable{opacity:.55;filter:grayscale(.35);cursor:not-allowed}
 html body :is(.v789-picker-row,.v787-product-row).is-unavailable small{font-style:italic}
@@ -42752,6 +42760,14 @@ html body :is(.v789-picker-row,.v787-product-row).is-unavailable small{font-styl
 /* ==== Marca «vive el hoy»: «hoy» en el acento dinámico, con la sonrisa que nace de la «y»; junto a la fecha de hoy ==== */
 html body #app#app .vive-mobile-top>.vive-mobile-brand{display:inline-flex;align-items:center;padding:0 2px 8px;min-height:28px;background:none!important;border:0!important;box-shadow:none!important}
 html body #app#app .vive-mobile-top>.vive-mobile-brand{min-width:0!important;flex:0 0 auto!important}
+html body.theme-black #modal-root#modal-root .v-reconcile-submit{background:var(--vx-accent-strong)!important;color:var(--vx-on-accent,#fff)!important}
+/* Listas desplegables de los formularios en móvil: el mismo fondo que los demás campos, con una flecha discreta */
+@media(max-width:790px){
+ html body #modal-root#modal-root#modal-root#modal-root .modal form:not(.vaf-form) select.field:not([multiple]){
+  -webkit-appearance:none!important;appearance:none!important;padding-right:32px!important;text-overflow:ellipsis;
+  background:linear-gradient(45deg,transparent 50%,var(--rg2-mute) 50%) calc(100% - 18px) 54%/6px 6px no-repeat,linear-gradient(135deg,var(--rg2-mute) 50%,transparent 50%) calc(100% - 12px) 54%/6px 6px no-repeat,var(--rg2-surface)!important}
+ html body #modal-root#modal-root#modal-root#modal-root .vab-layer .vab-field input[type=date].field{height:52px!important;min-height:52px!important}
+}
 /* v909 · Móvil iOS: campos sin desborde ni solapes (fecha/mes ajustados al ancho; etiquetas nunca recortadas, aunque el texto del sistema sea grande). */
 #modal-root form :is(input[type=date],input[type=month],input[type=time],input[type=datetime-local]){box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;-webkit-appearance:none;appearance:none;display:block;text-align:left;overflow:hidden}
 html body #modal-root#modal-root#modal-root#modal-root form :is(input[type=date],input[type=month]){display:flex!important;align-items:center!important}

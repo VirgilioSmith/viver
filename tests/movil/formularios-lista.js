@@ -1,0 +1,32 @@
+'use strict';
+/* Formularios en lista del móvil (vafLista): caben a lo ancho, sin controles tapados, y guardan lo mismo que en PC. Uso: node tests/movil/formularios-lista.js */
+const assert=require('node:assert/strict');const pw=require('playwright');const open=require('../harness.js');
+process.env.TOUCH='1';process.env.FREEZE='2026-12-29T12:00:00Z';
+process.env.EXTRA_T='F:{budgetForm,v40BenefitForm,v144CashbackForm,v144CostForm,personalTransactionEditor,quickPaymentPicker,transactionForm,cashWalletForm,vXiForm}';
+(async()=>{for(const motor of ['chromium','webkit'])for(const [w,tema] of [[320,'light'],[390,'black']]){
+ process.env.THEME=tema;const b=await pw[motor].launch();const {p}=await open(b,w,844);const errores=[];p.on('pageerror',e=>errores.push(e.message));
+ await p.evaluate(()=>{const d=window.__T.dbg(),a=d.accounts.find(x=>x.kind!=='cash').id;
+  d.personalLoans=[{id:'PL',person:'Persona Demo',direction:'lent',principal:8000,currency:'DOP',accountId:a,date:'2026-11-01',dueDate:'2027-01-15',openingMode:'new'}];
+  d.transactions.push({id:'PI',type:'personal_issue',date:'2026-11-01',amount:8000,currency:'DOP',personalLoanId:'PL',accountId:a,category:'Movimiento patrimonial'},{id:'PS',type:'personal_settlement',date:'2026-12-01',amount:2000,principal:2000,interest:0,currency:'DOP',personalLoanId:'PL',accountId:a,category:'Movimiento patrimonial'});
+  d.incomeSchedules=[{id:'S1',name:'Salario',kind:'formal',currency:'DOP',grossMonthly:80000,frequency:'monthly',nextDue:'2026-12-30',accountId:a,active:true,versions:[],autoFrom:'2026-01-01'}];window.__T.inv()});
+ const abrir=async(q,...args)=>{await p.evaluate(([q,args])=>{document.getElementById('modal-root').innerHTML='';const T=window.__T,d=T.dbg(),r={CARD:d.cards[0].id,PS:d.transactions.find(t=>t.id==='PS'),BANK:d.banks[0].id};
+   if(q.startsWith('v56:')){const x=document.createElement('button');x.dataset.v56=q.slice(4);x.dataset.id=args[0]||'';document.body.append(x);x.click();x.remove()}else T.F[q](...args.map(a=>typeof a==='string'&&r[a]||a))},[q,args]);await p.waitForTimeout(350);
+  const m=await p.evaluate(()=>{const f=document.querySelector('#modal-root form'),g=f.querySelector('.form-grid'),foot=f.querySelector('.form-foot').getBoundingClientRect();
+   const vis=[...g.querySelectorAll('.field,.vaf-pick')].filter(e=>e.getClientRects().length);
+   return {lista:f.matches('.vaf-form')&&!!f.querySelector('.vaf-list'),fuera:vis.filter(e=>{const r=e.getBoundingClientRect();return r.left<0||r.right>innerWidth+1}).map(e=>e.name),bajos:vis.filter(e=>e.getBoundingClientRect().height<43).map(e=>e.name),desborde:g.scrollWidth-g.clientWidth,pie:foot.height===0||foot.bottom<=innerHeight+1}});
+  assert.deepEqual(m,{lista:true,fuera:[],bajos:[],desborde:0,pie:true},`${motor} ${w} ${q}`)};
+ const guardar=async v=>{await p.evaluate(v=>{const f=document.querySelector('#modal-root form');for(const [k,x] of Object.entries(v)){const e=f.elements[k];if(!e)throw Error('falta '+k);e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}f.querySelector('[type=submit]').click()},v);await p.waitForTimeout(350);
+  const q=await p.evaluate(()=>document.querySelector('#modal-root form')?.id+': '+document.querySelector('#formError')?.textContent);assert.ok(q.startsWith('undefined'),motor+' no se cerró: '+q)};
+ const db=f=>p.evaluate(f);
+ for(const x of [['budgetForm'],['quickPaymentPicker'],['v40BenefitForm','','BANK'],['vXiForm'],['transactionForm',{type:'card_charge',chargeKind:'interest'}]])await abrir(...x);
+ await abrir('v144CashbackForm','CARD');await guardar({amount:'150.25',note:'Prueba'});
+ assert.deepEqual(await db(()=>{const t=window.__T.dbg().transactions.filter(t=>t.type==='card_reward').pop();return [t.amount,t.currency,t.date,t.note.includes('Prueba')]}),[150.25,'DOP','2026-12-29',true]);
+ await abrir('v144CostForm','CARD');await guardar({amount:'900',date:'2027-02-01'});
+ assert.deepEqual(await db(()=>{const t=window.__T.dbg().v144ScheduledCosts.pop();return [t.amount,t.date,t.kind]}),[900,'2027-02-01','annual_fee']);
+ await abrir('personalTransactionEditor','PS');await guardar({principal:'2500',date:'2026-12-02'});
+ assert.deepEqual(await db(()=>{const t=window.__T.dbg().transactions.find(t=>t.id==='PS');return [t.principal,t.date]}),[2500,'2026-12-02']);
+ await abrir('v56:editLoan','PL');await guardar({principal:'9000'});assert.equal(await db(()=>window.__T.dbg().personalLoans[0].principal),9000);
+ await abrir('v56:contactForm');await guardar({firstName:'Nombre',lastName:'Demo',phone:'8090000000'});
+ await abrir('cashWalletForm');await guardar({openingDOP:'1234.5',openedDOP:'2026-12-01'});assert.equal(await db(()=>window.__T.dbg().accounts.find(a=>a.kind==='cash'&&a.currency==='DOP').opening),1234.5);
+ assert.deepEqual(errores,[]);await b.close();console.log('✓',motor,w,tema);
+}console.log('OK: formularios en lista del móvil, medidas y guardado')})().catch(e=>{console.error(e.message||e);process.exit(1)});
