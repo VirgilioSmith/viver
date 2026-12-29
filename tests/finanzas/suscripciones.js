@@ -1,5 +1,6 @@
 /* Suscripciones (V911): navegación, cálculos con datos reales, historial vinculado a Movimientos, Pareto/treemap, simulador sin efectos,
    Claro/Black, acento dinámico y ausencia de desborde. Uso: node tests/finanzas/suscripciones.js */
+process.env.FREEZE=process.env.FREEZE||'2026-12-20T16:00:00Z';   // los cobros simulados caen del 19 al 26: con la fecha real fallaba a fin de mes
 const { chromium } = require('playwright');
 const open = require('../harness.js');
 let fails = 0, n = 0; const check = (id, name, ok, extra = '') => { n++; if (!ok) fails++; console.log(`${ok ? '✓' : '✕'} ${id} ${name}${extra ? ' — ' + String(extra).slice(0, 300) : ''}`); };

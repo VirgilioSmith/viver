@@ -36,9 +36,6 @@ html body #app#app main.world-wallet #page#page .v371-card-return {
 html body #app#app main.world-wallet #page#page .wallet-return-actions button {
   border-radius:999px!important;font-weight:700!important;min-width:0;
 }
-html body #app#app main.world-wallet #page#page .v371-return-tile:nth-child(3) strong {
-  color:var(--negative,#c63c6b)!important;
-}
 html body #app#app main.world-wallet #page#page :is(.v1301-insight,.v371-card-return,.v1244-state) h2 {
   letter-spacing:-.04em!important;font-weight:700!important;
 }

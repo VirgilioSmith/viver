@@ -46275,3 +46275,4 @@ html body #app#app#app#app #page#page :is(.vdelta.flat,.vexp-var.flat,.vflow-pp.
 html body #app#app#app#app #page#page :is(.vdelta,.vexp-var) b:not(#vk-x):not(#vk-y):not(#vk-z){color:inherit!important;-webkit-text-fill-color:currentColor!important}
 html body #app#app#app#app #page#page .vdelta u:not(#vk-x){background:currentColor!important}
 html body #app#app#app#app #page#page .vflow-hero :is(.vdelta-lbl,.vdelta-none):not(#vk-x):not(#vk-y){color:rgba(255,255,255,.88)!important;-webkit-text-fill-color:currentColor!important}
+html body #app#app#app#app .v371-return-tile>.v371-fee-paid{grid-column:1/-1;font-style:normal;font-size:12px;line-height:1.3;color:var(--muted)}

@@ -12,7 +12,7 @@ plan() {
     [ -n "$AXE" ] && echo "THEME=$t AXE=$AXE node tests/auditoria/auditoria-recorrido.js /tmp/recorrido-$t.json"
   done
   for e in chromium webkit; do
-    echo "ARRANQUE_BROWSER=$e node tests/arranque/arranque.js"; echo "VP_BROWSER=$e node tests/finanzas/vida-prioridades.js"; echo "ENGINE=$e node tests/finanzas/horizonte.js"
+    echo "ARRANQUE_BROWSER=$e node tests/arranque/arranque.js"; echo "VP_BROWSER=$e node tests/finanzas/vida-prioridades.js"; echo "ENGINE=$e node tests/finanzas/horizonte.js"; echo "CORTES_BROWSER=$e node tests/finanzas/cortes.js"
   done
   for w in 390 1440; do for r in recorrido-pagos recorrido-registrar recorrido-selectores recurrente; do echo "W=$w node tests/logica/$r.js"; done; done
   for s in 1 2 3; do echo "SEED=$s STEPS=400 W=390 node tests/seguridad/red-team-monkey.js"; done

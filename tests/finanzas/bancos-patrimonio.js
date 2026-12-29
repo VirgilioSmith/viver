@@ -240,7 +240,7 @@ async function testBanks(browser,width,theme='light'){
   assert.match(await usage.locator('.vBanksPc-consumption-amount').innerText(),/6,600/);
   assert.equal(await usage.locator('.vBanksPc-consumption-amount small').count(),0);
   assert.doesNotMatch(await usage.innerText(),/Transporte/);
-  assert.deepEqual(await root.locator('.v371-return-tile strong').allTextContents(),['RD$0.00','RD$11,320.00','+RD$11,320.00','—']);
+  assert.deepEqual(await root.locator('.v371-return-tile strong').allTextContents(),['RD$4,500.00','RD$11,320.00','+RD$11,320.00','—']);
   }
   if(!mobile){
    const selectCategory=async key=>{const tile=root.locator(`.vBanksPc-overview-tile[data-id="${key}"]`);if(await tile.count())await tile.click();else await root.locator(`.vBanksPc-product-filter button[data-id="${key}"]`).click()};

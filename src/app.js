@@ -453,8 +453,10 @@ function v169CardEvents(c,ccy,asOf=today()){
  };
  if(opening>.005){
   const billed=imported==null?0:Math.min(opening,Math.max(0,num(imported)));
-  if(billed>.005){const previous=lastCutAt(startDate,cutDay);push('opening-billed',previous,previous,'charge',billed,'opening')}
-  if(opening-billed>.005)push('opening-unbilled',startDate,cutFor(startDate,cutDay),'charge',rnd(opening-billed),'opening');
+  const previous=lastCutAt(startDate,cutDay);
+  if(billed>.005)push('opening-billed',previous,previous,'charge',billed,'opening');
+  /* Lo no facturado va al corte siguiente, también si la tarjeta se registró el mismo día de corte (igual que cardStatus). */
+  if(opening-billed>.005)push('opening-unbilled',startDate,cutFor(imported==null?startDate:addDays(previous,1),cutDay),'charge',rnd(opening-billed),'opening');
  }
  for(const t of v115CardTransactions(c.id,ccy)){
   if(!dateOK(t.date)||t.date>asOf)continue;
@@ -471,6 +473,11 @@ function v169CardEvents(c,ccy,asOf=today()){
   if(type)push(t.id,t.date,cutFor(t.date,cutDay),type,t.amount,t.type);
  }
  return events;
+}
+/* Pago mínimo de un corte: porcentaje y piso vigentes en esa fecha. Única regla para el estado y el historial. */
+function cardMinimum(c,billed,cut){
+ const r=financeRuleAt('tarjeta.pago_minimo',c.id,cut);
+ return window.FinanzasReglas.pagoMinimo(billed,r?num(r.pct):num(c.minPct||5),r?num(r.floor):num(c.minFloor||0));
 }
 function v169CardCycleLedger(c,ccy,asOf=today()){
  const dateOK=value=>/^\d{4}-\d{2}-\d{2}$/.test(String(value||''));
@@ -507,14 +514,22 @@ function v169CardCycleLedger(c,ccy,asOf=today()){
    if(e.type==='credit'&&e.kind!=='adjustment')paidInPeriod+=e.amount;
    apply(e);
   }
-  const pending=rnd(lots.filter(x=>x.cut===cut).reduce((n,x)=>n+x.remaining,0));
   const billed=rnd(lots.filter(x=>x.cut<=cut).reduce((n,x)=>n+x.remaining,0));
   cycles.push({id:String(c.id)+'|'+ccy+'|'+cut,cardId:c.id,currency:ccy,cutDate:cut,dueDate:cardDue(cut,dueDay),
-   amount:billed,minimum:(()=>{const r=financeRuleAt('tarjeta.pago_minimo',c.id,cut);const pct=r?num(r.pct):num(c.minPct||5),floor=r?num(r.floor):num(c.minFloor||0);return window.FinanzasReglas.pagoMinimo(billed,pct,floor)})(),newCharges:rnd(newCharges),
-   paidInPeriod:rnd(paidInPeriod),pending,closed:true,estimated:true,status:pending>.005?'Pendiente':'Sin deuda pendiente'});
+   amount:billed,minimum:cardMinimum(c,billed,cut),newCharges:rnd(newCharges),
+   paidInPeriod:rnd(paidInPeriod),closed:true,estimated:true});
  }
  // Aplicar consumos posteriores al último corte para presentar el ciclo en curso, sin facturarlos.
  for(;index<events.length;index++)apply(events[index]);
+ // Lo pendiente de cada corte se lee al final: los pagos llegan después del corte y también lo saldan.
+ // Un corte incluye lo arrastrado de los anteriores: queda pagado cuando se salda todo lo que facturó.
+ const owed=lots.filter(x=>x.remaining>.005).sort((a,b)=>a.cut.localeCompare(b.cut));
+ let left=0,k=0;
+ for(const cycle of cycles){
+  for(;k<owed.length&&owed[k].cut<=cycle.cutDate;k++)left=rnd(left+owed[k].remaining);
+  cycle.pending=left;
+  cycle.status=cycle.pending>.005?(cycle.dueDate<asOf?'Vencido':'Pendiente'):cycle.amount>.005?'Pagado':'Sin deuda';
+ }
  const next=nextCut(cutDay);
  const openAmount=rnd(lots.filter(x=>x.cut>last).reduce((sum,x)=>sum+x.remaining,0));
  const nextCycle={id:String(c.id)+'|'+ccy+'|'+next,cardId:c.id,currency:ccy,cutDate:next,
@@ -585,7 +600,7 @@ for(let i=firstUnpaid;i<remaining.length;i++){
 const dueMap=Object.fromEntries(Object.entries(dueCents).map(([due,cents])=>[due,cents/100]));
 billed/=100;unbilled/=100;overdue/=100;credit/=100;
 const nextDue=Object.keys(dueMap).sort()[0]||null;let limit=ccy==='USD'?num(c.limitUSD):num(c.limitDOP),overdraft=ccy==='USD'?num(c.overdraftUSD):num(c.overdraftDOP),balance=rnd(billed+unbilled-credit),debt=Math.max(0,balance);let statements=db.statements.filter(s=>s.cardId===c.id&&s.currency===ccy).sort((a,b)=>b.cutDate.localeCompare(a.cutDate));let official=statements.find(s=>s.cutDate===lc)||null;let asOfOfficial=official?num(official.amount):null;let paidAfter=official?v115CardTransactions(c.id,ccy).filter(t=>t.date>lc&&t.date<=today()&&(['card_payment','card_reward','card_refund'].includes(t.type)||((t.type==='personal_issue'&&personalLoan(t.personalLoanId)?.direction==='borrowed')||(t.type==='personal_settlement'&&personalLoan(t.personalLoanId)?.direction==='lent'))||(t.type==='adjustment'&&!t.accountId&&num(t.amount)<0))).reduce((s,t)=>s+(t.type==='adjustment'?-num(t.amount):num(t.amount)),0):0;
-return {debt,balance,billed:rnd(Math.max(0,billed)),unbilled:rnd(Math.max(0,unbilled)),overdue:rnd(overdue),limit,overdraft,overdraftUsed:rnd(Math.min(overdraft,Math.max(0,debt-limit))),excess:rnd(Math.max(0,debt-limit-overdraft)),available:rnd(Math.max(0,limit-balance)),availableWithOverdraft:rnd(Math.max(0,limit+overdraft-balance)),util:limit?100*debt/limit:0,cut:lc,nextCut:nextCut(c.cutDay),nextDue,statementAtCut,official,officialAmount:asOfOfficial,officialRemaining:official?Math.max(0,rnd(asOfOfficial-paidAfter)):null,credit:rnd(credit),dueMap,pendingCentsByCut,chargedCentsByCut,minimum:Math.max(0,rnd(billed*num(c.minPct||5)/100)),automatic:true,cycleLedger:v169CardCycleLedger(c,ccy)};}
+return {debt,balance,billed:rnd(Math.max(0,billed)),unbilled:rnd(Math.max(0,unbilled)),overdue:rnd(overdue),limit,overdraft,overdraftUsed:rnd(Math.min(overdraft,Math.max(0,debt-limit))),excess:rnd(Math.max(0,debt-limit-overdraft)),available:rnd(Math.max(0,limit-balance)),availableWithOverdraft:rnd(Math.max(0,limit+overdraft-balance)),util:limit?100*debt/limit:0,cut:lc,nextCut:nextCut(c.cutDay),nextDue,statementAtCut,official,officialAmount:asOfOfficial,officialRemaining:official?Math.max(0,rnd(asOfOfficial-paidAfter)):null,credit:rnd(credit),dueMap,pendingCentsByCut,chargedCentsByCut,minimum:cardMinimum(c,billed,lc),automatic:true,cycleLedger:v169CardCycleLedger(c,ccy)};}
 function loanPaymentCosts(t){
  return [
   {label:'Intereses',subcategory:'Intereses de préstamo',amount:num(t.interest)},
@@ -1501,7 +1516,7 @@ document.addEventListener('click',e=>{
 
 /* V371 · Rentabilidad de tarjeta, lectura anual sin asientos duplicados.
    Beneficios = solo acreditaciones monetarias reales vinculadas a la tarjeta.
-   Comparación = anualidad del año registrada, o contrato anual si aún no se cobró.
+   Anualidad = la registrada en el año, o la configurada si aún no se cobró; el retorno solo descuenta lo pagado.
    No se agrega la anualidad a transacciones ni se valoran puntos / millas / perks. */
 function v371CardReturn(c){
  v144Ready();
@@ -1519,7 +1534,10 @@ function v371CardReturn(c){
  const benefit=rnd(rewardRows.reduce((sum,t)=>sum+txDop(t),0));
  const net=rnd(benefit-annual);
  const roi=!missingRate&&annual>0?rnd(net/annual*100):null;
- return {year,annual,configured,hasConfigured:configuredAmount>0,benefit,net,roi,missingRate,feeConfirmed:annual>0,hasAnnual:configuredAmount>0||annual>0};
+ /* Anualidad del año: la cargada; si no, la del historial informativo; si no, la configurada. El retorno solo descuenta lo pagado. */
+ const inYear=rows=>rnd(rows.filter(t=>String(t.date||'').startsWith(year)).reduce((sum,t)=>sum+txDop(t),0));
+ const fee=inYear(v144AllCosts(c).filter(t=>t.chargeKind==='annual_fee'||/anualidad|membres[ií]a/i.test(t.subcategory||'')))||inYear(v1290InfoRows(c).filter(x=>x.kind==='annual_fee'))||configured;
+ return {year,annual,fee,benefit,net,roi,missingRate,hasAnnual:fee>0||annual>0};
 }
 function v371CardReturnWidget(c,consolidatedCards=null,bankView=false,walletPc=false){
  const compact=bankView||walletPc;
@@ -1527,10 +1545,11 @@ function v371CardReturnWidget(c,consolidatedCards=null,bankView=false,walletPc=f
   const rows=consolidatedCards.map(v371CardReturn);
   const annual=rnd(rows.reduce((s,x)=>s+x.annual,0)),benefit=rnd(rows.reduce((s,x)=>s+x.benefit,0)),net=rnd(benefit-annual);
   const missingRate=rows.some(x=>x.missingRate),hasAnnual=rows.some(x=>x.hasAnnual);
-  const configured=rnd(rows.reduce((sum,row)=>sum+row.configured,0));
-  return {year:String(today()).slice(0,4),annual,configured,hasConfigured:rows.some(x=>x.hasConfigured),benefit,net,roi:!missingRate&&annual>0?rnd(net/annual*100):null,missingRate,hasAnnual,feeConfirmed:rows.every(x=>x.hasAnnual&&x.feeConfirmed),unconfigured:rows.filter(x=>!x.hasAnnual).length};
+  const fee=rnd(rows.reduce((sum,row)=>sum+row.fee,0));
+  return {year:String(today()).slice(0,4),annual,fee,benefit,net,roi:!missingRate&&annual>0?rnd(net/annual*100):null,missingRate,hasAnnual,unconfigured:rows.filter(x=>!x.hasAnnual).length};
  })():v371CardReturn(c);
- const cost=d.missingRate?'—':d.hasAnnual?money(d.annual,'DOP',2):'Sin definir';
+ const fee=d.missingRate?'—':d.fee>0?money(d.fee,'DOP',2):'Sin definir';
+ const paid=d.missingRate||!d.hasAnnual?'':`<em class="v371-fee-paid">Pagado ${money(d.annual,'DOP',2)}</em>`;
  const benefit=d.missingRate?'—':money(d.benefit,'DOP',2);
  const net=d.missingRate||!d.hasAnnual?'—':`${d.net>0?'+':''}${money(d.net,'DOP',2)}`;
  const percentage=d.roi===null?'—':`${d.roi>0?'+':''}${new Intl.NumberFormat('es-DO',{maximumFractionDigits:1}).format(d.roi)}%`;
@@ -1546,20 +1565,20 @@ function v371CardReturnWidget(c,consolidatedCards=null,bankView=false,walletPc=f
  if(bankView&&isMobileViewport()&&ui.page==='banks')return `<section class="v371-card-return vBanks-mobile-return" aria-label="Beneficios y retorno">
   <h2><button type="button" class="vBanksPc-benefits-link" data-v144-action="open-benefits" data-id="${benefitId}">${icon('gift2')}Beneficios y retorno ${icon('arrow')}</button></h2>
   <div class="vBanks-return-main ${tone}"><div><small>Retorno neto</small><strong ${vBanksAmountSize(net)}>${net}</strong></div><span class="vBanks-return-percent">${percentage}</span></div>
-  <div class="vBanks-return-secondary"><div><small>Anualidad configurada</small><strong ${vBanksAmountSize(d.hasConfigured?money(d.configured,'DOP',2):'Sin definir')}>${d.missingRate?'—':d.hasConfigured?money(d.configured,'DOP',2):'Sin definir'}</strong></div><div class="${d.benefit>0?'positive':''}"><small>Beneficios recibidos</small><strong ${vBanksAmountSize(benefit)}>${benefit}</strong></div></div>
-  <p class="v371-return-note">${d.missingRate?'Falta la tasa RD$/US$ para calcular el retorno.':!d.hasAnnual?'Configura la anualidad para calcular el retorno.':d.feeConfirmed?'Retorno sobre anualidades cobradas.':d.unconfigured?'Retorno sobre anualidades conocidas · '+d.unconfigured+' sin definir.':d.annual!==d.configured?'Retorno sobre anualidades cobradas o configuradas.':'Retorno estimado sobre anualidades configuradas.'}</p>
+  <div class="vBanks-return-secondary"><div><small>Anualidad</small><strong ${vBanksAmountSize(fee)}>${fee}</strong></div><div class="${d.benefit>0?'positive':''}"><small>Beneficios recibidos</small><strong ${vBanksAmountSize(benefit)}>${benefit}</strong></div></div>
+  <p class="v371-return-note">${d.missingRate?'Falta la tasa RD$/US$ para calcular el retorno.':!d.hasAnnual?'Configura la anualidad para calcular el retorno.':'Retorno = beneficios recibidos − costos pagados.'}</p>
  </section>`;
  const title=compact?`<h2><button type="button" class="vBanksPc-benefits-link" data-v144-action="open-benefits" data-id="${benefitId}">${icon('gift2')}Beneficios y retorno ${icon('arrow')}</button></h2>`:`<h2>${inWallet?icon('gift2'):''}Beneficios y retorno</h2>`;
  return `<section class="v266-wallet-panel v371-card-return${walletPc?' vWalletPc-panel vWalletPc-return':''}" aria-label="Retorno anual de beneficios de ${sanitize(c.name)}">
  <div class="v371-return-heading"><div>${inWallet?'':`<span class="v266-overline">BENEFICIOS · ${d.year}</span>`}${title}</div>${compact?'':`<button type="button" class="v371-return-action" data-v144-action="open-benefits" data-id="${benefitId}" aria-label="Abrir beneficios de ${sanitize(c.name)}">${icon('arrow')}</button>`}</div>
  <div class="v371-return-values">
- <div class="v371-return-tile">${inWallet?icon('card'):compact?`<span class="v371-rt-ico is-card">${icon('card')}</span>`:''}<small>Anualidad</small><strong>${compact&&!inWallet?(d.missingRate?'—':d.hasConfigured?money(d.configured,'DOP',2):'Sin definir'):cost}</strong></div>
+ <div class="v371-return-tile">${inWallet?icon('card'):compact?`<span class="v371-rt-ico is-card">${icon('card')}</span>`:''}<small>Anualidad</small><strong>${fee}</strong>${inWallet?paid:''}</div>
  <div class="v371-return-tile${inWallet&&d.benefit>0||compact&&d.benefit>0?' positive':''}">${inWallet?icon('gift2'):compact?`<span class="v371-rt-ico is-gift">${icon('gift2')}</span>`:''}<small>Beneficios</small><strong>${benefit}</strong></div>
  <div class="v371-return-tile ${tone}"><small>${bankView?'Retorno neto':'Retorno'}</small><strong>${net}</strong></div>
  <div class="v371-return-tile ${tone}"><small>Retorno %</small><strong>${percentage}</strong></div>
  </div>
  ${walletActions}
- <p class="v371-return-note">${d.missingRate?'Falta la tasa RD$/US$ para calcular el retorno.':!d.hasAnnual?'Configura la anualidad desde Gestionar para calcular el retorno.':consolidatedCards&&d.unconfigured?'Retorno sobre anualidades conocidas · '+d.unconfigured+' sin definir.':d.feeConfirmed?'Retorno = beneficios monetarios acreditados − anualidad cobrada.':consolidatedCards?'Retorno consolidado sobre anualidades cobradas o configuradas; no implica un cargo realizado.':'Retorno estimado respecto a la anualidad configurada; no implica un cargo realizado.'}</p>
+ <p class="v371-return-note">${d.missingRate?'Falta la tasa RD$/US$ para calcular el retorno.':!d.hasAnnual?'Configura la anualidad desde Gestionar para calcular el retorno.':'Retorno = beneficios recibidos − costos pagados. La anualidad sin pagar no se descuenta.'+(d.unconfigured?' '+d.unconfigured+' sin definir.':'')}</p>
  </section>`;
 }
 
@@ -2158,14 +2177,14 @@ function vBanksMobileActivity(groups){
 
 function vBanksMobileBenefitsTop(cards){
  const rows=cards.map(v371CardReturn);
- const annual=rnd(rows.reduce((n,x)=>n+x.annual,0)),benefit=rnd(rows.reduce((n,x)=>n+x.benefit,0)),net=rnd(benefit-annual);
+ const annual=rnd(rows.reduce((n,x)=>n+x.annual,0)),fee=rnd(rows.reduce((n,x)=>n+x.fee,0)),benefit=rnd(rows.reduce((n,x)=>n+x.benefit,0)),net=rnd(benefit-annual);
  const miss=rows.some(x=>x.missingRate),has=rows.some(x=>x.hasAnnual);
  const roi=!miss&&annual>0?rnd(net/annual*100):null;
  const netTxt=miss||!has?'—':`${net>0?'+':''}${money(net)}`;
  const pct=roi===null?'—':`${roi>0?'+':''}${new Intl.NumberFormat('es-DO',{maximumFractionDigits:1}).format(roi)}%`;
  const first=cards[0];
  return `<section class="vBanks-kpi vBanks-kpi-benefit" aria-label="Retorno neto"><small class="vBanks-kpi-label">Retorno neto</small><strong ${vBanksAmountSize(netTxt)}>${netTxt}</strong>${roi!==null?`<span class="vBanks-kpi-pill">${roi<0?'▼':'▲'} ${pct}</span>`:''}</section>
- <section class="vBanks-ben-grid" aria-label="Anualidad y beneficios"><div><small>Anualidad</small><strong>${miss||!has?'—':money(annual)}</strong></div><div><small>Beneficios</small><strong class="${benefit>0?'positive':''}">${miss?'—':money(benefit)}</strong></div></section>
+ <section class="vBanks-ben-grid" aria-label="Anualidad y beneficios"><div><small>Anualidad</small><strong>${miss||!has?'—':money(fee)}</strong></div><div><small>Beneficios</small><strong class="${benefit>0?'positive':''}">${miss?'—':money(benefit)}</strong></div></section>
  ${first?`<div class="vBanks-ben-actions"><button type="button" data-v144-action="new-cashback" data-id="${sanitize(first.id)}">${icon('gift2')}<span>Registrar beneficio</span>${icon('arrow')}</button>${cards.length===1?`<button type="button" data-act="annualFee" data-id="${sanitize(first.id)}">${icon('shield')}<span>Anualidad y seguros</span>${icon('arrow')}</button>`:`<details class="vBanks-annual-chooser"><summary>${icon('shield')}<span>Anualidad y seguros</span>${icon('arrow')}</summary><div class="vBanks-annual-list" aria-label="Seleccionar tarjeta para anualidad">${cards.map(c=>`<button type="button" data-act="annualFee" data-id="${sanitize(c.id)}">${sanitize(c.name)}${c.last4?' · •••• '+sanitize(c.last4):''}</button>`).join('')}</div></details>`}</div>`:''}`;
 }
 
@@ -2907,7 +2926,7 @@ function v176CardInsight(cardList=db.cards,currency,pendingOnly=false){
  const totalBilled=list.reduce((n,x)=>n+fx(x.s.billed,x.ccy),0);
  const totalDebt=list.reduce((n,x)=>n+fx(x.s.debt,x.ccy),0);
  const short=d=>{const o=dateObj(d);if(!o||isNaN(o))return '—';return o.getDate()+' '+o.toLocaleDateString('es-DO',{month:'short'}).replace('.','').slice(0,3)+(o.getFullYear()===nowYear()?'':' ’'+String(o.getFullYear()).slice(2))};
- el.innerHTML=`<div class="modal-layer" data-backdrop="true"><section class="modal wide v176-card-insight-modal" role="dialog" aria-modal="true" aria-label="Composición del portafolio de tarjetas"><div class="modal-head"><div><h2>Cortes de tarjetas</h2><p>Deuda total y facturado por producto.</p></div><button type="button" class="close" data-act="closeModal" aria-label="Cerrar">×</button></div><div class="v176-credit-total"><span><i aria-hidden="true">${icon('card')}</i><small>Deuda total</small><b>${money(totalDebt)}</b></span><span><i aria-hidden="true">${icon('receipt')}</i><small>Facturado pendiente</small><b>${money(totalBilled)}</b></span></div><div class="v176-credit-rows">${list.map(({c,ccy,s})=>`<button type="button" class="v176-credit-row" data-act="${cardList===db.cards?'goCard':'v68WalletGlobalAction'}" ${cardList===db.cards?'':'data-mode="card-cut"'} data-id="${sanitize(c.id)}"><span class="v176-cr-id"><strong>${sanitize(c.name)}</strong><em>${sanitize(ccy)}</em></span><b>${money(s.debt,ccy,2)}</b>${icon('arrow')}<small class="v176-cr-dates">Corte ${short(s.cut)} · Vence ${short(s.nextDue||s.due||s.cut)}</small><small class="v176-cr-bill">Fact. ${money(s.billed,ccy,2)}</small></button>`).join('')||'<p>Sin saldos de tarjeta registrados.</p>'}</div><p class="form-note">El facturado forma parte de la deuda total, no es una deuda adicional.</p></section></div>`;
+ el.innerHTML=`<div class="modal-layer" data-backdrop="true"><section class="modal wide v176-card-insight-modal" role="dialog" aria-modal="true" aria-label="Composición del portafolio de tarjetas"><div class="modal-head"><div><h2>Cortes de tarjetas</h2><p>Deuda total y facturado por producto.</p></div><button type="button" class="close" data-act="closeModal" aria-label="Cerrar">×</button></div><div class="v176-credit-total"><span><i aria-hidden="true">${icon('card')}</i><small>Deuda total</small><b>${money(totalDebt)}</b></span><span><i aria-hidden="true">${icon('receipt')}</i><small>Facturado pendiente</small><b>${money(totalBilled)}</b></span></div><div class="v176-credit-rows">${list.map(({c,ccy,s})=>`<button type="button" class="v176-credit-row" data-act="${cardList===db.cards?'goCard':'v68WalletGlobalAction'}" ${cardList===db.cards?'':'data-mode="card-cut"'} data-id="${sanitize(c.id)}"><span class="v176-cr-id"><strong>${sanitize(c.name)}</strong><em>${sanitize(ccy)}</em></span><b>${money(s.debt,ccy,2)}</b>${icon('arrow')}<small class="v176-cr-dates">${s.nextDue?`Corte ${short(s.cut)} · Vence ${short(s.nextDue)}`:`Próximo corte ${short(s.nextCut)} · Vence ${short(cardDue(s.nextCut,c.dueDay))}`}</small><small class="v176-cr-bill">Fact. ${money(s.billed,ccy,2)}</small></button>`).join('')||'<p>Sin saldos de tarjeta registrados.</p>'}</div><p class="form-note">El facturado forma parte de la deuda total, no es una deuda adicional.</p></section></div>`;
 }
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-v176-card-insight]')){e.preventDefault();v176CardInsight()}},true);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('[data-v176-card-insight]')){e.preventDefault();v176CardInsight()}},true);
@@ -4476,7 +4495,7 @@ function v560ReconcileCommitments(period=ui.month){
     // Apertura sin corte oficial: señalada como reconstrucción orientativa.
     const oldBilled=billed==null?0:Math.min(opening,amount(billed));
     if(oldBilled>.005)add('card',card.id,ccy,cardDue(lastCutAt(opened,card.cutDay),card.dueDay),oldBilled,card.name,'saldo inicial facturado');
-    if(opening-oldBilled>.005)add('card',card.id,ccy,cardDue(cutFor(opened,card.cutDay),card.dueDay),opening-oldBilled,card.name,billed==null?'apertura sin corte oficial':'saldo inicial sin facturar');
+    if(opening-oldBilled>.005)add('card',card.id,ccy,cardDue(cutFor(billed==null?opened:addDays(lastCutAt(opened,card.cutDay),1),card.cutDay),card.dueDay),opening-oldBilled,card.name,billed==null?'apertura sin corte oficial':'saldo inicial sin facturar');
    }
    for(const t of txs){
     if(safe(t.cardId)!==safe(card.id)||safe(t.currency||'DOP')!==ccy)continue;
@@ -21235,11 +21254,11 @@ const G=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
  }
  function cierres(c){
   const rows=[];
-  for(const ccy of ['DOP','USD']){try{for(const r of cardHistoryData(c,nowYear(),ccy)){if(r.recorded&&!r.future&&r.official)rows.push({k:r.key,ccy,amt:r.balance,paid:r.official.paidInPeriod,st:r.official.status})}}catch(_){}}
+  for(const ccy of ['DOP','USD']){try{for(const r of cardHistoryData(c,nowYear(),ccy)){if(r.recorded&&!r.future&&r.official)rows.push({k:r.official.cutDate,ccy,amt:r.official.amount,paid:r.official.paidInPeriod,st:r.official.status})}}catch(_){}}
   rows.sort((a,b)=>b.k.localeCompare(a.k));
   const sh=rows.filter(r=>num(r.amt)||num(r.paid)).slice(0,6);
   if(!sh.length)return '';
-  return `<details class="v1190-more"><summary>Cierres anteriores<span>${sh.length}</span></summary><div class="v1190-body">${sh.map(r=>`<div class="v1190-row"><span>${esc(r.k)} · ${sym(r.ccy)}${r.st?' · '+esc(r.st):''}</span><b>${money(r.amt,r.ccy,2)}</b></div>`).join('')}</div></details>`;
+  return `<details class="v1190-more"><summary>Cierres anteriores<span>${sh.length}</span></summary><div class="v1190-body">${sh.map(r=>`<div class="v1190-row"><span>${esc(prettyDate(r.k))} · ${sym(r.ccy)}${r.st?' · '+esc(r.st):''}</span><b>${money(r.amt,r.ccy,2)}</b></div>`).join('')}</div></details>`;
  }
  function admin(c){
   const id=esc(c.id);
