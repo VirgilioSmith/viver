@@ -174,14 +174,14 @@ function cardConditionAt(c,field,date){
  return (r&&r[field]!==undefined&&r[field]!==null)?r[field]:c[field];
 }
 function cardConditionChanges(c){
- const list=financeRuleList('tarjeta.condiciones',c.id),out=[];
- for(let i=1;i<list.length;i++){
+ const out=[];
+ for(const [rule,fields] of [['tarjeta.condiciones',CONDICIONES_TARJETA],['tarjeta.corte',['cutDay','dueDay']]])for(let i=1,list=financeRuleList(rule,c.id);i<list.length;i++){
   const prev=list[i-1].valor,next=list[i].valor;
-  for(const k of CONDICIONES_TARJETA){if(prev[k]!==null&&prev[k]!==undefined&&String(prev[k])!==String(next[k]??''))out.push({desde:list[i].desde,campo:k,antes:prev[k],despues:next[k]})}
+  for(const k of fields){if(prev[k]!==null&&prev[k]!==undefined&&String(prev[k])!==String(next[k]??''))out.push({desde:list[i].desde,campo:k,antes:prev[k],despues:next[k]})}
  }
  return out.sort((a,b)=>b.desde.localeCompare(a.desde));
 }
-const ETIQUETA_CONDICION={limitDOP:'Límite RD$',limitUSD:'Límite US$',overdraftDOP:'Sobregiro RD$',overdraftUSD:'Sobregiro US$',aprDOP:'Tasa anual RD$ (%)',aprUSD:'Tasa anual US$ (%)',advanceFeePct:'Comisión por avance (%)',annualFeeAmount:'Anualidad',annualFeeCurrency:'Moneda de la anualidad'};
+const ETIQUETA_CONDICION={cutDay:'Día de corte',dueDay:'Día de pago',limitDOP:'Límite RD$',limitUSD:'Límite US$',overdraftDOP:'Sobregiro RD$',overdraftUSD:'Sobregiro US$',aprDOP:'Tasa anual RD$ (%)',aprUSD:'Tasa anual US$ (%)',advanceFeePct:'Comisión por avance (%)',annualFeeAmount:'Anualidad',annualFeeCurrency:'Moneda de la anualidad'};
 function cardChangeHistoryPanel(c){
  const rows=cardConditionChanges(c);
  const fmt=(k,v)=>/^(limit|overdraft|annualFeeAmount)/.test(k)?money(num(v),k.endsWith('USD')?'USD':'DOP',0):String(v??'—');
@@ -432,9 +432,27 @@ const loanTransactions=id=>db.transactions.filter(t=>t.type==='loan_payment'&&t.
 const loanStatus=l=>{let a=loanAccounting(l),orig=fullOriginalLoan(l),pmt=v86InstallmentForDate(l,a.next);return {...a,payments:a.periods,installment:rnd(pmt),estimatedInterest:v49LoanPeriodInterest(l,a.balance,a.next),remaining:Math.max(0,v49LoanPeriodCount(l)-a.periods)};};
 const cutFor=(s,day)=>{let d=dateObj(s),y=d.getFullYear(),m=d.getMonth()+1,cut=monthDay(y,m,day);return s<=cut?cut:monthDay(y,m+1,day)};
 const lastCutAt=(s,day)=>{let d=dateObj(s),y=d.getFullYear(),m=d.getMonth()+1,c=monthDay(y,m,day);return c<=s?c:monthDay(y,m-1,day)};
- const lastCut=day=>lastCutAt(today(),day);
-const nextCut=day=>{let c=lastCut(day);return monthDay(dateObj(c).getFullYear(),dateObj(c).getMonth()+2,day)};
 const cardDue=(cut,day)=>{let d=dateObj(cut),y=d.getFullYear(),m=d.getMonth()+1;let same=monthDay(y,m,day);return same>cut?same:monthDay(y,m+1,day)};
+/* Calendario de cortes de una tarjeta con vigencias (regla «tarjeta.corte»): cada corte usa el día de corte y de pago
+   que regía en su fecha, así un cambio no mueve los cortes anteriores. cut(s) = corte al que va un cargo del día s;
+   last(s) = último corte cerrado hasta s; due(corte) = fecha límite de ese corte. */
+function cardCalendar(c,rules=financeRuleList('tarjeta.corte',c.id)){
+ const day=v=>Math.min(31,Math.max(1,Math.trunc(num(v)||1))),segs=[];
+ for(const v of rules.length?rules:[{desde:'',valor:c}]){
+  const seg={from:segs.length?v.desde:'',end:'9999-12-31',cut:day(v.valor.cutDay),due:day(v.valor.dueDay)},prev=segs[segs.length-1];
+  if(prev&&prev.from===seg.from)segs.pop();else if(prev)prev.end=addDays(seg.from,-1);
+  segs.push(seg);
+ }
+ const cut=s=>{for(const g of segs){if(g.end<s)continue;const x=cutFor(g.from>s?g.from:s,g.cut);if(x<=g.end)return x}};
+ const last=s=>{for(let i=segs.length-1;i>=0;i--){const g=segs[i];if(g.from>s)continue;const x=lastCutAt(g.end<s?g.end:s,g.cut);if(x>=g.from)return x}};
+ return {cut,last,next:s=>cut(addDays(last(s),1)),due:x=>cardDue(x,segs.find(g=>x<=g.end).due)};
+}
+/* Vigencia nueva de corte y pago. Si el corte anterior cerró ese mismo día, ese cierre se conserva y rige desde el siguiente. */
+function cardCutChange(c,cutDay,dueDay,from){
+ const day=num(c.cutDay)!==cutDay&&cardCalendar(c).last(from)===from&&cutFor(from,cutDay)!==from?addDays(from,1):from;
+ const prior=financeRuleList('tarjeta.corte',c.id),start=[day,prior.length?prior[prior.length-1].desde:''].sort()[1],base=prior.length?prior:[{desde:'2000-01-01',valor:{cutDay:num(c.cutDay),dueDay:num(c.dueDay)}}];
+ return {base:prior.length?null:base[0],start,calendar:()=>cardCalendar(c,[...base,{desde:start,valor:{cutDay,dueDay}}])};
+}
 /* V169 · Corte automático, puro y determinista por tarjeta y moneda.
   No registra movimientos, no crea copias de estados en db.statements y se
   recalcula desde el libro al abrir cualquier pantalla (también en móvil).
@@ -442,7 +460,7 @@ const cardDue=(cut,day)=>{let d=dateObj(cut),y=d.getFullYear(),m=d.getMonth()+1;
 /* Eventos de deuda de una tarjeta en una moneda hasta asOf (cargos y créditos con su corte). Única fuente para el ciclo de cortes y la serie de utilización. */
 function v169CardEvents(c,ccy,asOf=today()){
  const dateOK=value=>/^\d{4}-\d{2}-\d{2}$/.test(String(value||''));
- const cutDay=Math.min(31,Math.max(1,Math.trunc(num(c.cutDay)||1)));
+ const calendar=cardCalendar(c);
  const startDate=dateOK(c.opened)?c.opened:asOf;
  const opening=ccy==='USD'?num(c.openingUSD):num(c.openingDOP);
  const imported=ccy==='USD'?c.openingBilledUSD:c.openingBilledDOP;
@@ -453,14 +471,14 @@ function v169CardEvents(c,ccy,asOf=today()){
  };
  if(opening>.005){
   const billed=imported==null?0:Math.min(opening,Math.max(0,num(imported)));
-  const previous=lastCutAt(startDate,cutDay);
+  const previous=calendar.last(startDate);
   if(billed>.005)push('opening-billed',previous,previous,'charge',billed,'opening');
   /* Lo no facturado va al corte siguiente, también si la tarjeta se registró el mismo día de corte (igual que cardStatus). */
-  if(opening-billed>.005)push('opening-unbilled',startDate,cutFor(imported==null?startDate:addDays(previous,1),cutDay),'charge',rnd(opening-billed),'opening');
+  if(opening-billed>.005)push('opening-unbilled',startDate,calendar.cut(imported==null?startDate:addDays(previous,1)),'charge',rnd(opening-billed),'opening');
  }
  for(const t of v115CardTransactions(c.id,ccy)){
   if(!dateOK(t.date)||t.date>asOf)continue;
-  if(t.type==='adjustment'&&!t.accountId){push(t.id,t.date,cutFor(t.date,cutDay),num(t.amount)>0?'charge':'credit',Math.abs(num(t.amount)),t.type);continue;}
+  if(t.type==='adjustment'&&!t.accountId){push(t.id,t.date,calendar.cut(t.date),num(t.amount)>0?'charge':'credit',Math.abs(num(t.amount)),t.type);continue;}
   let type='';
   if(t.type==='card_charge'||t.type==='card_advance')type='charge';
   if(['card_payment','card_refund','card_reward'].includes(t.type))type='credit';
@@ -470,7 +488,7 @@ function v169CardEvents(c,ccy,asOf=today()){
    const incoming=(t.type==='personal_issue'&&relation.direction==='borrowed')||(t.type==='personal_settlement'&&relation.direction==='lent');
    type=incoming?'credit':'charge';
   }
-  if(type)push(t.id,t.date,cutFor(t.date,cutDay),type,t.amount,t.type);
+  if(type)push(t.id,t.date,calendar.cut(t.date),type,t.amount,t.type);
  }
  return events;
 }
@@ -481,16 +499,16 @@ function cardMinimum(c,billed,cut){
 }
 function v169CardCycleLedger(c,ccy,asOf=today()){
  const dateOK=value=>/^\d{4}-\d{2}-\d{2}$/.test(String(value||''));
- const cutDay=Math.min(31,Math.max(1,Math.trunc(num(c.cutDay)||1)));
- const dueDay=Math.min(31,Math.max(1,Math.trunc(num(c.dueDay)||1)));
+ const calendar=cardCalendar(c);
  const startDate=dateOK(c.opened)?c.opened:asOf;
  const events=v169CardEvents(c,ccy,asOf);
  events.sort((a,b)=>a.date.localeCompare(b.date)||(a.type===b.type?0:a.type==='charge'?-1:1)||String(a.id).localeCompare(String(b.id)));
- const last=lastCutAt(asOf,cutDay);
+ const last=calendar.last(asOf);
  const earliest=events.length?events[0].cut:startDate;
- const first=lastCutAt(earliest,cutDay)===earliest?earliest:cutFor(earliest,cutDay);
- const firstMonth=Number(first.slice(0,4))*12+Number(first.slice(5,7))-1;
- const lastMonth=Number(last.slice(0,4))*12+Number(last.slice(5,7))-1;
+ const first=calendar.cut(earliest);
+ // Como máximo 240 cortes, para limitar trabajo de migraciones con fechas mal importadas.
+ const cuts=[];
+ for(let cut=last;cut>=first&&cuts.length<240;cut=calendar.last(addDays(cut,-1)))cuts.unshift(cut);
  let lots=[],advanceCredit=0,index=0,cycles=[];
  const apply=e=>{
   if(e.type==='charge'){
@@ -503,10 +521,7 @@ function v169CardCycleLedger(c,ccy,asOf=today()){
    if(amount>.005)advanceCredit=rnd(advanceCredit+amount);
   }
  };
- // Guardar 240 meses como máximo para limitar trabajo de migraciones con fechas mal importadas.
- const cycleStart=Math.max(firstMonth,lastMonth-239);
- for(let ym=cycleStart;ym<=lastMonth;ym++){
-  const year=Math.floor(ym/12),month=ym%12+1,cut=monthDay(year,month,cutDay);
+ for(const cut of cuts){
   let newCharges=0,paidInPeriod=0;
   while(index<events.length&&events[index].date<=cut){
    const e=events[index++];
@@ -515,7 +530,7 @@ function v169CardCycleLedger(c,ccy,asOf=today()){
    apply(e);
   }
   const billed=rnd(lots.filter(x=>x.cut<=cut).reduce((n,x)=>n+x.remaining,0));
-  cycles.push({id:String(c.id)+'|'+ccy+'|'+cut,cardId:c.id,currency:ccy,cutDate:cut,dueDate:cardDue(cut,dueDay),
+  cycles.push({id:String(c.id)+'|'+ccy+'|'+cut,cardId:c.id,currency:ccy,cutDate:cut,dueDate:calendar.due(cut),
    amount:billed,minimum:cardMinimum(c,billed,cut),newCharges:rnd(newCharges),
    paidInPeriod:rnd(paidInPeriod),closed:true,estimated:true});
  }
@@ -530,14 +545,14 @@ function v169CardCycleLedger(c,ccy,asOf=today()){
   cycle.pending=left;
   cycle.status=cycle.pending>.005?(cycle.dueDate<asOf?'Vencido':'Pendiente'):cycle.amount>.005?'Pagado':'Sin deuda';
  }
- const next=nextCut(cutDay);
+ const next=calendar.next(asOf);
  const openAmount=rnd(lots.filter(x=>x.cut>last).reduce((sum,x)=>sum+x.remaining,0));
  const nextCycle={id:String(c.id)+'|'+ccy+'|'+next,cardId:c.id,currency:ccy,cutDate:next,
-  dueDate:cardDue(next,dueDay),amount:0,minimum:0,newCharges:openAmount,pending:0,
+  dueDate:calendar.due(next),amount:0,minimum:0,newCharges:openAmount,pending:0,
   closed:false,estimated:true,status:'Ciclo abierto, aún sin facturar'};
- const beyond=monthDay(dateObj(next).getFullYear(),dateObj(next).getMonth()+2,cutDay);
+ const beyond=calendar.next(next);
  const futureCycle={id:String(c.id)+'|'+ccy+'|'+beyond,cardId:c.id,currency:ccy,cutDate:beyond,
-  dueDate:cardDue(beyond,dueDay),amount:0,minimum:0,newCharges:0,pending:0,
+  dueDate:calendar.due(beyond),amount:0,minimum:0,newCharges:0,pending:0,
   closed:false,estimated:true,status:'Corte futuro sin importe confirmado'};
  return {cycles,latest:cycles[cycles.length-1]||null,next:nextCycle,future:futureCycle,openAmount};
 }
@@ -554,7 +569,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)v169Update
 window.addEventListener('focus',v169UpdateOnDateChange);
 setInterval(()=>{if(!document.hidden)v169UpdateOnDateChange()},60000);
 
-function v102CardStatusRaw(c,ccy){let events=[];let opening=ccy==='USD'?num(c.openingUSD):num(c.openingDOP);if(opening>0){let importedBilled=ccy==='USD'?c.openingBilledUSD:c.openingBilledDOP;let reference=c.opened||today();if(importedBilled===undefined||importedBilled===null){events.push({id:'opening',date:reference,type:'charge',amount:opening})}else{let billedOpening=Math.min(opening,Math.max(0,num(importedBilled)));if(billedOpening>0)events.push({id:'opening-billed',date:reference,cut:lastCutAt(reference,c.cutDay),type:'charge',amount:billedOpening});if(opening-billedOpening>0)events.push({id:'opening-unbilled',date:reference,cut:cutFor(addDays(lastCutAt(reference,c.cutDay),1),c.cutDay),type:'charge',amount:rnd(opening-billedOpening)})}}
+function v102CardStatusRaw(c,ccy){const calendar=cardCalendar(c);let events=[];let opening=ccy==='USD'?num(c.openingUSD):num(c.openingDOP);if(opening>0){let importedBilled=ccy==='USD'?c.openingBilledUSD:c.openingBilledDOP;let reference=c.opened||today();if(importedBilled===undefined||importedBilled===null){events.push({id:'opening',date:reference,type:'charge',amount:opening})}else{let billedOpening=Math.min(opening,Math.max(0,num(importedBilled)));if(billedOpening>0)events.push({id:'opening-billed',date:reference,cut:calendar.last(reference),type:'charge',amount:billedOpening});if(opening-billedOpening>0)events.push({id:'opening-unbilled',date:reference,cut:calendar.next(reference),type:'charge',amount:rnd(opening-billedOpening)})}}
 for(let t of v115CardTransactions(c.id,ccy)){
  if(t.type==='adjustment'&&!t.accountId)events.push({id:t.id,date:t.date,type:num(t.amount)>0?'charge':'credit',amount:Math.abs(num(t.amount))});
  if(t.type==='card_charge'||t.type==='card_advance')events.push({id:t.id,date:t.date,type:'charge',amount:num(t.amount)});
@@ -566,14 +581,14 @@ for(let t of v115CardTransactions(c.id,ccy)){
  }
 }
 events.sort((a,b)=>a.date.localeCompare(b.date)||(a.type===b.type?0:a.type==='charge'?-1:1));
-const remaining=[],chargedCentsByCut=new Map(),lc=lastCut(c.cutDay);
+const remaining=[],chargedCentsByCut=new Map(),lc=calendar.last(today());
 let credit=0,statementAtCut=0,firstUnpaid=0;
 for(const e of events){
  if(e.date>today())break;
  let cents=Math.round(rnd(e.amount)*100);
  if(cents<=0)continue;
  if(e.type==='charge'){
-  const cut=e.cut||cutFor(e.date,c.cutDay);
+  const cut=e.cut||calendar.cut(e.date);
   chargedCentsByCut.set(cut,(chargedCentsByCut.get(cut)||0)+cents);
   const prepaid=Math.min(credit,cents);
   credit-=prepaid;
@@ -594,13 +609,13 @@ const dueCents={},pendingCentsByCut=new Map();
 for(let i=firstUnpaid;i<remaining.length;i++){
  const item=remaining[i];
  pendingCentsByCut.set(item.cut,(pendingCentsByCut.get(item.cut)||0)+item.cents);
- const due=cardDue(item.cut,c.dueDay);
+ const due=calendar.due(item.cut);
  if(item.cut<=lc){billed+=item.cents;dueCents[due]=(dueCents[due]||0)+item.cents;if(due<today())overdue+=item.cents}else unbilled+=item.cents;
 }
 const dueMap=Object.fromEntries(Object.entries(dueCents).map(([due,cents])=>[due,cents/100]));
 billed/=100;unbilled/=100;overdue/=100;credit/=100;
 const nextDue=Object.keys(dueMap).sort()[0]||null;let limit=ccy==='USD'?num(c.limitUSD):num(c.limitDOP),overdraft=ccy==='USD'?num(c.overdraftUSD):num(c.overdraftDOP),balance=rnd(billed+unbilled-credit),debt=Math.max(0,balance);let statements=db.statements.filter(s=>s.cardId===c.id&&s.currency===ccy).sort((a,b)=>b.cutDate.localeCompare(a.cutDate));let official=statements.find(s=>s.cutDate===lc)||null;let asOfOfficial=official?num(official.amount):null;let paidAfter=official?v115CardTransactions(c.id,ccy).filter(t=>t.date>lc&&t.date<=today()&&(['card_payment','card_reward','card_refund'].includes(t.type)||((t.type==='personal_issue'&&personalLoan(t.personalLoanId)?.direction==='borrowed')||(t.type==='personal_settlement'&&personalLoan(t.personalLoanId)?.direction==='lent'))||(t.type==='adjustment'&&!t.accountId&&num(t.amount)<0))).reduce((s,t)=>s+(t.type==='adjustment'?-num(t.amount):num(t.amount)),0):0;
-return {debt,balance,billed:rnd(Math.max(0,billed)),unbilled:rnd(Math.max(0,unbilled)),overdue:rnd(overdue),limit,overdraft,overdraftUsed:rnd(Math.min(overdraft,Math.max(0,debt-limit))),excess:rnd(Math.max(0,debt-limit-overdraft)),available:rnd(Math.max(0,limit-balance)),availableWithOverdraft:rnd(Math.max(0,limit+overdraft-balance)),util:limit?100*debt/limit:0,cut:lc,nextCut:nextCut(c.cutDay),nextDue,statementAtCut,official,officialAmount:asOfOfficial,officialRemaining:official?Math.max(0,rnd(asOfOfficial-paidAfter)):null,credit:rnd(credit),dueMap,pendingCentsByCut,chargedCentsByCut,minimum:cardMinimum(c,billed,lc),automatic:true,cycleLedger:v169CardCycleLedger(c,ccy)};}
+return {debt,balance,billed:rnd(Math.max(0,billed)),unbilled:rnd(Math.max(0,unbilled)),overdue:rnd(overdue),limit,overdraft,overdraftUsed:rnd(Math.min(overdraft,Math.max(0,debt-limit))),excess:rnd(Math.max(0,debt-limit-overdraft)),available:rnd(Math.max(0,limit-balance)),availableWithOverdraft:rnd(Math.max(0,limit+overdraft-balance)),util:limit?100*debt/limit:0,cut:lc,nextCut:calendar.next(today()),nextDue,statementAtCut,official,officialAmount:asOfOfficial,officialRemaining:official?Math.max(0,rnd(asOfOfficial-paidAfter)):null,credit:rnd(credit),dueMap,pendingCentsByCut,chargedCentsByCut,minimum:cardMinimum(c,billed,lc),automatic:true,cycleLedger:v169CardCycleLedger(c,ccy)};}
 function loanPaymentCosts(t){
  return [
   {label:'Intereses',subcategory:'Intereses de préstamo',amount:num(t.interest)},
@@ -2930,7 +2945,7 @@ function v176CardInsight(cardList=db.cards,currency,pendingOnly=false){
  const totalBilled=list.reduce((n,x)=>n+fx(x.s.billed,x.ccy),0);
  const totalDebt=list.reduce((n,x)=>n+fx(x.s.debt,x.ccy),0);
  const short=d=>{const o=dateObj(d);if(!o||isNaN(o))return '—';return o.getDate()+' '+o.toLocaleDateString('es-DO',{month:'short'}).replace('.','').slice(0,3)+(o.getFullYear()===nowYear()?'':' ’'+String(o.getFullYear()).slice(2))};
- el.innerHTML=`<div class="modal-layer" data-backdrop="true"><section class="modal wide v176-card-insight-modal" role="dialog" aria-modal="true" aria-label="Composición del portafolio de tarjetas"><div class="modal-head"><div><h2>Cortes de tarjetas</h2><p>Deuda total y facturado por producto.</p></div><button type="button" class="close" data-act="closeModal" aria-label="Cerrar">×</button></div><div class="v176-credit-total"><span><i aria-hidden="true">${icon('card')}</i><small>Deuda total</small><b>${money(totalDebt)}</b></span><span><i aria-hidden="true">${icon('receipt')}</i><small>Facturado pendiente</small><b>${money(totalBilled)}</b></span></div><div class="v176-credit-rows">${list.map(({c,ccy,s})=>`<button type="button" class="v176-credit-row" data-act="${cardList===db.cards?'goCard':'v68WalletGlobalAction'}" ${cardList===db.cards?'':'data-mode="card-cut"'} data-id="${sanitize(c.id)}"><span class="v176-cr-id"><strong>${sanitize(c.name)}</strong><em>${sanitize(ccy)}</em></span><b>${money(s.debt,ccy,2)}</b>${icon('arrow')}<small class="v176-cr-dates">${s.nextDue?`Corte ${short(s.cut)} · Vence ${short(s.nextDue)}`:`Próximo corte ${short(s.nextCut)} · Vence ${short(cardDue(s.nextCut,c.dueDay))}`}</small><small class="v176-cr-bill">Fact. ${money(s.billed,ccy,2)}</small></button>`).join('')||'<p>Sin saldos de tarjeta registrados.</p>'}</div><p class="form-note">El facturado forma parte de la deuda total, no es una deuda adicional.</p></section></div>`;
+ el.innerHTML=`<div class="modal-layer" data-backdrop="true"><section class="modal wide v176-card-insight-modal" role="dialog" aria-modal="true" aria-label="Composición del portafolio de tarjetas"><div class="modal-head"><div><h2>Cortes de tarjetas</h2><p>Deuda total y facturado por producto.</p></div><button type="button" class="close" data-act="closeModal" aria-label="Cerrar">×</button></div><div class="v176-credit-total"><span><i aria-hidden="true">${icon('card')}</i><small>Deuda total</small><b>${money(totalDebt)}</b></span><span><i aria-hidden="true">${icon('receipt')}</i><small>Facturado pendiente</small><b>${money(totalBilled)}</b></span></div><div class="v176-credit-rows">${list.map(({c,ccy,s})=>`<button type="button" class="v176-credit-row" data-act="${cardList===db.cards?'goCard':'v68WalletGlobalAction'}" ${cardList===db.cards?'':'data-mode="card-cut"'} data-id="${sanitize(c.id)}"><span class="v176-cr-id"><strong>${sanitize(c.name)}</strong><em>${sanitize(ccy)}</em></span><b>${money(s.debt,ccy,2)}</b>${icon('arrow')}<small class="v176-cr-dates">${s.nextDue?`Corte ${short(s.cut)} · Vence ${short(s.nextDue)}`:`Próximo corte ${short(s.nextCut)} · Vence ${short(s.cycleLedger.next.dueDate)}`}</small><small class="v176-cr-bill">Fact. ${money(s.billed,ccy,2)}</small></button>`).join('')||'<p>Sin saldos de tarjeta registrados.</p>'}</div><p class="form-note">El facturado forma parte de la deuda total, no es una deuda adicional.</p></section></div>`;
 }
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-v176-card-insight]')){e.preventDefault();v176CardInsight()}},true);
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('[data-v176-card-insight]')){e.preventDefault();v176CardInsight()}},true);
@@ -2970,7 +2985,7 @@ function cardHistoryData(c,year,cur){
    const recorded=(c.opened||todayDate)<=end;
    const balance=future?null:v12CardHistorical(c,cur,end<todayDate?end:todayDate);
    const limit=limitAt(end<todayDate?end:todayDate);
-   const official=cycles.find(x=>x.cutDate.startsWith(key))||null;
+   const official=cycles.filter(x=>x.cutDate.startsWith(key)).pop()||null;
    return {key,name,year,charges:rnd(charges),payments:rnd(payments),cashback:rnd(cashback),advanceNet,advanceFee,balance,limit,utilization:balance===null||!limit?null:balance/limit*100,official,recorded,future};
  });
 }
@@ -4489,6 +4504,7 @@ function v560ReconcileCommitments(period=ui.month){
  // TARJETAS: reconstruir saldos por corte desde transacciones, sin usar el
  // dueMap de hoy, porque éste ya tiene descontados los pagos de todo el pasado.
  for(const card of db.cards||[]){
+  const calendar=cardCalendar(card);
   for(const ccy of ['DOP','USD']){
    const opened=validDate(card.opened)?card.opened:cutoff;
    const opening=amount(ccy==='USD'?card.openingUSD:card.openingDOP);
@@ -4498,13 +4514,13 @@ function v560ReconcileCommitments(period=ui.month){
    if(opening>.005){
     // Apertura sin corte oficial: señalada como reconstrucción orientativa.
     const oldBilled=billed==null?0:Math.min(opening,amount(billed));
-    if(oldBilled>.005)add('card',card.id,ccy,cardDue(lastCutAt(opened,card.cutDay),card.dueDay),oldBilled,card.name,'saldo inicial facturado');
-    if(opening-oldBilled>.005)add('card',card.id,ccy,cardDue(cutFor(billed==null?opened:addDays(lastCutAt(opened,card.cutDay),1),card.cutDay),card.dueDay),opening-oldBilled,card.name,billed==null?'apertura sin corte oficial':'saldo inicial sin facturar');
+    if(oldBilled>.005)add('card',card.id,ccy,calendar.due(calendar.last(opened)),oldBilled,card.name,'saldo inicial facturado');
+    if(opening-oldBilled>.005)add('card',card.id,ccy,calendar.due(billed==null?calendar.cut(opened):calendar.next(opened)),opening-oldBilled,card.name,billed==null?'apertura sin corte oficial':'saldo inicial sin facturar');
    }
    for(const t of txs){
     if(safe(t.cardId)!==safe(card.id)||safe(t.currency||'DOP')!==ccy)continue;
     if(t.type==='card_charge'||t.type==='personal_issue'&&personalLoan(t.personalLoanId)?.direction==='lent'){
-     add('card',card.id,ccy,cardDue(cutFor(t.date,card.cutDay),card.dueDay),t.amount,card.name,'consumo');
+     add('card',card.id,ccy,calendar.due(calendar.cut(t.date)),t.amount,card.name,'consumo');
     }
    }
    const set=entries.filter(e=>e.kind==='card'&&e.id===safe(card.id)&&e.ccy===ccy);
@@ -5102,6 +5118,9 @@ function accountForm(id,preBank){
  const f=document.getElementById('accountForm');if(f){f.dataset.id=id||'';f.classList.add('smart-sub-form')}
 }
 
+const cardHasHistory=id=>(db.transactions||[]).some(t=>t.cardId===id)||(db.statements||[]).some(st=>st.cardId===id);
+/* Primera fecha admitida para un cambio de corte: el alta de la tarjeta o la última vigencia registrada. */
+const cardCutMin=c=>{const list=financeRuleList('tarjeta.corte',c.id);return list.length?[list[list.length-1].desde,today()].sort()[0]:c.opened||'2000-01-01'};
 function cardForm(id,preBank){
  if(!ensureBanks())return;
  const c=card(id)||{},o={name:'',bank:'',last4:'',cutDay:20,dueDay:15,limitDOP:0,limitUSD:0,overdraftDOP:0,overdraftUSD:0,overdraftPctDOP:null,overdraftPctUSD:null,openingDOP:0,openingUSD:0,openingBilledDOP:0,openingBilledUSD:0,annualFeeDOP:0,annualFeeUSD:0,annualFeeRenewal:'',opened:today(),minPct:5,aprDOP:0,aprUSD:0,advanceFeePct:6.5,...c};
@@ -5126,7 +5145,8 @@ function cardForm(id,preBank){
  ${formItem('advanceFeePct','Comisión por avance (%)',o.advanceFeePct??6.5,'number','min="0" max="100" step="0.01" required')}
  ${formItem('cutDay','Día de corte',o.cutDay,'number','min="1" max="31" step="1" required')}
  ${formItem('dueDay','Día de pago',o.dueDay,'number','min="1" max="31" step="1" required')}
- <p class="form-full v873-cycle-note">Los días 29, 30 y 31 se ajustan al último día de los meses más cortos. Si la tarjeta ya tiene movimientos o estados históricos, los cambios de corte o vencimiento necesitan una fecha efectiva y una migración de ciclos; el editor impedirá reescribirlos accidentalmente.</p>
+ <p class="form-full v873-cycle-note">Los días 29, 30 y 31 se ajustan al último día de los meses más cortos. </p>
+ ${id&&cardHasHistory(id)?`<div class="form-full card-cut-change" hidden>${formItem('cutFrom','El cambio rige desde',today(),'date','required min="'+cardCutMin(c)+'" max="'+today()+'"')}<p class="v1110-help" aria-live="polite"></p></div>`:''}
  <div class="form-full smart-form-section"><span>03</span><strong>Anualidad</strong><small>Un único cargo para la tarjeta, no uno por moneda</small></div>
  ${formItem('annualFeeAmount','Importe de la anualidad',annualAmount,'number','min="0" step="0.01"')}
  ${formSelect('annualFeeCurrency','Moneda de la anualidad',[['DOP','Pesos · RD$'],['USD','Dólares · US$']],annualCurrency)}
@@ -5153,6 +5173,16 @@ function cardForm(id,preBank){
  const f=document.getElementById('cardForm');if(!f)return;f.dataset.id=id||'';f.classList.add('smart-card-form');
  const saveButton=f.querySelector('.form-foot button[type="submit"]');if(saveButton)saveButton.innerHTML=`${icon('check')} ${id?'Guardar cambios':'Crear tarjeta'}`;
  queueMicrotask(refreshCardOverdraft);
+ const change=f.querySelector('.card-cut-change');if(!change)return;
+ const syncCut=()=>{
+  const e=f.elements,cut=num(e.cutDay.value),due=num(e.dueDay.value),from=e.cutFrom.value,valid=d=>Number.isInteger(d)&&d>=1&&d<=31;
+  change.hidden=cut===num(c.cutDay)&&due===num(c.dueDay);e.cutFrom.disabled=change.hidden;
+  if(change.hidden)return;
+  let text='Los cortes anteriores a esa fecha no cambian.';
+  if(valid(cut)&&valid(due)&&/^\d{4}-\d{2}-\d{2}$/.test(from)){const cal=cardCutChange(c,cut,due,from).calendar(),next=cal.next(today());text=`Último corte: ${prettyDate(cal.last(today()))}. Próximo: ${prettyDate(next)}, vence ${prettyDate(cal.due(next))}. `+text}
+  change.querySelector('p').textContent=text;
+ };
+ f.addEventListener('input',syncCut);f.addEventListener('change',syncCut);syncCut();
 }
 
 
@@ -7996,7 +8026,7 @@ document.addEventListener('change',async e=>{
 },true);
 
 document.addEventListener('submit',e=>{let form=e.target;if(!['personalTxEditForm','bankForm','categoryForm','accountForm','cardForm','loanForm','recurringForm','budgetForm','transactionForm','settingsForm','certificateForm','benefitRuleForm','annualFeeForm','rewardReceivedForm','perkUsageForm','personalForm','personalPaymentForm','benefitLedgerForm','recurringPaymentConfirmForm'].includes(form.id))return;e.preventDefault();let v=fromForm(form),id=form.dataset.id;
-const cardBefore=form.id==='cardForm'?JSON.parse(JSON.stringify(db.cards)):null;
+const cardBefore=form.id==='cardForm'?JSON.parse(JSON.stringify(db.cards)):null,rulesBefore=(db.ruleVersions||[]).slice();
 const loanBefore=form.id==='loanForm'?{
  loans:JSON.parse(JSON.stringify(db.loans)),transactions:db.transactions.slice(),
  auditLog:db.auditLog?.slice(),recordSnapshots:db.recordSnapshots?.slice()
@@ -8083,10 +8113,18 @@ case 'cardForm':{let entry={id:id||uuid(),name:v.name.trim(),bankId:v.bankId,ban
  if(id){
   const prior=card(id);
   if(!prior)throw Error('La tarjeta ya no está disponible; no se guardó ningún cambio.');
-  const historical=(db.transactions||[]).some(t=>t.cardId===id)||(db.statements||[]).some(st=>st.cardId===id);
+  const historical=cardHasHistory(id);
   const changed=(fields)=>fields.some(k=>String(prior[k]??'')!==String(entry[k]??''));
-  if(historical&&changed(['cutDay','dueDay','bankId']))throw Error('Esta tarjeta tiene historial: cambiar banco, corte o pago reinterpretaría ciclos anteriores. No se guardó nada. Se requiere una configuración prospectiva con fecha efectiva; no se alterarán tus cortes ni pagos históricos.');
+  if(historical&&changed(['bankId']))throw Error('Esta tarjeta tiene historial: no se puede cambiar su banco emisor. No se guardó nada.');
   if(historical&&changed(['openingDOP','openingUSD','opened','openingBilledDOP','openingBilledUSD']))throw Error('Los saldos y fechas iniciales de una tarjeta con movimientos están protegidos. Usa una conciliación documentada para ajustar saldos sin cambiar el histórico.');
+  /* Cambiar el día de corte o de pago crea una vigencia desde la fecha elegida: los cortes anteriores conservan el suyo. */
+  if(historical&&changed(['cutDay','dueDay'])){
+   const from=String(v.cutFrom||'');
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||from<cardCutMin(prior)||from>today())throw Error('Indica desde qué fecha rige el nuevo corte, entre '+prettyDate(cardCutMin(prior))+' y hoy.');
+   const change=cardCutChange(prior,entry.cutDay,entry.dueDay,from);
+   if(change.base)financeRuleAdd('tarjeta.corte',id,change.base.valor,change.base.desde);
+   financeRuleAdd('tarjeta.corte',id,{cutDay:entry.cutDay,dueDay:entry.dueDay},change.start);
+  }
   /* Cambiar límites, tasas, comisión o anualidad crea una vigencia desde hoy: el histórico conserva lo anterior. */
   if(CONDICIONES_TARJETA.some(k=>String(prior[k]??'')!==String(entry[k]??''))){
    const pick=o=>Object.fromEntries(CONDICIONES_TARJETA.map(k=>[k,o[k]??null]));
@@ -8098,7 +8136,7 @@ case 'cardForm':{let entry={id:id||uuid(),name:v.name.trim(),bankId:v.bankId,ban
    if(!financeRuleList('tarjeta.pago_minimo',id).length)financeRuleAdd('tarjeta.pago_minimo',id,{pct:num(prior.minPct||5),floor:num(prior.minFloor||0)},'2000-01-01');
    financeRuleAdd('tarjeta.pago_minimo',id,{pct:num(entry.minPct||5),floor:num(entry.minFloor||0)},today());
   }
-  financeAuditDiff('tarjeta',prior.id,prior,entry,['acquiredOn','name','limitDOP','limitUSD','aprDOP','aprUSD','advanceFeePct','minPct','minFloor','annualFeeAmount','annualFeeCurrency','network','tier','overdraftDOP','overdraftUSD','last4','sharedLimitWith']);
+  financeAuditDiff('tarjeta',prior.id,prior,entry,['cutDay','dueDay','acquiredOn','name','limitDOP','limitUSD','aprDOP','aprUSD','advanceFeePct','minPct','minFloor','annualFeeAmount','annualFeeCurrency','network','tier','overdraftDOP','overdraftUSD','last4','sharedLimitWith']);
   Object.assign(prior,entry);
  }else{db.cards.push(entry);try{financeRuleAdd('tarjeta.condiciones',entry.id,Object.fromEntries(CONDICIONES_TARJETA.map(k=>[k,entry[k]??null])),entry.opened||today())}catch(_){}try{financeSnapshot('tarjeta',entry.id,{cutDay:entry.cutDay,dueDay:entry.dueDay,minPct:entry.minPct,minFloor:entry.minFloor||0,advanceFeePct:entry.advanceFeePct,aprDOP:entry.aprDOP,aprUSD:entry.aprUSD,limitDOP:entry.limitDOP,limitUSD:entry.limitUSD,annualFee:{amount:num(entry.annualFeeAmount),currency:entry.annualFeeCurrency||'DOP'}},{limitDOP:entry.limitDOP,limitUSD:entry.limitUSD})}catch(_){}}break}
 case 'certificateForm':{let entry={id:id||uuid(),name:String(v.name||'').trim(),bankId:v.bankId,bank:bank(v.bankId)?.name||'',currency:v.currency,principal:rnd(v.principal),rate:num(v.rate),startDate:v.startDate,maturityDate:v.maturityDate,taxPct:num(v.taxPct),payoutFrequency:v.payoutFrequency,capitalMode:v.capitalMode==='pending'?'pending':'already',note:String(v.note||'').trim(),acquiredOn:validAcquiredOn(v.acquiredOn)};if(!entry.name||!bank(entry.bankId)||entry.principal<=0||entry.maturityDate<=entry.startDate)throw Error('Verifica banco, capital y fechas: vencimiento posterior al inicio.');
@@ -8150,7 +8188,7 @@ case 'transactionForm':saveTx(v,id||'');return;
 case 'settingsForm':if(!(num(v.fx)>0)||num(v.transferTaxPct)<0||num(v.transferTaxPct)>100)throw Error('Revisa la tasa de cambio y el impuesto sobre transferencias.');
  {let overridden=Math.abs(num(v.fx)-num(db.settings.fx))>0.00001;if(overridden)financeAudit('configuración','tasa de cambio','edición',{fx:db.settings.fx,fuente:db.settings.fxSource||null},{fx:num(v.fx),fuente:'Tasa introducida manualmente'});db.settings.fx=num(v.fx);if(overridden){db.settings.fxAutoEnabled=false;db.settings.fxSource='Tasa introducida manualmente';db.settings.fxFetchedAt='';db.settings.fxRateDate='';}db.settings.fxAcknowledged=true;}
  if(!(num(v.lbtrFeeDOP)>=0)||!(num(v.lbtrFeeUSD)>=0))throw Error('El cargo LBTR debe ser un importe válido no negativo.');db.settings.lbtrFeeDOP=rnd(num(v.lbtrFeeDOP));db.settings.lbtrFeeUSD=rnd(num(v.lbtrFeeUSD));db.settings.transferTaxPct=num(v.transferTaxPct);db.settings.transferFeeDOP=0;db.settings.transferFeeUSD=0;break;
-}if(form.id==='cardForm'){if(!persist()){db.cards=cardBefore;showError('No se pudo guardar la tarjeta en un entorno conectado. Ningún cambio fue confirmado; revisa tu sesión y la sincronización.');return;}}else if(loanBefore&&!persist()){restoreLoan();showError('No se pudo guardar el préstamo. Revisa tu sesión y la sincronización.');return;}else if(!loanBefore)persist();closeModal();render();toast('Registro guardado correctamente.')}catch(ex){if(form.id==='cardForm'&&cardBefore)db.cards=cardBefore;if(loanBefore)restoreLoan();showError(ex.message||'No se pudo guardar. Revisa los campos.')}});
+}if(form.id==='cardForm'){if(!persist()){db.cards=cardBefore;db.ruleVersions=rulesBefore;v99Invalidate();showError('No se pudo guardar la tarjeta en un entorno conectado. Ningún cambio fue confirmado; revisa tu sesión y la sincronización.');return;}}else if(loanBefore&&!persist()){restoreLoan();showError('No se pudo guardar el préstamo. Revisa tu sesión y la sincronización.');return;}else if(!loanBefore)persist();closeModal();render();toast('Registro guardado correctamente.')}catch(ex){if(form.id==='cardForm'&&cardBefore)db.cards=cardBefore;if(loanBefore)restoreLoan();showError(ex.message||'No se pudo guardar. Revisa los campos.')}});
 document.addEventListener('change',e=>{let t=e.target;
 if(t.id==='personalCurrency'&&t.form?.id==='personalForm'){
  let target=t.form.querySelector('#personalInstrument');
@@ -12517,7 +12555,8 @@ let v55DetailHtml=null;
    build(f){
     const lim=v1110Sec('layers','Límites de crédito',v1110Row(v1110Field(f,'limitDOP','Límite en RD$',{num:{pre:()=>'RD$ ',dec:0}}),v1110Field(f,'limitUSD','Límite en US$',{num:{pre:()=>'US$ ',dec:0}})));
     const tas=v1110Sec('percent','Tasas anuales',v1110Row(v1110Field(f,'aprDOP','Tasa anual RD$',{num:{suffix:'%'}}),v1110Field(f,'aprUSD','Tasa anual US$',{num:{suffix:'%'}})));
-    const cic=v1110Sec('calendar','Ciclo y cargos',v1110Row(v1110Day(f,'cutDay','Día de corte'),v1110Day(f,'dueDay','Día de pago')),v1110Field(f,'advanceFeePct','Comisión por avance',{num:{suffix:'%'}}),v1110Row(v1110Field(f,'annualFeeAmount','Anualidad',{num:{dec:0}}),(()=>{const c=v1110El(f,'annualFeeCurrency');if(c)[...c.options].forEach(o=>{o.textContent=o.value==='USD'?'USD':'DOP'});return v1110Field(f,'annualFeeCurrency','Moneda',{cls:'v1110-nolab'})})()),v1110Node('Una anualidad por tarjeta','small','v1110-hint'));
+    const cutChange=f.querySelector('.card-cut-change');if(cutChange)cutChange.prepend(v1110Field(f,'cutFrom','El cambio rige desde',{cls:'v1110-date'}));
+    const cic=v1110Sec('calendar','Ciclo y cargos',v1110Row(v1110Day(f,'cutDay','Día de corte'),v1110Day(f,'dueDay','Día de pago')),cutChange,v1110Field(f,'advanceFeePct','Comisión por avance',{num:{suffix:'%'}}),v1110Row(v1110Field(f,'annualFeeAmount','Anualidad',{num:{dec:0}}),(()=>{const c=v1110El(f,'annualFeeCurrency');if(c)[...c.options].forEach(o=>{o.textContent=o.value==='USD'?'USD':'DOP'});return v1110Field(f,'annualFeeCurrency','Moneda',{cls:'v1110-nolab'})})()),v1110Node('Una anualidad por tarjeta','small','v1110-hint'));
     const s1=[v1110Field(f,'name','Nombre de la tarjeta'),v1110BankPicker(f,'bankId','Banco emisor'),v1110Row(v1110Field(f,'network','Red de pago'),v1110Field(f,'tier','Categoría de tarjeta')),lim];
     const s2=[tas,cic];
     const more=f.querySelector('#cardExtraDetails');if(more){more.className='v1110-more';more.id='cardExtraDetails';more.querySelector('summary').innerHTML='<span>Más opciones</span><small>Opcional</small>';s1.push(more)}
@@ -14678,11 +14717,11 @@ function vHzRaw(ccy){
  }
  // El libro conserva el corte de origen de cada cargo, incluso si dos cortes tienen el mismo vencimiento.
  for(const c of cards){
-  const cutDay=c.cutDay,dueDay=c.dueDay;
+  const calendar=cardCalendar(c);
   let st;try{st=cardStatus(c,ccy)}catch(err){console.warn('Horizonte: tarjeta omitida',c.id,err);continue}
   const addCut=(cut,amount,estimated,projected=0)=>{
    const charges=st.chargedCentsByCut.get(cut)||0;
-   addObligation({key:'card:'+c.id+':'+cut,kind:'card',cardId:c.id,name:c.name||'Tarjeta',cut,due:cardDue(cut,dueDay),
+   addObligation({key:'card:'+c.id+':'+cut,kind:'card',cardId:c.id,name:c.name||'Tarjeta',cut,due:calendar.due(cut),
     cents:amount,charges,projected,credits:charges+projected-amount,estimated});
   };
   const future=new Map(),put=(cut,amount,projected=0)=>{
@@ -14697,7 +14736,7 @@ function vHzRaw(ccy){
   for(const t of v115CardTransactions(c.id,ccy)){
    if(t.date>now&&['card_charge','card_advance'].includes(t.type)){
     const amount=cents(t.amount);
-    put(cutFor(t.date,cutDay),amount,amount);
+    put(calendar.cut(t.date),amount,amount);
    }
   }
   let credit=cents(st.credit);
@@ -21258,7 +21297,7 @@ const G=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
  }
  function cierres(c){
   const rows=[];
-  for(const ccy of ['DOP','USD']){try{for(const r of cardHistoryData(c,nowYear(),ccy)){if(r.recorded&&!r.future&&r.official)rows.push({k:r.official.cutDate,ccy,amt:r.official.amount,paid:r.official.paidInPeriod,st:r.official.status})}}catch(_){}}
+  for(const ccy of ['DOP','USD']){try{for(const x of cardStatus(c,ccy).cycleLedger.cycles.slice(-12))rows.push({k:x.cutDate,ccy,amt:x.amount,paid:x.paidInPeriod,st:x.status})}catch(_){}}
   rows.sort((a,b)=>b.k.localeCompare(a.k));
   const sh=rows.filter(r=>num(r.amt)||num(r.paid)).slice(0,6);
   if(!sh.length)return '';

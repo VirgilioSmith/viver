@@ -1,4 +1,4 @@
-/* Reglas de corte de tarjeta: fechas, facturado, pendiente por corte, vencido, mínimo y anualidad del año.
+/* Reglas de corte de tarjeta: fechas, facturado, pendiente por corte, vencido, mínimo, cambio de corte con vigencia y anualidad del año.
    Ejecutar: node tests/finanzas/cortes.js  (CORTES_BROWSER=webkit para el motor de Safari) */
 process.env.FREEZE='2026-12-29T16:00:00Z';process.env.TOUCH='1';
 const assert=require('node:assert/strict'),pw=require('playwright'),open=require('../harness.js');
@@ -44,6 +44,35 @@ const assert=require('node:assert/strict'),pw=require('playwright'),open=require
   assert.deepEqual(await anual([],[]),['RD$3,600.00','Pagado RD$0.00']);
   assert.deepEqual(await anual([{id:'h',kind:'annual_fee',date:'2026-12-28',amount:3500,currency:'DOP'}],[]),['RD$3,500.00','Pagado RD$0.00']);
   assert.deepEqual(await anual([],[{id:'f',type:'card_charge',date:'2026-12-01',amount:3700,chargeKind:'annual_fee',v144SettledVia:'g'},{id:'g',type:'card_payment',date:'2026-12-02',amount:3700}]),['RD$3,700.00','Pagado RD$3,700.00']);
+  /* 5 · Cambiar corte y pago con historial: rige desde la fecha elegida y no mueve los cortes anteriores */
+  const tx=[['card_charge','2026-10-10',1000],['card_charge','2026-11-20',2000],['card_charge','2026-12-10',3000],['card_charge','2026-12-28',400]];
+  const ver=()=>p.evaluate(()=>{const T=window.__T;T.inv();const c=T.dbg().cards[0],s=T.cs(c.id,'DOP'),l=s.cycleLedger;return {dias:[c.cutDay,c.dueDay],cortes:l.cycles.slice(-3).map(x=>[x.cutDate,x.dueDate,x.amount]),prox:[s.nextCut,l.next.dueDate,l.future.cutDate],billed:s.billed,unbilled:s.unbilled,due:s.nextDue,reglas:T.dbg().ruleVersions.filter(r=>r.clave==='tarjeta.corte').map(r=>r.desde)}});
+  const pulsar=q=>p.locator('#cardForm '+q).evaluate(b=>b.click());   // el velo «sin conexión» del entorno simulado tapa los clics
+  const cambiar=async(corte,pago,desde)=>{
+   await p.evaluate(()=>{document.getElementById('modal-root').innerHTML='';const x=document.createElement('button');x.dataset.act='editCard';x.dataset.id=window.__T.dbg().cards[0].id;document.body.append(x);x.click();x.remove()});
+   await pulsar('.v1110-next');
+   assert.equal(await p.locator('.card-cut-change').isVisible(),false,'sin cambio no se pide fecha');
+   await p.locator('#cardForm [name=cutDay]').fill(String(corte));await p.locator('#cardForm [name=dueDay]').fill(String(pago));
+   if(desde)await p.locator('#cardForm [name=cutFrom]').fill(desde);
+   const aviso=await p.locator('.card-cut-change p').innerText();
+   await pulsar('.v1110-next');await pulsar('button[type=submit]');await p.waitForTimeout(350);
+   return aviso;
+  };
+  await caso(tx);const antes=await ver();
+  assert.match(await cambiar(15,10),/Último corte: 26 dic.*Próximo: 15 ene.*vence 10 feb/);
+  let d=await ver();
+  assert.deepEqual([d.dias,d.cortes,d.billed,d.unbilled,d.due],[[15,10],antes.cortes,antes.billed,antes.unbilled,antes.due],'lo ya cortado no cambia');
+  assert.deepEqual([d.prox,d.reglas],[['2027-01-15','2027-02-10','2027-02-15'],['2000-01-01','2026-12-29']]);
+  await cambiar(28,20);d=await ver();   // corrección el mismo día: gana la última
+  assert.deepEqual([d.cortes,d.prox],[antes.cortes,['2027-01-28','2027-02-20','2027-02-28']]);
+  await caso(tx);await cambiar(15,10,'2026-12-01');d=await ver();   // con fecha pasada: solo desde ahí
+  assert.deepEqual(d.cortes,[['2026-10-26','2026-11-20',1000],['2026-11-26','2026-12-20',3000],['2026-12-15','2027-01-10',6000]]);
+  await caso(tx);await cambiar(26,10,'2026-12-26');d=await ver();   // solo cambia el día de pago
+  assert.deepEqual(d.cortes.map(x=>x[1]),['2026-11-20','2026-12-20','2027-01-10']);
+  await caso(tx);await cambiar(15,10,'2026-12-26');d=await ver();   // el corte que cerró ese día se conserva
+  assert.deepEqual([d.cortes,d.reglas[1]],[antes.cortes,'2026-12-27']);
+  await cambiar(20,10,'2026-10-01');   // antes de la última vigencia: no se guarda
+  assert.deepEqual((await ver()).dias,[15,10]);
   assert.deepEqual(errores,[]);
   console.log('OK: reglas de corte y anualidad del año');
  }finally{await b.close()}

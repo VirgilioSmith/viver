@@ -42746,6 +42746,7 @@ html body #app#app .vive-mobile-top>.vive-mobile-brand{display:inline-flex;align
 html body #app#app .vive-mobile-top>.vive-mobile-brand{min-width:0!important;flex:0 0 auto!important}
 /* v909 · Móvil iOS: campos sin desborde ni solapes (fecha/mes ajustados al ancho; etiquetas nunca recortadas, aunque el texto del sistema sea grande). */
 #modal-root form :is(input[type=date],input[type=month],input[type=time],input[type=datetime-local]){box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;-webkit-appearance:none;appearance:none;display:block;text-align:left;overflow:hidden}
+html body #modal-root#modal-root#modal-root#modal-root .v1110-form .v1110-field :is(input[type=date],input[type=month]){display:flex!important;align-items:center!important}
 #modal-root form :is(input[type=date],input[type=month])::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0}
 #modal-root form :is(label,.form-full,.v135-compact-field,.v1110-field){min-width:0;max-width:100%;box-sizing:border-box}
 #modal-root form.v901-steps{row-gap:14px}

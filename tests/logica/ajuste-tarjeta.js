@@ -9,7 +9,7 @@ const test=new Function(code+`
  const a={id:'a',currency:'DOP'};
  const db={cards:[c],accounts:[a],transactions:[],statements:[],settings:{fx:60}};
  const card=id=>db.cards.find(c=>c.id===id),account=id=>db.accounts.find(a=>a.id===id),num=x=>Number(x)||0,rnd=x=>Math.round(Number(x)*100)/100,today=()=> '2026-11-21',isHidden=x=>x.archived;
- const v115CardTransactions=(id,ccy)=>db.transactions.filter(t=>t.cardId===id&&t.currency===ccy),lastCut=()=> '2026-11-12',nextCut=()=> '2026-12-12',cutFor=(date)=>date<='2026-11-12'?'2026-11-12':'2026-12-12',cardDue=()=> '2026-12-30',personalLoan=()=>null,v169CardCycleLedger=()=>({}),cardMinimum=()=>0,lastCutAt=lastCut,addDays=x=>x;
+ const v115CardTransactions=(id,ccy)=>db.transactions.filter(t=>t.cardId===id&&t.currency===ccy),cardCalendar=()=>({last:()=>'2026-11-12',next:()=>'2026-12-12',cut:date=>date<='2026-11-12'?'2026-11-12':'2026-12-12',due:()=>'2026-12-30'}),personalLoan=()=>null,v169CardCycleLedger=()=>({}),cardMinimum=()=>0,addDays=x=>x;
  const cardStatus=v102CardStatusRaw,uuid=()=>String(db.transactions.length+1),normalizePaymentChannel=()=>'',SERVICE_PRESETS={},MAX_MONEY=1e9,document={getElementById:()=>null},persist=()=>true,closeModal=()=>{},render=()=>{},toast=()=>{},setTimeout=()=>{},v99Invalidate=()=>{};
  const adjust=(currency,amount)=>saveTx({type:'adjustment',accountId:'card:c',currency,amount,date:today(),note:'Diferencia de saldo'});
  const periodStart=()=> '2026-11-01',periodEnd=()=> '2026-11-30',getAccountBalance=()=>1000,fx=(x,ccy)=>x*(ccy==='USD'?60:1);
