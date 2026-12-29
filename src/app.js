@@ -2845,18 +2845,24 @@ function benefits(){
 /* Anualidad informativa: historial guardado en la propia tarjeta (annualFeeHistory); no crea movimientos ni afecta gastos, saldos ni deuda. */
 const v1290InfoRows=c=>(Array.isArray(c?.annualFeeHistory)?c.annualFeeHistory:[]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.date||''))&&num(x.amount)>0);
 const v1290AnnualIn=(c,y)=>db.transactions.some(x=>x.cardId===c.id&&x.chargeKind==='annual_fee'&&['card_charge','expense'].includes(x.type)&&String(x.date||'').startsWith(y))||v1290InfoRows(c).some(x=>x.kind==='annual_fee'&&x.date.startsWith(y));
-const V1290_MODE_COPY={formal:'Estos cargos aumentan la deuda y registran el gasto. Después utiliza <b>Registrar pago</b> para reducirla sin duplicar gastos.',info:'Solo queda en el historial de anualidad de la tarjeta. <b>No</b> registra gasto ni cambia la deuda, los saldos ni tus reportes.'};
+const V1290_MODE_COPY={formal:'Suma a la deuda de la tarjeta y se registra como gasto.',info:'Solo historial. <b>No</b> registra gasto ni deuda.'};
 function annualFeeForm(id){
  const c=card(id);if(!c)return;
  const year=String(nowYear()),already=v1290AnnualIn(c,year);
  const cc=c.annualFeeCurrency||(num(c.annualFeeUSD)&&!num(c.annualFeeDOP)?'USD':'DOP'),amount=already?0:num(c.annualFeeAmount??(num(c.annualFeeDOP)||num(c.annualFeeUSD)));
  const mob=isMobileViewport();
- const chargeBody=`${mob?`<div class="form-full v1300-intro">
- <span class="v1300-kicker">TARJETAS <span aria-hidden="true">/</span> CARGOS REALES</span>
- <h3>Costos de tu tarjeta</h3>
- <p>${sanitize(c.name)}</p>
- <small>Anualidad y seguro se contabilizan por separado.</small>
- </div>`:'<p class="form-full v1290-subtle"><strong>Anualidad y seguros</strong> · se registran separados y se suman en el total anual.</p>'}
+ /* Móvil: una sola tarjeta con filas (importe a la derecha) y el total como cierre. Mismos campos y contabilidad que en PC. */
+ const row=(ico,title,note,field)=>`<div class="vaf-row"><span class="vaf-ico">${icon(ico)}</span><span class="vaf-lab"><strong>${title}</strong><small${ico==='calendar'?' data-v1290-date':''}>${note}</small></span>${field}</div>`;
+ const amountField=(name,label,value,curName)=>`<span class="vaf-field">${formItem(name,label,value,'number','required min="0" step="0.01" inputmode="decimal"')}${formSelect(curName,'Moneda · '+label,[['DOP','RD$'],['USD','US$']],cc)}</span>`;
+ const chargeBody=mob?`<input type="hidden" name="cardId" value="${sanitize(c.id)}">
+ <div class="form-full vaf-card"><span class="vaf-logo">${v1002BankGlyph(c,'card')}</span><span><strong>${sanitize(c.name)}</strong><small>${sanitize([bankOf(c),c.last4?'•••• '+c.last4:''].filter(Boolean).join(' · '))}</small></span></div>
+ <div class="form-full vaf-mode" role="group" aria-label="¿Cómo registrarlo?"><div class="vaf-seg"><button type="button" data-v1290-mode="formal" aria-pressed="true">Formal</button><button type="button" data-v1290-mode="info" aria-pressed="false">Informativo</button></div>${formSelect('recordMode','¿Cómo registrarlo?',[['formal','Formal · registra el gasto y la deuda'],['info','Informativo · solo historial, sin gasto']],'formal','id="v1290RecordMode"')}<p data-v1290-advice>${V1290_MODE_COPY.formal}</p></div>
+ <section class="form-full vaf-list" aria-label="Cargos de la tarjeta">
+  ${row('card','Anualidad',already?'Ya registrada en '+year:'Un cargo al año',amountField('annualAmount','Importe de anualidad',amount,'annualCurrency'))}
+  ${row('shield','Seguro','Opcional',amountField('insuranceAmount','Importe del seguro',0,'insuranceCurrency'))}
+  ${row('calendar','Fecha','',`<span class="vaf-field is-date">${formItem('date','Fecha del cargo real',today(),'date','required max="'+today()+'"')}</span>`)}
+  <div class="vaf-total" id="v1290Total" aria-live="polite"></div>
+ </section>`:`<p class="form-full v1290-subtle"><strong>Anualidad y seguros</strong> · se registran separados y se suman en el total anual.</p>
  <input type="hidden" name="cardId" value="${sanitize(c.id)}">
  <div class="form-full v1290-modeseg" role="group" aria-label="¿Cómo registrarlo?"><span class="v1290-modeseg-title">¿Cómo registrarlo?</span><div class="v1290-modeseg-opts"><button type="button" data-v1290-mode="formal" aria-pressed="true"><strong>Formal</strong><small>Registra el gasto y la deuda</small></button><button type="button" data-v1290-mode="info" aria-pressed="false"><strong>Informativo</strong><small>Solo historial, sin gasto</small></button></div>${formSelect('recordMode','¿Cómo registrarlo?',[['formal','Formal · registra el gasto y la deuda'],['info','Informativo · solo historial, sin gasto']],'formal','id="v1290RecordMode"')}</div>
  <section class="form-full v1300-charge-card" aria-label="Anualidad de tarjeta">
@@ -2883,22 +2889,20 @@ function annualFeeForm(id){
  modal(mob?'Anualidad y seguros':'Anualidad y seguros · '+c.name,chargeBody,'annualFeeForm',true);
  const f=document.getElementById('annualFeeForm');if(!f)return;
  
- if(isMobileViewport()){
-  f.classList.add('v1300-annual-form');
+ if(mob){
+  f.classList.add('vaf-form');
+  f.addEventListener('focusin',e=>{if(e.target.type==='number'&&!num(e.target.value))e.target.select()});   // escribir encima del 0
   const action=f.querySelector('.form-foot button[type="submit"]');
   if(action)action.innerHTML=`${icon('check')} Registrar cargos`;
  }
  const action=f.querySelector('.form-foot button[type="submit"]'),actionHtml=action?.innerHTML||'';
- const syncMode=()=>{const info=f.elements.recordMode?.value==='info';f.dataset.mode=info?'info':'formal';f.querySelectorAll('[data-v1290-advice]').forEach(n=>n.innerHTML=V1290_MODE_COPY[info?'info':'formal']);const dn=f.querySelector('[data-v1290-date]');if(dn)dn.textContent=info?'Fecha en que te la cobraron':'Fecha en que se generó la deuda';if(action)action.innerHTML=info?`${icon('check')} Guardar en historial`:actionHtml;};
+ const syncMode=()=>{const info=f.elements.recordMode?.value==='info';f.dataset.mode=info?'info':'formal';f.querySelectorAll('[data-v1290-advice]').forEach(n=>n.innerHTML=V1290_MODE_COPY[info?'info':'formal']);const dn=f.querySelector('[data-v1290-date]');if(dn)dn.textContent=mob?(info?'Cuándo te la cobraron':'Cuándo se generó'):info?'Fecha en que te la cobraron':'Fecha en que se generó la deuda';if(action)action.innerHTML=info?`${icon('check')} Guardar en historial`:actionHtml;};
  f.elements.recordMode?.addEventListener('change',()=>{f.querySelectorAll('[data-v1290-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v1290Mode===f.elements.recordMode.value)));syncMode()});
  f.querySelectorAll('[data-v1290-mode]').forEach(b=>b.addEventListener('click',()=>{f.elements.recordMode.value=b.dataset.v1290Mode;f.elements.recordMode.dispatchEvent(new Event('change',{bubbles:true}))}));syncMode();
  const update=()=>{const a=Math.max(0,num(f.elements.annualAmount.value)),b=Math.max(0,num(f.elements.insuranceAmount.value)),ac=f.elements.annualCurrency.value,bc=f.elements.insuranceCurrency.value;
  const dop=(ac==='DOP'?a:0)+(bc==='DOP'?b:0),usd=(ac==='USD'?a:0)+(bc==='USD'?b:0),el=f.querySelector('#v1290Total');
- if(el)el.innerHTML=`<small>Total anualidad + seguros</small><strong>${money(dop,'DOP',2)}${usd?' · '+money(usd,'USD',2):''}</strong><span>Anualidad ${money(a,ac,2)} · Seguro ${money(b,bc,2)}${already?' · anualidad de '+year+' ya cargada':''}</span>`;
- if(el&&isMobileViewport()){
-  const total=el.querySelector('strong');
-  if(total){total.classList.add('v1300-currencies');total.innerHTML=`<span>${money(dop,'DOP',2)}</span>${usd?'<span>'+money(usd,'USD',2)+'</span>':''}`;}
- }
+ if(el&&mob)el.innerHTML=`<span>Total</span><strong>${dop||!usd?`<b>${money(dop,'DOP',2)}</b>`:''}${usd?`<b>${money(usd,'USD',2)}</b>`:''}</strong>`;
+ else if(el)el.innerHTML=`<small>Total anualidad + seguros</small><strong>${money(dop,'DOP',2)}${usd?' · '+money(usd,'USD',2):''}</strong><span>Anualidad ${money(a,ac,2)} · Seguro ${money(b,bc,2)}${already?' · anualidad de '+year+' ya cargada':''}</span>`;
  };f.addEventListener('input',update);f.addEventListener('change',update);update();
 }
 function v1290InfoHistory(c){

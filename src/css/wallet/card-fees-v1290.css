@@ -26,147 +26,73 @@ html body #modal-root .modal[data-v204-form="annualFeeForm"] .v1290-total small,
  html body #app#app #page .v1190 .v1290-ledger{align-items:stretch}
 }
 
-/* V1300 · Cargos de anualidad y seguro: estructura Liquid Glass móvil.
-   Solo presentación; valores, nombres de campos y contabilización sin cambios. */
+/* Anualidad y seguros en móvil: tarjeta única con filas. */
 @media(max-width:790px){
  html body #modal-root .modal-layer:has(>.modal[data-v204-form="annualFeeForm"]){
   padding:0!important;align-items:stretch!important;justify-content:center!important;
  }
- html body #modal-root#modal-root .modal[data-v204-form="annualFeeForm"]{
-  --v1300-ink:#17322d;--v1300-muted:#60726f;--v1300-line:#dbe6e2;
-  --v1300-accent:#087766;--v1300-card:#fff;--v1300-field:#fff;
-  box-sizing:border-box!important;width:100%!important;max-width:none!important;
-  height:100dvh!important;max-height:100dvh!important;min-height:0!important;
-  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
-  display:flex!important;flex-direction:column!important;overflow:hidden!important;
-  background:#fff!important;color:var(--v1300-ink)!important;box-shadow:none!important;
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root .modal[data-v204-form="annualFeeForm"]{
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;background:var(--rg2-soft)!important;color:var(--rg2-ink)!important;
  }
- html body #modal-root#modal-root .modal[data-v204-form="annualFeeForm"] .modal-head{
-  position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;
-  flex:0 0 auto!important;min-height:64px!important;gap:12px!important;
-  padding:calc(9px + env(safe-area-inset-top,0px)) 18px 10px!important;
-  margin:0!important;background:rgba(255,255,255,.96)!important;border:0!important;
-  border-bottom:1px solid var(--v1300-line)!important;
-  -webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);
+ html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root#modal-root .modal[data-v204-form="annualFeeForm"]{background:#000!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root .modal[data-v204-form="annualFeeForm"] .modal-head{
+  display:flex!important;align-items:center!important;gap:12px!important;flex:none!important;margin:0!important;
+  padding:calc(9px + env(safe-area-inset-top,0px)) 16px 10px!important;background:transparent!important;border:0!important;box-shadow:none!important;
  }
- html body #modal-root#modal-root .modal[data-v204-form="annualFeeForm"] .modal-head h2{
-  flex:1!important;min-width:0!important;margin:0!important;font-size:18px!important;
-  font-weight:700!important;line-height:1.2!important;letter-spacing:-.02em!important;
-  color:var(--v1300-ink)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root .modal[data-v204-form="annualFeeForm"] .modal-head h2{flex:1!important;min-width:0!important;margin:0!important;font-size:20px!important;font-weight:700!important;letter-spacing:-.02em!important;color:var(--rg2-ink)!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:transparent!important;padding:0!important;margin:0!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form>.form-grid{
+  display:flex!important;flex-direction:column!important;gap:18px!important;flex:1 1 auto!important;min-height:0!important;
+  padding:8px 16px 20px!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
+  overflow:hidden auto!important;overscroll-behavior:contain!important;scrollbar-width:none!important;
  }
- html body #modal-root#modal-root .modal[data-v204-form="annualFeeForm"] .modal-head .close{
-  order:2!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-height:44px!important;
-  display:grid!important;place-items:center!important;padding:0!important;border-radius:50%!important;
-  border:1px solid var(--v1300-line)!important;background:var(--v1300-card)!important;
-  color:var(--v1300-ink)!important;font-size:24px!important;line-height:1!important;
- }
- html body #modal-root#modal-root #annualFeeForm{
-  flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;
-  overflow:hidden!important;background:transparent!important;padding:0!important;margin:0!important;
- }
- html body #modal-root#modal-root #annualFeeForm>.form-grid{
-  display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start!important;
-  flex:1 1 auto!important;min-height:0!important;min-width:0!important;
-  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
-  gap:12px!important;padding:17px 18px 22px!important;margin:0!important;
-  scrollbar-width:none!important;
- }
- html body #modal-root #annualFeeForm>.form-grid::-webkit-scrollbar{display:none}
- html body #modal-root #annualFeeForm .form-grid>.form-full{min-width:0!important;grid-column:1/-1!important}
- html body #modal-root #annualFeeForm .v1300-intro{
-  display:flex!important;flex-direction:column!important;gap:4px!important;padding:2px 2px 4px!important;
-  background:transparent!important;border:0!important;
- }
- html body #modal-root #annualFeeForm .v1300-kicker{
-  display:flex!important;align-items:center!important;gap:6px!important;
-  font-size:12px!important;font-weight:700!important;letter-spacing:.09em!important;color:var(--v1300-accent)!important;
- }
- html body #modal-root #annualFeeForm .v1300-intro h3{margin:3px 0 0!important;font-size:26px!important;line-height:1.1!important;font-weight:700!important;letter-spacing:-.045em!important;color:var(--v1300-ink)!important}
- html body #modal-root #annualFeeForm .v1300-intro p{margin:0!important;font-size:14px!important;font-weight:700!important;color:var(--v1300-ink)!important;overflow-wrap:anywhere}
- html body #modal-root #annualFeeForm .v1300-intro small{font-size:12px!important;color:var(--v1300-muted)!important;line-height:1.35!important}
- html body #modal-root #annualFeeForm :is(.v1300-charge-card,.v1300-date-card,.v1300-summary){
-  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
-  border:1px solid var(--v1300-line)!important;border-radius:21px!important;
-  background:var(--v1300-card)!important;box-shadow:0 7px 22px rgba(15,75,62,.035),inset 0 1px 0 rgba(255,255,255,.7)!important;
- }
- html body #modal-root #annualFeeForm .v1300-charge-card{display:flex!important;flex-direction:column!important;gap:13px!important;padding:16px!important}
- html body #modal-root #annualFeeForm .v1300-charge-heading{display:flex!important;align-items:center!important;gap:10px!important}
- html body #modal-root #annualFeeForm .v1300-step{
-  flex:0 0 36px!important;width:36px!important;height:36px!important;display:grid!important;place-items:center!important;
-  border:1px solid rgba(8,119,102,.14)!important;border-radius:13px!important;background:rgba(8,119,102,.055)!important;
-  color:var(--v1300-accent)!important;font-size:12px!important;font-weight:700!important;
- }
- html body #modal-root #annualFeeForm .v1300-charge-heading>div{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important}
- html body #modal-root #annualFeeForm .v1300-charge-heading strong{font-size:15.5px!important;font-weight:700!important;color:var(--v1300-ink)!important}
- html body #modal-root #annualFeeForm .v1300-charge-heading small{font-size:12px!important;line-height:1.3!important;color:var(--v1300-muted)!important}
- html body #modal-root #annualFeeForm .v1300-charge-fields{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;align-items:end!important;gap:9px!important}
- html body #modal-root #annualFeeForm .v1300-charge-fields>label,
- html body #modal-root #annualFeeForm .v1300-date-card>label{display:flex!important;flex-direction:column!important;gap:6px!important;min-width:0!important;margin:0!important}
- html body #modal-root #annualFeeForm :is(.v1300-charge-fields,.v1300-date-card)>label>.filter-label{
-  display:block!important;margin:0!important;font-size:12px!important;line-height:1.2!important;
-  font-weight:600!important;color:var(--v1300-muted)!important;letter-spacing:0!important;
- }
- html body #modal-root#modal-root #annualFeeForm :is(.v1300-charge-fields,.v1300-date-card) :is(input.field,select.field){
-  display:block!important;width:100%!important;min-width:0!important;min-height:48px!important;height:48px!important;
-  box-sizing:border-box!important;margin:0!important;padding:0 12px!important;border-radius:13px!important;
-  border:1px solid var(--v1300-line)!important;background:var(--v1300-field)!important;
-  color:var(--v1300-ink)!important;-webkit-text-fill-color:var(--v1300-ink)!important;
-  box-shadow:none!important;font-size:16px!important;font-weight:600!important;font-variant-numeric:tabular-nums!important;
- }
- html body #modal-root #annualFeeForm :is(input.field,select.field):focus-visible{outline:2px solid var(--v1300-accent)!important;outline-offset:2px!important}
- html body #modal-root #annualFeeForm .v1300-already{margin:0!important;color:var(--v1300-muted)!important;font-size:12px!important;line-height:1.35!important}
- html body #modal-root #annualFeeForm .v1300-date-card{padding:14px 16px!important;display:flex!important;flex-direction:column!important;gap:10px!important}
- html body #modal-root #annualFeeForm .v1300-date-heading{display:flex!important;flex-direction:column!important;gap:2px!important}
- html body #modal-root #annualFeeForm .v1300-date-heading strong{font-size:13px!important;font-weight:700!important;color:var(--v1300-ink)!important}
- html body #modal-root #annualFeeForm .v1300-date-heading small{font-size:12px!important;color:var(--v1300-muted)!important}
- html body #modal-root #annualFeeForm .v1300-date-card>label>.filter-label{display:none!important}
- html body #modal-root #annualFeeForm .v1300-summary{
-  padding:15px 17px!important;display:flex!important;flex-direction:column!important;gap:7px!important;
- }
- html body #modal-root #annualFeeForm .v1300-summary>small{
-  font-size:12px!important;letter-spacing:.09em!important;font-weight:700!important;color:var(--v1300-muted)!important;
- }
- html body #modal-root #annualFeeForm .v1300-currencies{display:flex!important;flex-wrap:wrap!important;gap:6px 15px!important;font-size:clamp(19px,6vw,25px)!important;line-height:1.15!important;font-weight:700!important;color:var(--v1300-ink)!important;font-variant-numeric:tabular-nums!important}
- html body #modal-root #annualFeeForm .v1300-currencies>span{font-size:inherit!important;line-height:inherit!important;color:inherit!important;white-space:nowrap!important}
- html body #modal-root #annualFeeForm .v1300-summary>span{display:block!important;line-height:1.35!important;font-size:12px!important;color:var(--v1300-muted)!important}
- html body #modal-root #annualFeeForm .v1300-advice{display:flex!important;gap:9px!important;margin:0!important;padding:3px 4px 9px!important;font-size:12px!important;line-height:1.45!important;color:var(--v1300-muted)!important}
- html body #modal-root #annualFeeForm .v1300-advice>span:first-child{display:grid!important;place-items:center!important;flex:0 0 20px!important;width:20px!important;height:20px!important;border-radius:50%!important;background:rgba(8,119,102,.085)!important;color:var(--v1300-accent)!important;font-size:12px!important;font-weight:700!important}
- html body #modal-root #annualFeeForm .v1300-advice b{color:var(--v1300-ink)!important}
- html body #modal-root#modal-root #annualFeeForm>.form-foot{
-  flex:0 0 auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
-  margin:0!important;padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px))!important;
-  background:rgba(255,255,255,.96)!important;border-top:1px solid var(--v1300-line)!important;
-  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
- }
- html body #modal-root#modal-root #annualFeeForm>.form-foot>.btn.ghost{display:none!important}
- html body #modal-root#modal-root #annualFeeForm>.form-foot>[type="submit"]{
-  width:100%!important;min-height:52px!important;border:0!important;border-radius:16px!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
-  background:linear-gradient(135deg,#075e51,#0b8a73)!important;color:#fff!important;
-  -webkit-text-fill-color:#fff!important;font-size:15px!important;font-weight:700!important;
-  box-shadow:0 8px 20px rgba(4,107,88,.15)!important;
- }
- html body #modal-root #annualFeeForm>#formError:not(:empty){margin:5px 18px!important;font-size:12px!important;color:#bd3d48!important}
- html body:is(.theme-black,.theme-dark) #modal-root#modal-root .modal[data-v204-form="annualFeeForm"]{
-  --v1300-ink:#f4f8f6;--v1300-muted:#a5b8b2;--v1300-line:#2b3632;--v1300-accent:#76cfb9;
-  --v1300-card:#101513;--v1300-field:#0b100e;background:#000!important;color:#f4f8f6!important;
- }
- html body:is(.theme-black,.theme-dark) #modal-root#modal-root .modal[data-v204-form="annualFeeForm"] .modal-head,
- html body:is(.theme-black,.theme-dark) #modal-root#modal-root #annualFeeForm>.form-foot{background:rgba(0,0,0,.94)!important}
- html body:is(.theme-black,.theme-dark) #modal-root#modal-root .modal[data-v204-form="annualFeeForm"] .modal-head .close{background:#101513!important;color:#f4f8f6!important}
- html body:is(.theme-black,.theme-dark) #modal-root #annualFeeForm .v1300-step,
- html body:is(.theme-black,.theme-dark) #modal-root #annualFeeForm .v1300-advice>span:first-child{background:rgba(118,207,185,.1)!important;border-color:rgba(118,207,185,.18)!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form>.form-grid::-webkit-scrollbar,html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .v378-form-identity{display:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form :is(.vaf-card,.vaf-mode):not(#vk-x){width:100%!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-card{display:flex!important;align-items:center!important;gap:12px!important;min-width:0}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-logo{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:13px;overflow:hidden;color:var(--vx-accent-strong)}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-logo>*{width:44px!important;height:44px!important;margin:0!important;border-radius:13px!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form :is(.vaf-card>span:last-child,.vaf-lab){display:flex;flex-direction:column;gap:2px;min-width:0}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-card strong{font-size:17px;font-weight:700;color:var(--rg2-ink);overflow-wrap:anywhere}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form :is(.vaf-card,.vaf-lab) small{font-size:12px;line-height:1.3;color:var(--rg2-mute)}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:14px;background:color-mix(in srgb,var(--rg2-ink) 8%,transparent)}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-seg button{min-height:42px;border:0!important;border-radius:11px!important;background:transparent!important;box-shadow:none!important;font-size:15px!important;font-weight:600!important;color:var(--rg2-mute)!important;-webkit-text-fill-color:currentColor!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-seg button[aria-pressed=true]{background:var(--rg2-surface)!important;color:var(--rg2-ink)!important;box-shadow:0 1px 4px rgba(15,25,50,.16)!important}
+ html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-seg button[aria-pressed=true]{background:#3a3a41!important;color:#fff!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-mode{position:relative}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-mode>label{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;padding:0!important;margin:0!important;border:0!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-mode p{margin:9px 4px 0!important;font-size:13px!important;line-height:1.4!important;color:var(--rg2-mute)!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-list{display:flex!important;flex-direction:column!important;gap:0!important;padding:0 14px!important;border:1px solid var(--rg2-line)!important;border-radius:20px!important;background:var(--rg2-surface)!important;box-shadow:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-row{display:flex;align-items:center;gap:11px;min-height:70px;border-bottom:1px solid var(--rg2-line)}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-ico{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:color-mix(in srgb,var(--vx-accent-strong) 13%,transparent);color:var(--vx-accent-text,var(--vx-accent-strong))}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-ico svg{width:19px;height:19px}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-lab{flex:none}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-lab strong{font-size:15px;font-weight:650;color:var(--rg2-ink)}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-field{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-field>label{display:block!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-field>label:first-child{flex:1 1 0!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-field .filter-label{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-field input.field:not(#vk-x):not(#vk-y){width:100%!important;min-height:44px!important;padding:0 6px!important;border:0!important;border-radius:8px!important;background:none!important;box-shadow:none!important;text-align:right!important;font-size:19px!important;font-weight:650!important;font-variant-numeric:tabular-nums;color:var(--rg2-ink)!important;-webkit-text-fill-color:currentColor!important;-moz-appearance:textfield;appearance:textfield}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-field select.field{width:66px!important;min-height:36px!important;height:36px!important;padding:0 20px 0 10px!important;border:0!important;border-radius:11px!important;-webkit-appearance:none!important;appearance:none!important;font-size:14px!important;font-weight:600!important;color:var(--rg2-ink)!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;
+  background:linear-gradient(45deg,transparent 50%,var(--rg2-mute) 50%) calc(100% - 12px) 55%/5px 5px no-repeat,linear-gradient(135deg,var(--rg2-mute) 50%,transparent 50%) calc(100% - 7px) 55%/5px 5px no-repeat,var(--rg2-soft)!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-field input[type=date].field:not(#vk-x):not(#vk-y){display:flex!important;align-items:center;justify-content:flex-end;font-size:16px!important;font-weight:600!important;-webkit-appearance:none;appearance:none}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-field input::-webkit-date-and-time-value{text-align:right;margin:0}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-field :is(input,select):focus-visible{outline:2px solid var(--vx-accent-strong)!important;outline-offset:2px!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-total{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:10px 0;box-sizing:border-box;color:var(--rg2-ink)}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-total>span{font-size:15px;font-weight:600;color:var(--rg2-mute)}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-total strong{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:22px!important;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-total b{font-size:inherit!important;font-weight:inherit!important;line-height:1.2;white-space:nowrap}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form>#formError:not(:empty){margin:0 16px 8px!important;font-size:13px!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form>.form-foot{position:static!important;flex:none!important;display:block!important;margin:0!important;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form>.form-foot>.btn.ghost{display:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form>.form-foot>[type=submit]{width:100%!important;min-height:52px!important;border:0!important;border-radius:16px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;background:var(--vx-accent-strong)!important;color:var(--vx-on-accent,#fff)!important;-webkit-text-fill-color:currentColor!important;font-size:16px!important;font-weight:700!important;box-shadow:none!important}
 }
-
-/* V1300 · Quitar la decoración heredada y evitar recuadros dobles en Black. */
-@media(max-width:790px){
- html body #modal-root#modal-root #annualFeeForm .v378-form-identity{display:none!important}
- html body #modal-root#modal-root #annualFeeForm .v1300-charge-fields>label,
- html body #modal-root#modal-root #annualFeeForm .v1300-date-card>label{
-  display:flex!important;flex-direction:column!important;min-width:0!important;
-  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
-  background:transparent!important;background-image:none!important;box-shadow:none!important;
- }
+@media(max-width:359px){
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form :is(.vaf-lab small,.vaf-ico){display:none!important}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-row{min-height:58px}
+ html body #modal-root#modal-root#modal-root#modal-root#modal-root #annualFeeForm.vaf-form .vaf-field input.field:not(#vk-x):not(#vk-y){font-size:17px!important}
 }
 /* Historial informativo de anualidad: no es gasto ni deuda */
 html body #app#app #page .v1190 .v1290-info-history{margin-top:10px;padding:12px 18px;border:1px dashed var(--v-line,rgba(120,140,170,.35));border-radius:18px}

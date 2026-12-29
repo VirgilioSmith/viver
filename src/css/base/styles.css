@@ -45004,10 +45004,6 @@ body:is(.theme-dark,.theme-black) #modal-root#modal-root#modal-root :is(.v1100-s
  html body #modal-root#modal-root#modal-root#modal-root#modal-root form#cashWalletForm .v135-compact-field .field{min-height:46px;padding:0 10px;font-size:16px}
  html body #modal-root#modal-root#modal-root#modal-root#modal-root form#cashWalletForm .form-note{font-size:12px!important;line-height:1.4!important;padding:2px 4px!important;opacity:1;color:var(--vx-text-3,#485c78)}
 }
-/* Anualidad y seguros: acento dinámico en lugar del verde fijo */
-html body #modal-root#modal-root#modal-root#modal-root#modal-root form.v1300-annual-form{--v1300-accent:var(--vx-accent-strong,var(--lg-accent,#6d69f1))}
-html body #modal-root#modal-root#modal-root#modal-root#modal-root form.v1300-annual-form :is(.v1300-kicker,small.kicker,.v1300-intro small:first-child){color:var(--vx-accent-text,var(--lg-accent,#6d69f1))!important}
-html body #modal-root#modal-root#modal-root#modal-root#modal-root form.v1300-annual-form .form-foot .btn:last-child{background:var(--vx-accent-strong,var(--lg-accent,#6d69f1))!important;color:#fff!important}
 @media(max-width:790px){html body #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root form#cashWalletForm .form-grid>label.v135-compact-field{grid-column:auto!important}}
 @media(max-width:790px){html body #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root form#cashWalletForm input[type=date].field{font-size:14px!important;padding:0 6px 0 8px!important;letter-spacing:-.2px}}
 /* Formulario genérico de movimiento (certificados, ingresos, etc.): campos compactos, sin tarjetas de 107px */
@@ -45803,12 +45799,6 @@ html body #modal-root#modal-root#modal-root .studio-navigation{display:grid!impo
 html body #modal-root#modal-root#modal-root .studio-navigation>button.studio-next{width:100%!important;max-width:none!important;justify-self:stretch!important;min-height:52px;justify-content:center}
 /* Abono / pago entre personas: la fecha queda centrada verticalmente en PC */
 html body #modal-root#modal-root .vab-dialog input[type=date]{min-height:44px;line-height:1.2;padding-top:0!important;padding-bottom:0!important;display:flex;align-items:center}
-/* Anualidad y seguros: fecha centrada y selector de moneda con el mismo estilo que los importes */
-@media(max-width:790px){
-html body #modal-root#modal-root#modal-root #annualFeeForm input[type=date]{display:flex!important;align-items:center;min-height:48px;line-height:1.2;padding-top:0!important;padding-bottom:0!important}
-html body #modal-root#modal-root#modal-root #annualFeeForm select{background-color:#fff!important;background-image:none!important;border:1px solid #cfd6e6!important;border-radius:14px!important;min-height:48px;box-shadow:none!important;-webkit-appearance:none;appearance:none;padding:0 28px 0 12px!important;background-image:linear-gradient(45deg,transparent 50%,#4a5778 50%),linear-gradient(135deg,#4a5778 50%,transparent 50%)!important;background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important}
-html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root #annualFeeForm select{background-color:#101114!important;border-color:#33363d!important;color:#f4f5f8!important}
-}
 html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root #annualFeeForm .v1290-modeseg-opts button[aria-pressed=true] :is(strong,small),html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root #annualFeeForm .v1290-modeseg-opts button.is-on :is(strong,small){color:#cfd3ff!important}
 html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root #annualFeeForm button[data-v1290-mode][aria-pressed=true],html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root #annualFeeForm button[data-v1290-mode][aria-pressed=true] :is(strong,small){color:#d5d8ff!important;-webkit-text-fill-color:#d5d8ff!important}
 /* ==== Ajustes · Web PC: menú lateral siempre a la vista, ancho contenido en pantallas grandes, Integraciones coherente y legible ==== */
