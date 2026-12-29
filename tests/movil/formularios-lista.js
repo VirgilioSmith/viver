@@ -28,14 +28,14 @@ process.env.EXTRA_T='F:{budgetForm,v40BenefitForm,v144CashbackForm,v144CostForm,
  await abrir('v56:editLoan','PL');await guardar({principal:'9000'});assert.equal(await db(()=>window.__T.dbg().personalLoans[0].principal),9000);
  await abrir('v56:contactForm');await guardar({firstName:'Nombre',lastName:'Demo',phone:'8090000000'});
  await abrir('cashWalletForm');await guardar({openingDOP:'1234.5',openedDOP:'2026-12-01'});assert.equal(await db(()=>window.__T.dbg().accounts.find(a=>a.kind==='cash'&&a.currency==='DOP').opening),1234.5);
- /* Tarjeta, cuenta y préstamo, crear y editar: filas dentro de la lista, sin desbordes ni campos bajos */
- for(const [act,col] of [['addCard'],['addAccount'],['addLoan'],['editCard','cards'],['editAccount','accounts'],['editLoan','loans']]){
+ /* Tarjeta, cuenta, préstamo, institución, pago recurrente y certificado, crear y editar: filas dentro de la lista, sin desbordes ni campos bajos */
+ for(const [act,col] of [['addCard'],['addAccount'],['addLoan'],['editCard','cards'],['editAccount','accounts'],['editLoan','loans'],['addBank'],['addRecurring'],['addCertificate'],['editBank','banks'],['editRecurring','recurring']]){
   await p.evaluate(([act,col])=>{document.getElementById('modal-root').innerHTML='';document.querySelector('#v10-sync-veil')?.remove();const d=window.__T.dbg(),x=document.createElement('button');x.dataset.act=act;if(col)x.dataset.id=(col==='accounts'?d.accounts.find(q=>q.kind!=='cash'):d[col][0]).id;document.body.append(x);x.click();x.remove()},[act,col]);
   await p.waitForSelector('#modal-root form[data-v1110]');await p.waitForTimeout(250);
   for(const paso of [0,1]){
    const m=await p.evaluate(paso=>{const f=document.querySelector('#modal-root form');if(paso)f._v83Switch?.(1);f.querySelectorAll('details').forEach(d=>d.open=true);
     const c=[...f.querySelectorAll('.v1110-step:not(.v1110-confirm),.v87-section')].filter(e=>e.getClientRects().length),out=[];
-    for(const k of c){const K=k.getBoundingClientRect();if(K.left<0||K.right>innerWidth+1)out.push('lista');for(const e of k.querySelectorAll('input,select'))if(e.getClientRects().length&&!e.matches('.v1110-native,.v789-native-keep,[type=radio],[type=checkbox]')){const r=e.getBoundingClientRect();if(r.left<K.left||r.right>K.right+1||r.height<43)out.push(e.name+' '+Math.round(r.width)+'x'+Math.round(r.height))}}
+    for(const k of c){const K=k.getBoundingClientRect();if(K.left<0||K.right>innerWidth+1)out.push('lista');for(const e of k.querySelectorAll('input,select'))if(e.getClientRects().length&&!e.matches('.v1110-native,.v789-native-keep,[type=radio],[type=checkbox],[type=color],[type=file],[type=search]')){const r=e.getBoundingClientRect();if(r.left<K.left||r.right>K.right+1||r.height<43)out.push(e.name+' '+Math.round(r.width)+'x'+Math.round(r.height))}}
     const seg=f.elements.insuranceKind?.value==='none'&&f.querySelector('.v1295-insurance')?.getClientRects().length;return {listas:c.length>0,out,seguro:!!seg}},paso);
    assert.deepEqual(m,{listas:true,out:[],seguro:false},`${motor} ${w} ${act} paso ${paso}`)}}
  /* Avance de efectivo: hoja a todo el ancho y guardado con su comisión */

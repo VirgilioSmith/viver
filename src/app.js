@@ -12615,7 +12615,7 @@ let v55DetailHtml=null;
     const syncCur=()=>{const i=src?.v1110Info(v1110Val(f,'source'));if(!curWrap)return;if(i&&i.kind==='account'){const cs=v1110El(f,'currency');if(cs&&cs.value!==i.item.currency){cs.value=i.item.currency;v1110Fire(cs,'change')}curWrap.hidden=true}else curWrap.hidden=false};
     f.addEventListener('change',e=>{if(e.target&&e.target.name==='source')syncCur()});setTimeout(syncCur,0);
     const freqBlock=document.createElement('div');freqBlock.className='v1110-field';freqBlock.innerHTML='<span class="v1110-lab">Periodicidad</span>';if(freqs){freqs.classList.add('v1110-freqseg');freqBlock.append(freqs)}
-    const mode=v1110El(f,'postingMode');if(mode)[...mode.options].forEach(o=>{o.textContent=o.value==='auto'?'Automático':'Confirmación manual'});
+    const mode=v1110El(f,'postingMode');if(mode)[...mode.options].forEach(o=>{o.textContent=o.value==='auto'?'Automático':'Manual'});
     const note=v1110Node(`${v1110Ico('info')}<span>El registro automático solo crea movimientos en la app; no cobra en el banco.</span>`,'p','v1110-note');
     const s2=[src,curWrap,freqBlock,v1110Field(f,'nextDue','Próximo vencimiento',{cls:'v1110-date'}),v1110Field(f,'postingMode','Registro del cobro'),note,v1110Seg(f,'active','Estado',{true:'Activo',false:'Pausado'})];
     return [s1,s2];
@@ -12667,10 +12667,10 @@ let v55DetailHtml=null;
      `<dl class="v1110-dl v1110-dl-card"><div><dt>Moneda</dt><dd>${c}</dd></div><div><dt>Tasa</dt><dd>${rate}% anual</dd></div><div><dt>Retención</dt><dd>${tax}%</dd></div><div><dt>Plazo</dt><dd>${days} días</dd></div><div><dt>Vigencia</dt><dd>${v1110Date(v1110Val(f,'startDate'))} – ${v1110Date(v1110Val(f,'maturityDate'))}</dd></div><div><dt>Cobro de intereses</dt><dd>${v1110Esc(v1110Txt(f,'payoutFrequency'))}</dd></div><div><dt>Capital</dt><dd>${v1110Val(f,'capitalMode')==='pending'?'Pendiente de constituir':'Ya constituido'}</dd></div></dl>`+
      v1110Note('Estimación simple, base 365 días. No se descontará de nuevo de tu cuenta.')+`<p class="v1110-help">El saldo invertido se registra como activo distinto del efectivo. Para disminuir una cuenta al constituirlo, usa «Constitución» después de crearlo. Nunca registres de nuevo la salida si ya está reflejada en el saldo inicial.</p>`+`<button type="button" class="v1110-edit v1110-edit-solo" data-edit-step="0" data-edit-field="name">${v1110Ico('pencil')}<u>Editar</u></button>`}}
  };
- /* Móvil: nombres cortos y texto guía en los campos vacíos de la lista (tarjeta, cuenta y préstamo). */
+ /* Móvil: nombres cortos y texto guía en los campos vacíos de la lista. */
  function v1110Lista(f){
-  if(!isMobileViewport()||!['cardForm','accountForm','loanForm'].includes(f.id))return;
-  const corto={originationDate:'Primera cuota pagada',lastPaidDate:'Última cuota pagada',openingDebt:'Saldo actual',insuranceCharge:'Cobro del seguro',insuranceBasis:'Se expresa en',disbursementAccountId:'Cuenta del desembolso',acquiredOn:'Adquirido en',closingCostMode:'Cobro del cierre',adminFees:'Gastos administrativos',adminFeesMode:'Cobro administrativo',minPct:'Pago mínimo (%)',minFloor:'Monto mínimo',openingBilledDOP:'Ya facturado · RD$',openingBilledUSD:'Ya facturado · US$'};
+  if(!isMobileViewport())return;
+  const corto={rate:'Tasa anual',taxPct:'Retención',startDate:'Constitución',maturityDate:'Vencimiento',payoutFrequency:'Pago de intereses',note:'Nota (opcional)',originationDate:'Primera cuota pagada',lastPaidDate:'Última cuota pagada',openingDebt:'Saldo actual',insuranceCharge:'Cobro del seguro',insuranceBasis:'Se expresa en',disbursementAccountId:'Cuenta del desembolso',acquiredOn:'Adquirido en',closingCostMode:'Cobro del cierre',adminFees:'Gastos administrativos',adminFeesMode:'Cobro administrativo',minPct:'Pago mínimo (%)',minFloor:'Monto mínimo',openingBilledDOP:'Ya facturado · RD$',openingBilledUSD:'Ya facturado · US$'};
   for(const c of f.querySelectorAll('.field[name]')){
    const lab=c.closest('label,.v1110-field')?.querySelector('.filter-label,.v1110-lab');if(!lab)continue;
    if(corto[c.name])lab.textContent=corto[c.name];
@@ -21668,14 +21668,17 @@ window.addEventListener('popstate',()=>{
 /* V1285 · Registros: tipografía y ajustes de espacio, sin desactivar el scroll de formularios o sus botones inferiores. */
 {const root=()=>document.getElementById('modal-root');let busy=false,t=0;
  function fit(){const r=root();if(!r||!r.children.length)return;busy=true;
-  try{for(const e of r.querySelectorAll('*')){if(e.children.length||!(e.textContent||'').trim()||e.closest('svg'))continue;const c=getComputedStyle(e);const fs=parseFloat(c.fontSize);if(fs>0&&fs<11.5)e.style.setProperty('font-size','11.5px','important');if(!/apple-system|BlinkMac|Segoe|Inter|SF Pro/i.test(c.fontFamily.split(',')[0]))e.style.setProperty('font-family','var(--v397-font,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif)','important')}
+  try{const pequenos=[],ajenos=[]; // primero se lee todo y después se escribe: alternarlo recalculaba la página por cada elemento. Lo plegado se ajusta al abrirse.
+   for(const e of r.querySelectorAll('*')){if(e.children.length||!(e.textContent||'').trim()||e.closest('svg,details:not([open])>:not(summary)'))continue;const c=getComputedStyle(e);const fs=parseFloat(c.fontSize);if(fs>0&&fs<11.5)pequenos.push(e);if(!/apple-system|BlinkMac|Segoe|Inter|SF Pro/i.test(c.fontFamily.split(',')[0]))ajenos.push(e)}
+   for(const e of pequenos)e.style.setProperty('font-size','11.5px','important');
+   for(const e of ajenos)e.style.setProperty('font-family','var(--v397-font,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif)','important');
    const m=r.querySelector('.modal,[role=dialog],.v749-sheet')||r.firstElementChild;
    const over=()=>[...r.querySelectorAll('*')].filter(e=>e.scrollHeight>e.clientHeight+3&&e.clientHeight>60&&/(auto|scroll)/.test(getComputedStyle(e).overflowY)&&!e.closest('.v41-service-grid,.v789-picker-list,.v787-product-list,[class*=picker-list]')&&!/modal-layer|v749-sheet-wrap/.test(e.className));
    if(m&&over().length){m.classList.add('v1285-tight');if(over().length){m.classList.add('v1285-tighter')}}
    if(m&&m.getBoundingClientRect().height>innerHeight-8){m.classList.add('v1285-tight','v1285-tighter','v1285-tightest')}
   }catch(_){}busy=false}
  const q=()=>{if(busy||t)return;t=setTimeout(()=>{t=0;fit();setTimeout(fit,350)},60)};
- const start=()=>{const r=root();if(r)new MutationObserver(q).observe(r,{childList:true,subtree:true})};
+ const start=()=>{const r=root();if(r){new MutationObserver(q).observe(r,{childList:true,subtree:true});r.addEventListener('toggle',q,true)}};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()}
 window.__viveCore=Object.freeze({loan,account,loanAccounting,xconvert,isTaxableBankPayment,today,toast});
 /* viver INTELLIGENCE · puente de SOLO LECTURA. Convierte los datos ya cargados en un snapshot normalizado (RD$ equivalente,

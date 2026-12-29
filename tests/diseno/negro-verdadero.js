@@ -31,8 +31,8 @@ for(const [w,h,t] of [[1440,900,''],[390,844,'1']]){process.env.THEME='dark';pro
 {process.env.THEME='black';process.env.TOUCH='1';const {p}=await open(b,390,844);
  for(const [act,sel] of [['addAccount','.v1028-picker-btn'],['addPersonal','.v1100-instbtn']]){
   await p.evaluate(a=>{document.getElementById('modal-root').innerHTML='';const x=document.createElement('button');x.dataset.act=a;document.querySelector('#page').appendChild(x);x.click();x.remove()},act);await p.waitForTimeout(900);
-  const [modal,pick]=await p.evaluate(s=>[getComputedStyle(document.querySelector('#modal-root .modal')).backgroundColor,getComputedStyle(document.querySelector('#modal-root '+s)).backgroundColor],sel);
-  assert.strictEqual(modal,'rgb(0, 0, 0)',act+' hoja negra');assert.strictEqual(pick,'rgb(13, 13, 16)',act+' selector oscuro')}
+  const [modal,pick]=await p.evaluate(s=>[getComputedStyle(document.querySelector('#modal-root .modal')).backgroundColor,(()=>{let e=document.querySelector('#modal-root '+s),c;do{c=getComputedStyle(e).backgroundColor;e=e.parentElement}while(e&&/, 0\)$/.test(c)&&c.startsWith('rgba'));return c})()],sel); // el fondo que se ve: el propio o, si es transparente, el de su tarjeta
+  assert.strictEqual(modal,'rgb(0, 0, 0)',act+' hoja negra');assert.ok(pick.match(/\d+/g).slice(0,3).every(n=>+n<=24),act+' selector oscuro: '+pick)}
  await p.context().close()}
 /* Confirmaciones de pago (incidentes: cajas claras ilegibles en tarjeta; resumen oculto al abonar préstamo en PC). */
 {const go=async(p,pg,act,key)=>{await p.evaluate(([g,a,k])=>{window.__T.go(g);const x=document.createElement('button');x.dataset.act=a;x.dataset.id=window.__T.dbg()[k][0].id;document.querySelector('#page').appendChild(x);x.click();x.remove()},[pg,act,key]);await p.waitForTimeout(900)};
