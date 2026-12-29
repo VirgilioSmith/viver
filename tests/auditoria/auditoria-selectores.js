@@ -11,6 +11,8 @@ const out = { vista: W + 'x' + H, formularios: [] }; let asistenteHecho = proces
 (async () => {
   const b = await chromium.launch(); const { p } = await open(b, W, H); const seen = new Set();
   const analizar = async (origen) => {
+    /* Con la máquina cargada, estos formularios pueden tardar en quedar preparados: se espera a que lo estén. */
+    await p.waitForFunction(() => { const f = document.querySelector('#modal-root :is(#cardForm,#accountForm,#loanForm,#bankForm,#recurringForm,#certificateForm)'); return !f || f.dataset.v1110; }, null, { timeout: 5000 }).catch(() => {});
     const r = await p.evaluate(() => {
       const d = window.__T.dbg();
       const prod = { cuenta: d.accounts.filter(a => !a.archived).map(a => ({ id: String(a.id), n: (a.name || '').trim(), c: a.currency })), tarjeta: d.cards.filter(c => !c.archived).map(c => ({ id: String(c.id), n: (c.name || '').trim() })), prestamo: d.loans.filter(l => !l.archived).map(l => ({ id: String(l.id), n: (l.name || '').trim() })), banco: (d.banks || []).filter(b => !b.archived).map(b => ({ id: String(b.id), n: (b.name || '').trim() })) };

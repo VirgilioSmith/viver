@@ -427,7 +427,7 @@ if(t.type==='personal_issue'&&t.accountId===a.id){let p=personalLoan(t.personalL
  if(t.type==='personal_settlement'&&t.accountId===a.id){let p=personalLoan(t.personalLoanId);if(p)bal+=p.direction==='lent'?amt:-amt}
  if(t.type==='card_payment'&&t.accountId===a.id)bal-=src+num(t.paymentTax)+num(t.paymentFee);
 if(t.type==='loan_payment'&&t.accountId===a.id)bal-=src+num(t.paymentTax)+num(t.paymentFee);
-if(t.type==='transfer'){if(t.accountId===a.id)bal-=amt+num(t.transferFee);if(t.toAccountId===a.id)bal+=num(t.targetAmount||amt)}}return rnd(bal)};
+if(t.type==='transfer'){if(t.accountId===a.id)bal-=amt+num(t.transferFee);if(t.toAccountId===a.id)bal+=num(t.targetAmount||amt)}}return rnd(bal)+0};
 const loanTransactions=id=>db.transactions.filter(t=>t.type==='loan_payment'&&t.loanId===id).sort((a,b)=>a.date.localeCompare(b.date));
 const loanStatus=l=>{let a=loanAccounting(l),orig=fullOriginalLoan(l),pmt=v86InstallmentForDate(l,a.next);return {...a,payments:a.periods,installment:rnd(pmt),estimatedInterest:v49LoanPeriodInterest(l,a.balance,a.next),remaining:Math.max(0,v49LoanPeriodCount(l)-a.periods)};};
 const cutFor=(s,day)=>{let d=dateObj(s),y=d.getFullYear(),m=d.getMonth()+1,cut=monthDay(y,m,day);return s<=cut?cut:monthDay(y,m+1,day)};
@@ -2050,10 +2050,11 @@ function vBanksCertificates(certificates,invested,bankId=null){
 }
 function vBanksProductRows(key,items,bankId,total=items.length){
  const [,label,glyph,add]=V_BANKS_GROUPS.find(group=>group[0]===key);
- const rows=items.map(item=>{
+ const closed=key==='accounts'&&!ui.showHidden?db.accounts.filter(a=>a.archived&&(!bankId||a.bankId===bankId)):[];
+ const row=item=>{
   const name=bankOf(item),institution=bankId?'':sanitize(name)+' · ';
   let note,value,mark=v1002BankGlyph(item,glyph),meter='';
-  if(key==='accounts'){note=item.kind==='cash'?'Efectivo · '+sanitize(item.currency):institution+sanitize(item.currency);value=money(getAccountBalance(item),item.currency,2);if(item.kind==='cash')mark=icon('coins2');}
+  if(key==='accounts'){note=item.kind==='cash'?'Efectivo · '+sanitize(item.currency):institution+sanitize(item.currency)+(item.archived?' · Cerrada'+(item.closedOn?' el '+prettyDate(item.closedOn):''):'');value=money(getAccountBalance(item),item.currency,2);if(item.kind==='cash')mark=icon('coins2');}
   if(key==='cards'){
    const limit=vWalletPcEquivalent(item.limitDOP,item.limitUSD);
    const debt=vWalletPcEquivalent(cardStatus(item,'DOP').debt,cardStatus(item,'USD').debt);
@@ -2072,16 +2073,17 @@ function vBanksProductRows(key,items,bankId,total=items.length){
    value=money(projection.capital,item.currency,2);
   }
   return `<button type="button" class="vBanksPc-product" data-act="banksOpenProduct" data-kind="${key}" data-id="${sanitize(item.id)}"><span class="vBanksPc-product-mark">${mark}</span><span><strong>${sanitize(item.name)}</strong><small>${note}</small>${meter}</span><b>${value}</b>${icon('arrow')}</button>`;
- }).join('');
+ };
+ const rows=items.map(row).join('');
  const certificateTotals=isMobileViewport()&&key==='certificates'&&items.length?`<dl class="vBanks-mobile-certificate-totals">${vBanksCertificateTotals(items,items.reduce((s,c)=>s+fx(certificateCapital(c),c.currency),0)).map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`:'';
  const addBtn=`<button type="button" class="btn ghost sm" data-act="${add}"${bankId?` data-id="${sanitize(bankId)}"`:''} aria-label="Añadir en ${label.toLowerCase()}">${icon('plus')}</button>`;
  const head=isMobileViewport()?`<header><h3>${icon(glyph)} ${key==='cards'?'Tarjetas de crédito':label} (${total})</h3>${addBtn}</header>`:`<header class="is-bare">${addBtn}</header>`;
- return `<section class="vBanksPc-lane">${head}${certificateTotals}${rows||'<p class="vBanksPc-empty">Sin productos registrados.</p>'}${key==='cards'&&!isMobileViewport()&&items.length?vCrEntry('banks'):''}</section>`;
+ return `<section class="vBanksPc-lane">${head}${certificateTotals}${rows||'<p class="vBanksPc-empty">Sin productos registrados.</p>'}${closed.length?`<details class="vBanks-closed"><summary>Cuentas cerradas (${closed.length})</summary>${closed.map(row).join('')}</details>`:''}${key==='cards'&&!isMobileViewport()&&items.length?vCrEntry('banks'):''}</section>`;
 }
 function vBanksOpenDetail(groups){
  const detail=ui.vBanksProductDetail;
  if(!detail)return '';
- const item=groups[detail.kind]?.find(x=>x.id===detail.id);
+ const item=groups[detail.kind]?.find(x=>x.id===detail.id)||(detail.kind==='accounts'?db.accounts.find(x=>x.id===detail.id):null);
  if(!item)return '';
  const renderers={accounts:vBanksAccountDetail,cards:x=>vBanksPcCardCycle(x,true),loans:loanDetail,certificates:vBanksCertificateDetail};
  const body=renderers[detail.kind](item)
@@ -2233,6 +2235,11 @@ function vBanksPcCuts(cards){
  const btn=(ccy,k)=>{const b=sum(k,'billed');return `<button type="button" data-act="banksCuts" data-ccy="${ccy}" ${b>.005?'':'disabled'} aria-label="Ver cortes pendientes en ${ccy==='DOP'?'pesos':'dólares'}"><b>${vWalletPcAmount(b,ccy,2)}</b>${icon('arrow')}</button>`};
  return `<section class="vBanksPc-cuts" aria-label="Cortes pendientes"><header><h2>${icon('calendar')}Cortes pendientes</h2>${vWalletCutBadge(vWalletCutStatus(sum('dop','billed'),sum('usd','billed'),due))}</header><div>${btn('DOP','dop')}${btn('USD','usd')}</div></section>`;
 }
+/* Las comparaciones con meses pasados incluyen las cuentas ya cerradas: su dinero existía entonces. Hoy están en cero. */
+function vBanksPast(active,institutions,selected){
+ const ids=new Set((selected?[selected]:institutions).map(b=>b.id));
+ return {...active,accounts:[...active.accounts,...db.accounts.filter(a=>a.archived&&a.closedOn&&ids.has(a.bankId)&&!active.accounts.includes(a))]};
+}
 function vBanksPcScopedTx(active,selected){
  const filtered=selected||v42InstitutionFilter!=='all'||v61InstitutionProfile!=='all';
  if(!filtered)return db.transactions;
@@ -2328,7 +2335,7 @@ function vBanksDashboard(){
   const workspace=vBanksDesktopWorkspace(active,selected);
   if(workspace)return workspace;
  }
- const f=vBanksPosition(active),all=vBanksPosition(groups),prior=vBanksPrior(active);
+ const f=vBanksPosition(active),all=vBanksPosition(groups),past=vBanksPast(active,institutions,selected),prior=vBanksPrior(past);
  const name=selected?sanitize(selected.name):'Todos los bancos';
  const info=selected?sanitize(selected.kind||'Banco'):`Vista consolidada · ${institutions.length} ${institutions.length===1?'institución':'instituciones'}`;
  const logo=selected?bankLogoMark(selected,'institution-logo'):`<span class="vBanks-consolidated-mark">${icon('layers')}</span>`;
@@ -2393,7 +2400,7 @@ function vBanksDashboard(){
  if(!mobile){requestAnimationFrame(()=>requestAnimationFrame(vBanksFitConsumption))}
  return `<div class="vBanksPc">
  <div class="vWalletPc-period vBanksPc-period">${vMesControl()}</div>
- <div class="vBanksPc-metrics" aria-label="Situación bancaria">${vBanksPcKpis(active,selected,f,prior)}</div>
+ <div class="vBanksPc-metrics" aria-label="Situación bancaria">${vBanksPcKpis(past,selected,f,prior)}</div>
  <div class="vBanksPc-grid" aria-label="Instituciones y sus productos">
   <aside class="vBanksPc-bank-list" aria-label="Seleccionar institución"><header class="vBanksPc-mp-head"><h2>${icon('landmark')}Mis bancos <small>(${institutions.length})</small></h2><button type="button" class="btn ghost sm" data-act="addBank" aria-label="Agregar institución">${icon('plus')}</button></header><div class="vBanksPc-bank-options">${options.map(x=>`<button type="button" class="vBanksPc-bank${(bankId||V_BANKS_ALL)===x.id?' is-selected':''}" data-act="bankDetails" data-id="${sanitize(x.id)}" aria-pressed="${(bankId||V_BANKS_ALL)===x.id}">${x.mark}<span><strong>${sanitize(x.name)}</strong><small>${sanitize(x.note)}</small></span><b class="${x.net>0?'positive':''}">${x.net>0?'+':''}${money(x.net)}</b>${x.share===null?'':`<em class="vBanksPc-share">${x.share.toFixed(x.share>=100?0:1)}%</em>`}${icon('arrow')}</button>`).join('')}</div>${filters}</aside>
   <div class="vBanksPc-center"><section class="vBanksPc-institution${mockup?' vBanksPc-mockup'+(curProd==='all'?' vBanksPc-mp-all':' vBanksPc-mp-detail'):''}">${mockup?`<header class="vBanksPc-mp-head"><h2>${icon('layers')}Mis productos</h2><span class="vBanksPc-mp-total">Total: ${totalProducts} ${totalProducts===1?'producto':'productos'}</span></header>`:`<div class="vBanksPc-institution-summary"><header class="vBanksPc-institution-head"><div>${logo}<div><h2>${name}</h2><p>${info}</p></div></div>${controls}</header>${totals}${creditContext}</div>`}${products}${!mockup?vBanksPcTotalsStrip(curProd,active,f):''}${history}${nonbank}${curProd==='certificates'&&!history&&!nonbank?vBanksCertificates(active.certificates,f.invested,selected?.id):''}</section></div>
@@ -5051,7 +5058,7 @@ const formItem=(name,label,value='',type='text',attrs='')=>`<label><span class="
 const formSelect=(name,label,opts,val='',attrs='')=>`<label><span class="filter-label">${label}</span><select class="field" name="${name}" ${attrs}>${opts.map(o=>{let [v,l]=Array.isArray(o)?o:[o,o];return `<option value="${sanitize(v)}" ${String(v)===String(val)?'selected':''}>${sanitize(l)}</option>`}).join('')}</select></label>`;
 const para=(s)=>`<p class="form-note form-full">${s}</p>`;
 /* Formularios sencillos que en móvil se muestran como una lista: nombre a la izquierda y valor a la derecha (estilos vaf-* en card-fees-v1290.css). */
-const VAF_FORMS=new Set(['budgetForm','v40BenefitForm','v40FiscalForm','v144CashbackForm','v144CostForm','v144SettleForm','v56ContactForm','v56LoanEditForm','personalTxEditForm']);
+const VAF_FORMS=new Set(['budgetForm','v40BenefitForm','v40FiscalForm','v144CashbackForm','v144CostForm','v144SettleForm','v56ContactForm','v56LoanEditForm','personalTxEditForm','accountCloseForm']);
 /* Agrupa los campos seguidos en una sola lista; conserva los mismos controles, nombres y validaciones. */
 function vafLista(f){
  if(!f||!isMobileViewport())return;
@@ -5071,7 +5078,7 @@ function vafLista(f){
  }
  f.addEventListener('focusin',e=>{if(e.target.type==='number'&&!num(e.target.value))e.target.select()});   // escribir encima del 0
 }
-function modal(title,body,formid,wide=false){const support=['transactionForm','annualFeeForm','rewardReceivedForm','benefitLedgerForm','recurringPaymentConfirmForm'].includes(formid);const mobileNative=['transactionForm','accountForm','cardForm','loanForm','certificateForm','personalLoanForm','personalPaymentForm','manualBenefitForm','benefitLedgerForm','benefitRuleForm','annualFeeForm','rewardReceivedForm','perkUsageForm','cashWalletForm'].includes(formid);const submitLabel=isMobileViewport()?'Guardar':'Guardar registro';document.getElementById('modal-root').innerHTML=`<div class="modal-layer" data-backdrop="true"><div class="modal v204-form-dialog ${wide?'wide':''} ${mobileNative?'mobile-native-modal':''}" data-v204-form="${sanitize(formid)}" role="dialog" aria-modal="true" aria-label="${sanitize(title)}"><div class="modal-head"><h2>${sanitize(title)}</h2><button class="close" data-act="closeModal" type="button" aria-label="Cerrar">×</button></div><form id="${formid}"><div class="form-grid">${body}</div><div id="formError" class="input-error"></div><div class="form-foot"><button class="btn ghost" type="button" data-act="closeModal">Cancelar</button><button class="btn" type="submit">${icon('check')} ${submitLabel}</button></div></form></div></div>`;if(VAF_FORMS.has(formid))vafLista(document.getElementById(formid))}
+function modal(title,body,formid,wide=false){const support=['transactionForm','annualFeeForm','rewardReceivedForm','benefitLedgerForm','recurringPaymentConfirmForm'].includes(formid);const mobileNative=['transactionForm','accountForm','cardForm','loanForm','certificateForm','personalLoanForm','personalPaymentForm','manualBenefitForm','benefitLedgerForm','benefitRuleForm','annualFeeForm','rewardReceivedForm','perkUsageForm','cashWalletForm','accountCloseForm'].includes(formid);const submitLabel=isMobileViewport()?'Guardar':'Guardar registro';document.getElementById('modal-root').innerHTML=`<div class="modal-layer" data-backdrop="true"><div class="modal v204-form-dialog ${wide?'wide':''} ${mobileNative?'mobile-native-modal':''}" data-v204-form="${sanitize(formid)}" role="dialog" aria-modal="true" aria-label="${sanitize(title)}"><div class="modal-head"><h2>${sanitize(title)}</h2><button class="close" data-act="closeModal" type="button" aria-label="Cerrar">×</button></div><form id="${formid}"><div class="form-grid">${body}</div><div id="formError" class="input-error"></div><div class="form-foot"><button class="btn ghost" type="button" data-act="closeModal">Cancelar</button><button class="btn" type="submit">${icon('check')} ${submitLabel}</button></div></form></div></div>`;if(VAF_FORMS.has(formid))vafLista(document.getElementById(formid))}
 /* F04 · Importes: todo elemento hoja con una cifra RD$/US$ recibe .vx-money (nunca se encoge ni se recorta; cifras tabulares). Una pasada por render, sin observadores. */
 const F04_MONEY=/^\s*[-−+]?\s?(RD\$|US\$|\$)\s?[-−+]?\s?\d[\d.,]*\s?[KMB]?\s*(%|↗|↘)?(\s*(·|de|\/)\s*[-−+]?\s?(RD\$|US\$|\$)\s?\d[\d.,]*\s?[KMB]?)?\s*(%|↗|↘)?\s*$/;
 /* Selector de mes único (móvil y PC). Todos los <input type=month> existentes muestran «Mes actual» cuando el valor es el mes en curso
@@ -5335,7 +5342,7 @@ function loanForm(id,preBank){
   ${formItem('firstDue','Fecha de la primera cuota',o.firstDue,'date',`required ${lock}`)}
 
  ${v40ModeField(o,'loan')}
- ${formSelect('autoAccountId','Cuenta de débito programado', [['','Selecciona cuenta (obligatorio si es automático)'],...db.accounts.filter(a=>a.currency===o.currency).map(a=>[a.id,a.name+' · '+a.currency])],o.autoAccountId||'')}
+ ${formSelect('autoAccountId','Cuenta de débito programado', [['','Selecciona cuenta (obligatorio si es automático)'],...db.accounts.filter(a=>a.currency===o.currency&&(!a.archived||a.id===o.autoAccountId)).map(a=>[a.id,a.name+' · '+a.currency])],o.autoAccountId||'')}
  <p class="form-full v40-help">Automático = asiento de pago en viver al abrir o sincronizar, desde el vencimiento. No ejecuta un débito en el banco. Manual = no modifica saldo hasta que registres el pago.</p>
  <details class="form-full smart-fold"><summary><span class="smart-fold-icon">＋</span><span><strong>Condiciones y conciliación</strong><small>Tasa vigente, seguro, cuota y saldo del banco</small></span><span class="smart-chevron">⌄</span></summary><div class="smart-fold-grid">
  ${formItem('currentRate','Interés anual vigente (%)',o.currentRate??o.rate,'number','min="0" max="300" step="0.001" required')}
@@ -5792,7 +5799,7 @@ function adjustmentCard(value){return String(value||'').startsWith('card:')?card
 function adjustmentCurrencies(c){const available=['DOP','USD'].filter(k=>num(c['limit'+k])||num(c['opening'+k])||db.transactions.some(t=>t.cardId===c.id&&t.currency===k));return available.length?available:[c.currency==='USD'?'USD':'DOP'];}
 function adjustmentCardBalance(c,ccy){const s=cardStatus(c,ccy);return s.balance;}
 function legacyTransactionForm(partial={},editId=null){let o={type:'expense',date:today(),accountId:db.accounts[0]?.id||'',toAccountId:db.accounts[1]?.id||'',cardId:db.cards[0]?.id||'',loanId:db.loans[0]?.id||'',certificateId:db.certificates[0]?.id||'',currency:'DOP',amount:'',sourceAmount:'',targetAmount:'',category:'Alimentación',subcategory:'',note:'',tags:'',principal:'',interest:'',fee:0,insurance:0,paymentKind:'regular',installmentPeriod:'',...partial};let type=o.type;if(type==='loan_payment'&&!editId){if(partial.insurance===undefined)o.insurance='';if(partial.fee===undefined)o.fee='';}draft=o;
-if(editId&&/^\d{4}-\d{4}$/.test(o.date))o.date=o.date.slice(0,7)+'-'+o.date.slice(7);let typeOptions=Object.entries(TRANSL).filter(([k])=>k!=='bank_reward'||!!editId).map(([k,v])=>[k,v]);let ac=db.accounts.map(a=>[a.id,`${a.name} (${a.currency})`]);let ca=db.cards.map(c=>[c.id,`${c.name} · ${bankOf(c)}`]);let lo=db.loans.map(l=>[l.id,`${l.name} (${l.currency})`]);
+if(editId&&/^\d{4}-\d{4}$/.test(o.date))o.date=o.date.slice(0,7)+'-'+o.date.slice(7);let typeOptions=Object.entries(TRANSL).filter(([k])=>k!=='bank_reward'||!!editId).map(([k,v])=>[k,v]);let ac=db.accounts.filter(a=>!a.archived||editId&&[o.accountId,o.toAccountId].includes(a.id)).map(a=>[a.id,`${a.name} (${a.currency})`]);let ca=db.cards.map(c=>[c.id,`${c.name} · ${bankOf(c)}`]);let lo=db.loans.map(l=>[l.id,`${l.name} (${l.currency})`]);
 let body=`${editId?`<input type="hidden" name="type" value="${sanitize(type)}"><div class="form-full tx-type-frozen">Tipo: <strong>${sanitize(TRANSL[type]||type)}</strong><small>Para proteger la contabilidad, la naturaleza de una operación existente no se cambia desde el editor.</small></div>`:formSelect('type','Tipo de operación',typeOptions,type,'id="txType"')}${formItem('date','Fecha de operación',o.date,'date','required max="'+today()+'"')}`;
 if(['income','bank_reward','expense','card_payment','loan_payment','transfer','adjustment','certificate_funding','certificate_redemption'].includes(type)){
  const adjustment=type==='adjustment';const selected=adjustment&&partial.cardId&&!partial.accountId?'card:'+partial.cardId:o.accountId;
@@ -5971,8 +5978,10 @@ function v116AccountLabel(a){
  const name=a.kind==='cash'?'Efectivo':String(a.name||'Cuenta').trim();
  return `${name} · ${money(getAccountBalance(a),a.currency,2)}`;
 }
-function sourceOptions(kind='account'){
- return kind==='card'?db.cards.filter(a=>!a.archived).map(a=>[a.id,`${a.name} · ${bankOf(a)} · RD$ / US$`]):db.accounts.filter(a=>!a.archived).map(a=>[a.id,v116AccountLabel(a)]);
+/* keep: cuenta o tarjeta ya cerrada del movimiento que se edita; sin ella en la lista, el movimiento cambiaría de cuenta al guardarlo. */
+function sourceOptions(kind='account',keep=[]){
+ const open=a=>!a.archived||keep.includes(a.id),end=a=>a.archived?' · cerrada':'';
+ return kind==='card'?db.cards.filter(open).map(a=>[a.id,`${a.name} · ${bankOf(a)} · RD$ / US$${end(a)}`]):db.accounts.filter(open).map(a=>[a.id,v116AccountLabel(a)+end(a)]);
 }
 
 /* V78 · registro verdaderamente móvil: tipo -> importe -> datos -> completar */
@@ -6323,7 +6332,7 @@ function guidedTransactionForm(partial={},editId=null){
   }
   if(!('toAccountId' in partial)&&mode==='own'&&pool.length>1)o.toAccountId=v1243Top('account',pool,o.accountId);
  }
- const p=FLOW_CATALOG[mode],editing=Boolean(editId),cards=sourceOptions('card'),accounts=sourceOptions('account').filter(([id])=>
+ const p=FLOW_CATALOG[mode],editing=Boolean(editId),keep=editing?[o.cardId,o.accountId,o.toAccountId]:[],cards=sourceOptions('card',keep),accounts=sourceOptions('account',keep).filter(([id])=>
   (mode!=='outgoing'||account(id)?.kind!=='cash')&&(!o.inboxCurrency||account(id)?.currency===o.inboxCurrency));
  const source=(mode==='spend'||mode==='service')?(o.type==='card_charge'||o.paymentSource==='card'?'card':'account'):'account';
  const isExpense=mode==='spend'||mode==='service',isTransfer=mode==='own'||mode==='outgoing',isPay=mode==='cardpay';
@@ -7118,7 +7127,7 @@ function vReconcileQuote(a,date,observed,previous=null,cardCurrency=''){
 function vReconcileAccountForm(partial={},editId=null){
  const previous=editId?db.transactions.find(t=>t.id===editId&&t.type==='adjustment'&&t.accountId):null;
  if(editId&&!previous)return toast('No se encontró la conciliación.');
- const active=()=>db.accounts.filter(a=>!isHidden(a)&&['DOP','USD'].includes(a.currency));
+ const active=()=>db.accounts.filter(a=>(!isHidden(a)||a.id===previous?.accountId)&&['DOP','USD'].includes(a.currency));
  let selected=isMobileViewport()&&adjustmentCard(partial.accountId)&&!isHidden(adjustmentCard(partial.accountId))?partial.accountId:(active().find(a=>a.id===(previous?.accountId||partial.accountId))?.id||active()[0]?.id||'');
  let cardCurrency=adjustmentCard(selected)?adjustmentCurrencies(adjustmentCard(selected))[0]:'DOP';
  let reason=vReconcileReasons.includes(previous?.note)?previous.note:vReconcileReasons[0];
@@ -7288,7 +7297,7 @@ if(v.type==='card_charge'){base.paymentTax=0;base.paymentFee=0;}
  if(v.type==='income'&&v.certificateId){const cert=certificate(v.certificateId),acc=account(v.accountId);if(!cert||cert.archived||!acc||acc.archived||cert.currency!==acc.currency)throw Error('Para cobrar intereses, el certificado y la cuenta deben estar activos y tener la misma moneda.');base.certificateId=cert.id;}
  if(v.type==='card_charge'&&['annual_fee','interest','commission'].includes(v.chargeKind)){base.chargeKind=v.chargeKind;base.category='Deudas e intereses';base.subcategory=({annual_fee:'Anualidad / membresía',interest:'Intereses de tarjeta',commission:'Comisiones bancarias'})[v.chargeKind]}
  if(['card_reward','bank_reward'].includes(v.type)){base.category='Beneficios bancarios';base.subcategory='Cashback acreditado';base.currency=v.type==='bank_reward'?account(v.accountId).currency:v.currency;base.cardId=v.cardId}
- if(['certificate_funding','certificate_redemption'].includes(v.type)){let cert=certificate(v.certificateId),acc=account(v.accountId);if(!cert||!acc||cert.currency!==acc.currency||acc.archived||cert.archived||bank(cert.bankId)?.archived)throw Error('Selecciona un certificado activo y una cuenta activa de la misma moneda.');base.certificateId=cert.id;if(v.type==='certificate_redemption'&&amount>certificateCapital(cert)+.01)throw Error('El rescate supera el capital del certificado.');if(v.type==='certificate_funding'){if(cert.capitalMode!=='pending')throw Error('Este certificado ya consta como constituido al iniciar. No descuentes otra vez el capital; cambia la opción solo si aún no se ha financiado.');let previous=db.transactions.filter(t=>t.type==='certificate_funding'&&t.certificateId===cert.id).reduce((a,t)=>a+num(t.amount),0);if(previous+amount>num(cert.principal)+.01)throw Error('Ya se registró el fondeo por el capital del certificado.')}}
+ if(['certificate_funding','certificate_redemption'].includes(v.type)){let cert=certificate(v.certificateId),acc=account(v.accountId);if(!cert||!acc||cert.currency!==acc.currency||acc.archived&&previous?.accountId!==acc.id||cert.archived||bank(cert.bankId)?.archived)throw Error('Selecciona un certificado activo y una cuenta activa de la misma moneda.');base.certificateId=cert.id;if(v.type==='certificate_redemption'&&amount>certificateCapital(cert)+.01)throw Error('El rescate supera el capital del certificado.');if(v.type==='certificate_funding'){if(cert.capitalMode!=='pending')throw Error('Este certificado ya consta como constituido al iniciar. No descuentes otra vez el capital; cambia la opción solo si aún no se ha financiado.');let previous=db.transactions.filter(t=>t.type==='certificate_funding'&&t.certificateId===cert.id).reduce((a,t)=>a+num(t.amount),0);if(previous+amount>num(cert.principal)+.01)throw Error('Ya se registró el fondeo por el capital del certificado.')}}
 if(v.type==='transfer'){let a=account(v.accountId),b=account(v.toAccountId);base.currency=a.currency;if(v.flowMode==='own'&&(a.kind==='cash'||b.kind==='cash')&&v.transferSpeed==='instant')throw Error('LBTR solo está disponible entre cuentas bancarias.');let taxSelected=v.flowMode==='own'?false:v.transferTaxable!==undefined?v.transferTaxable==='yes':num(previous?.transferTaxPct??db.settings.transferTaxPct)>0;let pct=taxSelected?num(v.transferTaxPct??previous?.transferTaxPct??db.settings.transferTaxPct):0,fixed=v.transferFixedFee!==undefined?num(v.transferFixedFee):num(previous?.transferFixedFee??(a.currency==='USD'?db.settings.transferFeeUSD:db.settings.transferFeeDOP));if(v.flowMode==='own'&&(a.kind==='cash'||b.kind==='cash')){pct=0;fixed=0;taxSelected=false;}if(pct<0||pct>100||fixed<0||!Number.isFinite(fixed))throw Error('Revisa el impuesto y el cargo por transferencia.');if(v.flowMode==='own'){const expect=rnd((v.transferSpeed==='instant'?lbtrFee(a.currency):0)+(v.extraChargeMode==='custom'?num(v.extraBankFee):0));if(Math.abs(fixed-expect)>.015)throw Error('El costo del LBTR cambió. Revisa la operación.');}base.transferTaxable=taxSelected?'yes':'no';base.transferTaxPct=pct;base.transferFixedFee=fixed;base.transferTax=rnd(amount*pct/100);base.fxRate=a.currency===b.currency?null:num(v.flowMode==='own'?v.fxRate:(v.fxRate||previous?.fxRate||db.settings.fx));if(a.currency!==b.currency){if(!(base.fxRate>0)||!Number.isFinite(base.fxRate))throw Error('Introduce una tasa de cambio válida.');base.fxRateSnapshot=base.fxRate;}base.transferFee=rnd(amount*pct/100+fixed);if(base.transferFee<0||!Number.isFinite(base.transferFee))throw Error('El cargo por transferencia no es válido.');base.targetAmount=rnd(a.currency===b.currency?amount:(v.receiveMode==='manual'&&v.targetAmount!==''?num(v.targetAmount):flowConvert(base.amount,a.currency,b.currency,base.fxRate)));if(base.targetAmount<=0)throw Error('El importe recibido debe ser positivo.')}
 /* v120: the card payment conversion and actual bank debit have already been calculated before taxes. */
 if(v.type==='loan_payment'){let l=loan(v.loanId),a=account(v.accountId);base.currency=l.currency;base.principal=rnd(v.principal);base.interest=rnd(v.interest);base.fee=rnd(v.fee);base.insurance=rnd(v.insurance);base.paymentKind=v.paymentKind==='extra'?'extra':'regular';base.installmentPeriod=base.paymentKind==='regular'?String(v.installmentPeriod||v49LoanPeriodKey(l,v.date)):'';if(base.paymentKind==='regular'){const validPeriod=v49LoanPeriodsPerMonth(l)===2?/^\d{4}-\d{2}-\d{2}$/.test(base.installmentPeriod):/^\d{4}-\d{2}$/.test(base.installmentPeriod);if(!validPeriod)throw Error('Selecciona un vencimiento válido para este préstamo.');}if([base.principal,base.interest,base.fee,base.insurance].some(n=>n<0))throw Error('Capital, interés, seguro y comisiones no pueden ser negativos.');if(Math.abs(base.principal+base.interest+base.fee+base.insurance-amount)>.025)throw Error('Capital + interés + seguro + comisiones debe coincidir con el pago total.');base.loanPaymentMode=v.loanPaymentMode==='bank'?'bank':'normal';
@@ -7370,6 +7379,11 @@ if(cmd==='toggle'){
    p.cancelledAt=p.archived?new Date().toISOString():null;
    v99Invalidate();persist();render();toast(p.archived?'Producto cancelado y archivado. Puedes reactivarlo.':'Producto reactivado con su historial intacto.');return;
   }
+  if(kind==='account'){
+   if(!p.archived){accountCloseForm(p);return}
+   financeAudit('cuenta',p.id,'reapertura',{closedOn:p.closedOn||null},{closedOn:null});
+   p.archived=false;p.closedOn=null;v99Invalidate();persist();render();toast('Cuenta reabierta con su historial intacto.');return;
+  }
   p.archived=!p.archived;persist();render();toast(p.archived?'Archivado sin borrar el historial.':'Producto reactivado.');return;
  }
  if(cmd!=='delete'||p.systemCash)return;
@@ -7414,7 +7428,33 @@ if(cmd==='toggle'){
  if(subjectIds.has(ui.vBanksProductDetail?.id))ui.vBanksProductDetail=null;
  v99Invalidate();persist();render();toast('Registro y movimientos asociados eliminados.');
 }
-function productControls(kind,id,archived=false){if(kind==='account'&&account(id)?.kind==='cash')return '<span class="pill green">Permanente</span>';if(kind==='loan'||kind==='card')return `<span class="product-controls"><button class="btn sm ghost" data-act="productArchive" data-kind="${kind}" data-id="${id}">${archived?'Reactivar':'Cancelar'}</button><button class="btn sm ghost" data-act="productDelete" data-kind="${kind}" data-id="${id}">Eliminar</button>${archived?'<span class="pill">Cancelado · archivado</span>':''}</span>`;return `<span class="product-controls"><button class="btn sm ghost" data-act="productArchive" data-kind="${kind}" data-id="${id}">${archived?'Reactivar':'Archivar'}</button><button class="btn sm ghost" data-act="productDelete" data-kind="${kind}" data-id="${id}">Eliminar</button></span>`}
+/* Cerrar una cuenta: conserva movimientos y saldos pasados. Si queda saldo, se mueve con una transferencia normal el día del cierre. */
+const accountLastMove=a=>v115AccountTransactions(a.id).reduce((d,t)=>t.date>d?t.date:d,a.opened||'2000-01-01');
+function accountCloseTargets(a){return db.accounts.filter(x=>x.id!==a.id&&x.currency===a.currency&&!isHidden(x))}
+function accountCloseForm(a){
+ const balance=getAccountBalance(a),targets=accountCloseTargets(a),amount=money(Math.abs(balance),a.currency,2);
+ const linked=[...(db.recurring||[]).filter(r=>r.active!==false&&r.source==='account:'+a.id),...(db.incomeSchedules||[]).filter(x=>x.active!==false&&x.accountId===a.id),
+  ...(db.loans||[]).filter(l=>!l.archived&&l.postingMode==='auto'&&l.autoAccountId===a.id)].map(x=>x.name);
+ modal('Cerrar cuenta',`<div class="form-full account-close"><strong>${sanitize(a.name)}</strong><p>Sus movimientos y saldos anteriores se conservan. Ya no podrás elegirla en registros nuevos y puedes reabrirla cuando quieras.</p>${linked.length?`<p class="account-close-warn">Todavía la usan: ${sanitize(linked.join(', '))}. Cámbiales la cuenta para que no queden sin registrar.</p>`:''}</div>
+ ${formItem('closedOn','Fecha de cierre',today(),'date',`required min="${accountLastMove(a)}" max="${today()}"`)}
+ ${balance?formSelect('targetId',balance>0?`Mover ${amount} a`:`Cubrir ${amount} desde`,[['','Elegir'],...targets.map(x=>[x.id,v116AccountLabel(x)])],'','required'):''}`,'accountCloseForm');
+ const f=document.getElementById('accountCloseForm');f.dataset.id=a.id;f.querySelector('[type=submit]').textContent='Cerrar cuenta';
+}
+function closeAccount(a,v){
+ if(!a||a.archived||a.kind==='cash')throw Error('Esta cuenta no se puede cerrar.');
+ const day=v.closedOn,balance=getAccountBalance(a);
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(day||'')||day>today())throw Error('Indica una fecha de cierre válida.');
+ if(day<accountLastMove(a))throw Error('La cuenta tiene movimientos posteriores a esa fecha.');
+ if(balance){
+  const other=accountCloseTargets(a).find(x=>x.id===v.targetId);if(!other)throw Error('Elige una cuenta para el saldo pendiente.');
+  if(day<(other.opened||day))throw Error('Esa cuenta se abrió después de la fecha de cierre.');
+  const [from,to]=balance>0?[a,other]:[other,a],amount=rnd(Math.abs(balance));
+  db.transactions.push({id:uuid(),created:new Date().toISOString(),type:'transfer',flowMode:'own',date:day,accountId:from.id,toAccountId:to.id,currency:a.currency,amount,sourceAmount:amount,targetAmount:amount,transferFee:0,transferTaxable:'no',transferSpeed:'normal',category:'',subcategory:'',tags:'',note:('Cierre de cuenta · '+a.name).slice(0,180),fxRateSnapshot:num(db.settings.fx)});
+ }
+ financeAudit('cuenta',a.id,'cierre',{closedOn:null},{closedOn:day});
+ a.archived=true;a.closedOn=day;ui.vBanksProductDetail=null;ui.accountId=null;v99Invalidate();
+}
+function productControls(kind,id,archived=false){if(kind==='account'&&account(id)?.kind==='cash')return '<span class="pill green">Permanente</span>';if(kind==='loan'||kind==='card')return `<span class="product-controls"><button class="btn sm ghost" data-act="productArchive" data-kind="${kind}" data-id="${id}">${archived?'Reactivar':'Cancelar'}</button><button class="btn sm ghost" data-act="productDelete" data-kind="${kind}" data-id="${id}">Eliminar</button>${archived?'<span class="pill">Cancelado · archivado</span>':''}</span>`;return `<span class="product-controls"><button class="btn sm ghost" data-act="productArchive" data-kind="${kind}" data-id="${id}">${kind==='account'?archived?'Reabrir cuenta':'Cerrar cuenta':archived?'Reactivar':'Archivar'}</button><button class="btn sm ghost" data-act="productDelete" data-kind="${kind}" data-id="${id}">Eliminar</button></span>`}
 function visibilityControl(){let hidden=[...db.banks,...db.accounts,...db.cards,...db.loans,...db.certificates].filter(x=>x.archived).length;return `<button class="btn sm ${ui.showHidden?'soft':'ghost'}" data-act="toggleHidden">${ui.showHidden?'Ocultar archivados':'Ver archivados'} · ${hidden}</button>`}
 
 let _chartTip=null;
@@ -8055,7 +8095,7 @@ document.addEventListener('change',async e=>{
  finally{e.target.value='';}
 },true);
 
-document.addEventListener('submit',e=>{let form=e.target;if(!['personalTxEditForm','bankForm','categoryForm','accountForm','cardForm','loanForm','recurringForm','budgetForm','transactionForm','settingsForm','certificateForm','benefitRuleForm','annualFeeForm','rewardReceivedForm','perkUsageForm','personalForm','personalPaymentForm','benefitLedgerForm','recurringPaymentConfirmForm'].includes(form.id))return;e.preventDefault();let v=fromForm(form),id=form.dataset.id;
+document.addEventListener('submit',e=>{let form=e.target;if(!['personalTxEditForm','bankForm','categoryForm','accountCloseForm','accountForm','cardForm','loanForm','recurringForm','budgetForm','transactionForm','settingsForm','certificateForm','benefitRuleForm','annualFeeForm','rewardReceivedForm','perkUsageForm','personalForm','personalPaymentForm','benefitLedgerForm','recurringPaymentConfirmForm'].includes(form.id))return;e.preventDefault();let v=fromForm(form),id=form.dataset.id;
 const cardBefore=form.id==='cardForm'?JSON.parse(JSON.stringify(db.cards)):null,rulesBefore=(db.ruleVersions||[]).slice();
 const loanBefore=form.id==='loanForm'?{
  loans:JSON.parse(JSON.stringify(db.loans)),transactions:db.transactions.slice(),
@@ -8136,6 +8176,7 @@ case 'categoryForm':{
  if(emoji&&typeof window.v920SaveEmoji==='function')window.v920SaveEmoji(kind,chosen||newName,chosen?sub:'',emoji);
  break;
 }
+case 'accountCloseForm':closeAccount(account(id),v);break;
 case 'accountForm':{let prev=account(id),use=prev&&db.transactions.some(t=>t.accountId===id||t.toAccountId===id);if(use&&prev.currency!==v.currency)throw Error('No cambies la moneda de una cuenta con movimientos; crea otra cuenta para evitar distorsión histórica.');let entry={id:id||uuid(),name:v.name.trim(),bankId:v.bankId,bank:bank(v.bankId)?.name||'',kind:v.kind,currency:v.currency,opening:rnd(v.opening),opened:v.opened,last4:v.last4||'',annualRate:num(v.annualRate),acquiredOn:validAcquiredOn(v.acquiredOn)};if(!entry.name||!bank(entry.bankId))throw Error('Indica el nombre y banco de la cuenta.');if(id){financeAuditDiff('cuenta',prev.id,prev,entry,['name','kind','bankId','opening','opened','annualRate','last4','acquiredOn']);Object.assign(prev,entry)}else{db.accounts.push(entry);try{financeSnapshot('cuenta',entry.id,{currency:entry.currency,kind:entry.kind,opened:entry.opened,annualRate:num(entry.annualRate)},{opening:rnd(entry.opening)})}catch(_){}}break}
 case 'cardForm':{let entry={id:id||uuid(),name:v.name.trim(),bankId:v.bankId,bank:bank(v.bankId)?.name||'',last4:v.last4||'',acquiredOn:validAcquiredOn(v.acquiredOn),network:v.network||'other',tier:v.tier||'classic',cutDay:num(v.cutDay),dueDay:num(v.dueDay),limitDOP:rnd(v.limitDOP),limitUSD:rnd(v.limitUSD),openingDOP:rnd(v.openingDOP),openingUSD:rnd(v.openingUSD),openingBilledDOP:rnd(v.openingBilledDOP),openingBilledUSD:rnd(v.openingBilledUSD),overdraftDOP:rnd(num(v.limitDOP)*num(v.overdraftPctDOP)/100),overdraftUSD:rnd(num(v.limitUSD)*num(v.overdraftPctUSD)/100),overdraftPctDOP:num(v.overdraftPctDOP),overdraftPctUSD:num(v.overdraftPctUSD),cashbackPct:card(id)?.cashbackPct||0,annualFeeDOP:v.annualFeeCurrency==='DOP'?rnd(v.annualFeeAmount):0,annualFeeUSD:v.annualFeeCurrency==='USD'?rnd(v.annualFeeAmount):0,annualFeeAmount:rnd(v.annualFeeAmount),annualFeeCurrency:v.annualFeeCurrency,annualFeeRenewal:v.annualFeeRenewal||'',rewardsProgram:card(id)?.rewardsProgram||'cashback',rewardsName:card(id)?.rewardsName||'',benefitsDescription:card(id)?.benefitsDescription||'',benefitRules:card(id)?.benefitRules||[],opened:v.opened,minPct:num(v.minPct),minFloor:Math.max(0,num(v.minFloor)),aprDOP:num(v.aprDOP),aprUSD:num(v.aprUSD),advanceFeePct:Number(v.advanceFeePct),sharedLimitWith:v.sharedLimitWith&&v.sharedLimitWith!==id&&card(v.sharedLimitWith)?v.sharedLimitWith:''};if(!entry.name||!bank(entry.bankId))throw Error('Indica el nombre y banco de la tarjeta.');if(!Number.isFinite(entry.advanceFeePct)||entry.advanceFeePct<0||entry.advanceFeePct>100)throw Error('La comisión de avance debe estar entre 0% y 100%.');if([entry.limitDOP,entry.limitUSD,entry.openingDOP,entry.openingUSD].some(x=>x<0))throw Error('Los límites y deudas iniciales no pueden ser negativos.');if([entry.openingBilledDOP,entry.openingBilledUSD,entry.overdraftDOP,entry.overdraftUSD,entry.annualFeeDOP,entry.annualFeeUSD].some(x=>x<0)||entry.overdraftPctDOP>1000||entry.overdraftPctUSD>1000||entry.openingBilledDOP>entry.openingDOP||entry.openingBilledUSD>entry.openingUSD)throw Error('La deuda al corte no puede superar la deuda inicial; los sobregiros no pueden ser negativos.');if(!Number.isInteger(entry.cutDay)||entry.cutDay<1||entry.cutDay>31||!Number.isInteger(entry.dueDay)||entry.dueDay<1||entry.dueDay>31)throw Error('El día de corte y el de pago deben ser enteros entre 1 y 31.');
  if(!/^\d{0,4}$/.test(entry.last4||''))throw Error('Los últimos dígitos deben contener hasta cuatro números.');
@@ -10004,7 +10045,7 @@ function v40PostRecurring(r,due){
 function v40PostLoan(l,due){
  const key=`loan:${l.id}:${due}`;
  if(db.transactions.some(t=>t.scheduleKey===key))return false;
- const a=account(l.autoAccountId);if(!a||a.currency!==l.currency)throw Error('Cuenta de débito no válida para '+l.name);
+ const a=account(l.autoAccountId);if(!a||a.archived||a.currency!==l.currency)throw Error('Cuenta de débito no válida para '+l.name);
  const st=loanStatus(l);if(st.settled||st.balance<=.005)return false;
  const rate=due>=(l.rateEffectiveFrom||'0001-01-01')?num(l.currentRate??l.rate):num(l.rate);
  const interest=v49LoanPeriodInterest(l,st.balance,due);
@@ -17392,7 +17433,7 @@ document.addEventListener('click',function(event){
   const validDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d||''));
   const cDate=d=>validDate(d)?prettyDate(d):'Sin fecha';
   const bankCaption=b=>sanitize(String(b||'Sin institución'));
-  const btn=(label,act,o={})=>`<button type="button" class="vbd-btn${o.primary?' is-primary':''}" data-act="${act}"${o.id?` data-id="${sanitize(o.id)}"`:''}${o.mode?` data-mode="${o.mode}"`:''}>${o.ico?icon(o.ico):''}<span>${label}</span></button>`;
+  const btn=(label,act,o={})=>`<button type="button" class="vbd-btn${o.primary?' is-primary':''}" data-act="${act}"${o.id?` data-id="${sanitize(o.id)}"`:''}${o.mode?` data-mode="${o.mode}"`:''}${o.kind?` data-kind="${o.kind}"`:''}>${o.ico?icon(o.ico):''}<span>${label}</span></button>`;
   const facts=(title,rows,note)=>`<section class="vbd-card"><h3>${title}</h3><dl class="vbd-facts">${rows.map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>${note?`<p class="vbd-note">${note}</p>`:''}</section>`;
   const tx=(list,currency)=>list.length?`<ul class="vbd-tx">${list.slice(0,15).map(t=>`<li><span class="vbd-tx-mark">${icon(t.type==='income'?'up':t.type==='transfer'?'cycle':'down')}</span><span class="vbd-tx-copy"><strong>${sanitize(transactionTitle(t))}</strong><small>${cDate(t.date)} · ${sanitize(TRANSL[t.type]||t.type)}</small></span><b>${txDisplay(t)}</b><button type="button" class="vbd-tx-edit" data-act="editTransaction" data-id="${t.id}" aria-label="Editar movimiento">${icon('receipt')}</button></li>`).join('')}</ul>`:'<p class="vbd-empty">Aún no hay movimientos vinculados a este producto.</p>';
   const activity=(title,list,currency)=>`<section class="vbd-card"><header class="vbd-card-head"><h3>${title}</h3><span>${list.length}</span></header>${tx(list,currency)}</section>`;
@@ -17406,10 +17447,10 @@ document.addEventListener('click',function(event){
   vBanksAccountDetail=function(selected){
     const list=recentTx().filter(t=>t.accountId===selected.id||t.toAccountId===selected.id);
     const isCash=cash(selected),balance=num(getAccountBalance(selected));
-    return shell({kind:'account',back:'Todas mis cuentas',kicker:`${isCash?'EFECTIVO PERSONAL':'CUENTA BANCARIA'} · ${selected.currency}`,title:sanitize(selected.name),sub:isCash?'Billetera permanente':bankCaption(bankOf(selected)),label:'SALDO DISPONIBLE',amount:fmt(balance,selected.currency),
+    return shell({kind:'account',back:'Todas mis cuentas',kicker:`${isCash?'EFECTIVO PERSONAL':selected.archived?'CUENTA CERRADA':'CUENTA BANCARIA'} · ${selected.currency}`,title:sanitize(selected.name),sub:isCash?'Billetera permanente':bankCaption(bankOf(selected)),label:'SALDO DISPONIBLE',amount:fmt(balance,selected.currency),
       foot:[isCash?'No depende de un banco':selected.kind==='savings'?'Ahorros':'Corriente',selected.last4?'•••• '+sanitize(selected.last4):'Movimientos reales'],
-      actions:btn('Recibir','guidedFlow',{mode:'income',ico:'up',primary:true,id:isCash?selected.id:undefined})+(isCash?btn('Pagar','guidedFlow',{mode:'spend',ico:'down',id:selected.id}):'')+btn(isCash?'Transferir':'Enviar','guidedFlow',{mode:'own',ico:'cycle',id:isCash?selected.id:undefined})+btn(isCash?'Editar efectivo':'Editar',isCash?'addCashWallet':'editAccount',{id:selected.id,ico:'receipt'}),
-      facts:facts('Información de la cuenta',[['Saldo inicial',fmt(selected.opening,selected.currency)],['Fecha de apertura',cDate(selected.opened)],['Interés mensual orientativo',fmt(Math.max(0,balance)*num(selected.annualRate)/1200,selected.currency)],['Movimientos registrados',String(list.length)]],'El interés es una estimación, no un ingreso contabilizado.'),
+      actions:selected.archived?btn('Reabrir','productArchive',{id:selected.id,ico:'cycle',kind:'account'}):btn('Recibir','guidedFlow',{mode:'income',ico:'up',primary:true,id:isCash?selected.id:undefined})+(isCash?btn('Pagar','guidedFlow',{mode:'spend',ico:'down',id:selected.id}):'')+btn(isCash?'Transferir':'Enviar','guidedFlow',{mode:'own',ico:'cycle',id:isCash?selected.id:undefined})+btn(isCash?'Editar efectivo':'Editar',isCash?'addCashWallet':'editAccount',{id:selected.id,ico:'receipt'}),
+      facts:facts('Información de la cuenta',[['Saldo inicial',fmt(selected.opening,selected.currency)],['Fecha de apertura',cDate(selected.opened)],...(selected.archived&&selected.closedOn?[['Fecha de cierre',cDate(selected.closedOn)]]:[]),['Interés mensual orientativo',fmt(Math.max(0,balance)*num(selected.annualRate)/1200,selected.currency)],['Movimientos registrados',String(list.length)]],'El interés es una estimación, no un ingreso contabilizado.'),
       side:activity('Actividad reciente',list,selected.currency)+(isCash?'':manage('Administrar esta cuenta','account',selected.id,selected.archived))});
   };
   vBanksCertificateDetail=function(selected){
@@ -17606,7 +17647,7 @@ function v726LinkedPage(){
  const countActive=rows.filter(x=>!x.archived).length;
  return `<div class="v726-linked-page" aria-label="Gestión de cuentas vinculadas"><div class="v726-linked-intro"><h2>Productos registrados</h2></div>
  <div class="v726-linked-tabs" role="group" aria-label="Estado de productos">${[['all','Todas',rows.length],['active','Activas',countActive],['archived','Archivadas',rows.length-countActive]].map(([v,label,n])=>`<button type="button" class="${filter===v?'is-active':''}" data-v726-linked-filter="${v}" aria-pressed="${filter===v}">${label} <small>${n}</small></button>`).join('')}</div>
- <div class="v726-linked-list">${visible.length?visible.map(x=>`<article class="v726-linked-record"><span class="v726-linked-icon">${x.kind==='bank'?bankLogoMark((db.banks||[]).find(b=>String(b.id)===x.id),'v726-record-logo'):icon(x.ico)}</span><div class="v726-linked-detail"><strong>${sanitize(x.name)}</strong><small>${x.kind==='bank'?sanitize(x.type):sanitize(x.type)+' · '+sanitize(v726CleanText(x.bank,70))}</small>${x.archived?'<span class="v726-linked-status is-archived">Archivada</span>':''}</div><div class="v726-linked-actions"><button type="button" class="cfg-view" data-v726-linked-open="${x.kind}" data-v726-id="${sanitize(x.id)}" aria-label="Consultar ${sanitize(x.name)}">Ver</button><details class="cfg-more"><summary aria-label="Más acciones de ${sanitize(x.name)}">⋯</summary><div class="cfg-menu">${x.kind==='account'?`<button type="button" data-act="editAccount" data-id="${sanitize(x.id)}">Editar</button>`:''}<button type="button" data-v726-linked-toggle="${x.kind}" data-v726-id="${sanitize(x.id)}">${x.archived?'Reactivar':'Archivar'}</button><button type="button" class="danger" data-act="productDelete" data-kind="${x.kind}" data-id="${sanitize(x.id)}">Eliminar</button></div></details></div></article>`).join(''):`<div class="v726-linked-empty">No hay productos en esta categoría.</div>`}</div>
+ <div class="v726-linked-list">${visible.length?visible.map(x=>`<article class="v726-linked-record"><span class="v726-linked-icon">${x.kind==='bank'?bankLogoMark((db.banks||[]).find(b=>String(b.id)===x.id),'v726-record-logo'):icon(x.ico)}</span><div class="v726-linked-detail"><strong>${sanitize(x.name)}</strong><small>${x.kind==='bank'?sanitize(x.type):sanitize(x.type)+' · '+sanitize(v726CleanText(x.bank,70))}</small>${x.archived?`<span class="v726-linked-status is-archived">${x.kind==='account'?'Cerrada':'Archivada'}</span>`:''}</div><div class="v726-linked-actions"><button type="button" class="cfg-view" data-v726-linked-open="${x.kind}" data-v726-id="${sanitize(x.id)}" aria-label="Consultar ${sanitize(x.name)}">Ver</button><details class="cfg-more"><summary aria-label="Más acciones de ${sanitize(x.name)}">⋯</summary><div class="cfg-menu">${x.kind==='account'?`<button type="button" data-act="editAccount" data-id="${sanitize(x.id)}">Editar</button>`:''}<button type="button" data-v726-linked-toggle="${x.kind}" data-v726-id="${sanitize(x.id)}">${x.kind==='account'?x.archived?'Reabrir':'Cerrar':x.archived?'Reactivar':'Archivar'}</button><button type="button" class="danger" data-act="productDelete" data-kind="${x.kind}" data-id="${sanitize(x.id)}">Eliminar</button></div></details></div></article>`).join(''):`<div class="v726-linked-empty">No hay productos en esta categoría.</div>`}</div>
  </div>`;
 }
 function v726ProfilePane(){
@@ -19451,7 +19492,7 @@ window.__f360RecurringVisualAdapter={
   form.addEventListener('input',update);form.addEventListener('change',update);
   form.addEventListener('submit',e=>{
    const selected=lookupAccount(form.elements.accountId?.value);const amount=Number(form.elements.amount?.value);
-   if(!selected||selected.archived){e.preventDefault();e.stopImmediatePropagation();if(typeof toast==='function')toast('Selecciona una cuenta activa para registrar el ingreso.');form.elements.accountId?.focus();return;}
+   if(!selected||selected.archived&&db.transactions.find(t=>t.id===form.dataset.id)?.accountId!==selected.id){e.preventDefault();e.stopImmediatePropagation();if(typeof toast==='function')toast('Selecciona una cuenta activa para registrar el ingreso.');form.elements.accountId?.focus();return;}
    if(!(Number.isFinite(amount)&&amount>0)){e.preventDefault();e.stopImmediatePropagation();if(typeof toast==='function')toast('El ingreso debe ser mayor que cero.');form.elements.amount?.focus();return;}
   },true);
   update();
@@ -19894,7 +19935,7 @@ if(window.matchMedia?.('(hover:hover) and (pointer:fine)').matches)host.querySel
 else host.querySelector('.v749-sheet-inner')?.focus({preventScroll:true});
 }
 function setNative(f,name,value){const field=f.elements.namedItem(name);if(!field||typeof field.value!=='string')return;field.value=String(value??'');field.dispatchEvent(new Event('change',{bubbles:true}))}
-function validateEntry(s){if(!(Number(s.amount)>0)||!Number.isFinite(Number(s.amount)))return 'Introduce un importe válido mayor que cero.';if(!/^\d{4}-\d\d-\d\d$/.test(s.v749Date)||s.v749Date>today())return 'Revisa la fecha del movimiento.';if((s.mode!=='spend'||s.v749Source!=='card')&&(!acc(s.v749Account)||acc(s.v749Account).archived))return 'Selecciona una cuenta activa.';if(s.mode==='spend'&&s.v749Source==='card'&&(!cardRef(s.v749Card)||cardRef(s.v749Card).archived))return 'Selecciona una tarjeta activa.';if(s.mode==='transfer'&&s.transferKind!=='outgoing'&&(s.v749Account===s.v749ToAccount||!acc(s.v749ToAccount)||acc(s.v749ToAccount).archived))return 'Selecciona una cuenta de destino diferente.';if(s.mode==='transfer'&&s.transferKind==='outgoing'&&!s.v749Payee.trim())return 'Indica el beneficiario.';if(s.mode!=='transfer'&&!realCategories(s.mode).includes(s.preset))return 'Selecciona una categoría válida.';return ''}
+function validateEntry(s){const own=s.editId?[s.editTx?.accountId,s.editTx?.toAccountId,s.editTx?.cardId]:[],unavailable=x=>!x||x.archived&&!own.includes(x.id);if(!(Number(s.amount)>0)||!Number.isFinite(Number(s.amount)))return 'Introduce un importe válido mayor que cero.';if(!/^\d{4}-\d\d-\d\d$/.test(s.v749Date)||s.v749Date>today())return 'Revisa la fecha del movimiento.';if((s.mode!=='spend'||s.v749Source!=='card')&&(unavailable(acc(s.v749Account))))return 'Selecciona una cuenta activa.';if(s.mode==='spend'&&s.v749Source==='card'&&(unavailable(cardRef(s.v749Card))))return 'Selecciona una tarjeta activa.';if(s.mode==='transfer'&&s.transferKind!=='outgoing'&&(s.v749Account===s.v749ToAccount||unavailable(acc(s.v749ToAccount))))return 'Selecciona una cuenta de destino diferente.';if(s.mode==='transfer'&&s.transferKind==='outgoing'&&!s.v749Payee.trim())return 'Indica el beneficiario.';if(s.mode!=='transfer'&&!realCategories(s.mode).includes(s.preset))return 'Selecciona una categoría válida.';return ''}
 function continueToReview(){const s=state(),error=validateEntry(s);if(error){setError(error);return}
 if(transferCurrencies(s)&&!(transferReceived(s)>0)){setError('Introduce una tasa de cambio positiva que produzca un monto a recibir mayor que cero.');return}
 const isSpend=s.mode==='spend',mode=s.mode==='transfer'?(s.transferKind==='outgoing'?'outgoing':'own'):s.mode;
@@ -21372,7 +21413,7 @@ const G=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
  const St=()=>ui.v1191||(ui.v1191={range:12});
  const short=n=>{const a=Math.abs(n);return (n<=-.5?'-':'')+(a>=1e6?(a/1e6).toFixed(a>=1e7?0:1)+'M':a>=1e3?Math.round(a/1e3)+'K':String(Math.round(a)))};
  function serie(a){
-  const t0=today(),ends=[];
+  const t0=a.archived&&a.closedOn||today(),ends=[];
   const first=[a.opened,...db.transactions.filter(t=>t.accountId===a.id||t.toAccountId===a.id).map(t=>t.date)].filter(Boolean).sort()[0]||t0;
   let y=+first.slice(0,4),m=+first.slice(5,7);const cy=+t0.slice(0,4),cm=+t0.slice(5,7);
   while(y<cy||(y===cy&&m<=cm)){const last=new Date(y,m,0);const d=(y===cy&&m===cm)?t0:dateStr(last);ends.push({d,lab:MS[m-1]+' '+String(y).slice(2),v:getAccountBalance(a,d)});m++;if(m>12){m=1;y++}}
