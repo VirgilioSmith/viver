@@ -12667,6 +12667,18 @@ let v55DetailHtml=null;
      `<dl class="v1110-dl v1110-dl-card"><div><dt>Moneda</dt><dd>${c}</dd></div><div><dt>Tasa</dt><dd>${rate}% anual</dd></div><div><dt>Retención</dt><dd>${tax}%</dd></div><div><dt>Plazo</dt><dd>${days} días</dd></div><div><dt>Vigencia</dt><dd>${v1110Date(v1110Val(f,'startDate'))} – ${v1110Date(v1110Val(f,'maturityDate'))}</dd></div><div><dt>Cobro de intereses</dt><dd>${v1110Esc(v1110Txt(f,'payoutFrequency'))}</dd></div><div><dt>Capital</dt><dd>${v1110Val(f,'capitalMode')==='pending'?'Pendiente de constituir':'Ya constituido'}</dd></div></dl>`+
      v1110Note('Estimación simple, base 365 días. No se descontará de nuevo de tu cuenta.')+`<p class="v1110-help">El saldo invertido se registra como activo distinto del efectivo. Para disminuir una cuenta al constituirlo, usa «Constitución» después de crearlo. Nunca registres de nuevo la salida si ya está reflejada en el saldo inicial.</p>`+`<button type="button" class="v1110-edit v1110-edit-solo" data-edit-step="0" data-edit-field="name">${v1110Ico('pencil')}<u>Editar</u></button>`}}
  };
+ /* Móvil: nombres cortos y texto guía en los campos vacíos de la lista (tarjeta, cuenta y préstamo). */
+ function v1110Lista(f){
+  if(!isMobileViewport()||!['cardForm','accountForm','loanForm'].includes(f.id))return;
+  const corto={originationDate:'Primera cuota pagada',lastPaidDate:'Última cuota pagada',openingDebt:'Saldo actual',insuranceCharge:'Cobro del seguro',insuranceBasis:'Se expresa en',disbursementAccountId:'Cuenta del desembolso',acquiredOn:'Adquirido en',closingCostMode:'Cobro del cierre',adminFees:'Gastos administrativos',adminFeesMode:'Cobro administrativo',minPct:'Pago mínimo (%)',minFloor:'Monto mínimo',openingBilledDOP:'Ya facturado · RD$',openingBilledUSD:'Ya facturado · US$'};
+  for(const c of f.querySelectorAll('.field[name]')){
+   const lab=c.closest('label,.v1110-field')?.querySelector('.filter-label,.v1110-lab');if(!lab)continue;
+   if(corto[c.name])lab.textContent=corto[c.name];
+   const optional=/\s*\(opcional\)$/i.test(lab.textContent);if(optional)lab.textContent=lab.textContent.replace(/\s*\(opcional\)$/i,'');
+   if(c.type==='month'||c.type==='date'){const vacio=()=>{lab.parentElement.classList.toggle('v1110-vacio',!c.value);lab.parentElement.dataset.guia=c.type==='month'?'Elegir mes':'Elegir fecha'};c.addEventListener('input',vacio);c.addEventListener('change',vacio);vacio()}
+   else if('placeholder' in c&&!c.placeholder)c.placeholder=c.name==='last4'?'0000':c.type==='number'&&!optional?'0.00':optional?'Opcional':'Escribe aquí';
+  }
+ }
  /* Motor: cabecera, pasos, validación por paso, pie con un único botón principal. */
  function v1110Enhance(f){
   const cfg=V1110[f?.id];if(!cfg||f.dataset.v1110)return;
@@ -12699,7 +12711,7 @@ let v55DetailHtml=null;
   f.addEventListener('click',e=>{const b=e.target.closest('.v1110-edit');if(!b)return;e.preventDefault();go(+b.dataset.editStep||0);const t=b.dataset.editField&&f.elements.namedItem(b.dataset.editField);const el=t&&(t.tagName?t:t[0]);setTimeout(()=>{const w=el?.closest('.v1110-field,label');w?.scrollIntoView?.({block:'center'});if(el&&!el.classList.contains('v1110-native')&&el.focus)try{el.focus({preventScroll:true})}catch(_){}},60)});
   f.addEventListener('keydown',e=>{if(e.key==='Enter'&&cur<total-1&&e.target.tagName!=='TEXTAREA'&&!e.target.closest('button')){e.preventDefault();next.click()}});
   f.addEventListener('submit',e=>{if(cur<total-1){e.preventDefault();e.stopImmediatePropagation();next.click()}},true);
-  go(0);
+  go(0);v1110Lista(f);
  }
  /* Préstamo: conserva su asistente de 3 pasos (v83/v87) y adopta la misma piel universal. */
  function v1110Loan(f){
@@ -12724,7 +12736,7 @@ let v55DetailHtml=null;
   const ci=q('currentInstallment');if(ci){const w=document.createElement('div');w.className='v1110-affix';ci.before(w);w.append(ci);w.insertAdjacentHTML('beforeend','<i>0 = calcular</i>')}
   const kp=f.querySelector('.v48-kind-pick');if(kp){const b0=kp.querySelector('[data-v48-loan-mode=new] b');if(b0)b0.textContent='Nuevo'}if(kp&&!kp.previousElementSibling?.classList.contains('v1110-lab'))kp.insertAdjacentHTML('beforebegin','<span class="v1110-lab">Estado del préstamo</span>');
   const ik=q('insuranceKind');
-  if(ik&&!edit){ik.value='none';const im0=q('insuranceMonthly');if(im0)im0.value='0'}
+  if(ik&&!edit){ik.value='none';const im0=q('insuranceMonthly');if(im0)im0.value='0';v1110Fire(ik,'change')}
   setLab('insuranceKind','Tipo de cobertura');
   if(ik){const grid=ik.closest('.v87-field-grid');if(grid){const row=document.createElement('div');row.className='v1110-toggle';row.innerHTML='<span>¿Incluye seguro?</span><b class="v1110-tstate"></b><button type="button" role="switch" class="v1110-sw" aria-label="¿Incluye seguro?"></button>';grid.before(row);let last=ik.value!=='none'?ik.value:'vida';const sw=row.querySelector('.v1110-sw');
    const paint=()=>{const on=ik.value!=='none';sw.setAttribute('aria-checked',String(on));row.querySelector('.v1110-tstate').textContent=on?'Sí':'No';grid.hidden=!on};
@@ -12748,6 +12760,7 @@ let v55DetailHtml=null;
     conf.innerHTML=`<h3 class="v1110-ct">Confirma tu préstamo</h3><p class="v1110-lead">Revisa los datos antes de crearlo.</p>`+v1110Hero(bk?bankLogoMark(bk,'v1110-logo'):`<span class="v1110-logo v1110-glyph">${v1110Ico('building')}</span>`,bk?.name||'Institución',v1110Val(f,'name')||'Préstamo','<small>Capital original</small><b>'+v1110Esc(v1110Money(n('principal'),cur,0))+'</b>','v1110-hero-div')+v1110Rows(rows)};
    new MutationObserver(()=>{if(!panel.hidden)render()}).observe(panel,{attributes:true,attributeFilter:['hidden']});
    conf.addEventListener('click',e=>{const b=e.target.closest('.v1110-edit');if(!b)return;e.preventDefault();f._v83Switch?.(+b.dataset.editStep||0);const t=b.dataset.editField&&q(b.dataset.editField);setTimeout(()=>{const el=t&&(t._tw||t);try{el?.focus?.({preventScroll:true})}catch(_){}},80)})}
+  v1110Lista(f);
 
  }
  /* Registro de ingreso y gasto (web): sin panel lateral. La capacidad de endeudamiento y el aviso viven dentro del formulario. */
