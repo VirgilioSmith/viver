@@ -14976,7 +14976,7 @@ function vHorizonPage(){
  const totals=[...h.totals.values()],cuts=totals.reduce((t,x)=>t+x.cents,0),missing=totals.reduce((t,x)=>t+x.missing,0);
  const income=h.incomes.reduce((t,x)=>t+x.cents,0);
  const cardRows=(db.cards||[]).map(c=>{const items=h.obligations.filter(o=>o.kind==='card'&&o.cardId===c.id),amount=items.reduce((n,o)=>n+o.cents,0),dates=[...new Set(items.map(o=>o.due))].sort();return {c,amount,dates}}).sort((a,b)=>b.amount-a.amount||String(a.c.name||'').localeCompare(String(b.c.name||'')));
- const short=v=>v>0?'is-short':'is-ok';
+ const short=v=>v>0?'is-short':'is-ok',mobile=isMobileViewport(),gap=v=>!mobile?n(v):v>0?'Faltan '+n(v):'Cubierto';
  const fmt=c=>`<span data-hz-money="${h.ccy}">${vHzMoney(c,h.ccy)}</span>`;
  const paymentButton=(cell,label)=>`<button type="button" data-hz-cell="${cell.date}" title="${sanitize(vHzMoney(cell.cents,h.ccy))}" aria-label="Vencimiento del ${sanitize(prettyDate(cell.date))}: ${sanitize(vHzMoney(cell.cents,h.ccy))}, faltante ${sanitize(vHzMoney(cell.missing,h.ccy))}">${label}</button>`;
  // Cada mes es una columna editorial: KPI arriba y sus cortes debajo; los días se alinean entre columnas.
@@ -14984,9 +14984,9 @@ function vHorizonPage(){
   const m=h.byMonth.get(p),t=h.totals.get(p),cover=t.cents?Math.floor((t.cents-t.missing)/t.cents*100):100;
   const body=rows.map(day=>{const d=p+'-'+String(day).padStart(2,'0'),cell=h.cells.get(d);
    if(!cell)return isMobileViewport()?'':`<tr><th scope="row">${day}</th><td class="hz-none">—</td><td class="hz-none">—</td></tr>`;
-   return `<tr><th scope="row">${day}</th><td class="hz-amt">${paymentButton(cell,`<span data-hz-money="${h.ccy}">${n(cell.cents)}</span>`)}</td><td class="hz-miss ${short(cell.missing)}">${n(cell.missing)}</td></tr>`}).join('');
+   return `<tr><th scope="row">${mobile?prettyDate(d).replace(/\s+de\s+\d{4}$/i,''):day}</th><td class="hz-amt">${paymentButton(cell,`<span data-hz-money="${h.ccy}">${n(cell.cents)}</span>`)}</td><td class="hz-miss ${short(cell.missing)}">${gap(cell.missing)}</td></tr>`}).join('');
   return `<section class="hz-col" aria-label="${sanitize(vHzMonth(p))}">
-   <header><h4>${vHzMonth(p)}</h4><span>${cover}% cubierto</span></header>
+   <header><h4>${vHzMonth(p)}</h4><span class="${short(t.missing)}">${mobile?(!t.cents?'Sin pagos':t.missing>0?cover+'% cubierto':'Cubierto'):cover+'% cubierto'}</span></header>
    <dl class="hz-col-kpi"><div><dt>A pagar</dt><dd>${fmt(t.cents)}</dd></div><div><dt title="Ingresos registrados del mes más cobros programados pendientes, sin duplicarlos">Ingresos</dt><dd>${fmt(m.income)}</dd></div><div class="hz-col-gap"><dt>Dinero faltante</dt><dd class="${short(t.missing)}">${fmt(t.missing)}</dd></div><div><dt title="Dinero con el que entras al mes: liquidez y cobros de meses anteriores, ya descontados los pagos">Llega del mes anterior</dt><dd>${fmt(m.open)}</dd></div><div><dt title="Lo que queda al terminar el mes, incluida la quincena de fin de mes; baja a medida que pagas y pasa al mes siguiente">Queda al cierre</dt><dd>${fmt(m.close)}</dd></div></dl>
    <i class="hz-bar" aria-hidden="true"><b style="width:${cover}%"></b></i>
    <table class="hz-grid"><thead><tr><th scope="col">Día</th><th scope="col">Pago</th><th scope="col">Faltante</th></tr></thead>
@@ -14997,7 +14997,7 @@ function vHorizonPage(){
  return `<div class="hz" data-hz-root>
   ${isMobileViewport()?'<header class="vflow-title hz-title"><div class="vflow-title-t"><h1 data-vi-title>Horizonte</h1><p>Tus pagos y tu liquidez a 90 días.</p></div></header>':''}<header class="hz-head"><div>${isMobileViewport()?'':'<p class="hz-section">Horizonte financiero</p>'}<h3>Pagos y liquidez</h3></div><div class="hz-head-side"><span>Próximos 90 días</span>${vHzSelector()}</div></header>
   <div class="hz-kpis"><div><span>Próximos pagos</span><strong>${fmt(cuts)}</strong></div><div><span>Dinero adicional necesario</span><strong class="${short(missing)}">${fmt(missing)}</strong></div></div>
-  ${earlier.length?`<details class="hz-earlier"><summary>Vencimientos pendientes de meses anteriores</summary><table class="hz-grid"><tbody>${earlier.map(cell=>`<tr><th scope="row">${prettyDate(cell.date)}</th><td class="hz-amt">${paymentButton(cell,fmt(cell.cents))}</td><td class="hz-miss ${short(cell.missing)}">${n(cell.missing)}</td></tr>`).join('')}</tbody></table></details>`:''}
+  ${earlier.length?`<details class="hz-earlier"><summary>Vencimientos pendientes de meses anteriores</summary><table class="hz-grid"><tbody>${earlier.map(cell=>`<tr><th scope="row">${mobile?prettyDate(cell.date).replace(/\s+de\s+/g,' '):prettyDate(cell.date)}</th><td class="hz-amt">${paymentButton(cell,fmt(cell.cents))}</td><td class="hz-miss ${short(cell.missing)}">${gap(cell.missing)}</td></tr>`).join('')}</tbody></table></details>`:''}
   ${rows.length?'':`<p class="hz-empty">No hay pagos de tarjeta en los próximos 90 días.</p>`}
   <div class="hz-cols">${h.months.map(column).join('')}</div>
   ${cardRows.length?`<details class="hz-earlier" data-hz-cards><summary>Todas las tarjetas · ${cardRows.length}</summary><table class="hz-grid"><thead><tr><th scope="col">Tarjeta</th><th scope="col">Próximo vencimiento pendiente</th><th scope="col">Pagos registrados pendientes</th></tr></thead><tbody>${cardRows.map(({c,amount,dates})=>`<tr data-hz-card="${sanitize(c.id)}"><th scope="row">${sanitize(c.name||'Tarjeta')}${c.archived?' · Archivada':''}</th><td>${dates.length?prettyDate(dates[0]):'Sin pagos'}</td><td class="hz-amt">${fmt(amount)}</td></tr>`).join('')}</tbody></table></details>`:''}
@@ -21242,8 +21242,10 @@ const G=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
  /* ---------- detalle de una categoría ---------- */
  function detalle(k,c){
   const subs=subcategoryOptions(k,c);if(!Object.prototype.hasOwnProperty.call(categoryMap(k),c)){cerrar('v920-detail');return}
-  const filas=subs.map(sb=>`<li><button type="button" class="v920-sub" data-v920-emoji="${esc(k)}|${esc(c)}|${esc(sb)}" aria-label="Cambiar emoji de ${esc(sb)}">${chip(k,c,sb)}</button><span>${esc(sb)}</span><button type="button" class="v920-del" data-v920-del="${esc(k)}|${esc(c)}|${esc(sb)}" aria-label="Eliminar ${esc(sb)}">${G('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/>')}</button></li>`).join('');
+  const per=ui.month||today().slice(0,7),mt=monthlyTotals(+per.slice(0,4),+per.slice(5,7)),de=k==='ingreso'?[mt.incomeBy,mt.incomeSubBy]:[mt.expenseBy,mt.expenseSubBy],total=Math.max(0,num(de[0]?.[c])),deSub=sb=>Math.max(0,num(de[1]?.[c+'||'+sb]));
+  const filas=subs.slice().sort((a,b)=>deSub(b)-deSub(a)).map(sb=>`<li><button type="button" class="v920-sub" data-v920-emoji="${esc(k)}|${esc(c)}|${esc(sb)}" aria-label="Cambiar emoji de ${esc(sb)}">${chip(k,c,sb)}</button><span>${esc(sb)}</span>${deSub(sb)?`<b>${money(deSub(sb))}</b>`:''}<button type="button" class="v920-del" data-v920-del="${esc(k)}|${esc(c)}|${esc(sb)}" aria-label="Eliminar ${esc(sb)}">${G('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/>')}</button></li>`).join('');
   const cuerpo=`<div class="v920-head"><button type="button" class="v920-big" data-v920-emoji="${esc(k)}|${esc(c)}|" aria-label="Cambiar emoji de ${esc(c)}">${chip(k,c,'')}<small>Cambiar</small></button><div><strong>${esc(c)}</strong><span>${subs.length} ${subs.length===1?'subcategoría':'subcategorías'} · ${usos(k,c)} ${usos(k,c)===1?'movimiento':'movimientos'}</span></div></div>
+   <div class="v920-month"><span>${k==='ingreso'?'Recibido':'Gastado'} en ${MONTHS_FULL[+per.slice(5,7)-1].toLowerCase()}</span><strong>${money(total)}</strong></div>
    <p class="v920-eyebrow">Subcategorías</p><ul class="v920-subs">${filas||'<li class="v920-none">Aún no tiene subcategorías.</li>'}</ul>
    <form class="v920-add" data-v920-add="${esc(k)}|${esc(c)}"><input type="text" name="sub" maxlength="55" placeholder="Nueva subcategoría" aria-label="Nueva subcategoría" autocomplete="off"/><button type="submit">Añadir</button></form>
    <button type="button" class="v920-danger" data-v920-del="${esc(k)}|${esc(c)}|">Eliminar categoría</button><p class="v920-note">Los movimientos anteriores conservan su clasificación.</p>`;
@@ -21252,33 +21254,31 @@ const G=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
   capa('v920-detail','Categoría',cuerpo);
  }
  /* ---------- página ---------- */
+ // Lista común de PC y móvil: primero lo que tuvo movimientos en el mes, de mayor a menor; después el resto.
+ function listado(k,st){
+  const cats=Object.entries(categoryMap(k)),per=ui.month||today().slice(0,7),mt=monthlyTotals(+per.slice(0,4),+per.slice(5,7)),by=(k==='ingreso'?mt.incomeBy:mt.expenseBy)||{};
+  const q=String(st.q||'').toLowerCase(),amount=c=>Math.max(0,num(by[c])),used=cats.filter(([c])=>amount(c)>.005).sort((a,b)=>amount(b[0])-amount(a[0])),idle=cats.filter(([c])=>amount(c)<=.005),total=used.reduce((s,[c])=>s+amount(c),0);
+  const row=([c,subs])=>{const v=amount(c),hay=(c+' '+subs.join(' ')).toLowerCase();
+   return `<button type="button" class="vcat-row v920-row" data-v920-open="${esc(k)}|${esc(c)}" data-q="${esc(hay)}"${q&&!hay.includes(q)?' hidden':''}><span class="v1170-ic">${icon(v255TaxonomyIconName(k,c,''))}</span><span class="vcat-main"><strong>${esc(c)}</strong><small>${subs.length} ${subs.length===1?'subcategoría':'subcategorías'}</small></span>${v?`<span class="vcat-bar" aria-hidden="true"><i style="width:${v/total*100}%"></i></span><b class="v920-amt">${money(v)}</b><small class="vcat-pct">${(v/total*100).toFixed(1)}%</small>`:''}${chev}</button>`};
+  const group=(title,items,cls)=>items.length?`<section class="vcat-group"><h2>${title}</h2><div class="${cls}">${items.map(row).join('')}</div></section>`:'';
+  return {count:cats.length,nsub:cats.reduce((n,[,s])=>n+s.length,0),total,verb:k==='ingreso'?'Recibido':'Gastado',note:used.length?`En ${used.length} ${used.length===1?'categoría':'categorías'}`:'Aún sin movimientos',
+   html:cats.length?group('Con movimientos este mes',used,'vcat-used')+group(used.length?'Sin movimientos este mes':'Tus categorías',idle,'vcat-idle'):'<p class="v911-empty">No hay categorías. Crea la primera con el botón «Nueva categoría».</p>'};
+ }
  function pagina(){
-  const st=S(),k=st.kind,mapa=categoryMap(k),cats=Object.entries(mapa);
-  const nsub=cats.reduce((n,[,s])=>n+s.length,0);
-  const kpi=(ic,et,v,n)=>`<article class="v911-kpi"><header><span class="v911-kpi-ic">${ic}</span><h4>${et}</h4></header><b>${v}</b><small>${n}</small></article>`;
-  const q=String(st.q||'').toLowerCase();
-  const per=ui.month||today().slice(0,7),mt=monthlyTotals(+per.slice(0,4),+per.slice(5,7)),by=(k==='ingreso'?mt.incomeBy:mt.expenseBy)||{};
-  const filas=cats.map(([c,subs])=>`<button type="button" class="v911-row v920-row" data-v920-open="${esc(k)}|${esc(c)}" data-q="${esc((c+' '+subs.join(' ')).toLowerCase())}"${q&&!(c+' '+subs.join(' ')).toLowerCase().includes(q)?' hidden':''}><span class="v920-chip">${icon(v255TaxonomyIconName(k,c,''))}</span><span class="v911-row-info"><strong>${esc(c)}</strong><small>${subs.length} ${subs.length===1?'subcategoría':'subcategorías'}</small></span>${num(by[c])>0?`<b class="v920-amt">${money(num(by[c]))}</b>`:''}${chev}</button>`).join('');
+  const st=S(),k=st.kind,l=listado(k,st),kpi=(t,v,n)=>`<article class="v911-kpi"><header><h4>${t}</h4></header><b>${v}</b><small>${n}</small></article>`;
   return `<div class="v911 v920" data-v920="1"><div class="v911-top"><header class="v911-head"><h1>Categorías</h1>${v1170Date(ui.month||today().slice(0,7))}<button type="button" class="v911-add" data-act="addCategory" aria-label="Nueva categoría" title="Nueva categoría">${G('<path d="M12 5v14M5 12h14"/>')}</button></header>
    <div class="v911-seg" role="tablist" aria-label="Tipo de categoría"><button type="button" role="tab" aria-selected="${k==='gasto'}" class="${k==='gasto'?'is-on':''}" data-v920-kind="gasto">Gastos</button><button type="button" role="tab" aria-selected="${k==='ingreso'}" class="${k==='ingreso'?'is-on':''}" data-v920-kind="ingreso">Ingresos</button></div></div>
-   <div class="v911-kpis">${kpi(G('<path d="M4 6h16M4 12h16M4 18h10"/>'),'Categorías de '+kindName(k),String(cats.length),'En tu catálogo')}${kpi(G('<path d="M5 7h14M8 12h11M11 17h8"/>'),'Subcategorías',String(nsub),'Dentro de ellas')}</div>
+   <div class="v911-kpis vcat-kpis">${kpi(l.verb+' en el mes',money(l.total),l.note)}${kpi('Categorías',String(l.count),l.nsub+' subcategorías')}</div>
    <label class="v911-search"><span class="v911-ic">${G('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}</span><input type="search" id="v920-search" value="${esc(st.q)}" placeholder="Buscar categoría" aria-label="Buscar categoría" autocomplete="off"/></label>
-   <p class="v911-eyebrow">Tus categorías</p>
-   <div class="v911-card v920-list" id="v920-list">${filas||'<p class="v911-empty">No hay categorías. Crea la primera con el botón +.</p>'}</div></div>`;
+   <div id="v920-list" class="vcat">${l.html}</div></div>`;
  }
     function webPage(){
-     const st=S(),k=st.kind,cats=Object.entries(categoryMap(k)),nsub=cats.reduce((n,[,s])=>n+s.length,0);
-     const per=ui.month||today().slice(0,7),mt=monthlyTotals(+per.slice(0,4),+per.slice(5,7)),by=(k==='ingreso'?mt.incomeBy:mt.expenseBy)||{};
-     const q=String(st.q||'').toLowerCase();
+     const st=S(),k=st.kind,l=listado(k,st);
      const kpi=(t,v,n)=>`<article class="v1170-kpi v1170-kpi-big"><div><small>${t}</small><b>${v}</b><em>${n}</em></div></article>`;
-     const amount=c=>Math.max(0,num(by[c])),used=cats.filter(([c])=>amount(c)>.005).sort((a,b)=>amount(b[0])-amount(a[0])),idle=cats.filter(([c])=>amount(c)<=.005),total=used.reduce((s,[c])=>s+amount(c),0);
-     const verb=k==='ingreso'?'Recibido':'Gastado',row=([c,subs])=>{const v=amount(c),hay=(c+' '+subs.join(' ')).toLowerCase();
-      return `<button type="button" class="vcat-row v920-row" data-v920-open="${esc(k)}|${esc(c)}" data-q="${esc(hay)}"${q&&!hay.includes(q)?' hidden':''}><span class="v1170-ic">${icon(v255TaxonomyIconName(k,c,''))}</span><span class="vcat-main"><strong>${esc(c)}</strong><small>${subs.length} ${subs.length===1?'subcategoría':'subcategorías'}</small></span>${v?`<span class="vcat-bar" aria-hidden="true"><i style="width:${v/total*100}%"></i></span><b class="v920-amt">${money(v)}</b><small class="vcat-pct">${(v/total*100).toFixed(1)}%</small>`:''}${chev}</button>`};
-     const group=(title,items,cls)=>items.length?`<section class="vcat-group"><h2>${title}</h2><div class="${cls}">${items.map(row).join('')}</div></section>`:'';
-     return `<div class="v911 v920 v1170 v1170-cat" data-v920="1" data-v1170="cat">${vMesControl()}<section class="v1170-hero v1170-hero-cat"><div class="v1170-hero-main"><small class="vcat-label">${verb} en el mes</small><h2 class="v1170-hero-h">${money(total)}</h2><p>${used.length?`En ${used.length} ${used.length===1?'categoría':'categorías'}`:'Aún sin movimientos'}</p></div>
-       <div class="v1170-kpis v1170-k2">${kpi('Categorías',String(cats.length),k==='ingreso'?'De ingreso':'De gasto')}${kpi('Subcategorías',String(nsub),'Dentro de ellas')}</div></section>
+     return `<div class="v911 v920 v1170 v1170-cat" data-v920="1" data-v1170="cat">${vMesControl()}<section class="v1170-hero v1170-hero-cat"><div class="v1170-hero-main"><small class="vcat-label">${l.verb} en el mes</small><h2 class="v1170-hero-h">${money(l.total)}</h2><p>${l.note}</p></div>
+       <div class="v1170-kpis v1170-k2">${kpi('Categorías',String(l.count),k==='ingreso'?'De ingreso':'De gasto')}${kpi('Subcategorías',String(l.nsub),'Dentro de ellas')}</div></section>
       <div class="v1170-listhead"><div class="v1170-seg" role="tablist" aria-label="Tipo de categoría"><button type="button" role="tab" aria-selected="${k==='gasto'}" class="${k==='gasto'?'is-on':''}" data-v920-kind="gasto">Gastos</button><button type="button" role="tab" aria-selected="${k==='ingreso'}" class="${k==='ingreso'?'is-on':''}" data-v920-kind="ingreso">Ingresos</button></div><label class="v1170-search"><span>${G('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/>')}</span><input type="search" id="v920-search" value="${esc(st.q)}" placeholder="Buscar categoría…" aria-label="Buscar categoría" autocomplete="off"/></label><button type="button" class="v1170-add vcat-add" data-act="addCategory">${G('<path d="M12 5v14M5 12h14"/>')}<span>Nueva categoría</span></button></div>
-      <div id="v920-list" class="vcat">${cats.length?group('Con movimientos este mes',used,'vcat-used')+group(used.length?'Sin movimientos este mes':'Tus categorías',idle,'vcat-idle'):'<p class="v911-empty">No hay categorías. Crea la primera con «Nueva categoría».</p>'}</div></div>`;
+      <div id="v920-list" class="vcat">${l.html}</div></div>`;
     }
     pages.categories=()=>isMobileViewport()?pagina():webPage();
  /* ---------- acciones ---------- */
@@ -21926,7 +21926,7 @@ function vIntelEnsure(){
   el.async=false; // Concurrent downloads, ordered execution for the existing dependencies.
   el.src='./src/intelligence/'+file;el.onload=resolve;el.onerror=reject;document.head.appendChild(el);
  });
- const files=['engine.js?v=23','stats.js?v=2','strategy.js?v=9','discovery.js?v=12','ui.js?v=42'];
+ const files=['engine.js?v=23','stats.js?v=2','strategy.js?v=9','discovery.js?v=12','ui.js?v=43'];
  vIntelLoading=Promise.all(files.map(load)).catch(()=>null);
  return vIntelLoading;
 }

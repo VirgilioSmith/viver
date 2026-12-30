@@ -42918,24 +42918,25 @@ html body:is(.theme-black,.theme-dark) .v920-sheet{--ink:#f4f6fb;--mut:#9aa3b2;-
 .v920-big{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:var(--ac)}
 .v920-big .v920-chip{width:54px;height:54px;border-radius:16px;font-size:28px;background:color-mix(in srgb,var(--ac) 12%,transparent);display:grid;place-items:center}
 .v920-big .v920-chip svg{width:26px;height:26px}.v920-big small{font-size:12px;color:var(--mut)}
-.v920-eyebrow{margin:6px 0 0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
-.v920-subs{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.v920-subs li{display:flex;align-items:center;gap:10px;padding:8px 10px;font-size:14px}
+.v920-month{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--ac) 9%,transparent)}.v920-month span{font-size:14px;color:var(--mut)}.v920-month strong{font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.v920-eyebrow{margin:8px 0 0;font-size:15px;font-weight:600;color:var(--ink)}
+.v920-subs{list-style:none;margin:0;padding:0}.v920-subs li>b{font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.v920-subs li{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px}
 .v920-subs li+li{border-top:1px solid var(--line)}
 .v920-subs li>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 .v920-subs .v920-none{color:var(--mut);font-size:13px}
 .v920-sub{border:0;background:transparent;padding:0}
 .v920-sub .v920-chip{width:32px;height:32px;border-radius:10px;font-size:17px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 10%,transparent);color:var(--vx-accent-ink,var(--ac))}
 .v920-sub .v920-chip svg{width:17px;height:17px}
-.v920-del{width:34px;height:34px;border-radius:10px;border:0;background:transparent;color:#c8383c;display:grid;place-items:center}.v920-del svg{width:17px;height:17px}
+.v920-del{width:34px;height:34px;border-radius:10px;border:0;background:transparent;color:var(--mut);display:grid;place-items:center}.v920-del svg{width:17px;height:17px}
 .v920-add{display:flex;gap:8px}
 .v920-add input,.v920-custom input{flex:1;min-width:0;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:16px}
 .v920-add button,.v920-custom button[data-v920-use]{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--ac);color:#fff;font-weight:700;font-size:14px}
-.v920-danger{min-height:44px;border-radius:12px;border:1px solid #c8383c;background:transparent;color:#c8383c;font-weight:700;font-size:14px}
+.v920-danger{min-height:44px;border-radius:12px;border:0;background:transparent;color:#c8383c;font-weight:600;font-size:14px}
 .v920-note{margin:0;font-size:12px;color:var(--mut);text-align:center}
 .v920-custom{display:flex;gap:8px}
 .v920-clear{align-self:flex-start;min-height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:12.5px}
-.v920-body h3{margin:6px 0 0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.v920-body h3{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--mut)}
 .v920-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
 .v920-grid button{aspect-ratio:1;border:0;border-radius:12px;background:transparent;font-size:24px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .v920-grid button:active,.v920-grid button.is-on{background:color-mix(in srgb,var(--ac) 16%,transparent);outline:2px solid var(--ac)}
@@ -45042,10 +45043,11 @@ html body #app#app#app #page .vBanksPc-benefits-link{min-height:24px}
 /* Móvil · Barra inferior más compacta (referencia: Instagram): píldora centrada y más estrecha, menos altura y menos separación entre iconos.
    La altura táctil de cada pestaña sigue ≥ 44 px y la posición vertical conserva la zona segura (--v367-dock-bottom). */
 @media (max-width:790px){
- html body #app#app#app nav.vive-mobile-dock.vive-mobile-dock{left:0!important;right:0!important;margin-inline:auto!important;width:min(calc(100vw - 56px),312px)!important;max-width:312px!important;padding:4px!important;gap:0!important}
- html body #app#app#app nav.vive-mobile-dock>.vive-mobile-dock-item{height:46px!important;min-height:44px!important;max-height:46px!important;padding:2px 2px!important;gap:1px!important}
- html body #app#app#app nav.vive-mobile-dock>.vive-mobile-dock-item .vive-mobile-dock-icon{height:26px!important;min-height:26px!important;display:grid;place-items:center}
- html body #app#app#app nav.vive-mobile-dock>.vive-mobile-dock-item.active .vive-mobile-dock-icon{width:46px!important;min-width:46px!important;max-width:46px!important;height:26px!important;min-height:0!important;border-radius:13px}
+ html body #app#app#app nav.vive-mobile-dock.vive-mobile-dock{left:0!important;right:0!important;margin-inline:auto!important;width:min(calc(100vw - 56px),288px)!important;max-width:288px!important;height:50px!important;min-height:50px!important;padding:2px 4px!important;gap:0!important}
+ html body #app#app#app nav.vive-mobile-dock>.vive-mobile-dock-item{height:44px!important;min-height:44px!important;max-height:44px!important;padding:2px!important;gap:0!important}
+ html body #app#app#app nav.vive-mobile-dock>.vive-mobile-dock-item .vive-mobile-dock-icon{height:23px!important;min-height:23px!important;display:grid;place-items:center}
+ html body #app#app#app nav.vive-mobile-dock>.vive-mobile-dock-item .vive-mobile-dock-icon svg{width:19px!important;height:19px!important}
+ html body #app#app#app nav.vive-mobile-dock>.vive-mobile-dock-item.active .vive-mobile-dock-icon{width:46px!important;min-width:46px!important;max-width:46px!important;height:23px!important;min-height:0!important;border-radius:12px}
 }
 /* Patrimonio: tres indicadores iguales (misma jerarquía que Suscripciones) y sin píldoras internas en móvil */
 @media (min-width:791px){
@@ -45064,10 +45066,10 @@ html body #app#app#app #page .vBanksPc-benefits-link{min-height:24px}
 }
 /* Dock compacto (Inicio · centro estratégico · Buscar / campo de búsqueda): píldoras separadas, no pegadas */
 @media (max-width:790px){
- html body #app#app#app nav.vive-mobile-dock.is-compact.is-compact{width:min(calc(100vw - 56px),312px)!important;max-width:312px!important;padding:0!important}
+ html body #app#app#app nav.vive-mobile-dock.is-compact.is-compact{width:min(calc(100vw - 56px),288px)!important;max-width:288px!important;padding:0!important}
  html body #app#app#app nav.vive-mobile-dock.is-compact.is-compact{gap:8px!important}
- html body #app#app#app nav.vive-mobile-dock.is-compact.is-compact :is(.vive-mobile-dock-item[aria-label="Inicio"],.vive-mobile-dock-item[aria-label="Buscar"]){width:48px!important;min-width:48px!important;height:48px!important;min-height:48px!important;max-height:48px!important}
- html body #app#app#app nav.vive-mobile-dock.is-compact.is-compact :is(.vive-mobile-dock-center){height:48px!important;min-height:48px!important}
+ html body #app#app#app nav.vive-mobile-dock.is-compact.is-compact :is(.vive-mobile-dock-item[aria-label="Inicio"],.vive-mobile-dock-item[aria-label="Buscar"]){width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important}
+ html body #app#app#app nav.vive-mobile-dock.is-compact.is-compact :is(.vive-mobile-dock-center){height:44px!important;min-height:44px!important}
 }
 /* Pagar servicios (móvil): la hoja se ajusta al contenido y queda anclada abajo, como «Pagar tarjeta» */
 @media (max-width:790px){

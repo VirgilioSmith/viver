@@ -67,14 +67,14 @@
  /* Dónde va: SIEMPRE justo debajo del título principal de la pantalla.
     PC: bajo el título de la barra superior (.topbar-intro). Móvil: bajo el encabezado propio de la página (h1 + su fila de controles); en Inicio, bajo el saludo.
     El subtítulo descriptivo estático de ese encabezado se retira: la línea de inteligencia ocupa su lugar. Sin lecturas de layout (sin reflow). */
- const hideSubs=root=>{if(!root)return;root.querySelectorAll('p,.top-sub').forEach(p=>{if(!p.querySelector('button,input,select,a,label,summary'))p.classList.add('vi-sub-off')})};
+ const hideSubs=root=>{if(!root)return;root.querySelectorAll('p,.top-sub').forEach(p=>{if(!p.matches('[class*=empty]')&&!p.querySelector('button,input,select,a,label,summary'))p.classList.add('vi-sub-off')})};
  function place(el,allowFallback){
   const home=document.querySelector('.vive-mobile-home'),page=document.getElementById('page');
   const wide=!window.matchMedia('(max-width:790px)').matches;
   if(wide){const intro=document.querySelector('.topbar .topbar-intro'),t=intro&&intro.querySelector('.top-title');
    if(t){hideSubs(intro);t.after(el);return true}}
   const ownTitle=page?.querySelector('[data-vi-title]');
-  if(ownTitle){hideSubs(ownTitle.parentElement);ownTitle.after(el);return true}
+  if(ownTitle){hideSubs(ownTitle.parentElement);(ownTitle.closest('.vflow-title')||ownTitle).after(el);return true}
   if(home&&!wide){const g=home.querySelector('.vive-mobile-greeting');if(g&&g.nextSibling)home.insertBefore(el,g.nextSibling);else home.prepend(el);return true}
   const main=document.querySelector('#app main.main');
   const vis=e=>!e.closest('.topbar,[hidden],.modal,#modal-root')&&(!e.checkVisibility||e.checkVisibility({checkVisibilityCSS:true}));
@@ -83,7 +83,7 @@
   /* El h2 solo hace de título cuando la página NO tiene ningún h1 (si lo tiene pero aún no es visible, se espera: nunca se mete la línea dentro de una tarjeta) */
   const h=h1s.find(vis)||(h1s.length?null:[...document.querySelectorAll('#page h2')].find(vis));
   if(h){let anchor=h;
-   for(let n=0;n<4;n++){const p=anchor.parentElement;if(!p||p===page||p===main||p.id==='app'||p.querySelectorAll('*').length>45)break;anchor=p}
+   for(let n=0;n<4&&!anchor.matches('.v911-top');n++){const p=anchor.parentElement;if(!p||p===page||p===main||p.id==='app'||p.querySelectorAll('*').length>45)break;anchor=p}
    hideSubs(anchor);anchor.after(el);return true}
   if(!allowFallback)return false;   /* sin encabezado todavía (la página lo pinta de forma diferida): nunca se coloca ANTES del título; se reintenta */
   el.dataset.viFb='1';
