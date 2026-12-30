@@ -41764,10 +41764,6 @@ html body:not(.theme-black):not(.theme-dark) #app#app #page .advanced-hero~* p,h
 /* Vive: temas, historial, guardadas y copiar */
 .vive-reader-overlay .vive-reader{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 body:is(.theme-black,.theme-dark) .vive-reader-overlay .vive-reader{background:#0d0e12!important}
-.vive-reader-themes{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;margin:0 -4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.vive-reader-themes::-webkit-scrollbar{display:none}
-.vive-chip{flex:0 0 auto;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--v424-accent-strong,#7b2d57) 26%,transparent);background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.vive-chip[aria-pressed=true]{background:var(--v424-accent-strong,#7b2d57);border-color:transparent;color:#fff}
 .vive-reader-overlay .vive-reader-actions{flex-wrap:wrap;gap:8px}
 .vive-reader-overlay .vive-reader-another{background:var(--v424-accent-strong,#7b2d57)!important;color:#fff!important;border:0!important;min-height:44px;padding:8px 18px}
 .vive-reader-ghost{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--v424-accent-strong,#7b2d57) 24%,transparent);background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
@@ -41780,6 +41776,19 @@ body:is(.theme-black,.theme-dark) .vive-reader-overlay .vive-reader{background:#
 html body:not(.theme-black):not(.theme-dark) .vive-reader-overlay .vive-reader{background:#fff!important;background-image:linear-gradient(180deg,color-mix(in srgb,var(--v424-accent-strong,#7b2d57) 5%,#fff),#fff 55%)!important}
 html body:is(.theme-black,.theme-dark) .vive-reader-overlay .vive-reader{background:#0d0e12!important;background-image:none!important}
 html body .vive-reader-overlay{background:rgba(20,14,28,.55)!important}
+/* Frases: acabado de la misma ventana (cabecera, frase y dos acciones). */
+html body .vive-reader-overlay .vive-reader:not(#v1):not(#v2):not(#v3):not(#v4):not(#v5):not(#v6):not(#v7):not(#v8){outline:none!important}
+html body .vive-reader-overlay .vive-reader .vive-reader-head{gap:12px;min-height:44px}
+html body .vive-reader-overlay .vive-reader .vive-reader-mark{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:color-mix(in srgb,var(--v424-accent-strong,#7b2d57) 10%,transparent)}
+html body .vive-reader-overlay .vive-reader .vive-reader-mark svg{width:22px;height:22px}
+html body .vive-reader-overlay .vive-reader .vive-reader-name{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+html body .vive-reader-overlay .vive-reader .vive-reader-category{margin:0;opacity:.68}
+html body .vive-reader-overlay .vive-reader .vive-reader-close{margin:0;width:44px;height:44px;flex:0 0 44px;border-radius:999px;background:color-mix(in srgb,currentColor 7%,transparent);line-height:1}
+html body .vive-reader-overlay .vive-reader .vive-reader-body{padding:36px 2px 40px}
+html body .vive-reader-overlay .vive-reader .vive-reader-actions{border-top:0;padding-top:0;flex-wrap:nowrap;gap:10px}
+html body .vive-reader-overlay .vive-reader .vive-reader-actions button{min-height:52px;border-radius:999px!important;font-size:15px}
+html body .vive-reader-overlay .vive-reader .vive-reader-another{flex:1}
+html body .vive-reader-overlay .vive-reader .vive-reader-ghost{padding:8px 24px}
 html body .vive-reader-overlay .vive-reader-copy{color:#192131}
 html body:is(.theme-black,.theme-dark) .vive-reader-overlay .vive-reader-copy{color:#f6f6f8}
 

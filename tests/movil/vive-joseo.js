@@ -8,25 +8,21 @@ const open=require('../harness');
   for(const width of [1440,390]){
    const {ctx,p}=await open(browser,width,width===390?844:900);
    try{
-    await p.evaluate(()=>{localStorage.removeItem('vive.mode.v1');localStorage.removeItem('vive.seenj.v1');window.ViveModule.open()});
+    await p.evaluate(()=>{localStorage.setItem('vive.mode.v1','joseo');localStorage.removeItem('vive.seenj.v1');window.ViveModule.open()});
     const reader=p.locator('#vive-reader');
-    await reader.locator('[data-vive-mode="joseo"]').click();
-    assert.equal(await reader.locator('[data-vive-mode="joseo"]').getAttribute('aria-pressed'),'true');
-    const seen=new Set();
-    for(let i=0;i<12;i++){
-     assert.equal(await reader.locator('.vive-reader-category').innerText(),'Joseo');
+    assert.equal(await reader.locator('[data-vive-mode]').count(),0,'El switch viver/Joseo no debe existir');
+    const seen=new Set(),cats=new Set();
+    for(let i=0;i<40;i++){
+     cats.add(await reader.locator('.vive-reader-category').innerText());
      const phrase=await reader.locator('.vive-reader-copy').innerText();
      assert.ok(phrase.trim(),'Frase vacía');
      seen.add(phrase);
      await reader.locator('[data-vive-next]').click();
     }
-    assert.ok(seen.size>=10,'Variedad de frases Joseo');
-    await reader.locator('[data-vive-mode="vive"]').click();
-    assert.equal(await reader.locator('[data-vive-mode="vive"]').getAttribute('aria-pressed'),'true');
-    assert.ok(['Bienestar y salud','Joseo'].includes(await reader.locator('.vive-reader-category').innerText()));
-    assert.equal(await p.evaluate(()=>localStorage.getItem('vive.mode.v1')),'vive');
+    assert.ok(seen.size>=30,'Variedad de frases');
+    assert.ok(cats.has('Joseo')&&cats.has('Bienestar y salud'),'Las frases de Joseo siguen en la mezcla: '+[...cats]);
    }finally{await ctx.close()}
   }
-  console.log('Vive/Joseo: categorías y selector verificados.');
+  console.log('Frases: sin switch, mezcla de categorías verificada.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
