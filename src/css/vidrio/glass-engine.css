@@ -863,7 +863,7 @@ html body #modal-root#modal-root .modal-head>button.vsheet-back{border-radius:50
 html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .modal.vsheet:not(#vk-x),
 html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .modal.vsheet .modal-head:not(#vk-x){background:#000!important;background-image:none!important}
 html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root button.v1028-picker-btn:not(#vk-x){background:#0d0d10!important;background-image:none!important;border:1px solid rgba(255,255,255,.14)!important;color:#f4f6fb!important}
-html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root button:is(.vop-pay-back,.v1100-back,[data-pf-tab][aria-selected=false],[data-pf-tab]:not(.on)):not(#vk-x){background:rgba(255,255,255,.08)!important;background-image:none!important;color:#f4f6fb!important}
+html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root button:is(.vop-pay-back,.v1100-back):not(#vk-x){background:rgba(255,255,255,.08)!important;background-image:none!important;color:#f4f6fb!important}
 html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root form input:not([type=radio],[type=checkbox],[type=color],[type=range],#v749Amount):not(#vk-x){background-color:#000!important;color:#f4f6fb!important}
 html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .modal.vsheet:not(#vk-x)::before,
 html body.theme-black #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root .modal.vsheet:not(#vk-x)::after{display:none!important}

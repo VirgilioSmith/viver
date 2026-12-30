@@ -41048,7 +41048,6 @@ html body:not(.theme-black):not(.theme-dark) #app#app :is(.v26-nav,.inner-menu,.
 
 /* V1100 · Nuevo acuerdo entre personas: web en dos columnas, móvil en pestañas Persona · Pago */
 html body #modal-root form#v56LoanForm .v1100-pf{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0 22px;align-items:start}
-html body #modal-root form#v56LoanForm .v1100-tabs{display:none}
 html body #modal-root form#v56LoanForm .v1100-col h3{margin:0 0 12px;font-size:15px;font-weight:700;letter-spacing:.01em;color:var(--vx-accent-ink)}
 html body #modal-root form#v56LoanForm .v1100-col-persona{padding-right:20px;border-right:1px solid color-mix(in srgb,var(--v424-accent-strong) 12%,rgba(120,130,160,.2))}
 html body #modal-root form#v56LoanForm .v1100-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px}
@@ -41065,7 +41064,6 @@ html body #modal-root form#v56LoanForm .v1100-person strong{flex:1}
 html body #modal-root form#v56LoanForm .v1100-avatar{flex:0 0 38px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:color-mix(in srgb,var(--v424-accent-strong) 14%,#fff);color:var(--vx-accent-ink)}
 html body #modal-root form#v56LoanForm .v1100-check{opacity:0;color:var(--vx-accent-ink);font-weight:700}
 html body #modal-root form#v56LoanForm :is(.v1100-person,.v1100-inst).on .v1100-check{opacity:1}
-html body #modal-root form#v56LoanForm .v1100-empty{margin:8px 4px;color:#7a859b;font-size:13px}
 html body #modal-root form#v56LoanForm .v1100-who{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 html body #modal-root form#v56LoanForm .v1100-who[hidden]{display:none}
 html body #modal-root form#v56LoanForm .v1100-who strong{flex:1}
@@ -41102,9 +41100,6 @@ html body #modal-root form#v56LoanForm .v1100-help summary{cursor:pointer;color:
 html body #modal-root form#v56LoanForm .form-foot .btn:not(.ghost){background:linear-gradient(120deg,var(--v424-accent-strong),color-mix(in srgb,var(--v424-accent-strong) 80%,#fff))!important;color:#fff!important}
 @media (max-width:790px){
  html body #modal-root form#v56LoanForm .v1100-pf{grid-template-columns:1fr}
- html body #modal-root form#v56LoanForm .v1100-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;background:color-mix(in srgb,var(--v424-accent-strong) 8%,rgba(255,255,255,.75));border:1px solid color-mix(in srgb,var(--v424-accent-strong) 16%,transparent);margin-bottom:14px}
- html body #modal-root form#v56LoanForm .v1100-tabs button{border-radius:11px;border:0;background:transparent;font:inherit;font-weight:700;color:var(--vx-mute)}
- html body #modal-root form#v56LoanForm .v1100-tabs button.on{background:linear-gradient(120deg,var(--v424-accent-strong),color-mix(in srgb,var(--v424-accent-strong) 80%,#fff));color:#fff;box-shadow:0 6px 16px var(--v424-accent-shadow,rgba(0,0,0,.18))}
  html body #modal-root form#v56LoanForm .v1100-col-persona{padding-right:0;border-right:0}
  html body #modal-root form#v56LoanForm .v1100-pf[data-step="persona"] .v1100-col-pago,html body #modal-root form#v56LoanForm .v1100-pf[data-step="pago"] .v1100-col-persona{display:none}
  html body #modal-root form#v56LoanForm .v1100-col>h3{display:none}
@@ -41113,7 +41108,7 @@ html body #modal-root form#v56LoanForm .form-foot .btn:not(.ghost){background:li
 }
 @media (min-width:791px){html body #modal-root form#v56LoanForm .v1100-who{display:none!important}}
 html body #modal-root form#v56LoanForm .form-grid{display:block!important}
-html body #modal-root form#v56LoanForm .form-grid>.v378-form-identity{display:none!important}
+html body #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root form#v56LoanForm .form-grid>.v378-form-identity{display:none!important}
 html body #modal-root form#v56LoanForm .form-grid>.v1100-pf{width:100%}
 html body #modal-root .modal.v378-form-v56LoanForm{width:min(980px,94vw)!important;max-width:94vw!important}
 html body #modal-root form#v56LoanForm .v1100-row{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -41127,7 +41122,6 @@ html body #modal-root form#v56LoanForm .v1100-instbtn{height:50px}
  html body #modal-root form#v56LoanForm .v1100-instwrap{position:relative}
  html body #modal-root form#v56LoanForm .v1100-instlist{right:auto;width:max(100%,340px)}
 }
-html body #modal-root .modal.v378-form-v56LoanForm .v378-form-identity{display:none!important}
 html body #modal-root form#v56LoanForm .v1100-instlist{position:static!important;width:auto!important;min-width:0!important;margin-top:6px}
 html body #modal-root form#v56LoanForm .v1100-row:has(.v1100-instwrap){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
 @media (max-width:790px){
@@ -41135,7 +41129,6 @@ html body #modal-root form#v56LoanForm .v1100-row:has(.v1100-instwrap){grid-temp
  html body #modal-root form#v56LoanForm .form-foot .btn{white-space:nowrap}
 }
 @media (max-width:790px){
- html body #modal-root form#v56LoanForm .form-grid>.v378-form-identity,html body #modal-root .v378-form-v56LoanForm .v378-form-identity{display:none!important}
  html body #modal-root form#v56LoanForm .v1100-field input[type="date"]{padding-left:10px!important;padding-right:6px!important;font-size:14px}
 }
 /* V1101 · El reflejo del acento llega hasta el borde superior de la pantalla (también bajo la isla dinámica) */
@@ -41153,8 +41146,6 @@ html{background:transparent!important}
  html body #modal-root .modal.v378-form-v56LoanForm .modal-head h2{font-size:18px!important}
  html body #modal-root form#v56LoanForm{display:flex;flex-direction:column;padding:0 14px 10px!important;overflow:hidden!important;flex:1;min-height:0}
  html body #modal-root form#v56LoanForm .form-grid{padding:0!important;gap:0!important;overflow:visible!important;max-height:none!important}
- html body #modal-root form#v56LoanForm .v1100-tabs{margin:2px 0 8px!important;padding:3px!important}
- html body #modal-root form#v56LoanForm .v1100-tabs button{padding:8px!important;font-size:14px}
  html body #modal-root form#v56LoanForm .v1100-seg{margin-bottom:8px!important;padding:3px!important}
  html body #modal-root form#v56LoanForm .v1100-seg button{padding:8px!important}
  html body #modal-root form#v56LoanForm .v1100-who{margin-bottom:6px!important}
@@ -41166,7 +41157,6 @@ html{background:transparent!important}
  html body #modal-root form#v56LoanForm .v1100-amount .field{font-size:18px!important}
  html body #modal-root form#v56LoanForm .v1100-inst-logo,html body #modal-root form#v56LoanForm .v1100-inst-logo .v1028-logo{flex-basis:28px;width:28px;height:28px}
  html body #modal-root form#v56LoanForm .v1100-toggle{margin:2px 0!important;font-size:12.5px}
- html body #modal-root form#v56LoanForm .v1100-help{display:none!important}
  html body #modal-root form#v56LoanForm .v1100-people{max-height:36dvh!important}
  html body #modal-root form#v56LoanForm .v1100-person{padding:7px 10px!important}
  html body #modal-root form#v56LoanForm .v1100-search .field{min-height:38px!important;height:38px!important}
@@ -41181,7 +41171,7 @@ html{background:transparent!important}
 @media (max-width:790px) and (max-height:720px){
  html body #modal-root form#v56LoanForm .v1100-field .field,html body #modal-root form#v56LoanForm .v1100-instbtn{min-height:34px!important;height:34px!important}
  html body #modal-root form#v56LoanForm .v1100-row,html body #modal-root form#v56LoanForm .v1100-field{margin-bottom:3px!important}
- html body #modal-root form#v56LoanForm .v1100-seg button,html body #modal-root form#v56LoanForm .v1100-tabs button{padding:6px!important}
+ html body #modal-root form#v56LoanForm .v1100-seg button{padding:6px!important}
  html body #modal-root form#v56LoanForm .form-foot .btn{min-height:40px!important}
  html body #modal-root .modal.v378-form-v56LoanForm{max-height:calc(100dvh - 8px)!important}
 }
@@ -41192,8 +41182,11 @@ html body #modal-root .modal.v378-form-v56LoanForm .modal-head h2{flex:1}
 html body #modal-root .v1100-back{flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--v424-accent-strong) 22%,transparent);background:color-mix(in srgb,var(--v424-accent-strong) 7%,#fff);color:var(--vx-accent-ink);cursor:pointer;padding:0}
 html body #modal-root .v1100-back svg{transform:rotate(180deg);stroke:currentColor}
 html body #modal-root form#v56LoanForm .v1100-continue{display:none}
-html body #modal-root form#v56LoanForm .v1100-tabs button:focus,html body #modal-root form#v56LoanForm .v1100-tabs button:focus-visible{outline:none!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--v424-accent-strong) 35%,transparent)}
 html body #modal-root form#v56LoanForm .v1100-search .field,html body #modal-root form#v56LoanForm .v1100-search input{border:0!important;background:transparent!important;box-shadow:none!important;outline:none!important;padding:12px 0!important;height:auto!important;min-height:0!important;border-radius:0!important;width:100%}
+html body #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root form#v56LoanForm .v1100-search input:not(#v1):not(#v2){padding:12px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0!important;-webkit-appearance:none;appearance:none}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root form#v56LoanForm .v1100-search:not(#v1):not(#v2){background:rgba(255,255,255,.06)!important}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root form#v56LoanForm .v1100-person.on:not(#v1):not(#v2),html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root form#v56LoanForm .v1100-avatar:not(#v1):not(#v2){background:color-mix(in srgb,var(--vx-accent-strong) 30%,transparent)!important}
+html body:is(.theme-black,.theme-dark) #modal-root#modal-root#modal-root#modal-root#modal-root#modal-root form#v56LoanForm .v1100-avatar:not(#v1):not(#v2){color:#d9d6ff!important}
 html body #modal-root form#v56LoanForm .v1100-search{border:1px solid color-mix(in srgb,var(--v424-accent-strong) 18%,transparent)!important}
 @media (max-width:790px){
  html body #modal-root form#v56LoanForm .form-foot .btn.ghost{display:none!important}
@@ -41225,9 +41218,6 @@ html body #modal-root .modal.v378-form-v56LoanForm .modal-head :is(.close,.v1100
 html body #modal-root .v1100-back svg{width:14px!important;height:14px!important}
 html body #modal-root form#v56LoanForm{padding:0 14px 12px!important}
 /* pestañas: inactiva blanca con borde, activa rellena */
-html body #modal-root form#v56LoanForm .v1100-tabs{gap:6px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;margin:4px 0 10px!important}
-html body #modal-root form#v56LoanForm .v1100-tabs button{padding:8px 6px!important;font-size:12.5px!important;font-weight:700!important;border-radius:10px!important;background:#fff!important;border:1px solid color-mix(in srgb,var(--v424-accent-strong) 18%,rgba(120,130,160,.25))!important;color:#33405a!important;box-shadow:none!important}
-html body #modal-root form#v56LoanForm .v1100-tabs button.on{background:linear-gradient(120deg,var(--v424-accent-strong),color-mix(in srgb,var(--v424-accent-strong) 80%,#fff))!important;color:#fff!important;border-color:transparent!important}
 /* segmentados: contenedor blanco y botón activo relleno */
 html body #modal-root form#v56LoanForm .v1100-seg{padding:3px!important;border-radius:12px!important;background:#fff!important;border:1px solid color-mix(in srgb,var(--v424-accent-strong) 16%,rgba(120,130,160,.25))!important;box-shadow:none!important;margin-bottom:10px!important}
 html body #modal-root form#v56LoanForm .v1100-seg button{padding:8px 6px!important;font-size:12.5px!important;border-radius:9px!important;color:#33405a!important;box-shadow:none!important}
@@ -41241,7 +41231,6 @@ html body #modal-root form#v56LoanForm .v1100-person strong{font-size:14px!impor
 html body #modal-root form#v56LoanForm .v1100-avatar{flex-basis:34px!important;width:34px;height:34px!important;font-size:12px!important}
 /* fila de persona elegida */
 html body #modal-root form#v56LoanForm .v1100-who strong{font-size:13.5px!important}
-html body #modal-root form#v56LoanForm .v1100-who strong::after{content:' ·';color:#7a859b}
 html body #modal-root form#v56LoanForm .v1100-change{font-size:12px!important;font-weight:700;text-decoration:none!important}
 /* campos */
 html body #modal-root form#v56LoanForm .v1100-field>span{font-size:12px!important;font-weight:700!important;color:#33405a!important}

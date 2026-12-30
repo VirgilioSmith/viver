@@ -5058,6 +5058,15 @@ const formSelect=(name,label,opts,val='',attrs='')=>`<label><span class="filter-
 const para=(s)=>`<p class="form-note form-full">${s}</p>`;
 /* Formularios sencillos que en móvil se muestran como una lista: nombre a la izquierda y valor a la derecha (estilos vaf-* en card-fees-v1290.css). */
 const VAF_FORMS=new Set(['budgetForm','v40BenefitForm','v40FiscalForm','v144CashbackForm','v144CostForm','v144SettleForm','v56ContactForm','v56LoanEditForm','personalTxEditForm','accountCloseForm']);
+/* «(opcional)» pasa del nombre al hueco del campo: menos texto y se entiende igual. */
+function vafHuecos(f){
+ for(const l of f.querySelectorAll('.vaf-list label')){
+  const t=l.querySelector('span'),c=l.querySelector('.field');if(!t||!c)continue;
+  const optional=/\s*\(opcional\)$/i.test(t.textContent);
+  if(optional)t.textContent=t.textContent.replace(/\s*\(opcional\)$/i,'');
+  if('placeholder' in c&&c.type!=='date')c.placeholder=optional?'Opcional':c.placeholder||(c.type==='number'?'0.00':'Escribe aquí');
+ }
+}
 /* Agrupa los campos seguidos en una sola lista; conserva los mismos controles, nombres y validaciones. */
 function vafLista(f){
  if(!f||!isMobileViewport())return;
@@ -5068,13 +5077,7 @@ function vafLista(f){
   if(!list){list=document.createElement('section');list.className='form-full vaf-list';n.before(list)}
   if(n.matches('details')){list.append(...n.querySelectorAll('label'));n.remove()}else list.append(n);
  }
- /* «(opcional)» pasa del nombre al hueco del campo: menos texto y se entiende igual. */
- for(const l of f.querySelectorAll('.vaf-list label')){
-  const t=l.querySelector('span'),c=l.querySelector('.field');if(!t||!c)continue;
-  const optional=/\s*\(opcional\)$/i.test(t.textContent);
-  if(optional)t.textContent=t.textContent.replace(/\s*\(opcional\)$/i,'');
-  if('placeholder' in c&&c.type!=='date')c.placeholder=optional?'Opcional':c.placeholder||(c.type==='number'?'0.00':'Escribe aquí');
- }
+ vafHuecos(f);
  f.addEventListener('focusin',e=>{if(e.target.type==='number'&&!num(e.target.value))e.target.select()});   // escribir encima del 0
 }
 function modal(title,body,formid,wide=false){const support=['transactionForm','annualFeeForm','rewardReceivedForm','benefitLedgerForm','recurringPaymentConfirmForm'].includes(formid);const mobileNative=['transactionForm','accountForm','cardForm','loanForm','certificateForm','personalLoanForm','personalPaymentForm','manualBenefitForm','benefitLedgerForm','benefitRuleForm','annualFeeForm','rewardReceivedForm','perkUsageForm','cashWalletForm','accountCloseForm'].includes(formid);const submitLabel=isMobileViewport()?'Guardar':'Guardar registro';document.getElementById('modal-root').innerHTML=`<div class="modal-layer" data-backdrop="true"><div class="modal v204-form-dialog ${wide?'wide':''} ${mobileNative?'mobile-native-modal':''}" data-v204-form="${sanitize(formid)}" role="dialog" aria-modal="true" aria-label="${sanitize(title)}"><div class="modal-head"><h2>${sanitize(title)}</h2><button class="close" data-act="closeModal" type="button" aria-label="Cerrar">×</button></div><form id="${formid}"><div class="form-grid">${body}</div><div id="formError" class="input-error"></div><div class="form-foot"><button class="btn ghost" type="button" data-act="closeModal">Cancelar</button><button class="btn" type="submit">${icon('check')} ${submitLabel}</button></div></form></div></div>`;if(VAF_FORMS.has(formid))vafLista(document.getElementById(formid))}
@@ -12401,7 +12404,7 @@ let v55DetailHtml=null;
  const conceptOptions=()=>[...new Set(['Préstamo personal','Adelanto de efectivo','Compra compartida','Gastos prestados','Negocio / inversión','Otro',...allLoans().map(loanCategory)])];
  function loanForm(contactId=''){
   if(!db.accounts.length&&!db.cards.length){toast('Primero registra una cuenta o tarjeta para identificar el movimiento.');return;}
-  /* V1100 · Nuevo acuerdo: web en dos columnas; móvil en dos pestañas (Persona · Pago). Mismos campos y mismo guardado (submit de #v56LoanForm). */
+  /* V1100 · Nuevo acuerdo: web en dos columnas; móvil en dos pasos (Persona → Pago) con la lista común vaf-*. Mismos campos y mismo guardado (submit de #v56LoanForm). */
   const c=contactById(contactId),people=contacts().map(x=>({id:x.id,name:fullName(x)})).filter(x=>x.name).sort((p,q)=>p.name.localeCompare(q.name,'es'));
   const insts=v1100Instruments(),initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
   const concepts=conceptOptions().map(v=>`<option value="${clean(v)}"></option>`).join('');
@@ -12410,12 +12413,11 @@ let v55DetailHtml=null;
   modal('Nuevo acuerdo',`
   <div class="full v1100-pf" data-step="persona">
    <input type="hidden" name="contactId" value="__new__"><input type="hidden" name="direction" value="lent"><input type="hidden" name="currency" value="${insts[0]?.currency||'DOP'}"><input type="hidden" name="instrumentId" value=""><input type="hidden" name="openingMode" value="new">
-   <div class="v1100-tabs" role="tablist" aria-label="Pasos del acuerdo"><button type="button" role="tab" class="on" data-pf-tab="persona">Persona</button><button type="button" role="tab" data-pf-tab="pago">Pago</button></div>
    <section class="v1100-col v1100-col-persona" aria-label="Persona">
     <h3>Persona</h3>
-    <div class="v1100-seg" role="group" aria-label="Tipo de persona"><button type="button" class="on" data-pf-kind="habitual">Habitual</button><button type="button" data-pf-kind="nueva">Nueva persona</button></div>
-    <div class="v1100-habitual"><label class="v1100-search"><span aria-hidden="true">${icon('search')}</span><input type="search" class="field" placeholder="Buscar persona…" data-pf-search autocomplete="off"/></label><div class="v1100-people">${personRows||'<p class="v1100-empty">Aún no tienes personas guardadas. Usa «Nueva persona».</p>'}</div></div>
-    <div class="v1100-nueva" hidden>
+    <div class="v1100-seg" role="group" aria-label="Tipo de persona"${people.length?'':' hidden'}><button type="button" class="on" data-pf-kind="habitual">Habitual</button><button type="button" data-pf-kind="nueva">Nueva persona</button></div>
+    <div class="v1100-habitual"><label class="v1100-search"><span aria-hidden="true">${icon('search')}</span><input type="search" class="field" placeholder="Buscar persona…" data-pf-search autocomplete="off"/></label><div class="v1100-people">${personRows}</div></div>
+    <div class="v1100-nueva vaf-list" hidden>
      <div class="v1100-row"><label class="v1100-field"><span>Nombre</span><input class="field" name="firstName" maxlength="60" autocomplete="off"/></label><label class="v1100-field"><span>Apellido</span><input class="field" name="lastName" maxlength="65" autocomplete="off"/></label></div>
      <div class="v1100-row"><label class="v1100-field"><span>Teléfono (opcional)</span><input class="field" name="phone" maxlength="35" inputmode="tel"/></label><label class="v1100-field"><span>Apodo (opcional)</span><input class="field" name="alias" maxlength="60"/></label></div>
     </div>
@@ -12424,6 +12426,7 @@ let v55DetailHtml=null;
     <h3>Acuerdo</h3>
     <div class="v1100-who" hidden><span class="v1100-avatar" data-pf-who-av></span><strong data-pf-who></strong><button type="button" class="v1100-change" data-pf-change>Cambiar</button></div>
     <div class="v1100-seg v1100-dir" role="group" aria-label="Sentido"><button type="button" class="on" data-pf-dir="lent">Me deben</button><button type="button" data-pf-dir="borrowed">Debo</button></div>
+    <div class="v1100-datos vaf-list">
     <div class="v1100-row">
      <label class="v1100-field v1100-amount"><span>Monto <b data-pf-ccy>RD$</b></span><input class="field" type="number" name="principal" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required/></label>
      <div class="v1100-field v1100-instwrap"><span>Cuenta o tarjeta</span><button type="button" class="v1100-instbtn" aria-haspopup="listbox" aria-expanded="false" data-pf-instbtn><span class="v1100-instplaceholder">Selecciona una cuenta o tarjeta</span></button><div class="v1100-instlist" role="listbox" hidden>${instRows}</div></div>
@@ -12437,14 +12440,16 @@ let v55DetailHtml=null;
      <label class="v1100-field"><span>Forma</span><select class="field" name="agreementType"><option value="verbal">Verbal</option><option value="message">Chat o mensajes</option><option value="written">Escrito / documento</option></select></label>
     </div>
     <label class="v1100-toggle"><input type="checkbox" data-pf-included/><span class="v1100-switch" aria-hidden="true"></span><span>Ya incluido en mi saldo</span></label>
-    <details class="v1100-help"><summary>Más detalles (observación y condiciones)</summary>
-     <label class="v1100-field"><span>Observación · ¿Qué ocurrió?</span><textarea class="field" name="note" maxlength="700" rows="2"></textarea></label>
-     <label class="v1100-field"><span>Condiciones pactadas (cuotas, plazos, promesas)</span><textarea class="field" name="agreementTerms" maxlength="1600" rows="2"></textarea></label>
+    <details class="v1100-help"><summary>Observación y condiciones</summary>
+     <label class="v1100-field"><span>Observación</span><textarea class="field" name="note" maxlength="700" rows="2"></textarea></label>
+     <label class="v1100-field"><span>Condiciones pactadas</span><textarea class="field" name="agreementTerms" maxlength="1600" rows="2"></textarea></label>
      <p>El acuerdo se registra como referencia privada, no equivale a un documento firmado. El capital se contabiliza una sola vez; los intereses solo al cobrarlos o pagarlos.</p>
     </details>
+    </div>
    </section>
   </div>`,'v56LoanForm',true);
-  const f=document.getElementById('v56LoanForm');if(f)v1100WireLoanForm(f,insts,c?.id||'');
+  const f=document.getElementById('v56LoanForm');if(f&&isMobileViewport()){f.classList.add('vaf-form','vaf-auto');vafHuecos(f)}
+  if(f)v1100WireLoanForm(f,insts,c?.id||'');
  }
  /* V1110 · Registro universal (cuenta, tarjeta, institución, certificado, préstamo).
     Un solo motor: cabecera con flecha atrás, pasos, selector universal de institución, segmentados,
@@ -12645,14 +12650,14 @@ let v55DetailHtml=null;
      card('layers','Límites de crédito',`<p>${v1110Esc(v1110Money(n('limitDOP'),'DOP',0))} · ${v1110Esc(v1110Money(n('limitUSD'),'USD',0))}</p>`,'limitDOP')+
      card('percent','Tasas anuales',`<p>RD$ ${pct('aprDOP')} · US$ ${pct('aprUSD')}</p>`,'aprDOP')+
      card('calendar','Ciclo y cargos',`<dl class="v1110-dl"><div><dt>Día de corte</dt><dd>${n('cutDay')}</dd></div><div><dt>Día de pago</dt><dd>${n('dueDay')}</dd></div><div><dt>Comisión por avance</dt><dd>${pct('advanceFeePct')}</dd></div><div><dt>Anualidad</dt><dd>${v1110Esc(v1110Money(n('annualFeeAmount'),v1110Val(f,'annualFeeCurrency')||'DOP',0))}</dd></div></dl>`,'cutDay')}},
-  recurringForm:{title:'Nuevo pago recurrente',steps:['Servicio','Programación','Confirmación'],submit:'Crear pago recurrente',stepper:true,
+  recurringForm:{title:'Nuevo pago recurrente',steps:['Servicio','Cobro','Confirmación'],submit:'Crear pago recurrente',stepper:true,
    heads:[['¿Qué vas a pagar?','Identifica el servicio y clasifícalo como cualquier gasto.'],['¿Cómo y cuándo se cobra?','Define la cuenta, el ciclo y la fecha que verá Próximos pagos.']],
    build(f){
     const quick=f.querySelector('.v147-quick-icons'),drawer=f.querySelector('.v147-icon-drawer'),freqs=f.querySelector('.v147-frequencies');
     const iconBlock=document.createElement('div');iconBlock.className='v1110-field v1110-iconblock';
     iconBlock.innerHTML='<span class="v1110-lab">Icono del servicio <i>(opcional)</i></span>';
-    if(quick)iconBlock.append(quick);if(drawer){const sm=drawer.querySelector('summary');if(sm)sm.innerHTML='<span>Personalizar icono</span><small>Más de 300 opciones · buscar</small>';iconBlock.append(drawer)}
-    const s1=[v1110Field(f,'name','Nombre del servicio'),v1110Field(f,'amount','Importe por cobro',{num:{dec:2}}),v1110Row(v1110Field(f,'category','Categoría'),v1110Field(f,'subcategory','Subcategoría')),iconBlock];
+    if(quick)iconBlock.append(quick);if(drawer){const sm=drawer.querySelector('summary');if(sm)sm.innerHTML='<span>Más de 300 iconos</span>';iconBlock.append(drawer)}
+    const s1=[v1110Field(f,'name','Servicio'),v1110Field(f,'amount','Importe',{num:{dec:2}}),v1110Row(v1110Field(f,'category','Categoría'),v1110Field(f,'subcategory','Subcategoría')),iconBlock];
     const src=v1110ProductPicker(f,'source','Cuenta o tarjeta de pago');
     const curWrap=v1110Seg(f,'currency','Moneda',{DOP:'DOP',USD:'USD'});
     const syncCur=()=>{const i=src?.v1110Info(v1110Val(f,'source'));if(!curWrap)return;if(i&&i.kind==='account'){const cs=v1110El(f,'currency');if(cs&&cs.value!==i.item.currency){cs.value=i.item.currency;v1110Fire(cs,'change')}curWrap.hidden=true}else curWrap.hidden=false};
@@ -12660,7 +12665,7 @@ let v55DetailHtml=null;
     const freqBlock=document.createElement('div');freqBlock.className='v1110-field';freqBlock.innerHTML='<span class="v1110-lab">Periodicidad</span>';if(freqs){freqs.classList.add('v1110-freqseg');freqBlock.append(freqs)}
     const mode=v1110El(f,'postingMode');if(mode)[...mode.options].forEach(o=>{o.textContent=o.value==='auto'?'Automático':'Manual'});
     const note=v1110Node(`${v1110Ico('info')}<span>El registro automático solo crea movimientos en la app; no cobra en el banco.</span>`,'p','v1110-note');
-    const s2=[src,curWrap,freqBlock,v1110Field(f,'nextDue','Próximo vencimiento',{cls:'v1110-date'}),v1110Field(f,'postingMode','Registro del cobro'),note,v1110Seg(f,'active','Estado',{true:'Activo',false:'Pausado'})];
+    const s2=[src,curWrap,freqBlock,v1110Field(f,'nextDue','Próximo cobro',{cls:'v1110-date'}),v1110Field(f,'postingMode','Registro'),note,v1110Seg(f,'active','Estado',{true:'Activo',false:'Pausado'})];
     return [s1,s2];
    },
    confirm(f){
@@ -12891,7 +12896,7 @@ let v55DetailHtml=null;
   const root=f.querySelector('.v1100-pf'),q=s=>f.querySelector(s),qa=s=>[...f.querySelectorAll(s)],el=n=>f.elements.namedItem(n);
   let kind='habitual';
   const initialsOf=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
-  const setStep=st=>{root.dataset.step=st;f.dataset.pfStep=st;qa('[data-pf-tab]').forEach(b=>{const on=b.dataset.pfTab===st;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))});};
+  const setStep=st=>{root.dataset.step=st;f.dataset.pfStep=st;f.scrollTop=0;};
   f.dataset.pfStep='persona';
   /* Cabecera con flecha atrás (Pago → Persona; en Persona cierra) y pie con un solo botón principal por vista. */
   const head=f.closest('.modal')?.querySelector('.modal-head');
@@ -12909,7 +12914,6 @@ let v55DetailHtml=null;
   const valid=()=>kind==='nueva'?(el('firstName').value.trim()&&el('lastName').value.trim()):el('contactId').value&&el('contactId').value!=='__new__';
   f.addEventListener('click',e=>{
    const t=e.target.closest('button');if(!t)return;
-   if(t.matches('[data-pf-tab]')){e.preventDefault();if(t.dataset.pfTab==='pago'&&!valid()){toast('Elige una persona o escribe nombre y apellido.');return}setStep(t.dataset.pfTab);syncWho();return}
    if(t.matches('[data-pf-next]')){e.preventDefault();if(!valid()){toast('Elige una persona o escribe nombre y apellido.');return}setStep('pago');syncWho();return}
    if(t.matches('[data-pf-change]')){e.preventDefault();setStep('persona');return}
    if(t.matches('[data-pf-kind]')){e.preventDefault();setKind(t.dataset.pfKind);return}
