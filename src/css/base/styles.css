@@ -44395,7 +44395,7 @@ html body #app#app #page .v266-selected-balance :is(.v550-balance-column>span,.v
 
 @media(max-width:790px){
 html body #app#app :is(.v708-movements-fab,.v249-register-fab){transition:opacity .22s ease,transform .22s ease}
-html body.v1273-fab-hide #app#app .v708-movements-fab{opacity:0;transform:translateY(14px) scale(.9);pointer-events:none}
+html body.v1273-fab-hide #app#app :is(.v708-movements-fab,.v249-register-fab){opacity:0;transform:translateY(14px) scale(.9);pointer-events:none}
 }
 @media(prefers-reduced-motion:reduce){html body #app#app :is(.v708-movements-fab,.v249-register-fab){transition:none}}
 

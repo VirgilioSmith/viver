@@ -115,7 +115,7 @@ async function testBanks(browser,width,theme='light'){
    assert.equal(await p.getByRole('navigation',{name:'Navegación móvil'}).getByRole('button').count(),4);
    assert.equal(await p.getByRole('navigation',{name:'Navegación móvil'}).getByRole('button',{name:'Bancos'}).getAttribute('aria-current'),'page');
    assert.equal(await p.locator('.vive-mobile-top').isVisible(),false,'Portada sin cabecera duplicada.');
-   {const d=await p.locator('.vive-mobile-dock').boundingBox(),f=await p.locator('.v249-register-fab').boundingBox();assert.ok(Math.abs(d.y-f.y)<=1&&Math.abs(d.height-f.height)<=1&&f.x>=d.x+d.width+6,'El «+» comparte fila y altura con la barra.')}
+   assert.equal(await p.locator('.v249-register-fab').isVisible(),false,'El registro flotante no tapa el retorno.');
    assert.equal(await p.locator('.v708-movements-fab').isVisible(),false,'Movimientos flotantes no tapan los productos.');
    {await p.evaluate(()=>window.scrollTo(0,0));const c=await require('../lib-contraste').medir(p,{root:'.vBanks-mobile-hero'});assert.ok(c.medidos>=8,'Resumen patrimonial medido: '+c.medidos);assert.deepEqual(c.fallos,[],'Resumen patrimonial: contraste AA sobre el acento')}
    await p.evaluate(()=>window.scrollTo(0,0));

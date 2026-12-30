@@ -12,7 +12,7 @@
   /* La portada no repite la barra universal ni superpone accesos flotantes.
      Se recuperan desde el selector y automáticamente en los detalles. */
   html body #app#app:has(.vBanks-mobile-dashboard) > .vive-mobile-top,
-  html body #app#app:has(.vBanks-mobile-dashboard) .v708-movements-fab{display:none!important;}
+  html body #app#app:has(.vBanks-mobile-dashboard) :is(.v249-register-fab,.v708-movements-fab){display:none!important;}
   html body #app#app:has(.vBanks-mobile-dashboard) .shell{padding-top:var(--v954-safe-top,0px)!important;}
   html body #app#app main.vBanksMobile-world:has(.vBanks-mobile-dashboard){padding-top:7px!important;}
   html body #app#app #page .vBanks-mobile{padding:4px 9px max(24px,env(safe-area-inset-bottom));min-width:0;}
