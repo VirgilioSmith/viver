@@ -201,14 +201,14 @@ function accountDetail(a){
 }
 function loanDetail(l){
   let b=loanDetailBundle(l),a=b.actual,status=a.settled?'Liquidado':diffDays(a.next,today())<0?'Cuota vencida':'Activo',next=a.settled?'Sin cuotas pendientes':prettyDate(a.next);
-  let tabs=[['vision','Visión general'],['amort','Amortización'],['payments','Historial real'],['simulate','Simulador de abonos']];
+  let tabs=isMobileViewport()?[['vision','Resumen'],['amort','Cuotas'],['payments','Pagos'],['simulate','Simular']]:[['vision','Visión general'],['amort','Amortización'],['payments','Historial real'],['simulate','Simulador de abonos']];
   let tab=loanWorkspace.tab||'vision';
   let body=tab==='vision'?loanVision(l,b)+loanConditions(l):tab==='amort'?loanAmortView(l,b):tab==='payments'?loanPaymentHistory(l,b):loanSimulator(l,b);
   const pct=num(l.principal)>0?Math.max(0,Math.min(100,a.paidPrincipal/num(l.principal)*100)):0,dis=a.settled||l.archived?'disabled':'';
   const late=status==='Cuota vencida',acquisition=l.loanKind==='consumption'?loanOrigination(l.id):null;
    return `<section class="loan-workspace vbd vbd-loan" id="loan-workspace">
     <div class="vbd-top"><button type="button" class="vbd-back" data-act="closeLoanDetails">${icon('arrow')}<span>Volver a mi cartera</span></button>
-     <div class="vbd-top-actions"><button type="button" class="vbd-btn is-primary" data-act="payLoan" data-id="${l.id}" ${dis}><span>Registrar cuota</span></button><button type="button" class="vbd-btn" data-act="extraLoan" data-id="${l.id}" ${dis}><span>Abono extraordinario</span></button>
+     <div class="vbd-top-actions"><button type="button" class="vbd-btn is-primary" data-act="payLoan" data-id="${l.id}" ${dis}><span>Registrar cuota</span></button><button type="button" class="vbd-btn" data-act="extraLoan" data-id="${l.id}" ${dis}><span>${isMobileViewport()?'Abono extra':'Abono extraordinario'}</span></button>
       <details class="vbd-menu"><summary aria-label="Más acciones">···</summary><div><button type="button" data-act="editLoan" data-id="${l.id}">Editar ficha</button><button type="button" data-act="productArchive" data-kind="loan" data-id="${l.id}">${l.archived?'Reactivar':'Cancelar'}</button></div></details></div></div>
     <div class="vbd-loan-hero">
      <article class="vbd-face"><span class="vbd-kicker">${sanitize(bankOf(l))} · ${sanitize(l.currency)}<em class="vbd-chip${late?' is-late':a.settled?' is-done':''}">${status}</em></span><h2>${sanitize(l.name)}</h2><p>${LOAN_KIND_LABELS[l.loanKind||'normal']} · Capital original ${money(l.principal,l.currency,2)} · ${num(l.rate).toFixed(2)}% anual · ${v49LoanPeriodCount(l)} ${v49LoanPeriodsPerMonth(l)===2?'quincenas':'cuotas mensuales'}${l.originationDate?' · desde '+prettyDate(l.originationDate):''}</p>
@@ -265,8 +265,8 @@ function loanComparison(l,b){
   return cards+`<div class="glass-loan loan-compare v1249-old"><div class="loan-panel-title"><h3>Tres escenarios, una misma deuda.</h3><p>Comparación basada en las condiciones registradas, no en valores confirmados por el banco.</p></div><div class="loan-compare-scroll"><div class="loan-compare-table"><div class="loan-compare-header"><span>Concepto</span><strong>Plan original</strong><strong>Proyección vigente</strong><strong>Con estrategia</strong></div>
   ${r('Capital inicial',fmt(l.principal),fmt(l.principal),fmt(l.principal))}
   ${r('Intereses totales',fmt(b.original.interest),fmt(curr),fmt(sim))}
-  ${r('Seguro estimado',fmt(b.original.insurance),fmt(currIns),fmt(simIns))}
-  ${r('Cargos estimados',fmt(b.original.fees),fmt(currFee),fmt(simFee))}
+  ${isMobileViewport()&&!(b.original.insurance+currIns+simIns)?'':r('Seguro estimado',fmt(b.original.insurance),fmt(currIns),fmt(simIns))}
+  ${isMobileViewport()&&!(b.original.fees+currFee+simFee)?'':r('Cargos estimados',fmt(b.original.fees),fmt(currFee),fmt(simFee))}
   ${r('Costo total',fmt(num(l.principal)+b.original.interest+b.original.insurance+b.original.fees),fmt(num(l.principal)+curr+currIns+currFee),fmt(num(l.principal)+sim+simIns+simFee))}
   ${r('Última cuota',prettyDate(b.original.end),prettyDate(b.baseline.end),prettyDate(b.scenario.end))}
   </div></div><div class="loan-small-note">La columna vigente incluye pagos históricos y cuotas futuras estimadas. La estrategia solo representa un escenario hipotético; no cambia tus balances.</div></div>`;
@@ -2064,15 +2064,15 @@ function vBanksProductRows(key,items,bankId,total=items.length){
    if(use!==null)meter=`<span class="vBanksPc-usage">${vBanksMeter(use)}<small>${use.toFixed(1)}%</small></span>`;
   }
   if(key==='loans'){const ls=loanStatus(item),done=num(ls.payments),total=done+num(ls.remaining),prog=total>0?Math.min(100,done/total*100):0;
-   note=`${institution}${sanitize(item.currency)}<br>Cuota ${money(ls.installment,item.currency,2)}<br>Pago ${done} de ${total}`;
-   value=money(ls.balance,item.currency,2);meter=`<span class="vBanksPc-usage">${vBanksMeter(prog)}<small>${prog.toFixed(0)}%</small></span>`;}
+   note=isMobileViewport()?`Cuota ${money(ls.installment,item.currency,2)}`:`${institution}${sanitize(item.currency)}<br>Cuota ${money(ls.installment,item.currency,2)}<br>Pago ${done} de ${total}`;
+   value=money(ls.balance,item.currency,2);meter=`<span class="vBanksPc-usage">${vBanksMeter(prog)}<small>${isMobileViewport()?`${done} de ${total}`:prog.toFixed(0)+'%'}</small></span>`;}
   if(key==='certificates'){
    const projection=certProjection(item),current=item.rate!=null&&item.rate!==''?num(item.rate).toFixed(2)+'% anual':'Sin tasa';
    const due=item.maturityDate?'Vence '+prettyDate(item.maturityDate):'Sin vencimiento';
-   note=isMobileViewport()?`${sanitize(name)} · ${current}<br>${due}`:`${sanitize(name)} · ${current} · ${due}<br>Interés cobrado ${money(projection.collected,item.currency,2)}${item.rate!=null&&item.rate!==''&&item.startDate&&item.maturityDate?' · Neto estimado '+money(projection.net,item.currency,2):''}`;
+   note=isMobileViewport()?`${current} · ${due}`:`${sanitize(name)} · ${current} · ${due}<br>Interés cobrado ${money(projection.collected,item.currency,2)}${item.rate!=null&&item.rate!==''&&item.startDate&&item.maturityDate?' · Neto estimado '+money(projection.net,item.currency,2):''}`;
    value=money(projection.capital,item.currency,2);
   }
-  return `<button type="button" class="vBanksPc-product" data-act="banksOpenProduct" data-kind="${key}" data-id="${sanitize(item.id)}"><span class="vBanksPc-product-mark">${mark}</span><span><strong>${sanitize(item.name)}</strong><small>${note}</small>${meter}</span><b>${value}</b>${icon('arrow')}</button>`;
+  return `<button type="button" class="vBanksPc-product" data-act="banksOpenProduct" data-kind="${key}" data-id="${sanitize(item.id)}"><span class="vBanksPc-product-mark">${mark}</span><span><strong>${sanitize(item.name)}</strong><small>${note}</small>${isMobileViewport()?'':meter}</span><b>${value}</b>${isMobileViewport()?meter:''}${icon('arrow')}</button>`;
  };
  const rows=items.map(row).join('');
  const certificateTotals=isMobileViewport()&&key==='certificates'&&items.length?`<dl class="vBanks-mobile-certificate-totals">${vBanksCertificateTotals(items,items.reduce((s,c)=>s+fx(certificateCapital(c),c.currency),0)).map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`:'';
@@ -2190,19 +2190,6 @@ function vBanksMobileActivity(groups){
  const rows=recentTx().filter(t=>acc.has(t.accountId)||acc.has(t.toAccountId)||crd.has(t.cardId)||lns.has(t.loanId)).slice(0,3);
  if(!rows.length)return '';
  return `<section class="vBanks-activity" aria-label="Actividad reciente"><h2><button type="button" class="vBanksPc-benefits-link" data-act="navigate" data-id="register">${icon('calendar')}Actividad reciente ${icon('arrow')}</button></h2>${rows.map(t=>`<button type="button" class="vBanks-activity-row" data-act="v6WalletTransactionDetail" data-id="${sanitize(String(t.id))}"><span class="vBanks-activity-ico">${icon(['income','card_refund','card_reward','bank_reward'].includes(t.type)?'up':'card')}</span><span><strong>${sanitize(transactionTitle(t))}</strong><small>${prettyDate(t.date)}</small></span><b>${txDisplay(t)}</b></button>`).join('')}</section>`;
-}
-
-function vBanksMobileBenefitsTop(cards){
- const rows=cards.map(v371CardReturn);
- const annual=rnd(rows.reduce((n,x)=>n+x.annual,0)),fee=rnd(rows.reduce((n,x)=>n+x.fee,0)),benefit=rnd(rows.reduce((n,x)=>n+x.benefit,0)),net=rnd(benefit-annual);
- const miss=rows.some(x=>x.missingRate),has=rows.some(x=>x.hasAnnual);
- const roi=!miss&&annual>0?rnd(net/annual*100):null;
- const netTxt=miss||!has?'—':`${net>0?'+':''}${money(net)}`;
- const pct=roi===null?'—':`${roi>0?'+':''}${new Intl.NumberFormat('es-DO',{maximumFractionDigits:1}).format(roi)}%`;
- const first=cards[0];
- return `<section class="vBanks-kpi vBanks-kpi-benefit" aria-label="Retorno neto"><small class="vBanks-kpi-label">Retorno neto</small><strong ${vBanksAmountSize(netTxt)}>${netTxt}</strong>${roi!==null?`<span class="vBanks-kpi-pill">${roi<0?'▼':'▲'} ${pct}</span>`:''}</section>
- <section class="vBanks-ben-grid" aria-label="Anualidad y beneficios"><div><small>Anualidad</small><strong>${miss||!has?'—':money(fee)}</strong></div><div><small>Beneficios</small><strong class="${benefit>0?'positive':''}">${miss?'—':money(benefit)}</strong></div></section>
- ${first?`<div class="vBanks-ben-actions"><button type="button" data-v144-action="new-cashback" data-id="${sanitize(first.id)}">${icon('gift2')}<span>Registrar beneficio</span>${icon('arrow')}</button>${cards.length===1?`<button type="button" data-act="annualFee" data-id="${sanitize(first.id)}">${icon('shield')}<span>Anualidad y seguros</span>${icon('arrow')}</button>`:`<details class="vBanks-annual-chooser"><summary>${icon('shield')}<span>Anualidad y seguros</span>${icon('arrow')}</summary><div class="vBanks-annual-list" aria-label="Seleccionar tarjeta para anualidad">${cards.map(c=>`<button type="button" data-act="annualFee" data-id="${sanitize(c.id)}">${sanitize(c.name)}${c.last4?' · •••• '+sanitize(c.last4):''}</button>`).join('')}</div></details>`}</div>`:''}`;
 }
 
 /* Bancos PC · KPI del período (Ingresos | Egresos | Resultado neto | Fondos) con cápsulas de variación sin flechas. */
@@ -2376,7 +2363,8 @@ function vBanksDashboard(){
   const sKey=ledger?'benefits':(!detail&&!history&&!nonbank&&ui.vBanksMobileProducts&&V_BANKS_MOBILE_SCREENS[ui.vBanksPcProduct]?ui.vBanksPcProduct:null);
   const sc=sKey?V_BANKS_MOBILE_SCREENS[sKey]:null;
   const addBtn=sc?(sc[2]?`<button type="button" class="btn ghost sm" data-act="${sc[2]}"${bankId?` data-id="${sanitize(bankId)}"`:''} aria-label="${sc[3]}">${icon('plus')}</button>`:''):`<button type="button" class="btn ghost sm" data-act="addBank" aria-label="Agregar institución">${icon('plus')}</button>`;
-  const head=sc?`<header class="vBanks-mobile-head is-sub"><button type="button" class="vBanks-back" data-act="banksMobileBack" aria-label="Volver a Bancos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Bancos</button><h1>${sc[0]}</h1><p>${sc[1]}</p>${addBtn}</header>`
+  const fromCard=sKey==='benefits'&&ui.vBanksProductDetail?.kind==='cards';
+  const head=sc?`<header class="vBanks-mobile-head is-sub"><button type="button" class="vBanks-back" data-act="${fromCard?'banksPcCloseBenefits':'banksMobileBack'}" aria-label="Volver a ${fromCard?'la tarjeta':'Bancos'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>${fromCard?'Tarjeta':'Bancos'}</button><h1>${sc[0]}</h1><p>${sc[1]}</p>${addBtn}</header>`
    :`<header class="vBanks-mobile-head"><h1>Bancos</h1><p>Tu posición bancaria consolidada</p>${addBtn}</header>`;
   const bankScreen=!!(selected&&!sKey&&!detail&&!ledger&&!history&&!nonbank);
   const bankHead=bankScreen?`<header class="vBanks-mobile-head is-sub is-bank"><button type="button" class="vBanks-back" data-act="closeBank" aria-label="Volver a Bancos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Bancos</button><h1><span class="vBanks-bank-logo">${logo}</span>${name}</h1><p>${selected.kind?sanitize(selected.kind):'Institución'} · ${(()=>{const n=V_BANKS_GROUPS.reduce((t,[k])=>t+active[k].length,0);return n+(n===1?' producto':' productos')})()}</p>${addBtn}</header>`:'';
@@ -2385,7 +2373,7 @@ function vBanksDashboard(){
   const mControls=controls.replace(`${icon('arrow')}</summary>`,`<span>Opciones de la institución</span>${icon('arrow')}</summary>`);
   const tools=`${filterOn?`<div class="vBanks-mobile-tools">${filters}</div>`:''}${controls?`<div class="vBanks-bankopts">${mControls}</div>`:''}`;
   let body;
-  if(sKey==='benefits')body=`${active.cards.length&&!ui.vBanksProductDetail?vBanksMobileBenefitsTop(active.cards):''}${ledger}`;
+  if(sKey==='benefits')body=ledger;
   else if(sKey){
    const items=active[sKey]||[];
    body=`${vBanksMobileKpi(sKey,f,active)}<div class="vBanks-sub-body">${items.length?vBanksProductRows(sKey,items,bankId):`<div class="vBanks-empty"><p>Sin ${sc[0].toLowerCase()} registrad${sKey==='cards'||sKey==='accounts'?'as':'os'}.</p></div>`}<button type="button" class="vBanks-sub-cta" data-act="${sc[2]}"${bankId?` data-id="${sanitize(bankId)}"`:''}>${icon('plus')}${sc[3]}</button></div>`;
@@ -2417,7 +2405,7 @@ function vBanksPcBenefits(cards){
   const back=ui.vBanksProductDetail?.kind==='cards'?'Volver a la tarjeta':ui.vBanksDesktopSection==='cards'?'Volver a Tarjetas':'Volver al resumen';
   return v230BenefitsWorkspace(cards,back,'banksPcCloseBenefits');
  }
- return `<div class="vBanksPc-benefits" tabindex="-1"><button type="button" class="btn ghost sm" data-act="banksPcCloseBenefits">${icon('arrow')} ${ui.vBanksProductDetail?.kind==='cards'?'Volver a la tarjeta':'Volver al resumen'}</button>${v144BenefitsPage(cards)}</div>`;
+ return `<div class="vBanksPc-benefits" tabindex="-1">${v144BenefitsPage(cards)}</div>`;
 }
 
 /* V28 · Identidad visual: logos bancarios personales y tarjetas por categoría. */
@@ -7826,8 +7814,10 @@ case 'banksCuts':{
  break;
 }
 case 'walletReturnEntry':{
- if(ui.page!=='wallet')break;
- const cards=v68WalletCards(),annual=el.dataset.mode==='annual';
+ if(!['wallet','banks'].includes(ui.page))break;
+ /* En Bancos se ofrece lo que está en pantalla: respeta la institución y la tarjeta elegidas. */
+ const inView=ui.page==='banks'?new Set([...document.querySelectorAll('[data-vbm-card]')].map(x=>x.dataset.vbmCard)):null;
+ const cards=inView?db.cards.filter(c=>inView.has(String(c.id))):v68WalletCards(),annual=el.dataset.mode==='annual';
  const open=cardId=>annual?annualFeeForm(cardId):v144CashbackForm(cardId);
  if(id!=='all'){if(cards.some(c=>String(c.id)===id))open(id);break;}
  if(cards.length===1)open(cards[0].id);
@@ -14981,7 +14971,7 @@ function vHorizonPage(){
  const column=p=>{
   const m=h.byMonth.get(p),t=h.totals.get(p),cover=t.cents?Math.floor((t.cents-t.missing)/t.cents*100):100;
   const body=rows.map(day=>{const d=p+'-'+String(day).padStart(2,'0'),cell=h.cells.get(d);
-   if(!cell)return `<tr><th scope="row">${day}</th><td class="hz-none">—</td><td class="hz-none">—</td></tr>`;
+   if(!cell)return isMobileViewport()?'':`<tr><th scope="row">${day}</th><td class="hz-none">—</td><td class="hz-none">—</td></tr>`;
    return `<tr><th scope="row">${day}</th><td class="hz-amt">${paymentButton(cell,`<span data-hz-money="${h.ccy}">${n(cell.cents)}</span>`)}</td><td class="hz-miss ${short(cell.missing)}">${n(cell.missing)}</td></tr>`}).join('');
   return `<section class="hz-col" aria-label="${sanitize(vHzMonth(p))}">
    <header><h4>${vHzMonth(p)}</h4><span>${cover}% cubierto</span></header>
@@ -15263,32 +15253,33 @@ function vBanksAnnualBenefitsAction(cards,hero=false){
  if(cards.length===1)return '<button type="button" class="'+style+'" data-act="annualFee" data-id="'+sanitize(cards[0].id)+'">'+icon('receipt')+' Registrar anualidad y seguros</button>';
  return '<details class="vBanks-annual-chooser"><summary class="'+style+'">'+icon('receipt')+' Registrar anualidad y seguros</summary><div class="vBanks-annual-list" aria-label="Seleccionar tarjeta para anualidad">'+cards.map(item).join('')+'</div></details>';
 }
-/* Beneficios · móvil: resultado neto arriba, filtros en una fila y una tarjeta compacta por producto (solo cambia la presentación; mismos datos y acciones). */
-function v144BenefitsMobile(cards,shown,scope){
- const rows=shown.map(c=>({c,s:v144CardStats(c),f:v144CardDue(c)}));
- const gross=rnd(rows.reduce((n,x)=>n+x.s.gross,0)),paid=rnd(rows.reduce((n,x)=>n+x.s.paidAmount,0)),net=rnd(gross-paid);
- const fee=rnd(rows.reduce((n,x)=>n+(x.f.amount>0?v144AmountDOP(x.f.amount,x.f.currency):0),0));
- const m=ui.v144BenefitMonth||'all',names=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
- const when=(ui.v144BenefitYear||nowYear())+' · '+(m==='all'?'Año completo':names[Number(m)-1]||'Año completo');
- const pct=gross+paid>0?Math.round(gross/(gross+paid)*100):0;
- const filters=scope?v144CardFilterUI([['all','Tarjetas de esta selección'],...cards.map(c=>[c.id,c.name])]):v144CardFilterUI();
- const card=({c,s,f})=>`<article class="vbm-card"><header><div><strong>${sanitize(c.name)}</strong><small>${sanitize(bankOf(c))}</small></div><b class="${s.net>=0?'pos':'neg'}">${v144Value(s.net)}</b></header>
-  <dl><div><dt>Cobrado</dt><dd>${v144Value(s.gross)}</dd></div><div><dt>Pagado</dt><dd>${v144Value(s.paidAmount)}</dd></div><div><dt>Sin conciliar</dt><dd>${v144Value(s.billedAmount)}</dd></div></dl>
-  <footer><span>${f.amount>0?'Anualidad '+v144Value(f.amount,f.currency)+' · no es un pago':'Anualidad sin configurar'}</span><button type="button" data-v144-action="open-benefits" data-id="${sanitize(c.id)}">Ver detalles ${icon('chevron-right')}</button></footer></article>`;
- return `<div class="v144-benefit-world vbm" id="v144Benefits"><section class="vbm-hero" aria-label="Resultado de beneficios"><span class="vbm-kick">RESULTADO NETO · ${sanitize(when)}</span><strong class="vbm-net ${net<0?'neg':''}">${v144Value(net)}</strong><p>${rows.length} tarjeta${rows.length===1?'':'s'} · lo que recibes menos lo que pagas</p>
-  <div class="vbm-bar" role="img" aria-label="Recibido ${pct}% frente a costo pagado"><i style="width:${pct}%"></i></div>
-  <div class="vbm-split"><div><small>Recibido</small><b>${v144Value(gross)}</b></div><div><small>Costo pagado</small><b>${v144Value(paid)}</b></div></div>
-  <p class="vbm-fee">Anualidad configurada ${v144Value(fee)} · informativa, no es un gasto hasta que se pague.</p></section>
-  <div class="vbm-actions"><button type="button" class="vbm-add" data-v144-action="new-cashback" data-id="${sanitize(shown[0]?.id||cards[0].id)}">${icon('plus')} Registrar beneficio</button>${vBanksAnnualBenefitsAction(shown)}</div>
-  <div class="vbm-filters">${filters}</div>
-  <section class="vbm-list" aria-label="Beneficios por tarjeta">${rows.map(card).join('')}</section>
-  <p class="vbm-note">Los cargos sin conciliar no se suman al costo hasta pagarse. ${db.settings.fxAcknowledged?'US$ convertido a RD$ al tipo de cambio configurado.':'US$ convertido al tipo de referencia: confirma la tasa en Configuración.'}</p></div>`;
+/* Beneficios · móvil: un resultado con lo recuperado de la anualidad y una lista de tarjetas que se abren al tocarlas (mismos datos y acciones). */
+function v144BenefitsMobile(cards,shown){
+ const rows=shown.map(c=>{const f=v144CardDue(c);return {c,s:v144CardStats(c),fee:f.amount>0?v144AmountDOP(f.amount,f.currency):0}});
+ const total=k=>rnd(rows.reduce((n,x)=>n+x.s[k],0)),gross=total('gross'),paid=total('paidAmount'),net=rnd(gross-paid),fee=rnd(rows.reduce((n,x)=>n+x.fee,0));
+ const year=String(ui.v144BenefitYear||nowYear()),month=ui.v144BenefitMonth||'all',whole=month==='all',one=rows.length===1,inBanks=ui.page==='banks';
+ const months=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+ const select=(key,label,options,value)=>`<select data-v144-filter="${key}" aria-label="${label}">${options.map(([v,t])=>`<option value="${v}" ${v===value?'selected':''}>${t}</option>`).join('')}</select>`;
+ const part=(g,f)=>Math.min(100,Math.round(g/f*100));
+ const record=(c,x,source)=>`<li><span><strong>${sanitize(x.name||x.note||'Beneficio')}</strong><small>${v905ShortDate(x.date)}${source==='pending'?' · pendiente':''}</small></span><b>${v144Value(x.amount,x.currency)}</b><button type="button" data-v144-action="edit-cashback" data-id="${sanitize(c.id)}" data-ref="${sanitize(x.id)}" data-source="${source}" aria-label="Editar beneficio">${icon('edit')}</button></li>`;
+ const row=({c,s,fee})=>`<details class="vbm-row" data-vbm-card="${sanitize(c.id)}"${one?' open':''}><summary><span class="vbm-logo">${v1002BankGlyph(c,'card')}</span><span class="vbm-name"><strong>${sanitize(c.name)}</strong><small>${fee>0?(whole?`${part(s.gross,fee)}% de su anualidad`:'Anualidad '+v144Value(fee)):'Sin anualidad configurada'}</small></span><b class="${s.net>0?'pos':s.net<0?'neg':''}">${v144Value(s.net)}</b>${icon('chevron-right')}</summary>
+  <div class="vbm-detail"><dl><div><dt>Recibido</dt><dd>${v144Value(s.gross)}</dd></div><div><dt>Pagado</dt><dd>${v144Value(s.paidAmount)}</dd></div><div><dt>Anualidad</dt><dd>${fee>0?v144Value(fee):'—'}</dd></div><div><dt>Sin conciliar</dt><dd>${v144Value(s.billedAmount)}</dd></div></dl>
+  ${s.rewards.length||s.pending.length?`<ul>${[...s.rewards.map(x=>[x,'posted']),...s.pending.map(x=>[x,'pending'])].sort((a,b)=>String(b[0].date).localeCompare(String(a[0].date))).map(([x,k])=>record(c,x,k)).join('')}</ul>`:'<p>Sin beneficios registrados en este período.</p>'}
+  </div></details>`;
+ return `<div class="v144-benefit-world vbm" id="v144Benefits"><section class="vbm-hero" aria-label="Resultado de beneficios"><span class="vbm-kick">Resultado neto</span><strong class="vbm-net">${v144Value(net)}</strong>
+  <div class="vbm-split"><div><small>Recibido</small><b>${v144Value(gross)}</b></div><div><small>Pagado</small><b>${v144Value(paid)}</b></div></div>
+  ${whole&&fee>0?`<div class="vbm-goal"><p><span>Anualidad ${v144Value(fee)}</span><b>${part(gross,fee)}%</b></p><div class="vbm-bar" aria-hidden="true"><i style="width:${part(gross,fee)}%"></i></div><small>${gross>=fee?'Tus beneficios ya la cubren.':`Faltan ${v144Value(rnd(fee-gross))} en beneficios para cubrirla.`}</small></div>`:''}</section>
+  ${inBanks?`<div class="vbm-actions"><button type="button" class="vbm-add" data-act="walletReturnEntry" data-mode="benefit" data-id="all">${icon('plus')} Registrar beneficio</button><button type="button" data-act="walletReturnEntry" data-mode="annual" data-id="all">${icon('shield')} Anualidad y seguros</button></div>`:''}
+  <section class="vbm-list" aria-label="Beneficios por tarjeta"><header><h2>${one?'Tu tarjeta':'Por tarjeta'}</h2>${select('year','Año',Array.from({length:6},(_,i)=>String(nowYear()+1-i)).map(y=>[y,y]),year)}${select('month','Período',[['all','Todo'],...months.map((x,i)=>[String(i+1).padStart(2,'0'),x])],month)}</header>
+  <div class="vbm-cards">${rows.map(row).join('')}</div></section>
+  ${inBanks&&one&&cards.length>1?'<button type="button" class="vbm-all" data-v144-action="open-benefits" data-id="all">Ver todas las tarjetas</button>':''}
+  <p class="vbm-note">Lo que está sin conciliar no cuenta como pagado.${rows.some(({c,s})=>v144CardDue(c).currency==='USD'||[...s.rewards,...s.paid,...s.billed].some(t=>t.currency==='USD'))?(db.settings.fxAcknowledged?' US$ a tu tasa configurada.':' US$ a la tasa de referencia: confírmala en Configuración.'):''}</p></div>`;
 }
 function v144BenefitsPage(scope=null){
  v144Ready();const cards=(scope||db.cards).filter(c=>ui.showHidden||!isHidden(c));
  const selected=ui.v144BenefitsCard||'all',shown=cards.filter(c=>selected==='all'||c.id===selected);
  if(cards.length&&!shown.length){ui.v144BenefitsCard='all';return v144BenefitsPage(scope)}
- if(isMobileViewport()&&cards.length)return v144BenefitsMobile(cards,shown,scope);
+ if(isMobileViewport()&&cards.length)return v144BenefitsMobile(cards,shown);
  const hero=typeof window.v180BenefitsHero==='function'?window.v180BenefitsHero(!isMobileViewport()?scope:null):'';
  return `<div class="v144-benefit-world v180-benefits-clean v187-benefits-only" id="v144Benefits">${hero}${v389BenefitsKPIs(shown)}
  <section class="v187-benefits-ledger" aria-label="Tabla de beneficios por tarjeta"><div class="v187-benefits-ledger-head"><div><span>RESULTADO POR TARJETA</span><h3>Beneficios y costos</h3><p>Solo beneficio acreditado y costo efectivamente pagado forman el resultado neto.</p></div>${cards.length?`<div class="${!isMobileViewport()&&ui.page==='wallet'&&ui.vWalletPcBenefits?'vWalletPc-benefit-actions':''}"><button type="button" class="v187-benefits-add" data-v144-action="new-cashback" data-id="${sanitize(shown[0]?.id||cards[0].id)}">${icon('plus')} Registrar beneficio</button>${vBanksAnnualBenefitsAction(shown)}</div>`:''}</div>
@@ -15407,8 +15398,8 @@ function v144RunAction(act,el){v144Ready();const id=el.dataset.id,ref=el.dataset
   if(el.closest('.vBanksPc')){
    if(!ui.vBanksPcBenefits){ui.v144BenefitYear=nowYear();ui.v144BenefitMonth='all';}
    ui.vBanksPcBenefits=true;render();
-   if(!isMobileViewport())window.scrollTo(0,0);
-   document.querySelector('.vBanksPc-benefits, .vBanksPc-workspace .v230-benefits-page')?.focus({preventScroll:!isMobileViewport()});
+   window.scrollTo(0,0);
+   document.querySelector('.vBanksPc-benefits, .vBanksPc-workspace .v230-benefits-page')?.focus({preventScroll:true});
    return;
   }
   if(ui.page==='wallet'&&(ui.vWalletPcBenefits||el.closest('.vWalletPc,.v68-wallet'))){
@@ -17909,7 +17900,7 @@ function v360PressurePage(){
  }
  const total=Array.from(daily.values()).reduce((a,b)=>a+b,0);
  const label=first.toLocaleDateString('es-DO',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase());
- return `<div class="v360-pressure-page v361-pressure-compact v362-pressure-month" aria-label="Calendario de presión financiera completo"><section class="v360-pressure-calendar" aria-label="Calendario ampliado de ${sanitize(label)}"><header class="v362-pressure-toolbar"><div class="v362-pressure-heading"><h1>Presión financiera</h1></div><nav aria-label="Cambiar mes" class="v362-pressure-month-nav"><button type="button" data-v362-month="-1" aria-label="Mes anterior" ${offset===0?'disabled':''}>‹</button><strong aria-live="polite">${sanitize(label)}</strong><button type="button" data-v362-month="1" aria-label="Mes siguiente" ${offset===11?'disabled':''}>›</button></nav></header>${offset===0?`<div class="v942-next30-summary" aria-label="Compromisos de los próximos 30 días"><div><span>PRÓXIMOS 30 DÍAS · ${next30Days} ${next30Days===1?'día':'días'} con obligaciones</span><br><strong>${v318Money(next30Total)}</strong></div><span>Del ${sanitize(prettyDate(next30Start))} al ${sanitize(prettyDate(next30End))} · previsión, no pago registrado</span></div>`:''}<div class="v362-pressure-summary"><span><b>${Array.from(daily.values()).filter(x=>x>0).length}</b> días con compromisos</span><span><b>${v318Money(total)}</b> previstos en el mes</span></div><div class="v362-pressure-grid" role="group" aria-label="Días del mes">${weekdays}${cells}</div>${v705ScaleLegend(total>0?max:0)}<p class="v362-pressure-disclaimer">${offset===0?'Este mes: compromisos previstos desde la fecha actual.':'Proyección de compromisos registrados; no incluye gastos futuros sin programar.'}</p></section><aside class="v362-pressure-list" aria-label="Vencimientos del mes"><h2>Vencimientos de ${sanitize(label)}</h2>${grouped.size?[...grouped.entries()].sort((x,y)=>x[0]<y[0]?-1:1).map(([d,evs])=>`<section class="v362-pl-day"><button type="button" class="v362-pl-head" data-v360-pressure-day="${d}"><span>${sanitize(prettyDate(d))}</span><b>${sanitize(v318Money(evs.reduce((s,e)=>s+Number(e.amount),0)))}</b></button>${evs.map(e=>`<div class="v362-pl-row"><span>${sanitize(e.name||'Compromiso')}</span><b>${sanitize(v318Money(Number(e.amount)))}</b></div>`).join('')}</section>`).join(''):'<p class="v362-pl-empty">Sin vencimientos registrados este mes.</p>'}</aside></div>`;
+ return `<div class="v360-pressure-page v361-pressure-compact v362-pressure-month" aria-label="Calendario de presión financiera completo"><section class="v360-pressure-calendar" aria-label="Calendario ampliado de ${sanitize(label)}"><header class="v362-pressure-toolbar"><div class="v362-pressure-heading"><h1>Presión financiera</h1></div><nav aria-label="Cambiar mes" class="v362-pressure-month-nav"><button type="button" data-v362-month="-1" aria-label="Mes anterior" ${offset===0?'disabled':''}>‹</button><strong aria-live="polite">${sanitize(label)}</strong><button type="button" data-v362-month="1" aria-label="Mes siguiente" ${offset===11?'disabled':''}>›</button></nav></header>${offset===0?`<div class="v942-next30-summary" aria-label="Compromisos de los próximos 30 días"><div><span>${isMobileViewport()?'Próximos 30 días':'PRÓXIMOS 30 DÍAS'} · ${next30Days} ${next30Days===1?'día':'días'} con obligaciones</span><br><strong>${v318Money(next30Total)}</strong></div><span>Del ${sanitize(prettyDate(next30Start))} al ${sanitize(prettyDate(next30End))} · previsión, no pago registrado</span></div>`:''}<div class="v362-pressure-summary"><span><b>${Array.from(daily.values()).filter(x=>x>0).length}</b> ${Array.from(daily.values()).filter(x=>x>0).length===1?'día':'días'} con compromisos</span><span><b>${v318Money(total)}</b> previstos en el mes</span></div><div class="v362-pressure-grid" role="group" aria-label="Días del mes">${weekdays}${cells}</div>${v705ScaleLegend(total>0?max:0)}<p class="v362-pressure-disclaimer">${offset===0?'Este mes: compromisos previstos desde la fecha actual.':'Proyección de compromisos registrados; no incluye gastos futuros sin programar.'}</p></section><aside class="v362-pressure-list" aria-label="Vencimientos del mes"><h2>Vencimientos de ${sanitize(label)}</h2>${grouped.size?[...grouped.entries()].sort((x,y)=>x[0]<y[0]?-1:1).map(([d,evs])=>`<section class="v362-pl-day"><button type="button" class="v362-pl-head" data-v360-pressure-day="${d}"><span>${sanitize(prettyDate(d))}</span><b>${sanitize(v318Money(evs.reduce((s,e)=>s+Number(e.amount),0)))}</b></button>${evs.map(e=>`<div class="v362-pl-row"><span>${sanitize(e.name||'Compromiso')}</span><b>${sanitize(v318Money(Number(e.amount)))}</b></div>`).join('')}</section>`).join(''):'<p class="v362-pl-empty">Sin vencimientos registrados este mes.</p>'}</aside></div>`;
 }
 /* V361: la selección abre el detalle en una vista superpuesta, sin reducir el calendario. */
 let v361PressureLastFocus=null;
@@ -21511,7 +21502,7 @@ const G=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
   const dir=net>.005?'Te deben más de lo que debes':net<-.005?'Debes más de lo que te deben':'Estás a mano';
   const ic=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const nOwe=gs.filter(g=>g.lent>.005).length,nDebt=gs.filter(g=>g.owed>.005).length;
-  return `<div class="v1200"><section class="v1200-hero v1200-hero2"><div class="v1200-hmain"><span class="v1200-kick">ENTRE PERSONAS · BALANCE NETO</span><strong class="v1200-big">${net<-.005?'−':''}${money(Math.abs(net))}</strong><p class="v1200-dir">${dir}</p>${gs.length?`<button type="button" class="v1200-primary" data-v56="loanNew" data-id="">${ic('<path d="M12 5v14M5 12h14"/>')}<span>Nueva relación</span></button>`:''}</div>
+  return `<div class="v1200"><section class="v1200-hero v1200-hero2"><div class="v1200-hmain"><span class="v1200-kick">${isMobileViewport()?'Balance neto':'ENTRE PERSONAS · BALANCE NETO'}</span><strong class="v1200-big">${net<-.005?'−':''}${money(Math.abs(net))}</strong><p class="v1200-dir">${dir}</p>${gs.length?`<button type="button" class="v1200-primary" data-v56="loanNew" data-id="">${ic('<path d="M12 5v14M5 12h14"/>')}<span>Nueva relación</span></button>`:''}</div>
     <div class="v1200-kpis"><div class="v1200-kpi"><span class="v1200-kpi-ic">${ic('<path d="M12 19V5M5 12l7-7 7 7"/>')}</span><div><small>Me deben</small><b>${money(lent)}</b><em>${nOwe} persona${nOwe===1?'':'s'}</em></div></div><div class="v1200-kpi"><span class="v1200-kpi-ic">${ic('<path d="M12 5v14M5 12l7 7 7-7"/>')}</span><div><small>Debo</small><b>${money(owed)}</b><em>${nDebt} persona${nDebt===1?'':'s'}</em></div></div></div></section>
    ${gs.length?`<section class="v1200-list" aria-label="Personas">${gs.map(fila).join('')}</section>`:`<section class="v1272-empty" aria-label="Sin relaciones"><span class="v1272-empty-ic">${icon('wallet')}</span><h3>Todavía no hay nadie aquí</h3><p>Anota quién te debe y a quién le debes. Cada abono queda en su historial, sin perder la cuenta.</p><button type="button" class="v1272-empty-cta" data-act="addPersonal">${icon('plus')} Nueva relación</button></section>`}
    </div>`;

@@ -56,12 +56,9 @@
   #app .vBanks-return-secondary > div + div{border-left:1px solid var(--bank-line);padding-right:0;padding-left:12px;}
   #app .vBanks-return-secondary strong{display:block;font-weight:700;font-size:min(clamp(12px,3.7vw,16px),calc((50cqi - 13px) * 1.5 / var(--bank-chars,12)));letter-spacing:-.025em;line-height:1.18;white-space:nowrap;}
   #app .vBanks-mobile .vBanks-mobile-return .v371-return-note{font-size:clamp(12px,2.9vw,13px);margin:6px 3px 0;line-height:1.2;color:var(--bank-muted);}
-  #app .vBanks-mobile .vBanks-annual-chooser{margin-top:6px;}
   #app .vBanks-mobile-certificate-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px 0;border-bottom:1px solid var(--bank-line);}
   #app .vBanks-mobile-certificate-totals dt{font-size:12px;}
   #app .vBanks-mobile-certificate-totals dd{font-weight:700;font-size:14px;overflow-wrap:anywhere;}
-  #app .vBanks-mobile .vBanks-annual-list{display:grid;gap:5px;padding:6px;}
-  #app .vBanks-mobile .vBanks-annual-list > button{padding:8px;border:1px solid var(--bank-line);border-radius:10px;background:var(--bank-glass);text-align:left;}
   @media(max-width:350px){
     html body #app#app #page .vBanks-mobile{padding-inline:5px;}
     html body #app#app #page .vBanks-mobile-tiles > button{grid-template-columns:16px minmax(0,1fr)!important;padding-inline:5px!important;gap:2px 4px!important;}

@@ -290,7 +290,7 @@ async function testBanks(browser,width,theme='light'){
     await p.keyboard.press('Escape');
   }
   if(mobile){
-   await ledger.getByRole('button',{name:'Registrar anualidad y seguros'}).click();
+   await ledger.getByRole('button',{name:'Anualidad y seguros'}).click();
    await p.locator('#annualFeeForm').waitFor();
    await p.keyboard.press('Escape');
   }
@@ -299,7 +299,8 @@ async function testBanks(browser,width,theme='light'){
   await ledger.getByRole('button',{name:'Registrar beneficio'}).first().click();
   await p.locator('#v144CashbackForm').waitFor();
   await p.keyboard.press('Escape');
-  await root.getByRole('button',{name:'Volver al resumen'}).click();
+  if(mobile)assert.equal(await root.locator('.vbm-hero,.vBanks-kpi').count(),1,'Beneficios móvil muestra el resultado una sola vez.');
+  await root.getByRole('button',{name:mobile?'Volver a Bancos':'Volver al resumen'}).click();
   const openProduct=async (kind,id)=>{
    if(mobile&&await root.locator('.vBanks-back').count())await root.locator('.vBanks-back').click();
    await root.locator(`[data-act="banksPcProducts"][data-id="${kind}"]:visible`).first().click();

@@ -97,3 +97,44 @@ html body #app #page .hz-col-kpi .hz-col-gap dd{font-size:22px}
 html body #app #page .hz-earlier summary{padding:10px 0;font-size:13px;color:var(--vx-text-2);cursor:pointer}
 html body #app #page .hz-earlier table.hz-grid{margin-top:8px}
 html body #app #page .hz-earlier .hz-grid :is(th,td):first-child{width:34%;white-space:normal}
+
+/* Teléfono: un resultado, un panel por mes y solo los días con pago. */
+@media(max-width:790px){
+ html body #app#app#app #page#page .hz{--hz-face:rgba(255,255,255,.62);display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+ html body:is(.theme-black,.theme-dark) #app#app#app #page#page .hz{--hz-face:#161618}
+ html body #app#app#app #page#page .hz-head{align-items:center;flex-wrap:nowrap;margin:0;padding:0 2px}
+ html body #app#app#app #page#page .hz-head h3,html body #app#app#app #page#page .hz-head-side>span{display:none}
+ html body #app#app#app #page#page .hz-head-side,html body #app#app#app #page#page .hz-head-side>*{width:100%}
+ html body #app#app#app #page#page .hz-kpis{gap:12px;padding:20px;border:0;border-radius:26px;background:linear-gradient(150deg,var(--vx-accent-strong),color-mix(in srgb,var(--vx-accent-strong) 72%,#1b1630))}
+ html body #app#app#app #page#page .hz-kpis>div{justify-content:flex-start;gap:4px}
+ html body #app#app#app #page#page .hz-kpis>div+div{padding-left:14px;border-left-color:rgba(255,255,255,.22)}
+ html body #app#app#app #page#page .hz-kpis>div>span:not(#v1){font-size:13px;color:#fff!important;opacity:.88}
+ html body #app#app#app #page#page .hz-kpis>div>strong:not(#v1){margin-top:auto!important;font-size:clamp(18px,5.6vw,23px)!important;color:#fff!important}
+ html body #app#app#app #page#page .hz-kpis>div>strong:not(#v1) *{color:#fff!important}
+ html body #app#app#app #page#page .hz-cols{gap:12px}
+ html body #app#app#app #page#page .hz-col{gap:14px;padding:18px 16px 8px;border:0;border-radius:24px;background:var(--hz-face)}
+ html body #app#app#app #page#page .hz-col h4{font-size:19px}
+ html body #app#app#app #page#page .hz-col>header span{font-size:13px;color:var(--vx-text-2)}
+ html body #app#app#app #page#page .hz-bar{order:0;height:6px;margin-top:-4px}
+ html body #app#app#app #page#page .hz-col>header+.hz-col-kpi{order:1}
+ html body #app#app#app #page#page .hz-col>table{order:2}
+ html body #app#app#app #page#page .hz-col-kpi dt{font-size:14px;white-space:normal}
+ html body #app#app#app #page#page .hz-col-kpi .hz-col-gap{margin:0;padding:0;border:0}
+ html body #app#app#app #page#page .hz-col-kpi .hz-col-gap dt{font-weight:600;color:var(--vx-text)}
+ html body #app#app#app #page#page .hz-col-kpi .hz-col-gap dd{font-size:17px}
+ html body #app#app#app #page#page table.hz-grid{font-size:14px}
+ html body #app#app#app #page#page .hz-grid thead th{font-size:12px;letter-spacing:0;text-transform:none;border-bottom:0}
+ html body #app#app#app #page#page .hz-grid tbody tr{border-top:1px solid var(--vx-hairline)}
+ html body #app#app#app #page#page .hz-grid :is(th,td){padding:12px 0}
+ html body #app#app#app #page#page .hz-earlier{padding:0 16px;border:0;border-radius:20px;background:var(--hz-face)}
+ html body #app#app#app #page#page .hz-earlier>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:0;list-style:none;font-size:14px;font-weight:600;color:var(--vx-text);cursor:pointer}
+ html body #app#app#app #page#page .hz-earlier>summary::-webkit-details-marker{display:none}
+ html body #app#app#app #page#page .hz-earlier>summary::after{content:"";flex:none;width:8px;height:8px;border-right:1.6px solid;border-bottom:1.6px solid;opacity:.55;transform:rotate(-45deg);transition:transform .18s}
+ html body #app#app#app #page#page .hz-earlier[open]>summary::after{transform:rotate(45deg)}
+ html body #app#app#app #page#page .hz-earlier .hz-grid :is(th,td):first-child{width:38%}
+ html body #app#app#app #page#page [data-hz-cards] .hz-grid :is(th,td){white-space:normal;font-size:13px}
+ html body #app#app#app #page#page .hz-foot{border:0;padding:2px 6px 0}
+ html body #app#app#app #page#page .hz-head>div:first-child{display:none}
+ html body #app#app#app #page#page .hz-head .vcr-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ html body #app#app#app #page#page .hz-head [data-hz-ccy]{width:100%}
+}

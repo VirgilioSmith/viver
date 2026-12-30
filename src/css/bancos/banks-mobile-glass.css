@@ -44,7 +44,7 @@
  html body #app#app #page .vBanks-kpi-row dd{margin:0;font-size:clamp(15px,4.6vw,20px);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
  html body #app#app #page .vBanks-kpi-row.is-three dd{font-size:clamp(13px,4vw,17px)}
  /* Superficies de cristal: sin blanco opaco, sin bordes ni líneas */
- html body[data-vive-bg] #app#app #page .vBanks-mobile :is(.vBanks-mobile-products,.vBanksPc-lane,.v371-card-return,.v1301-insight,.vBanksPc-benefits,.vBanks-activity,.vBanks-empty){
+ html body[data-vive-bg] #app#app #page .vBanks-mobile :is(.vBanks-mobile-products,.vBanksPc-lane,.v371-card-return,.v1301-insight,.vBanks-activity,.vBanks-empty){
   background:var(--g-surface)!important;border:0!important;border-radius:24px!important;box-shadow:var(--g-shadow)!important;
   backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);padding:14px 14px 12px!important}
  html body #app#app #page .vBanks-mobile :is(.vBanks-mobile-products,.vBanks-activity,.v371-card-return) h2{border:0!important;padding:0 2px 8px!important;margin:0!important;font-size:19px!important;font-weight:700!important;color:var(--g-ink)!important}
@@ -117,23 +117,6 @@
  #modal-root dialog.vBanks-picker .v789-picker-text em{font-size:13px!important;font-style:normal;font-weight:700;opacity:.8}
  body:is(.theme-black,.theme-dark) #modal-root dialog.vBanks-picker .v789-product-sheet{background:rgba(24,24,30,.62)!important;box-shadow:0 -14px 44px rgba(0,0,0,.6)!important}
  body:is(.theme-black,.theme-dark) #modal-root dialog.vBanks-picker .v789-picker-row,body:is(.theme-black,.theme-dark) #modal-root dialog.vBanks-picker .v789-picker-search{background:rgba(255,255,255,.08)!important}
-}
-@media(max-width:790px){
- /* Beneficios y retorno: cabecera «Retorno neto» + tarjeta de datos + acciones; el detalle anterior queda debajo */
- html body #app#app #page .vBanks-kpi-pill{justify-self:start;display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.22);font-size:14px;font-weight:700}
- html body #app#app #page .vBanks-ben-grid{display:grid;grid-template-columns:1fr 1fr;border-radius:22px;background:var(--g-surface);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:var(--g-shadow);padding:14px 16px}
- html body #app#app #page .vBanks-ben-grid>div{display:grid;gap:3px;min-width:0}
- html body #app#app #page .vBanks-ben-grid small{font-size:14px;color:var(--g-muted)}
- html body #app#app #page .vBanks-ben-grid strong{font-size:clamp(19px,5.6vw,24px);font-weight:700;color:var(--g-ink);white-space:nowrap}
- html body #app#app #page .vBanks-ben-grid strong.positive{color:#0f8a5a}
- html body #app#app #page .vBanks-ben-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
- html body #app#app #page .vBanks-ben-actions>button,html body #app#app #page .vBanks-ben-actions summary{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;min-height:64px;padding:10px 12px;border:0;border-radius:20px;background:var(--g-surface);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:var(--g-shadow);color:var(--g-ink);font-size:15px;font-weight:700;text-align:left;cursor:pointer;list-style:none}
- html body #app#app #page .vBanks-ben-actions summary::-webkit-details-marker{display:none}
- html body #app#app #page .vBanks-ben-actions svg{width:20px;height:20px;color:var(--g-accent)}
- html body #app#app #page .vBanks-ben-actions svg:last-child{color:var(--g-muted);width:16px;height:16px}
- html body #app#app #page .vBanks-ben-actions .vBanks-annual-chooser{display:block}
- html body #app#app #page .vBanks-ben-actions .vBanks-annual-list{display:grid;gap:6px;margin-top:6px}
- html body #app#app #page .vBanks-ben-actions .vBanks-annual-list button{border:0;border-radius:14px;background:var(--g-surface);padding:10px 12px;text-align:left;color:var(--g-ink);font-weight:600}
 }
 
 /* ============================================================================
@@ -282,23 +265,25 @@ html body #app#app#app#app#app #page#page .vBanks-mobile:has(>.vBanks-mobile-her
 html body #app#app #page .vBanks-screen-detail .vBanks-detail [data-act="banksCloseProduct"]{display:none!important}
 html body #app#app #page .vBanks-screen-detail .vBanks-detail{padding:0!important;border:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 
-/* Menú por tipo: tarjeta grande de acento (original) y lista fina con separadores. */
+/* Lista por tipo (préstamos, cuentas, tarjetas, certificados): un panel, una fila por producto y su avance debajo. */
 @media(max-width:790px){
- html body #app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-lane{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:0!important}
- html body #app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product{display:grid!important;grid-template-columns:44px minmax(0,1fr) auto 12px;align-items:center;gap:2px 14px!important;width:100%;padding:14px 2px!important;background:none!important;background-image:none!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--vx-text-1,#0b1220) 8%,transparent)!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;text-align:left;min-height:64px}
- html body #app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product::after{content:"";width:8px;height:8px;border-top:1.6px solid color-mix(in srgb,var(--vx-text-2,#5b6478) 70%,transparent);border-right:1.6px solid color-mix(in srgb,var(--vx-text-2,#5b6478) 70%,transparent);transform:rotate(45deg);justify-self:end}
- html body #app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product>svg{display:none!important}
- html body #app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product>b{white-space:nowrap;text-align:right}
- html body:is(.theme-black,.theme-dark) #app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product{border-bottom-color:rgba(255,255,255,.14)!important}
+ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-lane{--vp-line:rgba(28,39,59,.1);display:block!important;gap:0!important;padding:0!important;border:0!important;border-radius:24px!important;background:rgba(255,255,255,.62)!important;box-shadow:none!important;overflow:hidden}
+ html body:is(.theme-black,.theme-dark) #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-lane{--vp-line:rgba(255,255,255,.1);background:#161618!important}
+ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product{display:grid!important;grid-template-columns:42px minmax(0,1fr) auto 9px!important;grid-template-rows:auto!important;align-items:center!important;gap:0 11px!important;width:100%;min-height:72px;padding:13px 16px 13px 14px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product+.vBanksPc-product{border-top:1px solid var(--vp-line)!important}
+ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product>*{align-self:center!important;margin:0!important}
+ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product>.vBanksPc-product-mark{grid-area:1/1/3/2!important;width:42px!important;height:42px!important;min-width:42px!important}
+ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product>.vBanksPc-product-mark+span{display:contents!important}
+ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product>b{grid-area:1/3!important;font-size:15px!important;font-weight:700!important;white-space:nowrap;text-align:right}
+ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product>.vBanksPc-usage{grid-area:3/2/4/4!important;margin-top:9px!important}
+ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product strong{grid-area:1/2;align-self:end;min-width:0;font-size:15px!important;line-height:1.25;text-align:left}
+ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product small{font-size:13px!important;line-height:1.35}
+ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product>span>small:not(.vBanksPc-usage small){grid-area:2/2/3/4;align-self:start;margin-top:2px;text-align:left}
+ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product>svg{display:none!important}
+ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product::after{content:"";grid-area:1/4/3/5!important;width:8px;height:8px;border-top:1.6px solid var(--g-muted);border-right:1.6px solid var(--g-muted);opacity:.6;transform:rotate(45deg)}
+ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-lane>.vBanksPc-empty{margin:0;padding:26px 18px;text-align:center;font-size:14px}
+ html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanks-closed{margin:0;border-top:1px solid var(--vp-line)}
 }
-html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product{grid-template-columns:44px minmax(0,1fr) auto 12px!important;grid-template-rows:auto!important;grid-auto-flow:row!important}
-html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product>.vBanksPc-product-mark{grid-column:1!important;grid-row:1!important}
-html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product>span:not(.vBanksPc-product-mark){grid-column:2!important;grid-row:1!important;min-width:0}
-html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product>b{grid-column:3!important;grid-row:1!important}
-html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product::after{grid-column:4!important;grid-row:1!important}
-html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product>*,html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product::after{align-self:center!important}
-html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product>b{font-size:15px!important;font-weight:600!important}
-html body #app#app#app#app #page#page .vBanks-mobile-screen:not(.vBanks-screen-detail):not(.vBanks-screen-bank) .vBanksPc-product strong{font-size:15px!important}
 
 /* ═══ Detalle de producto: mismo diseño (tarjeta de acento + cristal), organizado y sin marcos anidados ═══ */
 html body #app#app#app#app #page#page .vBanks-screen-detail .vBanks-detail,html body #app#app#app#app #page#page .vBanks-screen-detail .vBanks-detail:focus,html body #app#app#app#app #page#page .vBanks-screen-detail .vBanks-detail:focus-visible{outline:none!important}

@@ -282,10 +282,9 @@
   #app .vBanks-mobile .vBanksPc-category-icon i { display:block; width:8px; height:8px; border-radius:50%; background:var(--swatch); }
   #app .vBanks-mobile .vBanksPc-consumption-amount { text-align:right; }
   #app .vBanks-mobile .vBanksPc-consumption-amount small { display:block; font-size:12px; }
-  #app .vBanks-mobile .vBanksPc-benefits svg { width:16px; height:16px; }
   #app .vBanks-mobile .vBanksPc-empty { padding:8px 0; font-size:12px; }
   #app .vBanks-mobile .vBanks-detail .v1190-grid { grid-template-columns:minmax(0,1fr); }
-  #app .vBanks-mobile :is(.vBanks-mobile-products,.vBanksPc-lane,.v371-card-return,.v1301-insight,.vBanksPc-benefits) {
+  #app .vBanks-mobile :is(.vBanks-mobile-products,.vBanksPc-lane,.v371-card-return,.v1301-insight) {
     min-width:0; border:1px solid var(--bank-line); border-radius:19px; background:var(--bank-glass); box-shadow:var(--bank-shadow); padding:11px; margin:0;
   }
 }

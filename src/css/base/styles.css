@@ -45791,10 +45791,6 @@ html body:is(.theme-dark,.theme-black) #app#app #page .vexp-svg .vexp-pt{fill:rg
  html body #app#app .v985-matrix .v985-row-item .v985-row-lbl{flex:1 1 auto;min-width:0}
  html body #app#app .v985-matrix .v985-row-item strong{margin-left:auto;white-space:nowrap;text-align:right}
 }
-/* Beneficios (móvil, oscuro): tarjetas por producto con borde sutil y texto claro */
-html body:is(.theme-dark,.theme-black) #app#app #page .vbm-card:not(#a){border-color:rgba(255,255,255,.14);color:#eef2fb}
-html body:is(.theme-dark,.theme-black) #app#app #page .vbm-card:not(#a) :is(dt,dd,strong,small,span,p,h3){color:inherit}
-html body:is(.theme-dark,.theme-black) #app#app #page .vbm-card:not(#a) dt{opacity:.7}
 /* Patrimonio (móvil): el gráfico ocupa el ancho de su tarjeta; antes un ancho mínimo de 540 px lo recortaba por la derecha y abajo */
 @media(max-width:790px){
  html body #app#app #page .v14-chart-scroll .v14-timeline-svg:not(#vk-x){min-width:0!important;width:100%!important;height:auto!important;max-width:100%}
@@ -46312,10 +46308,7 @@ html body:not(.theme-black):not(.theme-dark) #app#app#app .v919-pill.near:not(#v
 html body:not(.theme-black):not(.theme-dark) #app#app#app .v82-late-pill.has-late{color:#b3263a!important}
 html body:not(.theme-black):not(.theme-dark) #app#app#app .v322-cal-cell.level-4{color:#0b1626!important}
 html body:is(.theme-black,.theme-dark) #app#app#app #page#page .movement-metric:is(.movement-metric-count,.movement-metric-ending) .movement-metric-icon svg:not(#vk-x){color:var(--vx-accent-ink)!important}
-html body #app#app#app :is(.vbm-kick,.vbm-filters .v144-filter-row label){font-size:11.5px!important}
 html body:is(.theme-black,.theme-dark) #app#app#app #page .analytics-world .analytic-hero{background-image:none!important;background-color:var(--vx-accent-strong)!important}
-html body:is(.theme-black,.theme-dark) #app#app#app #page .vbm-add:not(#vk-x){background:var(--vx-accent-strong)!important;color:#fff!important}
-html body:is(.theme-black,.theme-dark) #app#app#app .vbm-filters select:not(#vk-x){background-color:#1a1a1c!important;border:1px solid rgba(255,255,255,.14)!important}
 html body:is(.theme-black,.theme-dark) #app#app#app #page :is(.v919-pill,.v1170-pill).near:not(#vk-x){color:#f5b04c!important;-webkit-text-fill-color:#f5b04c!important}
 /* Negro: las tarjetas de contenido van lisas, sin el destello blanco arriba. */
 html body:is(.theme-black,.theme-dark) #app#app#app #page :is(.vexp-panel,.vexp-kpi,.vinc-kpi,.v144-benefit-world [data-vlg~="panel"]):not(#vk-x):not(#vk-y)::after{background-image:none!important;box-shadow:none!important}
