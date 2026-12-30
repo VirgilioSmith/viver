@@ -117,7 +117,7 @@ async function testBanks(browser,width,theme='light'){
    assert.equal(await p.locator('.vive-mobile-top').isVisible(),false,'Portada sin cabecera duplicada.');
    assert.equal(await p.locator('.v249-register-fab').isVisible(),false,'El registro flotante no tapa el retorno.');
    assert.equal(await p.locator('.v708-movements-fab').isVisible(),false,'Movimientos flotantes no tapan los productos.');
-   assert.ok(await root.locator('.vBanks-mobile-net > div > small').first().evaluate(el=>{const c=getComputedStyle(el).color.match(/\d+/g).map(Number);return c[0]+c[1]+c[2]<520}),'Patrimonio neto: etiqueta con tinta de acento sobre cristal claro (no blanca)');
+   {await p.evaluate(()=>window.scrollTo(0,0));const c=await require('../lib-contraste').medir(p,{root:'.vBanks-mobile-hero'});assert.ok(c.medidos>=8,'Resumen patrimonial medido: '+c.medidos);assert.deepEqual(c.fallos,[],'Resumen patrimonial: contraste AA sobre el acento')}
    await p.evaluate(()=>window.scrollTo(0,0));
   }else{
    assert.equal(await certDd(0),'RD$70,000');
@@ -190,9 +190,9 @@ async function testBanks(browser,width,theme='light'){
    assert.ok(header.tileBackgrounds.length>0&&header.tileBackgrounds.every(bg=>bg==='rgba(0, 0, 0, 0)'||/^rgba\(255, 255, 255, 0?\.[0-5]\d*\)$/.test(bg)),'Bancos PC: las celdas de retorno son transparentes o de vidrio suave sin borde: '+JSON.stringify(header.tileBackgrounds));
   }
   if(mobile)assert.ok(await root.locator('.vBanks-mobile-tiles').evaluate(el=>{
-   const cols=getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean);
-   return cols.length===2&&[...el.querySelectorAll('strong')].every(x=>getComputedStyle(x).textOverflow!=='ellipsis'&&x.scrollWidth<=x.clientWidth+1);
-  }),'Los importes móviles deben ser legibles en un mosaico de dos columnas.');
+   const f=[...el.children].map(x=>x.getBoundingClientRect());
+   return f.length===4&&f.every((r,i)=>!i||r.top>=f[i-1].bottom-1)&&[...el.querySelectorAll('strong')].every(x=>getComputedStyle(x).textOverflow!=='ellipsis'&&x.scrollWidth<=x.clientWidth+1);
+  }),'Los importes móviles deben ser legibles, una fila por producto.');
   const checkUsage=async bankId=>{
    const expected=await p.evaluate(bankId=>{
     const t=window.__T,db=t.dbg(),cards=db.cards.filter(c=>!bankId||c.bankId===bankId),rate=db.settings.fx;

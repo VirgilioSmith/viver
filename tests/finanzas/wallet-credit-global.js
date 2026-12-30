@@ -161,7 +161,7 @@ const moneyText=s=>Number(s.replace(/[^\d.\-]/g,''));
     await openTools();await p.locator('.v68-wallet-dots button').first().click();
     await waitSelected(GLOBAL);
     assert.deepEqual(await parts('.v1244-pill em'),cuts);
-    assert.match(await p.locator('.v1244-cuthead strong').innerText(),/CORTES ATRASADOS/);
+    assert.match(await p.locator('.v1244-cuthead strong').innerText(),/Cortes atrasados/);
     assert.deepEqual(await parts('.v371-return-tile strong'),[2400,3000,1800,150]);   // anualidad: 1,200 cobrados + US$20 configurados; el retorno solo descuenta lo pagado
     // El widget informativo ya no existe, incluso con avances registrados.
     const absent=async()=>assert.equal(await p.locator('.v933-wallet-advance,[aria-label="Avance de efectivo del mes"]').count(),0);
