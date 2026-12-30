@@ -1059,11 +1059,12 @@ function vDockStrategicOpen(opener){
  if(document.querySelector('.vdc-strategic-dialog[open]'))return;
  const d=document.createElement('dialog');d.className='vdc-strategic-dialog';d.setAttribute('aria-labelledby','vdc-strategic-title');
  let navigating=false,observer=null,lastMarkup='';
- const esc=sanitize,when=n=>n<0?`${-n} d de atraso`:n===0?'Hoy':n===1?'Mañana':`En ${n} días`;
+ const esc=sanitize,when=n=>n<0?`${-n} día${n===-1?'':'s'} de atraso`:n===0?'Hoy':n===1?'Mañana':`En ${n} días`;
  const types={card:'Tarjeta',loan:'Préstamo',personal:'Entre personas',personal_recv:'Cobro',recurring:'Suscripción'};
+ const icons={card:'card',loan:'landmark',recurring:'cycle'},day=d=>{const o=dateObj(d);return o&&!isNaN(o)?o.toLocaleDateString('es-DO',{day:'numeric',month:'short',year:'numeric'}).replace(/\.| de/g,''):d};
  const allowed={card:'payCard',loan:'payLoan',personal:'payPersonal',personal_recv:'payPersonal',recurring:'payRecurring'};
  const actionLabels={card:'Pagar',loan:'Pagar',personal:'Pagar',personal_recv:'Cobrar',recurring:'Registrar'};
- const row=x=>`<li class="vdc-strategic-row"><span class="vdc-strategic-status ${x.days<0?'is-overdue':''}" aria-hidden="true"></span><div><strong>${esc(x.name)}</strong><small>${esc(types[x.kind]||'Compromiso')} · ${esc(x.date)} · ${when(x.days)}</small></div><div class="vdc-strategic-amount"><b>${privacyMode?'••••':esc(money(x.amount,x.currency,2))}</b>${allowed[x.kind]?`<button type="button" data-vdc-action="${allowed[x.kind]}" data-id="${esc(x.ref)}" data-ccy="${esc(x.ccy||x.currency||'')}" aria-label="${esc(actionLabels[x.kind]+' · '+x.name)}">${actionLabels[x.kind]}</button>`:''}</div></li>`;
+ const row=x=>`<li class="vdc-strategic-row"><span class="vdc-strategic-status ${x.days<0?'is-overdue':''}" aria-hidden="true">${icon(icons[x.kind]||'users')}</span><div><strong>${esc(x.name)}</strong><small>${esc(types[x.kind]||'Compromiso')} · ${esc(day(x.date))}</small><small class="${x.days<0?'is-late':''}">${when(x.days)}</small></div><div class="vdc-strategic-amount"><b>${privacyMode?'••••':esc(money(x.amount,x.currency,2))}</b>${allowed[x.kind]?`<button type="button" data-vdc-action="${allowed[x.kind]}" data-id="${esc(x.ref)}" data-ccy="${esc(x.ccy||x.currency||'')}" aria-label="${esc(actionLabels[x.kind]+' · '+x.name)}">${actionLabels[x.kind]}</button>`:''}</div></li>`;
  const paint=()=>{
   const s=vMomentosSnapshot(),E=window.ViveMomentosEngine;
   const m=E?.pick(s)||{title:'Datos pendientes',tone:'warn',text:'No se pudo verificar tu situación.'};
@@ -1075,7 +1076,7 @@ function vDockStrategicOpen(opener){
   const insights=moments.length?`<section><h3>Inteligencia financiera</h3>${moments.map(x=>`<div class="vdc-strategic-insight"><strong>${esc(x.title)}</strong>${privacyMode?'':`<p>${esc(x.text)}</p>`}${x.action?.go?`<button type="button" data-vdc-action="navigate" data-id="${esc(x.action.go)}">${esc(x.action.label||'Revisar')}</button>`:''}</div>`).join('')}</section>`:'';
   const urgent=due.filter(x=>x.days<=0).length,soon=due.filter(x=>x.days>0).length;
   const overview=s.verified?`<div class="vdc-agenda-summary" aria-label="Resumen de tu agenda"><div class="${urgent?'vdc-agenda-urgent':''}"><b>${urgent}</b><span>Por atender</span></div><div><b>${soon}</b><span>Próximos</span></div><div><b>${recv.length}</b><span>Por cobrar</span></div></div>`:'';
-  const markup=`<header><div><small>Tu agenda financiera</small><h2 id="vdc-strategic-title" class="vdc-${esc(m.tone)}">${esc(m.title)}</h2></div><button type="button" data-vdc-close aria-label="Cerrar">×</button></header><div class="vdc-strategic-body">${!s.verified?'<p>No hay suficientes datos para confirmar tus pendientes.</p>':`${overview}${sections}${!due.length&&!recv.length?'<div class="vdc-agenda-empty"><strong>Tu agenda está al día</strong><small>Sin pagos ni cobros próximos en los siguientes 7 días.</small></div>':''}${insights}`}<small class="vdc-strategic-note">Los pendientes se actualizan al registrar tus operaciones.</small></div>`;
+  const markup=`<header><div><small>Tu agenda financiera</small><h2 id="vdc-strategic-title" class="vdc-${esc(m.tone)}">${esc(m.title)}</h2></div><button type="button" data-vdc-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div class="vdc-strategic-body">${!s.verified?'<p>No hay suficientes datos para confirmar tus pendientes.</p>':`${overview}${sections}${!due.length&&!recv.length?'<div class="vdc-agenda-empty"><strong>Tu agenda está al día</strong><small>Sin pagos ni cobros próximos en los siguientes 7 días.</small></div>':''}${insights}`}<small class="vdc-strategic-note">Los pendientes se actualizan al registrar tus operaciones.</small></div>`;
   if(lastMarkup!==markup){lastMarkup=markup;d.innerHTML=markup;}
  };
  d.addEventListener('click',e=>{const close=e.target.closest?.('[data-vdc-close]'),action=e.target.closest?.('[data-vdc-action]');if(close||e.target===d){d.close();return}if(action){e.stopPropagation();navigating=true;d.close();onAction(action.dataset.vdcAction,action)}});
@@ -19295,13 +19296,13 @@ window.__f360RecurringVisualAdapter={
     const t=(db.transactions||[]).find(t=>String(t.id)===String(state.selected)&&movement(t));
     if(!t){state.view='list';state.selected=null;return withTabs(listView());}
     const positive=direction(t)>0,apple=isApple(t),source=sourceName(t),c=card(t.cardId),pending=v5NeedsAppleCategory(t);
-    const lines=[['Fecha',safe(friendlyDate(t.date))+(createdTime(t)?' · '+safe(createdTime(t)):'')],['Producto / origen',safe(v922MovementProduct(t))],['Comercio',safe(t.merchant||t.payee||'No registrado')],['Descripción',safe(t.note||t.description||'Sin descripción')],['Categoría',safe(t.category||'Sin categoría')],['Subcategoría',safe(t.subcategory||'Sin subcategoría')],['Estado',t.reviewed===true?'Conciliado':'Por revisar'],['Moneda',safe(t.currency||'DOP')],['Balance después',v265BalanceHTML(t,'mobile')]].filter(x=>x[1]);
+    const lines=[['Fecha',safe(friendlyDate(t.date))+(createdTime(t)?' · '+safe(createdTime(t)):'')],['Producto / origen',safe(v922MovementProduct(t))],['Comercio',safe(t.merchant||t.payee||'No registrado')],['Descripción',safe(t.note||t.description||'Sin descripción')],['Categoría',safe(t.category||'Sin categoría')],['Subcategoría',safe(t.subcategory||'Sin subcategoría')],['Moneda',safe(t.currency||'DOP')],['Balance después',v265BalanceHTML(t,'mobile')]].filter(x=>x[1]);
     const reference=t.reference||t.applePayEventId||t.eventId;
     if(reference)lines.push(['Referencia',safe(String(reference))]);
     const editable=typeof TRANSACTION_EDITABLE!=='undefined'&&(TRANSACTION_EDITABLE.has(t.type)||['personal_issue','personal_settlement'].includes(t.type));
     return `<div class="v708-detail">
-      <div class="v708-detail-hero"><div class="v708-detail-bar"><button type="button" data-v708="back" aria-label="Volver al historial">${icon('arrow')}</button><span>${apple?'Apple Pay':'Movimiento'}</span><button type="button" data-v708="more" aria-label="Más opciones">${icon('settings')}</button></div><div class="v708-detail-merchant"><span class="v708-detail-logo">${iconMark(t)}</span><strong>${safe(v922MovementHeading(t))}</strong><small>${safe(source)}</small></div><b class="v708-detail-value ${positive?'plus':''}">${safe(typedAmount(t))}</b><div class="v708-detail-when">${safe(friendlyDate(t.date))}<span class="v708-status">${pending?'Sin clasificar':t.reviewed?'Conciliado':'Registrado'}</span></div></div>
-      <div class="v708-detail-actions">${editable?`<button type="button" data-v708="edit" data-id="${safe(t.id)}">${icon('edit')}<span>Editar</span></button>`:''}<button type="button" class="v709-delete-action" data-act="deleteTransaction" data-id="${safe(t.id)}" title="Eliminar este movimiento definitivamente">${icon('trash')}<span>Eliminar</span></button><button type="button" data-v708="categorize" data-id="${safe(t.id)}">${icon('grid')}<span>Categoría</span></button><button type="button" data-v708="review" data-id="${safe(t.id)}">${icon('check')}<span>${t.reviewed?'Reabrir':'Conciliar'}</span></button><button type="button" data-v708="more" data-id="${safe(t.id)}">${icon('settings')}<span>Más</span></button></div>
+      <div class="v708-detail-hero"><div class="v708-detail-bar"><button type="button" data-v708="back" aria-label="Volver al historial">${icon('arrow')}</button><span>${apple?'Apple Pay':'Movimiento'}</span></div><div class="v708-detail-merchant"><span class="v708-detail-logo">${iconMark(t)}</span><strong>${safe(v922MovementHeading(t))}</strong><small>${safe(source)}</small></div><b class="v708-detail-value ${positive?'plus':''}">${safe(typedAmount(t))}</b><div class="v708-detail-when">${safe(friendlyDate(t.date))}<span class="v708-status">${pending?'Sin clasificar':'Registrado'}</span></div></div>
+      <div class="v708-detail-actions">${editable?`<button type="button" data-v708="edit" data-id="${safe(t.id)}">${icon('edit')}<span>Editar</span></button>`:''}<button type="button" class="v709-delete-action" data-act="deleteTransaction" data-id="${safe(t.id)}" title="Eliminar este movimiento definitivamente">${icon('trash')}<span>Eliminar</span></button><button type="button" data-v708="categorize" data-id="${safe(t.id)}">${icon('grid')}<span>Categoría</span></button></div>
       <section class="v708-detail-lines">${lines.map(([label,value])=>`<div><span>${label}</span><strong>${value}</strong></div>`).join('')}</section>
       ${pending?`<button type="button" class="v708-classify big" data-v7-apple-id="${safe(t.id)}">Clasificar compra de Apple Pay ${icon('arrow')}</button>`:''}
       ${apple?'<p class="v708-footnote">Origen: compra importada de Apple Pay. Consultar o clasificar no genera nuevos cargos.</p>':''}
@@ -19311,12 +19312,6 @@ window.__f360RecurringVisualAdapter={
     if(state.view==='detail')return detailView();
     const content=state.view==='list'?listView():state.view==='summary'?summaryView():state.view==='categories'?categoriesView():state.view==='products'?productView():listView();
     return withTabs(content);
-  }
-  function moreOptions(){
-    const t=(db.transactions||[]).find(x=>String(x.id)===String(state.selected));if(!t)return;
-    const p=productId(t);
-    const root=document.getElementById('modal-root');if(!root)return;
-    root.innerHTML=`<div class="modal-layer v708-more-layer" data-backdrop="true"><section class="modal v708-more-dialog" role="dialog" aria-modal="true" aria-label="Opciones del movimiento"><header class="modal-head"><h2>Opciones del movimiento</h2><button class="close" type="button" data-act="closeModal" aria-label="Cerrar">×</button></header><div class="v708-more-options"><button type="button" data-act="editTransaction" data-id="${safe(t.id)}">${icon('edit')} Editar movimiento ${icon('arrow')}</button><button type="button" data-act="toggleReview" data-id="${safe(t.id)}">${icon('check')} ${t.reviewed?'Volver a revisar':'Marcar como conciliado'} ${icon('arrow')}</button>${p?`<button type="button" data-v708="product" data-value="${safe(p)}">${icon('card')} Ver otros movimientos del producto ${icon('arrow')}</button>`:''}<button type="button" class="v709-delete-option" data-act="deleteTransaction" data-id="${safe(t.id)}">${icon('trash')} Eliminar movimiento ${icon('arrow')}</button></div><p class="v708-footnote">Cambiar el estado de conciliación no modifica el importe ni el saldo.</p></section></div>`;
   }
   function v708Movements(){return `<div class="v708-movements" data-v708-screen="${safe(state.view)}">${view()}</div>`;}
   function redraw({focus=false,keepScroll=false}={}){
@@ -19382,11 +19377,10 @@ window.__f360RecurringVisualAdapter={
       case 'flow':state.flow=value;state.limit=35;redraw({keepScroll:true});break;
       case 'life-clear':state.life=null;state.limit=35;redraw({keepScroll:true});break;
       case 'reset':Object.assign(state,{life:null,query:'',flow:'all',category:'all',otherCategories:[],product:'all',period:'all',month:null,limit:35,openFilters:false});redraw();break;
-      case 'more':if(state.view==='detail')moreOptions();else{state.limit+=35;redraw({keepScroll:true})}break;
+      case 'more':state.limit+=35;redraw({keepScroll:true});break;
       case 'category':state.category=value;state.product='all';state.flow='all';state.view='list';state.query='';redraw();break;
       case 'productType':state.productType=value;redraw({keepScroll:true});break;
-      case 'product':if(document.getElementById('modal-root')?.querySelector('.v708-more-dialog'))closeModal();state.product=value;state.category='all';state.flow='all';state.view='list';state.query='';redraw();break;
-      case 'review':{const t=db.transactions.find(t=>String(t.id)===String(id));if(!t)return;onAction('toggleReview',{dataset:{id}});break;}
+      case 'product':state.product=value;state.category='all';state.flow='all';state.view='list';state.query='';redraw();break;
       case 'edit':openTransactionEditor(id);break;
       case 'categorize':{const t=db.transactions.find(t=>String(t.id)===String(id));if(!t)return;if(v5NeedsAppleCategory(t))v7OpenAppleClassifier(id);else openTransactionEditor(id);break;}
       case 'noop':break;
@@ -21925,13 +21919,13 @@ let vIntelLoading=null,vIntelMountPending=false;
 function vIntelEnsure(){
  if(window.ViveIntelligence&&window.ViveIntelUI)return Promise.resolve();
  if(vIntelLoading)return vIntelLoading;
- const css=document.createElement('link');css.rel='stylesheet';css.href='./src/intelligence/intelligence.css?v=21';document.head.appendChild(css);
+ const css=document.createElement('link');css.rel='stylesheet';css.href='./src/intelligence/intelligence.css?v=22';document.head.appendChild(css);
  const load=file=>new Promise((resolve,reject)=>{
   const el=document.createElement('script');
   el.async=false; // Concurrent downloads, ordered execution for the existing dependencies.
   el.src='./src/intelligence/'+file;el.onload=resolve;el.onerror=reject;document.head.appendChild(el);
  });
- const files=['engine.js?v=24','stats.js?v=2','strategy.js?v=9','discovery.js?v=12','ui.js?v=44'];
+ const files=['engine.js?v=24','stats.js?v=2','strategy.js?v=9','discovery.js?v=12','ui.js?v=45'];
  vIntelLoading=Promise.all(files.map(load)).catch(()=>null);
  return vIntelLoading;
 }

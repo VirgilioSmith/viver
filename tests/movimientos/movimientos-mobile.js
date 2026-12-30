@@ -96,7 +96,12 @@ async function scenario(p,s,i,srv){
   const final=await state(p);await p.reload({waitUntil:'load'});await until(async()=>(await sync(p)).active,'recarga');check('Saldos persistentes tras recargar',await state(p),final);
   check('Todos los movimientos siguen en historial tras recarga',await p.evaluate(ids=>ids.every(id=>window.__T.dbg().transactions.some(t=>t.id===id)),all.flatMap(a=>a.tx.map(t=>t.id))));
   check('Entre personas conserva todos los saldos',await p.evaluate(rels=>rels.every(r=>window.__T.personal(r.id)===r.balance),all.flatMap(a=>a.rels)));
-  await p.evaluate(()=>window.__T.go('register'));await shot(p,'09-historial');check('Sin excepciones JavaScript',errors,[]);
+  await p.evaluate(()=>window.__T.go('register'));await shot(p,'09-historial');
+  await p.locator('.v708-row').first().click();await p.waitForTimeout(1500);
+  check('Detalle: solo Editar, Eliminar y Categoría',(await p.locator('.v708-detail-actions button').allInnerTexts()).filter(x=>!/^(Editar|Eliminar|Categoría)$/.test(x.trim())),[]);
+  check('Detalle: sin engranaje ni franja de Intelligence encima',await p.locator('[data-v708=more],.vi-strip').count(),0);
+  check('Detalle: valores en negrita',await p.locator('.v708-detail-lines strong').first().evaluate(e=>getComputedStyle(e).fontWeight),'700');
+  check('Sin excepciones JavaScript',errors,[]);
   console.log('AUDITORÍA MOVIMIENTOS '+engine+': '+checks.length+' verificaciones aprobadas');
  }finally{fs.writeFileSync(path.join(dir,'resultados.json'),JSON.stringify(checks,null,2));if(ctx)await ctx.close();await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

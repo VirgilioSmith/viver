@@ -30411,17 +30411,8 @@ html body.theme-black #modal-root .v85-capacity-modal .v85-capacity-metrics stro
   .v708-detail-actions .v709-delete-action svg,
   .v708-detail-actions .v709-delete-action span{color:#ce5269!important;}
 }
-#modal-root .v708-more-options .v709-delete-option{color:#c7485e!important;}
-#modal-root .v708-more-options .v709-delete-option svg{color:inherit!important;}
 
 @media(max-width:790px){
-  #modal-root .v708-more-dialog{border-radius:23px!important;max-width:420px;padding:22px!important}
-  #modal-root .v708-more-dialog h2{font-size:17px}
-  #modal-root .v708-more-options{display:flex;flex-direction:column;gap:8px}
-  #modal-root .v708-more-options button{display:flex;align-items:center;gap:10px;width:100%;border-radius:13px;border:1px solid rgba(160,183,210,.23);background:rgba(140,162,207,.08);color:var(--ink,#243451);padding:14px;text-align:left;font-size:12px;font-weight:700}
-  #modal-root .v708-more-options button svg{height:17px;width:17px;flex-shrink:0}
-  #modal-root .v708-more-options button svg:last-child{margin-left:auto;width:14px;height:14px}
-  body:is(.theme-black,.theme-dark) #modal-root .v708-more-options button{background:#252932;color:#f1f5ff}
 }
 
 @media(max-width:790px){

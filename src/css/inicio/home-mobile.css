@@ -80,66 +80,68 @@
 #app .v412-premium .v412-overdue{margin:8px 0 0;font-size:var(--vx-fs-caption,12px);line-height:1.35;color:var(--vx-warning,#9a5b00)}
 
 /* viver · Centro estratégico: jerarquía de acción, superficie limpia y checklist compacto. */
-.vdc-strategic-dialog{--vdc-ink:#192132;--vdc-muted:#626a77;--vdc-line:rgba(100,116,139,.18);--vdc-bg:#fff;--vdc-danger:#b42318;--vdc-warn:#925000;--vdc-good:#08734f;box-sizing:border-box;width:min(calc(100% - 32px),540px);max-width:540px;max-height:min(85dvh,760px);padding:0;border:1px solid var(--vdc-line);border-radius:24px;background:var(--vdc-bg);color:var(--vdc-ink);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;box-shadow:0 16px 56px #0002}
+.vdc-strategic-dialog{--vdc-ink:#0f2038;--vdc-muted:#53607a;--vdc-line:rgba(125,125,150,.18);--vdc-bg:#f3f4fa;--vdc-face:#fff;--vdc-tint:rgba(125,125,150,.14);--vdc-acc:var(--f360-accent-readable,var(--vive-theme-color,#5b50c8));--vdc-danger:#b42318;--vdc-warn:#925000;--vdc-good:#08734f;box-sizing:border-box;width:min(calc(100% - 32px),540px);max-width:540px;max-height:min(85dvh,760px);padding:0;border:0;border-radius:28px;background:var(--vdc-bg);color:var(--vdc-ink);overflow:auto;overscroll-behavior:contain}
 .vdc-strategic-dialog::backdrop{background:#0006}
-body:is(.theme-dark,.theme-black) .vdc-strategic-dialog{--vdc-bg:#151515;--vdc-ink:#f4f4f5;--vdc-muted:#a1a1aa;--vdc-line:rgba(255,255,255,.11);--vdc-danger:#ff7878;--vdc-warn:#f2b961;--vdc-good:#63d9a6}
-body.theme-black .vdc-strategic-dialog{--vdc-bg:#000}
-.vdc-strategic-dialog header{position:sticky;z-index:1;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 20px 15px;background:var(--vdc-bg);color:inherit;border-bottom:1px solid var(--vdc-line)}
+body:is(.theme-dark,.theme-black) .vdc-strategic-dialog{--vdc-bg:#0d0e12;--vdc-face:#1a1b21;--vdc-tint:rgba(255,255,255,.1);--vdc-ink:#f5f6f8;--vdc-muted:#b6bdca;--vdc-line:rgba(255,255,255,.1);--vdc-danger:#ff8b9b;--vdc-warn:#f2b961;--vdc-good:#63d9a6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.vdc-strategic-dialog header{position:sticky;z-index:1;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 20px 12px;background:var(--vdc-bg);color:inherit}
 .vdc-strategic-dialog header>div{min-width:0}
-.vdc-strategic-dialog header small{font-size:11px;font-weight:600;letter-spacing:.015em}
-.vdc-strategic-dialog h2{margin:5px 0 0;font-size:clamp(19px,5vw,23px);font-weight:700;letter-spacing:-.035em;line-height:1.2;color:inherit;overflow-wrap:anywhere}
+.vdc-strategic-dialog header small{font-size:13px}
+.vdc-strategic-dialog h2{margin:2px 0 0;font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.2;color:inherit;overflow-wrap:anywhere}
 .vdc-strategic-dialog h2.vdc-alert{color:var(--vdc-danger)}
 .vdc-strategic-dialog h2.vdc-warn{color:var(--vdc-warn)}
 .vdc-strategic-dialog h2.vdc-good{color:var(--vdc-good)}
 .vdc-strategic-dialog small{color:var(--vdc-muted);opacity:1}
-.vdc-strategic-dialog header button{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;font-size:26px;font-weight:400;line-height:1;border:0;background:none;color:var(--vdc-muted);cursor:pointer}
-.vdc-strategic-body{padding:0 20px 20px}
-.vdc-strategic-body>p{font-size:13px;line-height:1.5;color:var(--vdc-muted)}
-.vdc-strategic-summary{padding:13px 0 12px;margin:0;font-size:13px;color:var(--vdc-muted)}
-.vdc-strategic-summary b{color:var(--vdc-ink);font-weight:700;font-variant-numeric:tabular-nums}
-.vdc-strategic-dialog section+section{margin-top:8px}
-.vdc-strategic-dialog h3{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;margin:15px 0 4px;color:var(--vdc-muted);line-height:1.3}
-.vdc-strategic-dialog h3 span{font-variant-numeric:tabular-nums;font-size:12px;color:inherit}
-.vdc-strategic-dialog ul{list-style:none;padding:0;margin:0}
-.vdc-strategic-row{display:grid;grid-template-columns:16px minmax(0,1fr) minmax(0,auto);align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--vdc-line)}
+.vdc-strategic-dialog header button{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--vdc-tint);color:var(--vdc-ink);cursor:pointer}
+.vdc-strategic-dialog header button svg{width:20px;height:20px}
+.vdc-strategic-body{padding:0 16px 20px}
+.vdc-strategic-body>p{font-size:14px;line-height:1.5;color:var(--vdc-muted)}
+.vdc-strategic-dialog h3{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;letter-spacing:-.02em;margin:22px 4px 10px;color:var(--vdc-ink);line-height:1.3}
+.vdc-strategic-dialog h3 span{font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;color:var(--vdc-muted)}
+.vdc-strategic-dialog ul{list-style:none;padding:0 16px;margin:0;border-radius:22px;background:var(--vdc-face)}
+.vdc-strategic-row{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,auto);align-items:center;gap:12px;padding:14px 0}
+.vdc-strategic-row+.vdc-strategic-row{border-top:1px solid var(--vdc-line)}
 .vdc-strategic-row>div{min-width:0}
 .vdc-strategic-row strong,.vdc-strategic-row small{display:block;overflow-wrap:anywhere}
-.vdc-strategic-row strong{font-size:14px;font-weight:620;line-height:1.3;color:inherit}
-.vdc-strategic-row small{font-size:11px;line-height:1.4;margin-top:3px}
-.vdc-strategic-status{box-sizing:border-box;width:14px;height:14px;border:1.5px solid var(--vdc-muted);border-radius:50%;opacity:.75}
-.vdc-strategic-status.is-overdue{border-color:var(--vdc-danger);opacity:1;background:radial-gradient(circle,var(--vdc-danger) 0 2px,transparent 3px)}
-.vdc-strategic-amount{text-align:right;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;font-size:13px;line-height:1.3}
+.vdc-strategic-row strong{font-size:15px;font-weight:600;line-height:1.3;color:inherit}
+.vdc-strategic-row small{font-size:13px;line-height:1.35;margin-top:2px}
+.vdc-strategic-row small.is-late{color:var(--vdc-danger)}
+.vdc-strategic-status{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:color-mix(in srgb,var(--vdc-acc) 14%,transparent);color:var(--vdc-acc)}
+.vdc-strategic-status svg{width:20px;height:20px}
+.vdc-strategic-status.is-overdue{background:color-mix(in srgb,var(--vdc-danger) 13%,transparent);color:var(--vdc-danger)}
+.vdc-strategic-amount{display:grid;justify-items:end;gap:6px;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.3}
 .vdc-strategic-amount b{font-weight:600}
-.vdc-strategic-dialog [data-vdc-action]{display:block;margin-left:auto;min-height:44px;padding:4px 0 4px 8px;border:0;background:none;color:var(--f360-accent-readable,var(--vive-theme-color,#7164de));font-size:12px;font-weight:600;line-height:1.2;white-space:normal;cursor:pointer}
-.vdc-strategic-dialog button:focus-visible{outline:2px solid var(--f360-accent-readable,currentColor);outline-offset:2px;border-radius:5px}
-.vdc-strategic-insight{padding:10px 0 0;border-top:1px solid var(--vdc-line)}
-.vdc-strategic-insight strong{font-size:14px;font-weight:600}
-.vdc-strategic-insight p{font-size:12px;line-height:1.45;margin:4px 0 0;color:var(--vdc-muted)}
-.vdc-strategic-note{display:block;margin-top:12px;font-size:11px;line-height:1.4}
+.vdc-strategic-dialog [data-vdc-action]{position:relative;min-height:36px;padding:0 16px;border:0;border-radius:999px;background:color-mix(in srgb,var(--vdc-acc) 14%,transparent);color:var(--vdc-acc);font-size:14px;font-weight:600;line-height:1.2;cursor:pointer}
+.vdc-strategic-dialog [data-vdc-action]::after{content:"";position:absolute;inset:-4px 0}
+.vdc-strategic-dialog button:focus-visible{outline:2px solid var(--vdc-acc);outline-offset:2px}
+.vdc-strategic-insight{padding:16px;border-radius:22px;background:var(--vdc-face)}
+.vdc-strategic-insight+.vdc-strategic-insight{margin-top:10px}
+.vdc-strategic-insight strong{font-size:15px;font-weight:600}
+.vdc-strategic-insight p{font-size:14px;line-height:1.45;margin:4px 0 0;color:var(--vdc-muted)}
+.vdc-strategic-insight button{margin-top:12px}
+.vdc-strategic-note{display:block;margin:16px 4px 0;font-size:13px;line-height:1.4}
 @media(max-width:790px){
- .vdc-strategic-dialog{width:100%;max-width:100%;max-height:88dvh;margin:auto 0 0;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
- .vdc-strategic-dialog header{padding:22px 16px 12px}
+ .vdc-strategic-dialog{width:100%;max-width:100%;max-height:88dvh;margin:auto 0 0;border-radius:28px 28px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
+ .vdc-strategic-dialog header{padding:24px 20px 12px}
  .vdc-strategic-dialog header::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:30px;height:3px;border-radius:3px;background:var(--vdc-muted);opacity:.4}
- .vdc-strategic-body{padding:0 16px 15px}
- .vdc-strategic-dialog .vdc-strategic-row{gap:8px}
+ .vdc-strategic-body{padding:0 16px 20px}
  #app .vive-mobile-dock .vive-mobile-dock-center .vdc-text{min-width:0;text-align:left}
  #app .vive-mobile-dock .vive-mobile-dock-center .vdc-text strong{display:block;max-width:100%;font-size:clamp(11px,3.2vw,13px);font-weight:600;letter-spacing:-.015em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #app .vive-mobile-dock .vive-mobile-dock-center .vdc-text small{display:block;font-size:10px;line-height:1.2;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #app .vive-mobile-dock .vive-mobile-dock-center :is(.vdc-ico,.vdc-chev){flex-shrink:0}
 }
-@media(max-width:360px){.vdc-strategic-dialog .vdc-strategic-row{grid-template-columns:14px minmax(0,1fr) minmax(70px,auto);gap:7px}.vdc-strategic-dialog .vdc-strategic-amount{font-size:12px}}
+@media(max-width:360px){.vdc-strategic-body{padding-inline:12px}.vdc-strategic-dialog ul{padding-inline:12px}.vdc-strategic-row{gap:10px}}
 
 
-/* Agenda financiera · resumen sin tarjetas ni fondos redundantes. */
-.vdc-strategic-dialog .vdc-agenda-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:17px 0 15px;border-bottom:1px solid var(--vdc-line)}
-.vdc-strategic-dialog .vdc-agenda-summary>div{min-width:0;display:flex;flex-direction:column;gap:4px}
-.vdc-strategic-dialog .vdc-agenda-summary b{font-size:25px;line-height:1;letter-spacing:-.05em;font-weight:600;font-variant-numeric:tabular-nums;color:var(--vdc-ink)}
-.vdc-strategic-dialog .vdc-agenda-summary span{font-size:11px;line-height:1.3;color:var(--vdc-muted)}
+/* Agenda financiera · resumen en un panel de tres cifras. */
+.vdc-strategic-dialog .vdc-agenda-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:16px 0;border-radius:22px;background:var(--vdc-face)}
+.vdc-strategic-dialog .vdc-agenda-summary>div{min-width:0;display:grid;gap:4px;justify-items:center;text-align:center}
+.vdc-strategic-dialog .vdc-agenda-summary>div+div{border-left:1px solid var(--vdc-line)}
+.vdc-strategic-dialog .vdc-agenda-summary b{font-size:26px;line-height:1.1;letter-spacing:-.04em;font-weight:700;font-variant-numeric:tabular-nums}
+.vdc-strategic-dialog .vdc-agenda-summary span{font-size:13px;line-height:1.3;color:var(--vdc-muted)}
 .vdc-strategic-dialog .vdc-agenda-summary .vdc-agenda-urgent b{color:var(--vdc-danger)}
-.vdc-strategic-dialog .vdc-agenda-empty{display:flex;flex-direction:column;gap:5px;padding:20px 0 12px}
-.vdc-strategic-dialog .vdc-agenda-empty strong{font-size:15px;font-weight:600;color:var(--vdc-good)}
-.vdc-strategic-dialog .vdc-agenda-empty small{font-size:12px;line-height:1.45}
-@media(max-width:360px){.vdc-strategic-dialog .vdc-agenda-summary{gap:8px}.vdc-strategic-dialog .vdc-agenda-summary b{font-size:22px}}
+.vdc-strategic-dialog .vdc-agenda-empty{display:grid;gap:4px;margin-top:12px;padding:20px 16px;border-radius:22px;background:var(--vdc-face)}
+.vdc-strategic-dialog .vdc-agenda-empty strong{font-size:16px;font-weight:600;color:var(--vdc-good)}
+.vdc-strategic-dialog .vdc-agenda-empty small{font-size:14px;line-height:1.45}
 @media (max-width:790px){
   /* Vive Intelligence comparte fila con el selector de mes: texto compacto en la misma altura de la píldora. */
   html body #app main.world-overview .vive-mobile-home.vive-mobile-home-essential{display:flex!important;flex-flow:row wrap!important;align-items:center!important;column-gap:8px!important}
