@@ -3,7 +3,16 @@
  const E=window.ViveWrappedEngine;
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const date=s=>new Intl.DateTimeFormat('es-DO',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z'));
- const range=p=>p.start===p.end?date(p.end):date(p.start)+' — '+date(p.end);
+ const part=(s,o)=>new Intl.DateTimeFormat('es-DO',{timeZone:'UTC',...o}).format(new Date(s+'T12:00:00Z'));
+ const range=p=>{
+  if(p.start===p.end)return date(p.end);
+  const [a,b]=[p.start,p.end],year=b.slice(0,4),month=s=>part(s,{month:'short'}).replace('.',''),day=s=>Number(s.slice(8));
+  const whole=a.endsWith('-01')&&part(b,{day:'numeric'})===String(new Date(Date.UTC(+year,+b.slice(5,7),0)).getUTCDate());
+  if(whole&&a.slice(0,7)===b.slice(0,7)){const m=part(b,{month:'long'});return m[0].toUpperCase()+m.slice(1)+' '+year}
+  if(whole&&a===year+'-01-01'&&b===year+'-12-31')return year;
+  if(a.slice(0,7)===b.slice(0,7))return day(a)+'–'+day(b)+' '+month(b)+' '+year;
+  return day(a)+' '+month(a)+(a.slice(0,4)===year?'':' '+a.slice(0,4))+' – '+day(b)+' '+month(b)+' '+year;
+ };
  const art={
  day:`<g class="vw-sun"><circle cx="98" cy="67" r="35" fill="#ffe8a0"/><circle cx="98" cy="67" r="43" fill="none" stroke="#ffe8a0" stroke-opacity=".5" stroke-dasharray="2 8"/><path d="M98 16V5M98 129v-11M47 67H36M160 67h-11M62 31l-8-8M134 103l8 8M134 31l8-8M62 103l-8 8" stroke="#ffe8a0" stroke-width="2" stroke-linecap="round"/></g><path d="M0 115Q39 66 91 111T180 97V160H0Z" fill="#478a71"/><path d="M0 137Q45 93 90 130T180 119V160H0Z" fill="#aad5ad"/><path d="M0 149Q40 125 80 145T180 132" stroke="#fff" stroke-opacity=".5" fill="none"/>`,
  week:`<g fill="none" stroke="#e8deff" opacity=".32"><path d="M8 30H172M8 65H172M8 100H172M8 135H172"/></g><g fill="#b5a8ff">${[63,101,47,116,82,125,97].map((h,i)=>`<rect x="${8+i*24}" y="${146-h}" width="15" height="${h}" rx="7" style="--beat:${i*65}ms"/>`).join('')}</g><path class="vw-wave" d="M5 89Q22 23 40 58T77 59T116 40T173 20" fill="none" stroke="#ffd0ec" stroke-width="3" stroke-linecap="round"/><g fill="#ffd0ec"><circle cx="40" cy="58" r="4"/><circle cx="116" cy="40" r="4"/></g>`,
@@ -12,7 +21,7 @@
  year:`<g class="vw-orbits"><ellipse cx="90" cy="80" rx="77" ry="37" transform="rotate(-35 90 80)" fill="none" stroke="#d8bb7e" stroke-width="1.5"/><ellipse cx="90" cy="80" rx="77" ry="37" transform="rotate(35 90 80)" fill="none" stroke="#819bd0" stroke-width="1.5"/><circle cx="145" cy="36" r="5" fill="#ffe6a2"/><circle cx="30" cy="122" r="4" fill="#b8ceff"/></g><circle cx="90" cy="80" r="37" fill="#344b75" stroke="#8ca3d8"/><path class="vw-star" d="M90 35Q95 74 135 80Q95 86 90 125Q85 86 45 80Q85 74 90 35Z" fill="#ffe6a2"/><g fill="#fff1cf"><circle cx="15" cy="20" r="2"/><circle cx="150" cy="20" r="3"/><circle cx="162" cy="129" r="2"/><circle cx="29" cy="140" r="3"/><circle cx="83" cy="8" r="1.5"/></g>`};
  art.special='<g fill="none" stroke="#f8d780" stroke-width="1.5"><path d="M23 133V65L90 17l67 48v68H23Z"/><path d="M40 133V73l50-36 50 36v60H40Z" opacity=".6"/><path d="M58 133V83l32-23 32 23v50H58Z" opacity=".38"/></g><path class="vw-star" d="M90 78l4 13 13 4-13 4-4 13-4-13-13-4 13-4Z" fill="#ffedaf"/><path d="M11 140h158" stroke="#f8d780" stroke-opacity=".5"/>';
  const tag={day:'Cada día cuenta',week:'Siete días. Una historia.',month:'Un mes que dejó huella',quarter:'Perspectiva que transforma',year:'Un año. Tu historia.'};
- const frequency={day:'DIARIO',week:'SEMANAL',month:'MENSUAL',quarter:'TRIMESTRAL',year:'ANUAL',special:'ESPECIAL'};
+ const frequency={day:'Diario',week:'Semanal',month:'Mensual',quarter:'Trimestral',year:'Anual',special:'Especial'};
  const illustration=k=>'<svg class="vw-art" viewBox="0 0 180 160" aria-hidden="true" focusable="false">'+art[k]+'</svg>';
  let active=null,timer=null;
  const host=()=>window.ViveWrappedHost;
@@ -37,7 +46,7 @@
  function featureEntries(){
   const items=progress().items,events=host()?.special?.()||[];
   const unread=events.find(event=>!items[idFor(null,event)])||null;
-  const entry=(event,isNew)=>'<button type="button" data-vwrapped="special" data-vw-event="'+esc(event.id)+'" class="vw-entry vw-special '+(isNew?'vw-cover':'vw-past')+'"><span class="vw-entry-copy"><small>viver ORIGINALS · ESPECIAL</small><strong>El día que cerraste una deuda</strong><small>'+esc(date(event.date))+'</small></span>'+illustration('special')+'<span class="vw-arrow" aria-hidden="true">↗</span></button>';
+  const entry=(event,isNew)=>'<button type="button" data-vwrapped="special" data-vw-event="'+esc(event.id)+'" class="vw-entry vw-special '+(isNew?'vw-cover':'vw-past')+'"><span class="vw-entry-copy"><small>Especial</small><strong>El día que cerraste una deuda</strong><small>'+esc(date(event.date))+'</small></span>'+illustration('special')+'<span class="vw-arrow" aria-hidden="true">↗</span></button>';
   return {premiere:unread?entry(unread,true):'',archive:events.filter(event=>event!==unread).map(event=>entry(event,false)).join('')};
  }
  function continueEntry(schedule){
@@ -50,9 +59,10 @@
  }
  function countdown(at){const minutes=Math.max(0,Math.ceil((Date.parse(at)-Date.now())/60000));return minutes>=1440?Math.floor(minutes/1440)+' d '+Math.floor(minutes%1440/60)+' h':Math.floor(minutes/60)+' h '+String(minutes%60).padStart(2,'0')+' min'}
  const mark='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18v-6m5 6V6m5 12V9m5 9V4"/></svg>';
+ const back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>';
  const calendar='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/></svg>';
  function entry(x,cover,premiere=cover){
-  const label=cover?'<small class="vw-cover-line">'+mark+'<span>Wrapped</span>'+(premiere?'<span class="vw-premiere">Estreno</span>':'')+'</small>':'<small>'+frequency[x.kind]+'</small>';
+  const label=cover?'<small class="vw-cover-line">'+mark+'<span>'+frequency[x.kind]+'</span>'+(premiere?'<span class="vw-premiere">Estreno</span>':'')+'</small>':'<small>'+frequency[x.kind]+'</small>';
   return '<button type="button" data-vwrapped="'+x.kind+'" class="vw-entry vw-'+x.kind+(cover?' vw-cover':' vw-past')+'"><span class="vw-entry-copy">'+label+'<strong>'+esc(x.title||tag[x.kind])+'</strong><small>'+esc(range(x.p))+'</small></span>'+illustration(x.kind)+'<span class="vw-arrow" aria-hidden="true">›</span></button>';
  }
  function inbox(){
@@ -60,7 +70,7 @@
   return '<section class="vw-inbox" aria-label="viver Wrapped" data-vw-signature="'+s.today+'-'+s.released+'"><div class="vw-special-new"></div><div class="vw-resume-slot">'+continueEntry(s)+'</div><div class="vw-list vw-regular-premieres">'
    +(s.fresh.length?s.fresh.map(x=>entry(x,true,true)):[entry(s.items[0],true,false)]).join('')+'</div>'
    +'<button type="button" class="vw-upcoming" data-vw-upcoming aria-label="Próximo estreno: '+esc(E.titles[n.kind])+' · '+esc(date(n.nextDate))+' · 8:00 a. m."><span class="vw-upcoming-icon">'+calendar+'</span><span class="vw-upcoming-copy"><small>Próximo estreno</small><strong>'+esc(E.titles[n.kind])+'</strong></span><span class="vw-countdown" data-vw-countdown="'+n.nextAt+'">'+countdown(n.nextAt)+'</span><span class="vw-upcoming-arrow" aria-hidden="true">›</span></button>'
-   +'<details class="vw-archive"><summary>Archivo de Wrapped</summary><div class="vw-list">'+s.items.map(x=>entry(x,false)).join('')+'<div class="vw-special-archive"></div></div></details></section>';
+   +'<details class="vw-archive"><summary>Todos tus Wrapped</summary><div class="vw-list">'+s.items.map(x=>entry(x,false)).join('')+'<div class="vw-special-archive"></div></div></details></section>';
  }
  function refresh(){const s=E.schedule();document.querySelectorAll('.vw-inbox').forEach(el=>{if(!el.getClientRects().length)return;if(el.dataset.vwSignature!==s.today+'-'+s.released&&!el.contains(document.activeElement)){const old=el.querySelector('.vw-archive').open,parent=el.parentElement;el.outerHTML=inbox();const current=parent?.querySelector('.vw-inbox');if(old&&current)current.querySelector('.vw-archive').open=true;return}el.querySelectorAll('[data-vw-countdown]').forEach(x=>{x.textContent=countdown(x.dataset.vwCountdown)})});}
  function refreshEditorial(){
@@ -91,10 +101,10 @@
  document.addEventListener('toggle',manageTimer,true);document.addEventListener('visibilitychange',manageTimer);
 
  const money=n=>new Intl.NumberFormat('es-DO',{style:'currency',currency:'DOP',maximumFractionDigits:0}).format(n);
- const sceneNames={cover:'EL COMIENZO',income:'LO QUE LLEGÓ',expense:'LO QUE SALIÓ',balance:'EL RESULTADO',category:'TUS PRIORIDADES',comparison:'EN EL CAPÍTULO ANTERIOR',final:'LO QUE SIGUE',empty:'TU HISTORIA',milestone:'EL MOMENTO CLAVE',arc:'TUS ETAPAS',plot:'GIRO DE GUION',director:'TRAS LAS CIFRAS',whatif:'ESCENARIO ALTERNATIVO',credits:'DESPUÉS DE LOS CRÉDITOS'};
+ const sceneNames={cover:'El comienzo',income:'Lo que llegó',expense:'Lo que salió',balance:'El resultado',category:'Tus prioridades',comparison:'En el capítulo anterior',final:'Lo que sigue',empty:'Tu historia',milestone:'El momento clave',arc:'Tus etapas',plot:'Giro de guion',director:'Tras las cifras',whatif:'Escenario alternativo',credits:'Después de los créditos'};
  function bars(rows){const clean=rows.filter(x=>Number.isFinite(x[1]));if(!clean.length)return '';const signed=clean.some(x=>x[1]<0),max=Math.max(1,...clean.map(x=>Math.abs(x[1]))),zero=signed?50:0,scale=signed?50:100;
- return '<div class="vw-chart" aria-label="Comparación de valores">'+clean.map(([label,value,tone])=>{const w=Math.abs(value)/max*scale,x=value<0?zero-w:zero;return '<div class="vw-bar-row"><div><span>'+esc(label)+'</span><b>'+esc(money(value))+'</b></div><svg viewBox="0 0 100 5" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="5" rx="2.5" fill="currentColor" opacity=".12"/><rect class="vw-fill vw-tone-'+tone+'" x="'+x+'" width="'+w+'" height="5" rx="1.2"/>'+(signed?'<path d="M50 0V5" stroke="currentColor" stroke-width=".4"/>':'')+'</svg></div>'}).join('')+'</div>'}
- function visual(s,p){const d=s.data||{};switch(s.scene){case 'cover':return '<div class="vw-cover-art">'+illustration(p.kind)+'</div>';case 'income':case 'expense':return '<div class="vw-flow-symbol" aria-hidden="true">'+(s.scene==='income'?'↗':'↘')+'</div>'+bars([['Ingresos',d.income,'in'],['Egresos',d.expense,'out']]);case 'balance':return bars([['Ingresos',d.income,'in'],['Egresos',d.expense,'out']]);case 'category':return bars((d.items||[]).map(([label,value],i)=>[label,value,i===0?'accent':'muted']));case 'plot':case 'whatif':case 'comparison':return bars([[s.scene==='whatif'?'Flujo observado':'Período anterior',d.previous,'muted'],[s.scene==='whatif'?'Flujo simulado':'Este período',d.current,'accent']]);case 'arc':return bars(d.items.map(([label,value],i)=>[label,value,i===d.items.length-1?'accent':'muted']));case 'director':return '<details class="vw-evidence-note"><summary>Ver registros que lo sustentan</summary><dl class="vw-evidence">'+d.evidence.map(e=>'<div><dt>'+esc(e.label)+'</dt><dd>'+esc(e.value)+'</dd></div>').join('')+'</dl></details>';case 'credits':case 'milestone':return '<ul class="vw-milestones">'+d.events.map(e=>'<li><time datetime="'+esc(e.date)+'">'+esc(date(e.date))+'</time><strong>'+esc(e.title)+'</strong></li>').join('')+'</ul>';case 'final':return '<div class="vw-finale-art" aria-hidden="true">✳</div>';default:return '<div class="vw-empty-art" aria-hidden="true">◌</div>'}}
+ return '<div class="vw-chart" aria-label="Comparación de valores">'+clean.map(([label,value,tone])=>{const w=Math.abs(value)/max*scale,x=value<0?zero-w:zero;return '<div class="vw-bar-row"><div><span>'+esc(label)+'</span><b>'+esc(money(value))+'</b></div><div class="vw-track" aria-hidden="true"><i class="vw-fill vw-tone-'+tone+'" style="left:'+x+'%;width:'+w+'%"></i>'+(signed?'<i class="vw-zero"></i>':'')+'</div></div>'}).join('')+'</div>'}
+ function visual(s,p){const d=s.data||{};switch(s.scene){case 'cover':return '<div class="vw-cover-art">'+illustration(p.kind)+'</div>';case 'income':case 'expense':return bars([['Ingresos',d.income,'in'],['Egresos',d.expense,'out']]);case 'balance':return bars([['Ingresos',d.income,'in'],['Egresos',d.expense,'out']]);case 'category':return bars((d.items||[]).map(([label,value],i)=>[label,value,i===0?'accent':'muted']));case 'plot':case 'whatif':case 'comparison':return bars([[s.scene==='whatif'?'Flujo observado':'Período anterior',d.previous,'muted'],[s.scene==='whatif'?'Flujo simulado':'Este período',d.current,'accent']]);case 'arc':return bars(d.items.map(([label,value],i)=>[label,value,i===d.items.length-1?'accent':'muted']));case 'director':return '<details class="vw-evidence-note"><summary>Ver registros que lo sustentan</summary><dl class="vw-evidence">'+d.evidence.map(e=>'<div><dt>'+esc(e.label)+'</dt><dd>'+esc(e.value)+'</dd></div>').join('')+'</dl></details>';case 'credits':case 'milestone':return '<ul class="vw-milestones">'+d.events.map(e=>'<li><time datetime="'+esc(e.date)+'">'+esc(date(e.date))+'</time><strong>'+esc(e.title)+'</strong></li>').join('')+'</ul>';case 'final':return '<div class="vw-finale-art" aria-hidden="true">✳</div>';default:return '<div class="vw-empty-art" aria-hidden="true">◌</div>'}}
  /* Experiencia tipo historias: avance automático con barra de progreso, pausa al mantener pulsado y cifra que cuenta. Se desactiva con movimiento reducido y en navegadores automatizados. */
  const AUTO_MS=7000,still=()=>navigator.webdriver||matchMedia('(prefers-reduced-motion: reduce)').matches;
  function schedule(state){
@@ -119,8 +129,8 @@
  function render(){const {dialog,p,slides,i}=active,s=slides[i];dialog.dataset.kind=p.kind;dialog.dataset.theme=s.theme;dialog.dataset.scene=s.scene;remember();
  dialog.querySelector('.vw-progress').innerHTML=slides.map((_,j)=>'<i class="'+(j<i?'done':j===i?'cur':'')+'"></i>').join('');const val=dialog.querySelector('.vw-value');if(val)val.dataset.len=val.textContent.length>=13?'xl':val.textContent.length>=11?'l':'';countUp(val);schedule(active);
  const story=dialog.querySelector('.vw-story-copy');
- story.innerHTML='<article class="vw-scene"><div class="vw-scene-kicker"><span>'+sceneNames[s.scene]+'</span><span>'+String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')+'</span></div><div class="vw-scene-head"><small>'+esc(range(p))+'</small><h2 id="vw-title">'+esc(s.title)+'</h2></div><div class="vw-scene-metric"><div class="vw-value">'+esc(s.value)+'</div><p>'+esc(s.detail)+'</p></div><div class="vw-scene-visual">'+visual(s,p)+'</div></article>';story.scrollTop=0;
- dialog.querySelector('.vw-count').textContent=(i+1)+' / '+slides.length;dialog.querySelector('[data-vw-prev]').disabled=i===0;dialog.querySelector('[data-vw-next]').textContent=i===slides.length-1?'Finalizar':'Continuar →';const newer=dialog.querySelector('[data-vw-newer]'),older=dialog.querySelector('[data-vw-older]');if(newer)newer.disabled=p.offset===0;if(older)older.disabled=p.offset>=1199;
+ story.innerHTML='<article class="vw-scene"><div class="vw-scene-kicker"><span>'+sceneNames[s.scene]+'</span></div><div class="vw-scene-head"><small>'+esc(range(p))+'</small><h2 id="vw-title">'+esc(s.title)+'</h2></div><div class="vw-scene-metric"><div class="vw-value">'+esc(s.value)+'</div><p>'+esc(s.detail)+'</p></div><div class="vw-scene-visual">'+visual(s,p)+'</div></article>';story.scrollTop=0;
+ dialog.querySelector('.vw-count').textContent='Historia '+(i+1)+' de '+slides.length;dialog.querySelector('[data-vw-prev]').disabled=i===0;dialog.querySelector('[data-vw-next]').textContent=i===slides.length-1?'Finalizar':'Continuar';const newer=dialog.querySelector('[data-vw-newer]'),older=dialog.querySelector('[data-vw-older]');if(newer)newer.disabled=p.offset===0;if(older)older.disabled=p.offset>=1199;
  const end=dialog.querySelector('[data-vw-next]');if(slides[i+1]?.scene==='credits')end.textContent='Ver postcréditos';}
 
  function restoreScene(state,resume){
@@ -150,9 +160,9 @@
   const state={dialog:d,anchor:E.schedule().anchor,reader:bridge.reader?.(),event};
   d.className='vw-dialog';
   d.setAttribute('aria-labelledby','vw-title');
-  d.innerHTML='<div class="vw-frame"><header><div class="vw-wordmark">viver ORIGINALS <b>Wrapped</b></div><span class="vw-edition">'+frequency[kind]+'</span><button type="button" data-vw-close aria-label="Cerrar Wrapped">×</button></header><div class="vw-progress" aria-hidden="true"></div>'
-   +(event?'':'<nav class="vw-period-nav" aria-label="Historial de períodos"><button type="button" data-vw-older>‹ Anterior período</button><button type="button" data-vw-newer>Más reciente ›</button></nav>')
-   +'<main class="vw-story-copy" aria-live="polite"></main><footer><button type="button" data-vw-prev>Anterior</button><span class="vw-count"></span><button type="button" data-vw-next>Siguiente</button></footer></div>';
+  d.innerHTML='<div class="vw-frame"><header><div class="vw-wordmark"><b>Wrapped</b></div><span class="vw-edition">'+frequency[kind]+'</span><button type="button" data-vw-close aria-label="Cerrar Wrapped">×</button></header><div class="vw-progress" aria-hidden="true"></div>'
+   +(event?'':'<nav class="vw-period-nav" aria-label="Historial de períodos"><button type="button" data-vw-older>‹ Período anterior</button><button type="button" data-vw-newer>Más reciente ›</button></nav>')
+   +'<main class="vw-story-copy" aria-live="polite"></main><footer><button type="button" data-vw-prev aria-label="Historia anterior">'+back+'</button><span class="vw-count"></span><button type="button" data-vw-next>Siguiente</button></footer></div>';
   document.body.append(d);
   active=state;
   const shift=n=>{

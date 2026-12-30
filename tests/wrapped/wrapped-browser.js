@@ -13,8 +13,8 @@ const open=require('../harness');
  const fresh=await p.evaluate(()=>window.ViveWrappedEngine.schedule().fresh.length);
  assert.equal(await bell.locator('.vw-cover').count(),Math.max(1,fresh));
  const between=await p.evaluate(()=>{const E=window.ViveWrappedEngine,original=E.schedule;try{E.schedule=()=>original(new Date('2026-11-28T11:59:59Z'));const el=document.createElement('div');el.innerHTML=window.ViveWrapped.inbox();return {count:el.querySelectorAll('.vw-cover').length,label:el.querySelector('.vw-cover')?.textContent,archive:el.querySelectorAll('.vw-archive [data-vwrapped]').length}}finally{E.schedule=original}});
- assert.equal(between.count,1);assert.match(between.label,/Wrapped/);assert.doesNotMatch(between.label,/Estreno/);assert.equal(between.archive,5);
- await bell.locator('.vw-cover').first().click();await p.locator('dialog.vw-dialog').waitFor({state:'visible'});await p.locator('[data-vw-close]').click();await p.locator('dialog.vw-dialog').waitFor({state:'detached'});
+ assert.equal(between.count,1);assert.match(between.label,/Diario/);assert.doesNotMatch(between.label,/Estreno/);assert.equal(between.archive,5);
+ await bell.locator('.vw-entry:visible').first().click();await p.locator('dialog.vw-dialog').waitFor({state:'visible'});await p.locator('[data-vw-close]').click();await p.locator('dialog.vw-dialog').waitFor({state:'detached'});
  for(const kind of ['day','week','month','quarter','year']){
  const archive=bell.locator('.vw-archive');if(!await archive.evaluate(x=>x.open))await archive.locator('summary').click();
  await archive.locator('[data-vwrapped="'+kind+'"]').click();const d=p.locator('dialog.vw-dialog');

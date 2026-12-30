@@ -40,8 +40,7 @@ dialog.vw-dialog .vw-scene-metric p{font-size:clamp(13px,1.6vw,17px);line-height
 .vw-cover-art .vw-art{display:block;width:100%;max-height:310px;overflow:visible}
 dialog.vw-dialog[data-scene=cover] .vw-scene{background:radial-gradient(ellipse at 75% 20%,#ffffff1c,transparent 60%);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 dialog.vw-dialog[data-scene=cover] .vw-value{font-size:clamp(75px,13vw,170px);line-height:.84}
-.vw-chart{display:grid;gap:20px}.vw-bar-row{display:grid;gap:8px;min-width:0}.vw-bar-row>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12px}.vw-bar-row b{font-variant-numeric:tabular-nums;font-size:14px}.vw-bar-row svg{width:100%;height:16px;display:block;overflow:visible;color:var(--vw-ink)}.vw-fill{fill:var(--vw-accent);animation:vw-scene-in .5s ease-out both}.vw-tone-in{fill:#b9ecaa}.vw-tone-out{fill:#ffb58d}.vw-tone-muted{fill:var(--vw-soft);opacity:.65}
-.vw-flow-symbol{font-size:clamp(70px,11vw,145px);font-weight:300;color:var(--vw-accent);line-height:1;justify-self:end}
+.vw-chart{display:grid;gap:20px}.vw-bar-row{display:grid;gap:8px;min-width:0}.vw-bar-row>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12px}.vw-bar-row b{font-variant-numeric:tabular-nums;font-size:14px}.vw-fill{fill:var(--vw-accent);animation:vw-scene-in .5s ease-out both}.vw-tone-in{fill:#b9ecaa}.vw-tone-out{fill:#ffb58d}.vw-tone-muted{fill:var(--vw-soft);opacity:.65}
 dialog.vw-dialog[data-scene=balance] .vw-scene,dialog.vw-dialog[data-scene=category] .vw-scene{grid-template-areas:"kicker kicker" "head metric" "visual visual";grid-template-rows:auto 1fr auto}
 dialog.vw-dialog[data-scene=balance] .vw-scene-metric{text-align:end}
 dialog.vw-dialog[data-scene=balance] .vw-chart{grid-template-columns:1fr 1fr}
@@ -64,7 +63,7 @@ dialog.vw-dialog .vw-frame footer [data-vw-prev]{background:transparent;border:1
  dialog.vw-dialog[data-scene=cover] .vw-value{font-size:clamp(60px,22vw,100px)}
  dialog.vw-dialog[data-scene=balance] .vw-scene,dialog.vw-dialog[data-scene=category] .vw-scene{grid-template-areas:"kicker" "head" "metric" "visual";grid-template-rows:auto auto auto 1fr}
  dialog.vw-dialog[data-scene=balance] .vw-scene-metric{text-align:start}dialog.vw-dialog[data-scene=balance] .vw-chart{grid-template-columns:1fr}
- .vw-flow-symbol{font-size:60px;justify-self:start}.vw-chart{gap:14px}.vw-bar-row{gap:5px}.vw-bar-row svg{height:12px}
+ .vw-chart{gap:14px}.vw-bar-row{gap:5px}
  dialog.vw-dialog .vw-scene-metric p{margin-top:8px}dialog.vw-dialog .vw-frame footer [data-vw-next]{padding-inline:14px}
 }
 @media(max-height:550px){.vw-scene{min-height:400px}.vw-cover-art .vw-art{max-height:160px}}
@@ -108,7 +107,7 @@ dialog.vw-dialog[data-kind=year] .vw-scene-head h2,dialog.vw-dialog[data-kind=sp
  dialog.vw-dialog .vw-progress i{height:4px;border-radius:2px}
  dialog.vw-dialog .vw-value{font-size:clamp(40px,14vw,64px)}
  dialog.vw-dialog[data-scene=category] .vw-value{font-size:clamp(30px,10vw,44px)}
- .vw-bar-row>div{font-size:14px}.vw-bar-row b{font-size:15px}.vw-bar-row svg{height:16px}
+ .vw-bar-row>div{font-size:14px}.vw-bar-row b{font-size:15px}
  dialog.vw-dialog .vw-scene-metric p{font-size:15px}
  dialog.vw-dialog .vw-scene-visual{align-self:center}
  dialog.vw-dialog .vw-frame footer [data-vw-prev],dialog.vw-dialog .vw-frame footer [data-vw-next]{min-height:48px}
@@ -116,18 +115,18 @@ dialog.vw-dialog[data-kind=year] .vw-scene-head h2,dialog.vw-dialog[data-kind=sp
 
 /* ===== Experiencia tipo historias (a sangre, tipografía grande, avance automático) ===== */
 dialog.vw-dialog:not([data-kind=special]){background:var(--vw-bg,var(--vw-paper));transition:background .5s ease}
-dialog.vw-dialog[data-kind=day]{--vw-bg:linear-gradient(165deg,#0fd6a6,#0a6e8f);--vw-ink:#fff;--vw-accent:#fff;--vw-soft:#dffcf2}
-dialog.vw-dialog[data-kind=week]{--vw-bg:linear-gradient(165deg,#7b5cff,#d65cff);--vw-ink:#fff;--vw-accent:#fff;--vw-soft:#f0e3ff}
-dialog.vw-dialog[data-kind=month]{--vw-bg:linear-gradient(165deg,#ff4d8d,#ff8a3d);--vw-ink:#fff;--vw-accent:#fff;--vw-soft:#ffe9dc}
-dialog.vw-dialog[data-kind=quarter]{--vw-bg:linear-gradient(165deg,#ffb020,#ff5a36);--vw-ink:#2a1200;--vw-accent:#2a1200;--vw-soft:#5c2c0a}
-dialog.vw-dialog[data-kind=year]{--vw-bg:linear-gradient(165deg,#2d5bff,#8a3dff);--vw-ink:#fff;--vw-accent:#ffe14d;--vw-soft:#dbe3ff}
+dialog.vw-dialog[data-kind=day]{--vw-bg:linear-gradient(165deg,#0b8a6c,#0a4f86);--vw-ink:#fff;--vw-accent:#fff;--vw-soft:#dffcf2}
+dialog.vw-dialog[data-kind=week]{--vw-bg:linear-gradient(165deg,#6a45f0,#a52bd4);--vw-ink:#fff;--vw-accent:#fff;--vw-soft:#f0e3ff}
+dialog.vw-dialog[data-kind=month]{--vw-bg:linear-gradient(165deg,#d81e63,#c2410c);--vw-ink:#fff;--vw-accent:#fff;--vw-soft:#ffe9dc}
+dialog.vw-dialog[data-kind=quarter]{--vw-bg:linear-gradient(165deg,#ffb020,#ff6a3d);--vw-ink:#2a1200;--vw-accent:#2a1200;--vw-soft:#5c2c0a}
+dialog.vw-dialog[data-kind=year]{--vw-bg:linear-gradient(165deg,#2d5bff,#7a2ff0);--vw-ink:#fff;--vw-accent:#ffe14d;--vw-soft:#dbe3ff}
 dialog.vw-dialog[data-scene=income]:not([data-kind=special]){--vw-bg:linear-gradient(165deg,#c8ff4d,#17c97a);--vw-ink:#06240f;--vw-accent:#06240f;--vw-soft:#0f4a29}
-dialog.vw-dialog[data-scene=expense]:not([data-kind=special]){--vw-bg:linear-gradient(165deg,#ff8a4d,#e8315b);--vw-ink:#fff;--vw-accent:#fff;--vw-soft:#ffe3d6}
+dialog.vw-dialog[data-scene=expense]:not([data-kind=special]){--vw-bg:linear-gradient(165deg,#d4430f,#b3124f);--vw-ink:#fff;--vw-accent:#fff;--vw-soft:#ffe3d6}
 dialog.vw-dialog[data-scene=balance]:not([data-kind=special]){--vw-bg:linear-gradient(165deg,#ffd23f,#ff7a18);--vw-ink:#2a1700;--vw-accent:#2a1700;--vw-soft:#5a3200}
-dialog.vw-dialog[data-scene=category]:not([data-kind=special]){--vw-bg:linear-gradient(165deg,#5b3df5,#c25cff);--vw-ink:#fff;--vw-accent:#ffe14d;--vw-soft:#e6dcff}
-dialog.vw-dialog[data-scene=comparison]:not([data-kind=special]){--vw-bg:linear-gradient(165deg,#00c2ff,#3b5bff);--vw-ink:#fff;--vw-accent:#fff;--vw-soft:#d6ecff}
-dialog.vw-dialog[data-scene=final]:not([data-kind=special]){--vw-bg:linear-gradient(165deg,#ff4d8d,#7b2ff7);--vw-ink:#fff;--vw-accent:#ffe14d;--vw-soft:#f3dcff}
-dialog.vw-dialog[data-scene=balance][data-theme=warm]:not([data-kind=special]){--vw-bg:linear-gradient(165deg,#ff7aa8,#ff5a36);--vw-ink:#fff;--vw-accent:#fff;--vw-soft:#ffe3e8}
+dialog.vw-dialog[data-scene=category]:not([data-kind=special]){--vw-bg:linear-gradient(165deg,#5b3df5,#9a2fe0);--vw-ink:#fff;--vw-accent:#ffe14d;--vw-soft:#e6dcff}
+dialog.vw-dialog[data-scene=comparison]:not([data-kind=special]){--vw-bg:linear-gradient(165deg,#0077c8,#3b3bf0);--vw-ink:#fff;--vw-accent:#fff;--vw-soft:#d6ecff}
+dialog.vw-dialog[data-scene=final]:not([data-kind=special]){--vw-bg:linear-gradient(165deg,#d01f6b,#6a1fe0);--vw-ink:#fff;--vw-accent:#ffe14d;--vw-soft:#f3dcff}
+dialog.vw-dialog[data-scene=balance][data-theme=warm]:not([data-kind=special]){--vw-bg:linear-gradient(165deg,#c81e5b,#c2410c);--vw-ink:#fff;--vw-accent:#fff;--vw-soft:#ffe3e8}
 dialog.vw-dialog:not([data-kind=special]) .vw-scene{background:none;border:0;box-shadow:none}
 dialog.vw-dialog .vw-wordmark,dialog.vw-dialog .vw-edition,dialog.vw-dialog .vw-scene-kicker,dialog.vw-dialog .vw-scene-head small{color:var(--vw-soft)}
 dialog.vw-dialog .vw-scene-head h2{font-size:clamp(34px,6vw,64px);font-weight:700;letter-spacing:-.05em;line-height:.95}
@@ -149,7 +148,6 @@ dialog.vw-dialog .vw-scene>*{animation:vw-up .7s cubic-bezier(.2,.8,.2,1) both}
 dialog.vw-dialog .vw-scene>.vw-scene-head{animation-delay:.06s}
 dialog.vw-dialog .vw-scene>.vw-scene-metric{animation-delay:.16s}
 dialog.vw-dialog .vw-scene>.vw-scene-visual{animation-delay:.28s}
-dialog.vw-dialog .vw-bar-row svg rect{transform-box:fill-box;transform-origin:left;animation:vw-grow 1s cubic-bezier(.2,.8,.2,1) .4s both}
 dialog.vw-dialog [data-vw-close]{background:#ffffff26;color:var(--vw-ink);border:0}
 dialog.vw-dialog .vw-period-nav button{color:var(--vw-ink)}
 dialog.vw-dialog .vw-frame footer [data-vw-next]{background:var(--vw-ink);color:var(--vw-bg-solid,#111)}
@@ -161,7 +159,7 @@ dialog.vw-dialog .vw-count{color:var(--vw-soft)}
  dialog.vw-dialog .vw-frame footer [data-vw-next],dialog.vw-dialog .vw-frame footer [data-vw-prev]{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){dialog.vw-dialog .vw-progress i.cur::after{animation:none;transform:none}}
-dialog.vw-dialog .vw-value{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;font-weight:700}
+dialog.vw-dialog .vw-value{font-family:inherit!important;font-weight:700!important}
 dialog.vw-dialog .vw-frame footer [data-vw-next]{background:#fff;color:#111}
 dialog.vw-dialog[data-scene=income] .vw-frame footer [data-vw-next],dialog.vw-dialog[data-scene=balance] .vw-frame footer [data-vw-next],dialog.vw-dialog[data-kind=quarter] .vw-frame footer [data-vw-next]{background:#111;color:#fff}
 dialog.vw-dialog .vw-period-nav button{font-weight:500;opacity:.75}
@@ -176,3 +174,109 @@ html body dialog.vw-dialog .vw-frame>main.vw-story-copy{background:transparent!i
 html body dialog.vw-dialog .vw-frame>main.vw-story-copy:not(#vwa):not(#vwb){background:transparent!important}
 html body dialog.vw-dialog .vw-scene-metric p:not(#vwa):not(#vwb),html body dialog.vw-dialog .vw-scene-head h2:not(#vwa):not(#vwb),html body dialog.vw-dialog .vw-scene-visual :is(span,b):not(#vwa):not(#vwb){color:var(--vw-ink)!important}
 html body dialog.vw-dialog .vw-scene-head small:not(#vwa):not(#vwb),html body dialog.vw-dialog .vw-scene-kicker:not(#vwa):not(#vwb){color:var(--vw-soft)!important}
+
+/* Portadas con el mismo color que su historia y rejilla de carteles en el archivo. */
+.vw-entry.vw-day{background:linear-gradient(165deg,#0b8a6c,#0a4f86)}
+.vw-entry.vw-week{background:linear-gradient(165deg,#6a45f0,#a52bd4)}
+.vw-entry.vw-month{background:linear-gradient(165deg,#d81e63,#c2410c)}
+.vw-entry.vw-quarter{background:linear-gradient(165deg,#ffb020,#ff6a3d)}
+.vw-entry.vw-year{background:linear-gradient(165deg,#2d5bff,#7a2ff0)}
+.vw-entry.vw-quarter{color:#2a1200}
+.vw-entry:is(.vw-cover,.vw-past):not(#vwa){border:0;border-radius:24px;font-family:inherit}
+.vw-entry:not(#vwa) strong{font-family:inherit;font-weight:700;letter-spacing:-.03em;line-height:1.08}
+.vw-entry:not(#vwa) small{letter-spacing:0;color:inherit!important}
+.vw-entry.vw-quarter:not(#vwa) .vw-entry-copy{border:0;padding:0}
+.vw-entry.vw-cover:not(#vwa){grid-template-columns:minmax(0,1fr) 104px;min-height:116px;padding:16px 18px}
+.vw-entry.vw-cover:not(#vwa) strong{display:block;margin:4px 0 6px;font-size:21px}
+.vw-entry.vw-cover:not(#vwa) small{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;opacity:1}
+.vw-entry.vw-cover:not(#vwa) .vw-art{max-height:92px}
+.vw-entry:not(#vwa) .vw-arrow{display:none}
+.vw-cover-line svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.vw-premiere:not(#vwa){padding:3px 9px;border-radius:999px;background:#fff;color:#1b1630;font-size:12px;font-weight:700}
+.vn-dialog .vw-upcoming:not(#vwa){display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:72px;margin:6px 0 0;padding:12px 0;border:0;background:none;box-shadow:none;color:inherit;text-align:start}
+.vn-dialog .vw-upcoming:not(#vwa) .vw-upcoming-icon{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:14px;color:var(--vn-tone);background:color-mix(in srgb,var(--vn-accent) 14%,transparent)}
+.vw-upcoming-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.vn-dialog .vw-upcoming:not(#vwa) .vw-upcoming-copy{display:grid;gap:2px;padding:0;background:none}
+.vw-upcoming-copy small{font-size:13px;font-weight:400;color:var(--vn-muted)}.vw-upcoming-copy strong{font-size:15px}
+.vn-dialog .vw-upcoming:not(#vwa) .vw-countdown{padding:0;background:none;color:var(--vn-tone);font-size:15px;font-weight:700;white-space:nowrap}
+.vn-dialog .vw-upcoming:not(#vwa) .vw-upcoming-arrow{display:none}
+.vw-resume:not(#vwa){min-height:50px;border:0;border-radius:16px;background:color-mix(in srgb,var(--vn-accent,#6a45f0) 14%,transparent);color:var(--vn-tone,inherit);font-size:15px;font-weight:600;text-align:center}
+.vn-dialog .vw-archive:not(#vwa){margin:14px 0 0;padding:0;border:0}
+.vn-dialog .vw-archive:not(#vwa) summary{min-height:44px;padding:0;display:flex;align-items:center;list-style:none;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.vw-archive summary::-webkit-details-marker{display:none}
+.vw-archive>.vw-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vw-archive .vw-special-archive{grid-column:1/-1;gap:12px}
+.vw-archive .vw-list>.vw-entry.vw-past:not(#vwa){grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:10px;min-height:196px;padding:16px}
+.vw-archive .vw-list>.vw-entry.vw-past:first-child:not(#vwa){grid-column:1/-1;grid-template-columns:minmax(0,1fr) 116px;grid-template-rows:auto;align-items:center;min-height:120px}
+.vw-archive .vw-entry.vw-past:not(#vwa) .vw-entry-copy{display:grid;gap:4px;padding:0}
+.vw-archive .vw-entry.vw-past:not(#vwa) small{font-size:13px;font-weight:500;opacity:1}
+.vw-archive .vw-entry.vw-past:not(#vwa) strong{font-size:18px}
+.vw-archive .vw-list>.vw-entry.vw-past:not(#vwa) .vw-art{justify-self:end;align-self:end;width:100%;max-height:84px}
+
+/* Historias: una sola guía de avance (las barras), la cifra manda y el gráfico cierra la pantalla. */
+dialog.vw-dialog .vw-frame{position:relative;display:flex;flex-direction:column;gap:14px}
+dialog.vw-dialog .vw-frame::before,dialog.vw-dialog .vw-frame::after{content:"";position:absolute;z-index:-1;border-radius:50%;background:currentColor;opacity:.07;pointer-events:none}
+dialog.vw-dialog .vw-frame::before{width:min(120vw,620px);aspect-ratio:1;right:-38%;bottom:-16%}
+dialog.vw-dialog .vw-frame::after{width:min(58vw,300px);aspect-ratio:1;left:-20%;top:-7%}
+dialog.vw-dialog:is([data-scene=income],[data-scene=category],[data-scene=director]) .vw-frame::before{right:auto;left:-42%;bottom:-20%}
+dialog.vw-dialog .vw-frame>header{order:1}dialog.vw-dialog .vw-frame>.vw-progress{order:0}dialog.vw-dialog .vw-frame>:is(.vw-period-nav,main,footer){order:2}
+dialog.vw-dialog .vw-frame>header{display:flex;align-items:center;gap:10px}
+dialog.vw-dialog .vw-wordmark b{font-size:24px}
+dialog.vw-dialog .vw-edition{margin:0 auto 0 0;font-size:14px;font-weight:500;letter-spacing:0}
+dialog.vw-dialog [data-vw-close]{width:44px;height:44px}
+dialog.vw-dialog .vw-progress i{height:4px;border-radius:4px}
+dialog.vw-dialog:not([data-scene=cover]):not([data-scene=final]) .vw-period-nav{display:none!important}
+dialog.vw-dialog .vw-period-nav{display:flex;justify-content:space-between}
+dialog.vw-dialog .vw-period-nav button{min-height:44px;font-size:14px;font-weight:600;opacity:1}
+dialog.vw-dialog .vw-period-nav button:disabled{visibility:hidden}
+dialog.vw-dialog .vw-frame>main.vw-story-copy{flex:1;min-height:0}
+dialog.vw-dialog .vw-scene-kicker{font-size:16px;font-weight:600;letter-spacing:-.01em}
+dialog.vw-dialog .vw-scene-head small{font-size:14px;letter-spacing:0}
+dialog.vw-dialog:not([data-scene=cover]):not([data-scene=final]):not([data-kind=special]) .vw-scene-head small{display:none}
+dialog.vw-dialog .vw-scene-head h2{text-wrap:balance}
+dialog.vw-dialog[data-kind] .vw-scene-head h2{font-family:inherit;font-weight:700;letter-spacing:-.05em}
+dialog.vw-dialog .vw-scene-metric p{text-wrap:pretty;opacity:1}
+.vw-chart{gap:18px}
+.vw-bar-row:not(#vwa)>div:first-child{font-size:15px}.vw-bar-row:not(#vwa) b{font-size:18px;font-weight:700}
+.vw-bar-row>.vw-track{display:block;position:relative;height:34px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,currentColor 16%,transparent)}
+.vw-track>i{position:absolute;inset-block:0;min-width:6px;border-radius:12px;background:currentColor;transform-origin:left;animation:vw-grow 1s cubic-bezier(.2,.8,.2,1) .35s both}
+.vw-track>.vw-tone-out,.vw-track>.vw-tone-muted{opacity:.5}
+.vw-track>.vw-tone-accent{background:var(--vw-accent)}
+.vw-track>.vw-zero{left:50%;width:2px;min-width:0;border-radius:0;animation:none}
+dialog.vw-dialog
+dialog.vw-dialog .vw-evidence-note{border:0;border-radius:18px;padding:16px;background:color-mix(in srgb,currentColor 13%,transparent);font-size:15px}
+dialog.vw-dialog .vw-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+dialog.vw-dialog .vw-frame>footer{display:flex;gap:10px}
+dialog.vw-dialog .vw-frame footer [data-vw-prev]{display:grid;place-items:center;flex:none;width:54px;min-height:54px;padding:0;border:0;border-radius:18px;background:color-mix(in srgb,currentColor 16%,transparent)}
+dialog.vw-dialog .vw-frame footer [data-vw-prev]:disabled{display:none}
+dialog.vw-dialog .vw-frame footer [data-vw-prev] svg{width:22px;height:22px}
+dialog.vw-dialog .vw-frame footer [data-vw-next]{flex:1;min-height:54px;border-radius:18px;font-size:16px;font-weight:700}
+@media(max-width:600px){
+ dialog.vw-dialog .vw-scene{padding:10px 0 6px;gap:14px}
+ dialog.vw-dialog .vw-scene-visual{align-self:end}
+ dialog.vw-dialog[data-scene=cover] .vw-scene-visual{align-self:center}
+ .vw-cover-art .vw-art{max-height:250px}
+}
+@media(min-width:601px){dialog.vw-dialog .vw-frame>footer{justify-content:flex-end}dialog.vw-dialog .vw-frame footer [data-vw-next]{flex:none;min-width:220px}}
+@media(max-height:620px){.vw-bar-row>.vw-track{height:22px}dialog.vw-dialog .vw-frame{gap:8px}}
+/* Una sola composición para todas las ediciones: alineada a la izquierda, tinta legible sobre cada color y gráfico al pie. */
+dialog.vw-dialog[data-kind]:not(#vwa) .vw-scene{border:0;padding-inline:0}
+dialog.vw-dialog[data-kind]:not(#vwa) .vw-story-copy{border:0;padding:0}
+dialog.vw-dialog:is([data-scene=milestone],[data-scene=director],[data-scene=credits]):not(#vwa) .vw-value{font-size:clamp(26px,7vw,44px);line-height:1.08;white-space:normal}
+dialog.vw-dialog[data-kind]:not([data-scene=final]):not([data-scene=empty]):not(#vwa) .vw-scene{text-align:start;justify-items:stretch}
+dialog.vw-dialog[data-kind]:not(#vwa) .vw-scene-metric{text-align:inherit}
+dialog.vw-dialog:not(#vwa) .vw-value{color:var(--vw-ink)!important}
+dialog.vw-dialog:is([data-kind=special],[data-scene=category],[data-scene=final]):not(#vwa) .vw-value{color:var(--vw-accent)!important}
+dialog.vw-dialog:not(#vwa) :is(.vw-wordmark b,.vw-chart,.vw-track,.vw-evidence-note,.vw-milestones *){color:var(--vw-ink)!important}
+dialog.vw-dialog:not(#vwa) .vw-edition{color:var(--vw-soft)!important}
+dialog.vw-dialog:not(#vwa) .vw-milestones{font-size:15px;gap:16px}
+@media(min-width:601px){
+ dialog.vw-dialog{width:min(860px,calc(100% - 48px));height:min(800px,calc(100% - 48px))}
+ dialog.vw-dialog[data-kind]:not(#vwa) .vw-scene{padding-block:12px}
+ dialog.vw-dialog:not(#vwa) .vw-finale-art{font-size:96px}
+ dialog.vw-dialog[data-kind]:not([data-scene=cover]):not([data-scene=final]):not([data-scene=empty]):not(#vwa) .vw-scene{grid-template-columns:minmax(0,1fr);grid-template-areas:"kicker" "head" "metric" "visual";grid-template-rows:auto auto auto 1fr;align-items:start;gap:16px}
+ dialog.vw-dialog[data-kind]:not([data-scene=cover]):not(#vwa) .vw-scene-visual{align-self:end}
+ dialog.vw-dialog[data-kind]:not(#vwa) .vw-chart{grid-template-columns:minmax(0,1fr)}
+ dialog.vw-dialog:not(#vwa) .vw-scene-head h2{max-width:none}
+}
+@media(max-width:600px) and (max-height:700px){dialog.vw-dialog:not(#vwa) .vw-cover-art .vw-art{max-height:140px}dialog.vw-dialog[data-scene=cover]:not(#vwa) .vw-value{font-size:72px}}

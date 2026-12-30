@@ -34,15 +34,14 @@ let n=0;const ok=(c,m)=>{assert.ok(c,m);n++},eq=(a,b,m)=>{assert.equal(a,b,m);n+
     const d=p.locator('.vn-dialog[open]');await d.waitFor();await p.waitForTimeout(450);
     eq(await p.evaluate(()=>window.__T.unread()),before.u,'abrir el panel NO marca nada como leído');
     eq(await d.locator('[role=tab]').count(),0,'sin pestañas: una sola lista');
-    const lay=await d.evaluate(el=>{const r=el.getBoundingClientRect(),rows=el.querySelector('.vn-rows');return {w:r.width,h:r.height,left:r.left,sx:el.scrollWidth-el.clientWidth,sy:el.scrollHeight-el.clientHeight,rowsOv:rows.scrollHeight-rows.clientHeight}});
-    ok(lay.sx<=1&&lay.sy<=1&&lay.rowsOv<=1,'sin scroll vertical ni horizontal '+JSON.stringify(lay));
+    const lay=await d.evaluate(el=>{const r=el.getBoundingClientRect(),b=el.querySelector('.vn-body');return {w:r.width,h:r.height,left:r.left,sx:el.scrollWidth-el.clientWidth,bx:b.scrollWidth-b.clientWidth,cut:[...el.querySelectorAll('.vn-row-copy *')].filter(x=>x.scrollWidth>x.clientWidth+1).length}});
+    ok(lay.sx<=1&&lay.bx<=1&&lay.cut===0,'sin desplazamiento horizontal ni textos cortados '+JSON.stringify(lay));
     if(desk){
      const rail=await p.locator('.rail-sidebar').boundingBox();ok(lay.left>=rail.x+rail.width-2&&lay.left<=rail.x+rail.width+4,'panel pegado al borde derecho de la barra lateral');ok(lay.w<=480&&lay.h>=height-2,'panel lateral de altura completa: '+lay.w+'x'+lay.h);
      const mainAfter=await p.locator('#page').boundingBox();eq(Math.round(mainAfter.width),Math.round(mainBefore.width),'el módulo principal no cambia de ancho');
     }else{eq(Math.round(lay.w),width,'móvil: hoja a pantalla completa')}
-    /* paginación dinámica */
-    ok(await d.locator('.vn-item').count()>=2,'hay filas');const pg=d.locator('.vn-pager');
-    if(await pg.isVisible()){const info=await pg.locator('.vn-pageinfo').innerText();ok(/^1 \/ \d+$/.test(info),'paginación '+info);const first=await d.locator('.vn-item strong').first().innerText();await pg.locator('[data-vn-next]').click();ok(await d.locator('.vn-item strong').first().innerText()!==first,'siguiente página cambia las filas');await pg.locator('[data-vn-prev]').click()}
+    /* todos los avisos en una sola lista */
+    eq(await d.locator('.vn-item').count(),before.t,'la lista muestra todos los avisos');
     /* lectura: individual, no leída de nuevo, contadores y persistencia */
     const id=await d.locator('.vn-item').first().getAttribute('data-vn-id');
     await d.locator('.vn-item').first().locator('[data-vn-toggle]').click();

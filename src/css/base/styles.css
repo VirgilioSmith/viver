@@ -5906,7 +5906,6 @@ body.theme-dark #v40IncomeForm .v48-question,body.theme-dark #v40IncomeForm .v48
 /* V70 · Registro móvil express */
 /* ==== vive-v51-mobile-executive-and-movements ==== */
 /* V51. Mantener intactos los KPI de desktop y la lógica de balances. */
-.v51-mobile-ledger{display:none}
 .v51-recycle{margin:15px 0 8px;padding:0;border:1px solid rgba(146,170,203,.28);border-radius:19px;background:rgba(255,255,255,.55);overflow:hidden}
 .v51-recycle summary{cursor:pointer;list-style:none;padding:17px 19px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:9px;color:#253d5c}
 .v51-recycle summary svg{width:18px;height:18px}
@@ -5950,32 +5949,17 @@ body.theme-dark #v40IncomeForm .v48-question,body.theme-dark #v40IncomeForm .v48
  .world-overview .vive-mobile-due-row strong{font-size:12px!important}
  .world-overview .vive-mobile-due-row b{font-size:12px!important}
  .world-overview .vive-mobile-dock{z-index:47}
- .v51-mobile-ledger{padding:12px!important}
  .v51-ledger-more{border:1px solid #cad9ef;background:#edf4fd;color:#244976;padding:13px;border-radius:14px;font-size:12px;font-weight:700}
  .ledger-world .ledger-scroll{display:none!important}
- .v51-mobile-movement{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;border:1px solid var(--lg-edge,#e6edf6);background:var(--lg-shine,none),var(--lg-glass,rgba(255,255,255,.92)),rgba(255,255,255,.08);padding:13px 11px;border-radius:17px;box-shadow:0 6px 16px #274a6d0a}
- .v51-mobile-movement-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:12px;background:#edf2fb;color:#536c9f}
- .v51-mobile-movement-icon svg{width:16px;height:16px}
- .v51-mobile-movement-info{min-width:0;display:flex;flex-direction:column;gap:3px}
- .v51-mobile-movement-info strong{font-size:12px;color:#203a5d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .v51-mobile-movement-info small{font-size:12px;color:#617b9b}
- .v51-mobile-movement-info span{font-size:12px;color:#91a0b3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
- .v51-mobile-movement-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
- .v51-mobile-movement-side>b{font-size:12px;font-weight:700;color:#243c64;white-space:nowrap}
- .v51-mobile-movement-side>b.positive{color:#13866e}
- .v51-mobile-movement-side>div{display:flex;align-items:center;gap:5px}
- .v51-mobile-movement-side button{border:1px solid #e0e9f2;background:#f6f9fd;padding:5px 8px;border-radius:9px;color:#4f6682;font-size:12px;cursor:pointer}
- .v51-mobile-movement-side button.v51-delete-trigger{background:#fff0f1;border-color:#ffe0e3;color:#b14752;padding:5px 7px}
- .v51-mobile-movement-side button svg{width:14px;height:14px}
  .v51-recycle summary{flex-wrap:wrap;font-size:12px}
  .v51-recycle summary small{margin-left:0;width:100%;padding-left:27px}
  .v51-manage-movements{font-size:12px!important;white-space:normal}
  .v51-delete-dialog{width:min(94vw,450px)}
  .v51-delete-body{padding:7px 5px 15px}
 }
-body.theme-dark .v51-recycle,body.theme-dark .v51-mobile-movement{background:#1c2c45;border-color:#32445e}
-body.theme-dark .v51-mobile-movement-info strong,body.theme-dark .v51-mobile-movement-side>b,body.theme-dark .v51-recycle summary,body.theme-dark .v51-recycle-list article strong{color:#e6effd}
-@media(prefers-reduced-motion:reduce){.v51-mobile-movement,.v51-recycle{transition:none}}
+body.theme-dark .v51-recycle{background:#1c2c45;border-color:#32445e}
+body.theme-dark .v51-recycle summary,body.theme-dark .v51-recycle-list article strong{color:#e6effd}
+@media(prefers-reduced-motion:reduce){.v51-recycle{transition:none}}
 
 /* V59 · Tarjetas móviles estilo wallet */
 
@@ -8306,7 +8290,6 @@ body.theme-black .v243-explore-return strong {
 .v265-no-balance small{font-weight:500;display:block;font-size:12px;line-height:1.4}
 .v265-linked-balance{color:#8797ab;font-size:12px;line-height:1.3}
 .v265-linked-balance small{display:block;max-width:18ch}
-.v265-mobile-balance{display:none}
 @media(max-width:1560px){#ledger-world .ledger-controls{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:1080px) and (min-width:791px){#ledger-world .ledger-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:790px){
@@ -8314,39 +8297,17 @@ body.theme-black .v243-explore-return strong {
  #ledger-world .ledger-controls{padding:12px!important;gap:8px!important}
  #ledger-world .ledger-controls .ledger-control:first-child{grid-column:1/-1}
  #ledger-world .ledger-controls>.btn{grid-column:1/-1;min-height:40px}
- #ledger-world .v51-mobile-movement{display:grid!important;grid-template-columns:36px minmax(0,1fr) minmax(115px,.53fr)!important;gap:9px!important;padding:12px 10px!important;min-height:0!important;align-items:start}
- #ledger-world .v51-mobile-movement-icon{width:36px!important;height:36px!important}
- #ledger-world .v51-mobile-movement-info{min-width:0!important}
- #ledger-world .v51-mobile-movement-info strong{font-size:12px!important;line-height:1.35!important}
- #ledger-world .v51-mobile-movement-side{min-width:0!important;display:grid!important;gap:9px!important;text-align:right}
- #ledger-world .v51-mobile-movement-side>b{font-size:13px!important;line-height:1.3!important;word-break:normal;overflow-wrap:anywhere;white-space:normal}
- #ledger-world .v265-mobile-balance{border-block:1px solid rgba(143,162,189,.15)}
- #ledger-world .v265-mobile-balance>span{line-height:1.25;color:var(--vx-mute);font-weight:700}
- #ledger-world .v265-mobile-balance .v265-balance-value{font-size:12px}
 }
 @media(max-width:365px){
  #ledger-world .ledger-controls{grid-template-columns:1fr!important}
- #ledger-world .v51-mobile-movement{grid-template-columns:32px minmax(0,1fr) minmax(98px,.58fr)!important;gap:6px!important;padding:11px 7px!important}
- #ledger-world .v265-mobile-balance .v265-balance-value{font-size:12px}
 }
 body.theme-black #ledger-world .ledger-card,body.theme-dark #ledger-world .ledger-card{border-color:rgba(76,93,125,.6)!important}
 body.theme-black #ledger-world .ledger-controls,body.theme-dark #ledger-world .ledger-controls{background:rgba(17,25,40,.8)!important}
 body.theme-black .v265-balance-value,body.theme-dark .v265-balance-value{color:#e4f0ff!important}
 /* ==== v265-balance-followup ==== */
 @media(max-width:790px){
- #ledger-world .v265-mobile-balance{grid-column:2/-1;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:7px!important;text-align:left!important;margin-top:2px!important;padding:9px 0 0!important;border-top:1px solid rgba(132,153,183,.19)!important;border-bottom:0!important}
- #ledger-world .v265-mobile-balance>span{flex:0 0 80px;font-size:12px!important}
 }
-@media(max-width:365px){#ledger-world .v265-mobile-balance>span{flex-basis:67px!important}}
 @media(max-width:790px){
- .world-register #page .v248-register-hero{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;align-items:center!important;gap:9px 12px!important;min-height:0!important;padding:15px 17px!important;border-radius:21px!important}
- .world-register #page .v248-register-hero .v248-hero-top{grid-column:1/-1!important;min-height:0!important;margin:0!important}
- .world-register #page .v248-register-hero .v248-moves-number{grid-column:1!important;min-height:0!important;padding:0!important;margin:0!important;gap:3px!important}
- .world-register #page .v248-register-hero .v248-moves-number strong{font-size:44px!important;line-height:1!important}
- .world-register #page .v248-register-hero .v248-metrics-primary{grid-column:2!important;grid-template-columns:1fr!important;gap:9px!important;padding:0 0 0 13px!important;margin:0!important;border-top:0!important;border-left:1px solid rgba(255,255,255,.25)!important}
- .world-register #page .v248-register-hero .v248-metrics-primary>.v248-move-fact{display:flex!important;flex-direction:row!important;align-items:baseline!important;justify-content:space-between!important;gap:8px!important;border:0!important;padding:0!important;margin:0!important}
- .world-register #page .v248-register-hero .v248-metrics-primary>.v248-move-fact strong{font-size:22px!important}
- .world-register #page .v248-register-hero .v248-metrics-primary>.v248-move-fact small{font-size:12px!important}
 }
 /* ==== vive-v273-personalizacion-wallet ==== */
 /* V273 · A more generous, full-bleed card rail with neighbor peeks. */
@@ -18981,24 +18942,8 @@ body.theme-black .v246-report-history>summary b,body.theme-dark .v246-report-his
   #page .v248-budget .v26-nav{order:0!important}
   #page .v248-moves-number{padding:0 0 16px;display:flex;flex-direction:column;gap:5px}
   #page .v248-moves-number strong{font-size:clamp(48px,14vw,70px);font-weight:700;letter-spacing:-.07em;line-height:1.04;color:#fff}
-  #page .v248-register-title .v248-new,#page .v248-category-head .v248-new{flex:0 0 auto;display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-height:45px;padding:11px 13px!important;border-radius:15px!important;background:rgba(255,255,255,.88)!important;color:#3966b0!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 6px 18px rgba(34,71,119,.08)!important;font-size:12px!important;font-weight:700!important}
+  #page .v248-category-head .v248-new{flex:0 0 auto;display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-height:45px;padding:11px 13px!important;border-radius:15px!important;background:rgba(255,255,255,.88)!important;color:#3966b0!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 6px 18px rgba(34,71,119,.08)!important;font-size:12px!important;font-weight:700!important}
   #page .v248-new svg{height:18px;width:18px}
-  #page .v248-ledger{background:rgba(255,255,255,.69)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:24px!important;padding:15px!important;margin:0 0 14px!important;box-shadow:0 10px 25px rgba(40,73,118,.065)!important;min-width:0!important}
-  #page .v248-ledger .ledger-controls{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:11px!important;background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important}
-  #page .v248-ledger .ledger-controls>.ledger-control{width:100%!important;flex:1!important;padding:0!important;min-width:0!important}
-  #page .v248-ledger .ledger-controls>.ledger-control label{font-size:12px!important;color:#557293!important;font-weight:700!important}
-  #page .v248-ledger .ledger-controls #searchTx{width:100%!important;font-size:16px!important;min-height:50px!important;border-radius:15px!important;background:rgba(224,237,250,.65)!important;border:1px solid #e0ebfa!important;padding:11px 14px!important;box-sizing:border-box!important}
-  #page .v248-filter-details{border:1px solid rgba(212,225,242,.8);border-radius:16px;min-width:0;overflow:hidden}
-  #page .v248-filter-summary{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;font-size:12px;font-weight:700;color:#416ba3;list-style:none;background:rgba(233,243,254,.54)}
-  #page .v248-filter-summary::-webkit-details-marker{display:none}
-  #page .v248-filter-summary svg{width:17px;height:17px;flex:0 0 17px}
-  #page .v248-filter-summary svg:last-child{margin-left:auto;transition:transform .16s}
-  #page .v248-filter-details[open] .v248-filter-summary svg:last-child{transform:rotate(180deg)}
-  #page .v248-filter-body{display:grid;grid-template-columns:1fr;gap:12px;padding:14px;background:rgba(247,250,255,.5)}
-  #page .v248-filter-body .ledger-control{min-width:0!important;width:100%!important}
-  #page .v248-filter-body :is(select,.filter-select){width:100%!important;min-height:45px!important;border-radius:13px!important;box-sizing:border-box!important}
-  #page .v248-filter-body .btn{border-radius:13px!important;min-height:45px!important;width:100%!important}
-  #page .v248-ledger .v51-mobile-ledger{margin:13px 0 0!important;min-width:0!important}
   #page .v248-category-root>.v26-body{padding:0!important;background:none!important}
 
 }
@@ -19010,12 +18955,9 @@ body.theme-black .v246-report-history>summary b,body.theme-dark .v246-report-his
 }
 body.theme-black #page .v248-intro h2,body.theme-dark #page .v248-intro h2{color:#eef3ff!important}
 body.theme-black #page .v248-intro p,body.theme-dark #page .v248-intro p{color:#adbed5!important}
-body.theme-black #page :is(.v248-insight-sheet,.v248-ledger),body.theme-dark #page :is(.v248-insight-sheet,.v248-ledger){background:linear-gradient(135deg,#232f42,#1b2535)!important;border-color:#3a4d65!important;color:#edf4ff!important}
+body.theme-black #page :is(.v248-insight-sheet),body.theme-dark #page :is(.v248-insight-sheet){background:linear-gradient(135deg,#232f42,#1b2535)!important;border-color:#3a4d65!important;color:#edf4ff!important}
 body.theme-black #page .v248-sheet-head h3,body.theme-black #page .v248-metrics-secondary .v248-metric strong,body.theme-dark #page .v248-sheet-head h3,body.theme-dark #page .v248-metrics-secondary .v248-metric strong{color:#edf4ff!important}
 body.theme-black #page .v248-metrics-secondary .v248-metric .v58-card-label,body.theme-dark #page .v248-metrics-secondary .v248-metric .v58-card-label{color:#afbfda!important}
-body.theme-black #page .v248-filter-summary,body.theme-dark #page .v248-filter-summary{background:#26384b!important;color:#bcd3fa!important}
-body.theme-black #page .v248-filter-body,body.theme-dark #page .v248-filter-body{background:#192535!important}
-@media(prefers-reduced-motion:reduce){#page .v248-filter-summary svg{transition:none!important}}
 
 /* V248: Registro en el propio dock y pestañas de presupuesto en una sola fila. */
 @media(max-width:790px){
@@ -21103,7 +21045,7 @@ body.theme-dark {
   cursor: not-allowed;
 }
 @media (hover: hover) and (pointer: fine) {
-  #page :is(.v205-explore-link, .v51-mobile-movement) {
+  #page :is(.v205-explore-link){
     transition: transform .17s ease, box-shadow .17s ease, border-color .17s ease;
   }
   #page :is(.v205-explore-link):hover {
@@ -21286,24 +21228,6 @@ body.theme-dark #page :is(.v242-settings-row-copy small, .v205-explore-link-copy
     white-space: normal;
     overflow-wrap: anywhere;
     line-height: 1.06;
-  }
-  #page .v51-mobile-movement {
-    min-width: 0;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-  #page .v51-mobile-movement-info {
-    min-width: 0;
-  }
-  #page .v51-mobile-movement-info strong {
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-  }
-  #page .v265-mobile-balance {
-    min-width: 0;
-  }
-  #page .v265-mobile-balance .v265-balance-value {
-    font-size: clamp(13px, 3.6vw, 16px);
-    font-variant-numeric: tabular-nums;
   }
   /* Barras de opciones horizontales: scroll de sección, jamás de la página. */
   #page :is(.v206-bank-tabs, .v207-operation-choice, .v245-inner-tabs) {
@@ -24060,10 +23984,9 @@ body.theme-black .main #page .ff-bubble,body.theme-black .main #page .ff-bubble.
 /* Unified OLED theme. Neutral surfaces in Black; preserve functional semantic chart marks. */
 html:has(body.theme-black),body.theme-black{background:#000!important;}
 body.theme-black :is(#app,.shell,.main,#page,.world-overview,.world-advanced,.world-income,.world-expenses,.world-budget,.world-categories,.world-payments,.world-vision,.world-patrimony,.world-banks,.world-accounts,.world-cards,.world-certificates,.world-register,.world-recurring,.world-mobilehub,.world-analytics,.v205-explore,.v205-explore-grid){background:#000!important;background-image:none!important}
-body.theme-black :is(.panel,.kpi,.card,.ff-tile,.ff-balance,.ff-position,.ff-dashboard .ff-balance,.ff-dashboard .ff-health-card,.v105-capacity-widget,.v105-mobile-extra,.v273-overview-widget,.v318-mobile-card,.v318-chart-content,.v205-explore-group,.v205-explore-link,.v55-panel,.v55-hero,.v55-metric,.v55-section-lead,.v16-clean-table,.v12-year-table,.v22-wealth-chart,.v22-wealth-balance,.v22-forecast-kpi,.budget-row,.v290-budget-web,.v145-pay-hero,.v145-payment-kpi,.v145-pay-quick,.v145-pay-agenda,.v176-pay-services,.v186-service-calendar,.module-switch-shell,.module-switch-tabs,.v61-profile-switch,.v199-profile-inline,.ws-library,.ws-tile,.ws-gallery-card,.v332-mini-preview,.v242-ios-settings,.v242-settings-rows,.v242-settings-row,.v242-settings-profile,.settings-layout .panel,.ledger-card,.ledger-world,.ledger-controls,.v51-mobile-ledger,.v265-mobile-balance,.v265-balance-cell,.table-wrap,.advanced-hero,.compact-balance,.v12-patrimony-line,.modal,.modal-head){background:#0b0b0b!important;background-image:none!important;border-color:#292929!important;box-shadow:0 8px 26px rgba(0,0,0,.5)!important;color:#f3f3f3!important}
+body.theme-black :is(.panel,.kpi,.card,.ff-tile,.ff-balance,.ff-position,.ff-dashboard .ff-balance,.ff-dashboard .ff-health-card,.v105-capacity-widget,.v105-mobile-extra,.v273-overview-widget,.v318-mobile-card,.v318-chart-content,.v205-explore-group,.v205-explore-link,.v55-panel,.v55-hero,.v55-metric,.v55-section-lead,.v16-clean-table,.v12-year-table,.v22-wealth-chart,.v22-wealth-balance,.v22-forecast-kpi,.budget-row,.v290-budget-web,.v145-pay-hero,.v145-payment-kpi,.v145-pay-quick,.v145-pay-agenda,.v176-pay-services,.v186-service-calendar,.module-switch-shell,.module-switch-tabs,.v61-profile-switch,.v199-profile-inline,.ws-library,.ws-tile,.ws-gallery-card,.v332-mini-preview,.v242-ios-settings,.v242-settings-rows,.v242-settings-row,.v242-settings-profile,.settings-layout .panel,.ledger-card,.ledger-world,.ledger-controls,.v265-balance-cell,.table-wrap,.advanced-hero,.compact-balance,.v12-patrimony-line,.modal,.modal-head){background:#0b0b0b!important;background-image:none!important;border-color:#292929!important;box-shadow:0 8px 26px rgba(0,0,0,.5)!important;color:#f3f3f3!important}
 body.theme-black :is(.v239-logo,.v239-currency,.v239-status,.v239-product-meta,.v239-segment,.v239-segments button,.v239-tab,.v205-explore-link-icon,.v205-explore-period,.v202-bank-logo,.v202-bank-amounts>div,.v239-actions button,.v239-card-actions button,.v239-product-foot button,.v243-explore-return,.module-switch-tab,.v61-profile-option,.v145-pay-filters button,.v196-kind-filters button,.v105-capacity-grid>div,.v342-creative-orb,.v342-creative-budget,.v342-budget-ring>div,.v326-stat,.v318-stat-row>div,.v318-treemap,.v318-tree-cell,.v318-no-data,.v318-chart-note,.v318-small-stat,.v322-kpi-metrics>div,.v324-cost-design,.v324-cost-metric,.v324-cost-top,.v324-cost-calendar,.v341-register-card,.vr-workspace,.vr-operation,.vr-guidance,.vr-switch,.v29-other-action,.other-studio-form,.studio-form,.mqr-modal,.v235-register-dialog,.v239-card-actions .btn,.v51-ledger-row,.v51-ledger-card,.v51-mobile-card,.v265-balance-chip,.v239-account-item .v239-product-value){background:#131313!important;background-image:none!important;border-color:#303030!important;color:#f5f5f5!important;box-shadow:none!important}
-body.theme-black :is(.v205-explore :is(h1,h2,h3,strong,b),.v105-capacity-widget :is(h2,strong),.v51-mobile-ledger strong,.ledger-world strong,.v324-cost-design strong,.v318-chart-content strong){color:#f5f5f5!important}
-body.theme-black :is(.v205-explore p,.v205-explore small,.v105-capacity-widget p,.v105-capacity-widget small,.v51-mobile-ledger small,.v324-cost-design small,.v324-cost-design p){color:#bababa!important}
+body.theme-black :is(.v205-explore p,.v205-explore small,.v105-capacity-widget p,.v105-capacity-widget small,.v324-cost-design small,.v324-cost-design p){color:#bababa!important}
 body.theme-black :is(input,select,textarea,.field,.filter-select,.btn.ghost,.btn.soft){background:#151515!important;border-color:#393939!important;color:#f5f5f5!important;box-shadow:none!important}
 body.theme-black :is(.v239-segments button.active,.module-switch-tab.active,.vr-switch.selected,.v205-explore-pay.active,.v205-explore-period.active){background:#242424!important;border-color:#666!important;color:#fff!important}
 body.theme-black :is(.v205-explore,.world-advanced,.world-income,.world-expenses,.world-budget,.world-categories,.world-payments,.world-patrimony) :is(.negative,.is-negative,.v318-danger){color:#ff9c9c!important}
@@ -24080,11 +24003,6 @@ body.theme-black .v324-cost-top{background:transparent!important;border:0!import
   .module-switch-tabs>*{scroll-snap-align:start;flex-shrink:0}
   .world-income .v55-shell,.world-income .v55-panel,.world-income .v55-metric{padding-inline:clamp(10px,3vw,17px)!important}
   .world-income :is(.v55-employment-grid){grid-template-columns:minmax(0,1fr)!important}
-  .v51-mobile-ledger{display:grid;gap:10px!important}
-  .v265-mobile-balance{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:10px 13px!important;border-radius:12px!important;background:#f1f5f9;border:1px solid #dce3ed}
-  body.theme-black .v265-mobile-balance{background:#101010!important;border-color:#292929!important}
-  .v265-mobile-balance>span{font-size:12px!important;font-weight:700!important;letter-spacing:.015em}
-  .v265-mobile-balance :is(strong,b,span){overflow-wrap:anywhere}
 }
 /* Additional real-data forecast charts: responsive and neutral in Black */
 .v343-coverage,.v343-buffer{display:grid;gap:14px;padding:8px 2px}.v343-compare-row>div:first-child{display:flex;justify-content:space-between;gap:9px;align-items:baseline;font-size:12px;font-weight:600;margin-bottom:7px}.v343-compare-track,.v343-buffer-track{width:100%;height:14px;border-radius:999px;background:rgba(127,139,156,.16);overflow:hidden}.v343-compare-track i,.v343-buffer-track i{display:block;height:100%;border-radius:inherit;background:#66c4a6}.v343-compare-track i.is-due,.v343-buffer-track i.is-negative{background:#ee7287}.v343-buffer-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}.v343-buffer-item>span{font-size:12px}.v343-buffer-item strong{font-size:15px}.v343-buffer-track{grid-column:1/-1}.v343-pulse{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;min-height:180px;padding-top:10px}.v343-pulse-week{display:flex;flex-direction:column;gap:8px;text-align:center;min-width:0}.v343-pulse-week small{font-size:12px}.v343-pulse-bars{height:142px;display:flex;gap:6px;align-items:flex-end;justify-content:center;border-bottom:1px solid rgba(127,139,156,.25)}.v343-pulse-bars span,.v343-pulse-bars i{display:block;width:clamp(10px,3vw,25px);max-height:100%;border-radius:5px 5px 0 0;background:#6cc7aa}.v343-pulse-bars i{background:#ee788c}.v343-chart-key{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:12px;font-size:12px}.v343-chart-key span{display:flex;gap:6px;align-items:center}.v343-chart-key i{display:inline-block;width:12px;height:9px;border-radius:3px;background:#6cc7aa}.v343-chart-key i.is-due{background:#ee788c}
@@ -24518,11 +24436,11 @@ body.theme-black #app :is(.panel, .kpi, .ff-tile, .ff-balance, .ff-dashboard .ff
   .v12-year-table, .v22-wealth-chart, .v22-wealth-balance,
   .v290-budget-web,
   .budget-row,
-  .ledger-card, .v51-mobile-movement, .v265-mobile-balance,
+  .ledger-card,
   .ws-tile, .ws-library, .ws-gallery-card, .v318-chart-content,
   .v324-cost-design, .v324-cost-metric, .v324-cost-calendar,
   .v205-explore-group, .v205-explore-link, .v242-ios-settings, .v242-settings-row
-) {
+){
   background: var(--v348-panel) !important;
   background-image: none !important;
   border-color: var(--v348-separator) !important;
@@ -24749,29 +24667,6 @@ body.theme-black .v348-trend-total strong { color: #f5f5f5 !important; }
     background-image: none !important;
     border-color: #303030 !important;
   }
-  #page #ledger-world .v51-mobile-ledger {
-    display: grid;
-    gap: 10px;
-  }
-  #page #ledger-world .v51-mobile-movement {
-    min-width: 0;
-    grid-template-columns: auto minmax(0,1fr) auto;
-  }
-  #page #ledger-world .v51-mobile-movement-info,
-  #page #ledger-world .v51-mobile-movement-side {
-    min-width: 0;
-  }
-  #page #ledger-world .v51-mobile-movement :is(strong,b) {
-    overflow-wrap: anywhere;
-  }
-  #page #ledger-world .v265-mobile-balance {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    min-width: 0;
-  }
   #modal-root :is(button,.btn, select, input,textarea) {
     touch-action: manipulation;
   }
@@ -24832,8 +24727,7 @@ body.theme-black #app #page .v285-budget-tab.active {
   color: #ffffff !important;
 }
 body.theme-black #app #page :is(
-  .v42-filters,.v46-bank-filters,.v26-nav,.inner-menu,
-  .v248-filter-summary,.v248-filter-body,.expenses-range,
+  .v42-filters,.v46-bank-filters,.v26-nav,.inner-menu,.expenses-range,
   .budget-compliance,.v27-budget-last,.income-cat-children,
   .income-column,.income-columns,.v243-report-core,
   .v318-vertical-rail,.v82-burden,.v82-burden-ok,
@@ -24843,7 +24737,7 @@ body.theme-black #app #page :is(
   .expenses-eighty,.v302-subs-add,
   .v318-small-stat,.v318-stat-row,
   .v246-income-column,.v199-profile-tabs
-) {
+){
   background: #111111 !important;
   background-image: none !important;
   border-color: #303030 !important;
@@ -24852,9 +24746,9 @@ body.theme-black #app #page :is(
 }
 
 body.theme-black #app #page :is(.v26-internal,.v26-head,
-  .v248-review-card,.v248-filter-row,
+  .v248-review-card,
   .v27-budget-panel,.v27-budget-table,.v16-clean-table,
-  .summary-glass.compact-balance,.annual-table,.advanced-hero) {
+  .summary-glass.compact-balance,.annual-table,.advanced-hero){
   background: #0c0c0c !important;
   background-image: none !important;
   border-color: #292929 !important;
@@ -24901,7 +24795,6 @@ body.theme-black :is(#modal-root,#v54-delete-layer,#v216-report-root,.v243-repor
 /* ==== v348-hero-gradient-repair ==== */
 /* V348 · Measured gradient leaks in actual mobile views. No chart data is altered. */
 body.theme-black #app #page :is(.v248-hero,
-  .v248-register-hero,
   .v248-categories-hero,
   .analytic-hero,
   .v252-hero,
@@ -24912,7 +24805,7 @@ body.theme-black #app #page :is(.v248-hero,
   .v187-liabilities,
   .v12-wealth-hero,
   .v12-wealth-metric,
-  .v16-clean-table) {
+  .v16-clean-table){
   background: #0b0b0b !important;
   background-image: none !important;
   border-color: #2d2d2d !important;
@@ -26241,7 +26134,7 @@ body:is(.theme-black,.theme-dark) #modal-root .v359-bank-tag{color:#c6c6c6!impor
   html body .v58-metric strong{font-size:clamp(24px,8vw,36px)!important;line-height:1.02!important;overflow-wrap:anywhere!important}
 
   /* Movimientos: buscador, filtro y tarjeta con más aire. */
-  html body .v248-register-list,
+
   html body .v248-movements{gap:14px!important}
   html body .ledger-card{border-radius:22px!important;overflow:hidden!important}
 
@@ -26945,7 +26838,7 @@ body.theme-black :is(.panel,.kpi,.card,.bank-card,.account-card,.loan-card,.cert
   box-shadow:0 8px 24px rgba(0,0,0,.3)!important;
 }
 /* Smaller nested rows establish depth without gray blocks. */
-body.theme-black :is(.metric-card,.mini-kpi,.mini-card,.stat-card,.detail-card,.detail-row,.settings-row,.v242-settings-row,.v273-custom-row,.v387-service-row,.v387-service-card,.v387-search,.v387-controls select,.v387-controls input,.v51-ledger-item,.v51-mobile-card,.v265-mobile-balance,.v326-stat,.v318-small-stat,.v341-register-card,.vr-operation,.vr-guidance,.vr-switch,.ws-tile,.ws-gallery-card,.v389-benefit-preview) {
+body.theme-black :is(.metric-card,.mini-kpi,.mini-card,.stat-card,.detail-card,.detail-row,.settings-row,.v242-settings-row,.v273-custom-row,.v387-service-row,.v387-service-card,.v387-search,.v387-controls select,.v387-controls input,.v51-ledger-item,.v51-mobile-card,.v326-stat,.v318-small-stat,.v341-register-card,.vr-operation,.vr-guidance,.vr-switch,.ws-tile,.ws-gallery-card,.v389-benefit-preview){
   background-color:#121212!important;background-image:none!important;border-color:#333!important;color:#f2f2f2!important;
 }
 /* Inputs, selects, disabled controls, native select options. */
@@ -29127,7 +29020,6 @@ body.theme-black #app :is(.panel,.kpi,.ff-tile,.ff-dashboard .ff-balance,
  .v205-explore-group,.v205-explore-link,
  .v242-settings-rows,.v242-settings-profile,.v242-settings-row,
  .v305-actives-breakdown,.v145-pay-agenda,.v145-payment-kpi,
- .v265-mobile-balance,
  .v349-review-panel,.v353-review-main){
  background:#050505!important;background-image:none!important;
  border-color:transparent!important;box-shadow:none!important;
@@ -29252,7 +29144,7 @@ html body.theme-black #app :is(#page,main,.main,.shell,.vive-mobile-home,
 html body.theme-black #app :is(.panel,.kpi,.ff-tile,.ff-balance,.ff-dashboard,.ff-health-card,
   .ff-activity,.ff-panel,.v273-overview-widget,
   .v318-mobile-card,.v318-chart-content,.v145-pay-hero,.v305-actives-breakdown,.v242-settings-row,
-  .v242-settings-profile,.v205-explore-group,.v205-explore-link,.v410-credit-widget,.v265-mobile-balance,.v439-mac-sidebar,
+  .v242-settings-profile,.v205-explore-group,.v205-explore-link,.v410-credit-widget,.v439-mac-sidebar,
   .v439-mac-detail,.v55-panel,.v55-metric,.v55-hero,
   .v145-payment-kpi,.v390-person-preview
 ){
@@ -38723,8 +38615,6 @@ html body:not(.theme-black):not(.theme-dark) #app .main:is(.world-accounts,.worl
 /* Bancos móvil en Black: impedir que una regla heredada deje un panel claro. */
 /* The one existing Vision route is shown; don't duplicate its content. */
 /* Ledger: accessible detail action with the approved title hierarchy. */
-#app .v51-mobile-movement-info .v922-movement-open{display:block;max-width:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;text-align:left;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
-#app .v51-mobile-movement-info .v922-movement-open:focus-visible{outline:2px solid var(--vive-theme-color,#7066ee);outline-offset:3px;border-radius:4px}
 #app .v708-row-desc>strong{white-space:normal;overflow-wrap:anywhere}
 /* ==== v924-mobile-kpi-wallet-design-final ==== */
 /* v924: only visual tokens and targeted surfaces, not financial/chart logic. */
@@ -42709,7 +42599,7 @@ html body #app#app #page .matrix-top-kpis .kpi-value{white-space:nowrap;font-siz
 /* Contraste AA (WCAG 1.4.3): textos secundarios y acentos pequeños que no llegaban a 4.5:1. */
 html body:not(.theme-black):not(.theme-dark) #app#app #page :is(.matrix th,.annual-table th,.v410-credit-kpis small){color:#566680!important}
 html body:not(.theme-black):not(.theme-dark) #app#app #page :is(.v410-credit-head button,.v708-more,.v200-black-choice){color:color-mix(in srgb,var(--vx-accent-ink) 82%,#000)!important}
-html body:is(.theme-black,.theme-dark) #app#app #page :is(.v265-mobile-balance>span,.v176-patrimony-readout small,.v439-mac-group>p){color:#a7b2c6!important}
+html body:is(.theme-black,.theme-dark) #app#app #page :is(.v176-patrimony-readout small,.v439-mac-group>p){color:#a7b2c6!important}
 html body:is(.theme-black,.theme-dark) #app#app#app#app :is(.v221-state.review,.v239-add>span,.v410-subtotal,button[data-view="recurring"]){color:color-mix(in srgb,var(--vx-accent-ink) 52%,#fff)!important}
 html body:is(.theme-black,.theme-dark) #app#app #page .matrix-scroll :is(th,.matrix-static-label,.matrix-label small){color:#c3ccdd!important}
 html body:is(.theme-black,.theme-dark) #app#app#app #page :is(.v12-table-scroller,.v198-auto-category-scroll) :is(table,thead,tbody,tr,th,td){background-color:#000!important;color:#eef1f6!important;border-color:rgba(255,255,255,.12)!important}
@@ -42728,8 +42618,6 @@ html body #app#app :is(input[type="month"],input[type="date"],input[type="dateti
 html body #app#app :is(summary,details>summary,[tabindex]):focus-visible,html body #modal-root#modal-root :is(summary,[tabindex]):focus-visible{outline:2px solid var(--v424-accent-strong,#615dd5)!important;outline-offset:2px}
 
 /* ==== Experiencia: texto mínimo de 11 px, objetivos táctiles de 24 px{font-size:12px!important}
-html body #app#app :is(button.vive-mobile-brand,button.v922-movement-open,button.v9-ledger-detail,button.linkish,button:not([class]),input[type="month"],input[type="date"]){min-height:24px;box-sizing:border-box}
-html body #app#app :is(button.vive-mobile-brand,button.v922-movement-open,button.v9-ledger-detail,button.linkish,button:not([class])){display:inline-flex;align-items:center}
 html body #app#app summary{min-height:24px;padding-block:4px;box-sizing:border-box}
 [data-net-banner]{position:fixed;z-index:2147483000;left:12px;right:12px;margin-inline:auto;width:fit-content;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);max-width:min(560px,calc(100vw - 24px));padding:10px 16px;border-radius:14px;background:#7a4a00;color:#fff;font:600 13px/1.35 inherit;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.18)}
 [data-net-banner][hidden]{display:none!important}
@@ -43615,24 +43503,16 @@ html body #modal-root#modal-root .v235-register-dialog :is(.vr-register,.vr-work
 html body #modal-root#modal-root .v235-register-dialog .vr-other-operations{grid-template-columns:1fr 1fr!important}
 html body #modal-root#modal-root .v235-register-dialog .v235-register-close span::after{color:var(--g-ink,#111827)!important;-webkit-text-fill-color:var(--g-ink,#111827)}
 html body #modal-root#modal-root .v235-register-dialog .vr-content{display:block!important;grid-template-columns:none!important}
-html body #modal-root#modal-root .v235-register-dialog .v1160-art{--a0:color-mix(in srgb,var(--v424-accent-strong,#5b57d6) 22%,#fff);--a1:color-mix(in srgb,var(--v424-accent-strong,#5b57d6) 62%,#fff);--a2:color-mix(in srgb,var(--v424-accent-strong,#5b57d6) 92%,#000);background:none!important;box-shadow:none!important;width:64px!important;height:64px!important;min-width:64px!important;max-width:64px!important;border-radius:0!important;filter:drop-shadow(0 6px 8px color-mix(in srgb,var(--v424-accent-strong,#5b57d6) 28%,transparent))}
-html body #modal-root#modal-root .v235-register-dialog .v1160-art .v1160-svg{width:100%;height:100%;display:block}
 html body #modal-root#modal-root .v235-register-dialog .vr-action-stack>.vr-operation .vr-operation-icon{order:0}
 html body #modal-root#modal-root .v235-register-dialog .vr-action-stack>.vr-operation .vr-operation-copy{order:1}
 html body #modal-root#modal-root .v235-register-dialog .vr-action-stack>.vr-operation .vr-chevron{display:inline-flex!important;order:3;color:var(--g-ink);flex:0 0 auto}
 html body #modal-root#modal-root .v235-register-dialog .vr-action-stack>.vr-operation .vr-chevron svg{width:22px;height:22px}
 html body #modal-root#modal-root .v235-register-dialog .vr-action-stack>.vr-operation{min-height:88px!important}
-html body #modal-root#modal-root .v235-register-dialog .vr-action-stack>.vr-operation .vr-operation-icon:not(.v1160-art){width:52px!important;height:52px!important;border-radius:14px!important;background:color-mix(in srgb,var(--v424-accent-strong,#5b57d6) 14%,transparent)!important;color:var(--vx-accent-ink)!important;box-shadow:none!important}
+html body #modal-root#modal-root .v235-register-dialog .vr-action-stack>.vr-operation .vr-operation-icon{width:52px!important;height:52px!important;border-radius:14px!important;background:color-mix(in srgb,var(--v424-accent-strong,#5b57d6) 14%,transparent)!important;color:var(--vx-accent-ink)!important;box-shadow:none!important}
 html body #modal-root#modal-root .v235-register-dialog .vr-other-operations .vr-operation{min-height:150px!important}
-html body #modal-root#modal-root .v235-register-dialog .vr-other-operations .v1160-art{order:0!important;width:72px!important;height:72px!important;min-width:72px!important;max-width:72px!important}
 html body #modal-root#modal-root .v235-register-dialog .vr-other-operations .vr-chevron{display:none!important}
 html body #modal-root#modal-root .v235-register-dialog .vr-switch.selected{background:color-mix(in srgb,var(--v424-accent-strong,#5b57d6) 78%,#000)!important}
-html body #modal-root#modal-root#modal-root .v235-register-dialog .vr-operation-icon.v1160-art{border:0!important;outline:0!important;padding:0!important;aspect-ratio:auto}
-html body #modal-root#modal-root#modal-root .v235-register-dialog .vr-operation-icon.v1160-art svg.v1160-svg{max-width:none!important}
-html body #modal-root#modal-root#modal-root .v235-register-dialog .vr-other-operations .vr-operation-icon.v1160-art{width:76px!important;height:76px!important;min-width:76px!important;max-width:76px!important}
-html body #modal-root#modal-root#modal-root .v235-register-dialog .vr-operation-icon.v1160-art{display:block!important}
-html body #modal-root#modal-root#modal-root .v235-register-dialog .vr-operation-icon.v1160-art svg.v1160-svg{display:block!important;height:100%!important;width:100%!important}
-html body #modal-root#modal-root#modal-root#modal-root .v235-register-dialog .vr-action-stack .vr-operation .vr-operation-icon.v1160-art>svg.v1160-svg{width:100%!important;height:100%!important;min-height:100%!important;max-height:none!important;flex:none}}
+}
 
 /* v1170 · Suscripciones y Presupuestos (web PC): banner con acento + tarjetas en dos columnas */
 @media(min-width:791px){
@@ -45231,8 +45111,6 @@ html body #modal-root#modal-root form.v901-steps .form-grid.v901-step1>*{flex:no
 /* Móvil: el área táctil crece sin cambiar el diseño (acciones de texto en compromisos, endeudamiento, eliminar movimiento) */
 @media (max-width:790px){
  html body #app#app :is(.v36-commitment-detail button[data-act]){min-height:44px;margin-top:-10px;margin-bottom:-10px;box-sizing:border-box}
- html body #app#app .v51-delete-trigger{position:relative}
- html body #app#app .v51-delete-trigger::after{content:"";position:absolute;inset:0 -8px}
 }
 /* Calidad: textos mínimos de 11 px y controles de al menos 24 px de alto (WCAG 2.5.8) */
 html body #app#app#app .v36-notification-count{font-size:11px!important}
@@ -45718,8 +45596,6 @@ html body #app#app #page .v12-wealth-list .v12-wealth-row>span:nth-child(2){whit
  /* Movimientos y Presión (móvil, oscuro): sin marco claro, controles neutros, icono y títulos sin parches claros */
  html body:is(.theme-dark,.theme-black) #app#app #page #ledger-world{background:transparent!important;border:0!important;box-shadow:none!important}
  html body:is(.theme-dark,.theme-black) #app#app #page #ledger-world .ledger-controls{background:rgba(255,255,255,.04)!important}
- html body:is(.theme-dark,.theme-black) #app#app #page #ledger-world .v51-mobile-movement-icon{background:rgba(255,255,255,.08)!important;color:var(--vx-accent-strong,#a9a4ff)!important}
- html body:is(.theme-dark,.theme-black) #app#app #page #ledger-world .v51-mobile-movement-info strong,html body:is(.theme-dark,.theme-black) #app#app #page #ledger-world .v922-movement-open{background:transparent!important}
 }
 @media(max-width:790px){
  /* Bancos (móvil) · tarjeta: fechas del ciclo en dos columnas para que no se partan en cuatro líneas */
@@ -46054,8 +45930,7 @@ html body #app#app#app#app #page #ledger-world .ledger-control button.filter-sel
  html body #app#app#app#app #page #ledger-world.movement-desktop .ledger-controls:not(:has(#ledgerMonth))>.ledger-control:has(#searchTx){grid-column:1/-1!important}
 }
 /* Notificaciones: panel casi opaco (legible aunque el navegador no aplique desenfoque) y filtro sin aro pesado */
-dialog.vn-dialog .vn-header{padding-top:28px}
-dialog.vn-dialog .vn-heading h2,dialog.vn-dialog .vn-heading h3{line-height:1.15}
+dialog.vn-dialog .vn-header{padding-top:14px}
 /* Título de página: mismo acento en todas las pantallas de PC */
 @media(min-width:791px){
  html body #app#app#app main.world-banks .topbar-intro .top-title,html body #app#app#app main.world-register .topbar-intro .top-title{color:var(--v424-accent-strong,#4f4cad)!important;-webkit-text-fill-color:var(--vx-accent-ink,#4f4cad)!important}
