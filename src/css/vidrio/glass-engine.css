@@ -791,56 +791,7 @@ html body #app#app#app#app .vxi .vxi-go:not(#vk-x):not(#vk-y):not(#vk-z):not(#vk
 
 /* Wallet móvil: «Evolución del crédito utilizado» como píldora plegable (cerrada) */
 
-/* Explorar unificado (Buscar integrado): la barra se transforma en Inicio · centro estratégico · Buscar y, al buscar, en un campo. */
 html body #app#app#app .vive-mobile-dock:not(.is-compact) .vive-mobile-dock-item[aria-label="Buscar"]{display:none!important}
-html body #app#app#app .vive-mobile-dock.vx-explore-dock{transform:translateY(calc(-1 * var(--vx-kb,0px)));transition:transform .25s ease}
-html body #app#app#app .vive-mobile-dock.vx-explore-dock .vive-mobile-dock-center{order:1}
-html body #app#app#app .vive-mobile-dock.vx-explore-dock .vive-mobile-dock-item[aria-label="Buscar"]{order:3}
-html body #app#app#app .vive-mobile-dock.vx-explore-dock :is(.vive-mobile-dock-center,.vive-mobile-dock-item[aria-label="Buscar"]){display:none!important}
-html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field{order:2;display:flex;flex:1 1 0;min-width:0;align-items:center;gap:10px;height:54px;padding:0 8px 0 7px;margin:0;border-radius:999px;color:var(--vx-text-1,#0b1220);animation:vxFieldIn .28s cubic-bezier(.2,.8,.2,1) both}
-html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-lens{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--v424-accent-strong,#6d69f1);color:var(--vx-on-accent,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
-html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-lens svg{width:19px;height:19px;stroke-width:2.3;color:inherit;stroke:currentColor}
-html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field input{flex:1 1 0;min-width:0;height:100%;border:0;outline:0;background:transparent;box-shadow:none;color:inherit;font:inherit;font-size:17px;-webkit-appearance:none;appearance:none;padding:0}
-html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field input::placeholder{color:color-mix(in srgb,currentColor 52%,transparent)}
-html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-send{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;color:var(--f360-accent-readable,#4f5bd5);cursor:pointer}
-html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-send svg{width:22px;height:22px;transform:rotate(-90deg)}
-@keyframes vxFieldIn{from{opacity:0;transform:scaleX(.82)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){html body #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field{animation:none}html body #app#app#app .vive-mobile-dock.vx-explore-dock{transition:none}}
-.vx-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.vx-head p{margin:2px 0 0;font-size:15px;opacity:.7}
-/* Mientras se busca: los botones flotantes ceden la pantalla a los resultados */
-.vive-mobile-dock.vx-explore-dock~:is(.v249-register-fab,.v708-movements-fab){display:none!important}
-html body #app#app#app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field{background:color-mix(in srgb,#fff 94%,transparent)!important;background-image:none!important}
-html body.theme-black #app#app#app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field,html body.theme-dark #app#app#app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field{background:rgba(24,24,32,.96)!important;background-image:none!important}
-html body #app#app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field input{background:transparent!important;border:0!important;box-shadow:none!important;color:inherit!important;border-radius:0!important}
-html body.theme-black #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field,html body.theme-dark #app#app#app .vive-mobile-dock.vx-explore-dock .vx-dock-field{color:#f5f6f8}
-
-/* Explorar · tarjetas compactas (icono, cifra real, variación, mini gráfico): todo de un vistazo */
-.vx2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;margin-top:6px}
-.vx2-card{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto 1fr auto;column-gap:8px;row-gap:0;align-items:start;min-height:128px;padding:13px 13px 12px;border-radius:22px;cursor:pointer;text-align:left;color:var(--vx-text-1,#0b1220);border:1px solid rgba(255,255,255,.8);background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.4));box-shadow:0 12px 26px -18px rgba(60,60,140,.35),inset 0 1px 0 rgba(255,255,255,.9);overflow:hidden}
-.vx2-income{background:linear-gradient(160deg,#eaf8f1,#f6fbf8)}.vx2-expenses{background:linear-gradient(160deg,#fdeef1,#fbf6f7)}.vx2-budget{background:linear-gradient(160deg,#efeafd,#f7f5fd)}.vx2-categories{background:linear-gradient(160deg,#e8f3fb,#f4f8fc)}.vx2-recurring{background:linear-gradient(160deg,#ebecfb,#f5f5fc)}.vx2-personal{background:linear-gradient(160deg,#fcf0e3,#fbf7f1)}
-.vx2-top{display:flex;align-items:center;gap:9px;margin-bottom:3px;min-width:0;max-width:100%}
-.vx2-top strong{font-size:14px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vx2-ic{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:color-mix(in srgb,var(--vx-accent-strong,#5b57d6) 14%,transparent);color:var(--vx-accent-strong,#5b57d6)}
-.vx2-income .vx2-ic{background:rgba(24,170,110,.18);color:#0f9a63}.vx2-expenses .vx2-ic{background:rgba(225,29,72,.14);color:#d11f4c}
-.vx2-ic svg{width:15px;height:15px}
-.vx2-val{display:block;margin-top:2px;font-size:clamp(16px,4.6vw,18px);font-weight:700;letter-spacing:-.03em;line-height:1.1;white-space:nowrap;max-width:100%}
-.vx2-val small{font-size:11.5px!important;font-weight:600;margin-left:5px;opacity:.65;letter-spacing:0}
-.vx2-chip{padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
-.vx2-chip.is-good{background:rgba(24,170,110,.18);color:#0f8a57}.vx2-chip.is-bad{background:rgba(225,29,72,.16);color:#d11f4c}
-.vx2-desc{font-size:11.5px;opacity:.72;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vx2-go{right:11px;bottom:11px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 5px 12px rgba(40,50,110,.14)}
-.vx2-go svg{width:15px;height:15px}
-.vx2-prog{display:block;height:7px;border-radius:99px;background:rgba(124,92,240,.16);overflow:hidden}.vx2-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#a98bf5,#6a4de0)}
-
-.vx2-top{grid-area:1/1/2/3}.vx2-val{grid-area:2/1/3/2}.vx2-chip{grid-area:3/1/4/2;justify-self:start;margin-top:4px}.vx2-desc{grid-area:4/1/5/2;align-self:end;margin-top:6px!important;max-width:100%!important}
-.vx2-go{position:static!important;grid-area:4/2/6/3;align-self:end;justify-self:end}
-.vx2-prog{grid-area:5/1/6/2;margin:8px 0 0!important;width:auto!important}
-html body:is(.theme-black,.theme-dark) .vx2-card{color:#f5f6f8;border-color:rgba(255,255,255,.12);background:linear-gradient(158deg,rgba(255,255,255,.085),rgba(255,255,255,.02)),#0b0b0f;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 14px 30px -14px rgba(0,0,0,.8)}
-html body:is(.theme-black,.theme-dark) .vx2-chip.is-good{color:#5fd49a}html body:is(.theme-black,.theme-dark) .vx2-chip.is-bad{color:#ff8fa6}
-html body:is(.theme-black,.theme-dark) .vx2-go{background:rgba(255,255,255,.12);color:#fff}
-html body #app#app #page#page .vx2-card{display:grid!important;align-items:start!important;justify-items:stretch;text-align:left!important}
-
 
 /* Desktop express register: mobile interaction language, desktop spatial hierarchy.
    Existing form nodes, dynamic advisor, account selector and validation stay intact. */

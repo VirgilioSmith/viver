@@ -938,9 +938,9 @@ function vSearchAsk(q){
   setTimeout(()=>run('mobile'),160);
  }else{v71SearchOpen();run('desktop')}
 }
-function v36OpenCenter(opener){
+function v36OpenCenter(opener,tab='all'){
  if(document.querySelector('.vn-dialog[open]'))return;
- vnTab='all';
+ vnTab=tab;
  const side=!isMobileViewport()&&matchMedia('(min-width:791px)').matches;
  const dialog=document.createElement('dialog');
  dialog.className='vn-dialog'+(side?' vn-side':'');dialog.setAttribute('aria-labelledby','vn-title');
@@ -1045,7 +1045,7 @@ window.ViveMomentosHost={snapshot:vMomentosSnapshot};
 let vDockCompact=false;
 (function(){
  let lastY=window.scrollY||0,acc=0;
- const set=on=>{if(vDockCompact===on||ui.page==='mobilehub')return;vDockCompact=on;document.querySelector('.vive-mobile-dock')?.classList.toggle('is-compact',on)};
+ const set=on=>{if(vDockCompact===on)return;vDockCompact=on;document.querySelector('.vive-mobile-dock')?.classList.toggle('is-compact',on)};
  window.addEventListener('scroll',()=>{
   if(!window.matchMedia('(max-width:790px)').matches)return;
   const y=window.scrollY||0,d=y-lastY;lastY=y;
@@ -1105,18 +1105,19 @@ function vxExploreHints(){return v99Memo('xhints:'+today(),()=>{
  try{const n=b=>['accounts','cards','loans','certificates'].reduce((s,k)=>s+(db[k]||[]).filter(x=>x.bankId===b.id&&!x.archived).length,0);const b=(db.banks||[]).filter(x=>!x.archived).sort((a,b)=>n(b)-n(a))[0];if(b&&n(b))add(b.name)}catch(_){}
  return out.length?out:['Explora'];
 })}
-let vxHintTimer=0,vxHintIndex=0,vxHintCtx=null;
-/* Ajuste real al ancho del campo: si no cabe, la primera palabra; si tampoco, se omite. */
-function vxFitHint(el,t){
- try{const cs=getComputedStyle(el),room=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(!(room>0))return t;
-  vxHintCtx=vxHintCtx||document.createElement('canvas').getContext('2d');vxHintCtx.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
-  for(const c of [t,t.split(' ')[0]])if(vxHintCtx.measureText(c).width<=room)return c;return null}catch(_){return t}
-}
+let vxHintTimer=0,vxHintIndex=0;
+const vxHintText=h=>h==='Explora'?'Busca en tus finanzas':'Busca '+h;
 function vxHintTick(){
  const el=document.getElementById('v154-mobile-search-input');
  if(!el||ui.page!=='mobilehub'){clearInterval(vxHintTimer);vxHintTimer=0;return}
  if(document.hidden||el.value||document.activeElement===el)return;
- const h=vxExploreHints();if(h.length<2)return;for(let n=0;n<h.length;n++){vxHintIndex=(vxHintIndex+1)%h.length;const fit=vxFitHint(el,h[vxHintIndex]);if(fit){el.placeholder=fit;return}}
+ const h=vxExploreHints();if(h.length<2)return;vxHintIndex=(vxHintIndex+1)%h.length;el.placeholder=vxHintText(h[vxHintIndex]);
+}
+/* Explorar · campo de búsqueda bajo el título; al enfocarlo el encabezado se recoge y aparece «Cancelar». */
+function vxSearchField(){
+ const hints=vxExploreHints(),hint=hints[vxHintIndex%hints.length];
+ if(!vxHintTimer&&hints.length>1)vxHintTimer=setInterval(vxHintTick,4000);
+ return `<div class="vx-search"><label class="vx-field">${icon('search')}<input type="search" id="v154-mobile-search-input" placeholder="${sanitize(vxHintText(hint))}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Explora tus finanzas" aria-controls="v154-mobile-search-results" value="${sanitize(ui.v154MobileSearchQuery||'')}"><button type="button" class="vx-send" data-vx-submit="1" aria-label="Buscar o preguntar a viver Intelligence">${icon('arrow')}</button></label><button type="button" class="vx-cancel" data-vx-cancel="1">Cancelar</button></div>`;
 }
 function mobileBottomNavigation(){
  if((window.scrollY||0)<24)vDockCompact=false;
@@ -1124,12 +1125,7 @@ function mobileBottomNavigation(){
  const bankingPages=['banks','accounts','cards','loans','certificates','benefits'];
  const current=ui.page==='cards'||ui.page==='credit'?'wallet':bankingPages.includes(ui.page)?'banks':(['overview','wallet','mobilehub'].includes(ui.page)?ui.page:'mobilehub');
  const items=[['overview','Inicio','home'],['wallet','Wallet','card'],['banks','Bancos','landmark'],['mobilehub','Explorar','grid'],['mobilesearch','Buscar','search']];
- const explore=ui.page==='mobilehub'; // Explorar: la barra se transforma en Inicio · centro estratégico · Buscar (o campo de búsqueda)
- const hints=explore?vxExploreHints():[],vxHint=hints.length?hints[vxHintIndex%hints.length]:'Explora';
- if(explore&&!vxHintTimer&&hints.length>1)vxHintTimer=setInterval(vxHintTick,4000);
- if(explore)requestAnimationFrame(()=>{const el=document.getElementById('v154-mobile-search-input');if(el&&!el.value){const fit=vxFitHint(el,el.placeholder);if(fit&&fit!==el.placeholder)el.placeholder=fit;else if(!fit)el.placeholder='Explora'}});
- const field=explore?`<label class="vx-dock-field" data-vx-field="1"><span class="vx-dock-lens" aria-hidden="true">${icon('search')}</span><input type="search" id="v154-mobile-search-input" placeholder="${sanitize(vxHint)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Explora tus finanzas" aria-controls="v154-mobile-search-results" value="${sanitize(ui.v154MobileSearchQuery||'')}"><button type="button" class="vx-dock-send" data-vx-submit="1" aria-label="Buscar o preguntar a viver Intelligence">${icon('arrow')}</button></label>`:'';
- return `<nav class="vive-mobile-dock${vDockCompact||explore?' is-compact':''}${explore?' vx-explore-dock':''}${explore&&ui.exploreSearch?' is-searching':''}" data-current="${current}" aria-label="Navegación móvil">${items.map(([id,label,ic])=>`<button type="button" class="vive-mobile-dock-item ${current===id?'active':''}" data-act="navigate" data-id="${id}" ${current===id?'aria-current="page"':''} aria-label="${label}" title="${label}"><span class="vive-mobile-dock-icon">${icon(ic)}</span><span class="vive-mobile-dock-label">${label}</span></button>${id==='overview'?vDockCenter():''}`).join('')}${field}</nav><button type="button" class="v249-register-fab" data-act="newTransaction" aria-label="Registrar una operación" title="Registrar ingresos, egresos, transferencias y pagos"><span class="v249-fab-surface" aria-hidden="true">${icon('plus')}</span></button>`;
+ return `<nav class="vive-mobile-dock${vDockCompact?' is-compact':''}" data-current="${current}" aria-label="Navegación móvil">${items.map(([id,label,ic])=>`<button type="button" class="vive-mobile-dock-item ${current===id?'active':''}" data-act="navigate" data-id="${id}" ${current===id?'aria-current="page"':''} aria-label="${label}" title="${label}"><span class="vive-mobile-dock-icon">${icon(ic)}</span><span class="vive-mobile-dock-label">${label}</span></button>${id==='overview'?vDockCenter():''}`).join('')}</nav><button type="button" class="v249-register-fab" data-act="newTransaction" aria-label="Registrar una operación" title="Registrar ingresos, egresos, transferencias y pagos"><span class="v249-fab-surface" aria-hidden="true">${icon('plus')}</span></button>`;
 }
 
 function mobileMiniTrend(){
@@ -8017,6 +8013,7 @@ case 'nextYear':ui.year++;render();break;
 case 'export':exportJson();break;
 case 'csv':csv();break;
 case 'ledgerProducts':vLedgerPickProducts();break;
+case 'openWrapped':v36OpenCenter(el,'wrapped');break;
 case 'ledgerClear':Object.assign(ui,{ledgerProducts:[],ledgerCurrency:'all',bankScope:'all',transType:'all',reviewFilter:'all',v361Category:'all',txPeriod:'all',ledgerMonth:null,ledgerFrom:null,ledgerTo:null,search:''});vLedgerUpdate();break;
 case 'print':window.print();break;
 case 'deleteTransaction':{const tx=db.transactions.find(t=>t.id===id);if(tx)v51DeleteMovementPrompt(tx);else toast('El movimiento ya no existe.');break}
@@ -16113,7 +16110,7 @@ function v154SearchResultsUpdate(){
  v154MobileSearchMatches=found.slice(0,60);
  const resultCount=found.length;
  const label=category?category.title:'Resultados';
- let html=`<div class="v154-results-heading"><div><span class="v154-search-eyebrow">${category?'EXPLORAR CATEGORÍA':'BÚSQUEDA GLOBAL'}</span><h2>${sanitize(label)}</h2><small>${resultCount} coincidencia${resultCount===1?'':'s'}${query?' · '+sanitize(raw):''}</small></div><button type="button" data-v154-clear="1">Ver todo</button></div>`;
+ let html=`<div class="v154-results-heading"><h2>${sanitize(label)}</h2><small>${resultCount} coincidencia${resultCount===1?'':'s'}</small></div>`;
   if(fixedNote)html+='<div class="vs-fixed" role="status">Mostrando resultados para «'+sanitize(fixedNote)+'»</div>';
   if(!category){html+=vSearchIntelPrompt(raw,'mobile');try{html+=v1288Entities(terms)}catch(_){}}
  if(category)html+=`<div class="v154-active-filter"><span>${icon(category.ico)} ${sanitize(category.title)}</span><button type="button" data-v154-clear-category="1" aria-label="Quitar filtro de ${sanitize(category.title)}">×</button></div>`;
@@ -16135,13 +16132,13 @@ function v154SearchSubmit(input){
  if(v154MobileSearchMatches.length){v728StoreRecentSearch(input.value);v71SearchPick(v154MobileSearchMatches[0]);return true}
  return false;
 }
-/* Explorar · estado de búsqueda: la barra inferior se convierte en el campo (sin cambiar de página, sin recargar). */
+/* Explorar · estado de búsqueda: el campo sube al borde superior (sin cambiar de página, sin recargar). */
 function vExploreOpenSearch(){
  if(!isMobileViewport()){v71SearchOpen();return}
  v8SearchDestination=null;
  if(ui.page!=='mobilehub'){ui.page='mobilehub';ui.v154MobileSearchQuery='';v154MobileCategory=null;ui.exploreSearch=true;render();window.scrollTo(0,0)}
  ui.exploreSearch=true;
- document.querySelector('.vive-mobile-dock')?.classList.add('is-searching');
+ document.querySelector('.vx-explore')?.classList.add('is-searching');
  const field=document.getElementById('v154-mobile-search-input');
  if(field){try{field.focus({preventScroll:true})}catch(_){field.focus()}v154SearchResultsUpdate()}
 }
@@ -16149,15 +16146,15 @@ function vExploreCloseSearch(){
  const field=document.getElementById('v154-mobile-search-input');
  ui.exploreSearch=false;ui.v154MobileSearchQuery='';v154MobileCategory=null;
  if(field)field.value='';
- document.querySelector('.vive-mobile-dock')?.classList.remove('is-searching');
+ document.querySelector('.vx-explore')?.classList.remove('is-searching');
  v154SearchResultsUpdate();
 }
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('[data-vx-submit]'))e.preventDefault()},true);
 document.addEventListener('click',e=>{
+ if(e.target.closest?.('[data-vx-cancel]')){document.getElementById('v154-mobile-search-input')?.blur();vExploreCloseSearch();return}
  const send=e.target.closest?.('[data-vx-submit]');if(!send)return;
  e.preventDefault();e.stopImmediatePropagation();
  const input=document.getElementById('v154-mobile-search-input');if(!input)return;
- if(!input.value.trim()){const h=input.placeholder;if(h&&h!=='Explora'){input.value=h;v154SearchResultsUpdate();try{input.focus({preventScroll:true})}catch(_){input.focus()}return}input.blur();return}
  v154SearchSubmit(input);
 },true);
 document.addEventListener('keydown',e=>{
@@ -16171,21 +16168,19 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('click',e=>{
  const tile=e.target.closest?.('[data-v154-category]');
- const clear=e.target.closest?.('[data-v154-clear]');
  const clearCategory=e.target.closest?.('[data-v154-clear-category]');
  const result=e.target.closest?.('[data-v154-pick]');
- if(!tile&&!clear&&!clearCategory&&!result)return;
+ if(!tile&&!clearCategory&&!result)return;
  e.preventDefault();e.stopImmediatePropagation();
  if(result){v728StoreRecentSearch(document.getElementById('v154-mobile-search-input')?.value);v71SearchPick(v154MobileSearchMatches[Number(result.dataset.v154Pick)]);return}
  const input=document.getElementById('v154-mobile-search-input');if(!input)return;
  if(tile){v154MobileCategory=tile.dataset.v154Category;input.value='';input.blur()}
- else if(clear){v154MobileCategory=null}
  else if(clearCategory){v154MobileCategory=null}
  v154SearchResultsUpdate();
 },true);
 document.addEventListener('focusin',e=>{
  if(e.target?.id!=='v154-mobile-search-input'||ui.page!=='mobilehub'||ui.exploreSearch)return;
- ui.exploreSearch=true;document.querySelector('.vive-mobile-dock')?.classList.add('is-searching');v154SearchResultsUpdate();
+ ui.exploreSearch=true;document.querySelector('.vx-explore')?.classList.add('is-searching');window.scrollTo(0,0);v154SearchResultsUpdate();
 });
 document.addEventListener('focusout',e=>{
  const input=e.target;if(input?.id!=='v154-mobile-search-input')return;
@@ -16309,26 +16304,6 @@ document.addEventListener('focusout',e=>{
  };
  document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(install),{once:true});
  requestAnimationFrame(install);
-})();
-
-/* Keyboard-safe mobile search: keep field visible as the visual viewport changes. */
-(function(){
- const vv=window.visualViewport;
- if(!vv)return;
- let frame=0;
- function measure(){
-  frame=0;
-  if(ui.page!=='mobilehub'||!isMobileViewport())return;
-  const keyboard=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);
-  const isKeyboard=keyboard>110;
-  document.documentElement.style.setProperty('--v158-visual-height',Math.round(vv.height)+'px');
-  document.documentElement.style.setProperty('--vx-kb',(isKeyboard&&document.activeElement?.id==='v154-mobile-search-input'?keyboard:0)+'px');
- }
- function schedule(){if(!frame)frame=requestAnimationFrame(measure)}
- vv.addEventListener('resize',schedule,{passive:true});
- vv.addEventListener('scroll',schedule,{passive:true});
- document.addEventListener('focusin',event=>{if(event.target?.id==='v154-mobile-search-input')schedule()});
- document.addEventListener('focusout',event=>{if(event.target?.id==='v154-mobile-search-input')schedule()});
 })();
 
 /* V186 contextual view: same lexical scope as db, ui, onAction and render. */
@@ -18892,37 +18867,48 @@ const quickOriginChoiceKey=(id,currency)=>id+':'+currency;
   const esc=v=>sanitize(String(v??''));
     const monthText=()=>dateObj((ui.month||today().slice(0,7))+'-01').toLocaleDateString('es-DO',{month:'long',year:'numeric'});
   const monthKey=()=>String(ui.month||today().slice(0,7));
-    const activeRecurring=()=>v339ActiveRecurring();
 
   // Image 4 is the exact visual/structural reference: two groups, 6 + 4 entries.
-  /* Explorar unificado: cifras del mes (Ingresos, Egresos, Neto, Saldo final) y herramientas de gestión, todas como tarjetas de cristal; el campo de búsqueda vive en la barra inferior. */
+  /* Explorar: mosaicos de color con una ilustración dibujada con los datos del mes; el buscador va bajo el título. */
+  const art=body=>`<svg class="vx2-art" viewBox="0 0 176 112" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false" fill="#fff">${body}</svg>`;
+  const artBars=(values,down)=>{const max=Math.max(1,...values);return art(values.map((v,i)=>{const h=Math.max(8,v/max*84);return `<rect x="${72+i*17}" y="${down?-8:120-h}" width="12" height="${h}" rx="6" opacity="${i===5?.6:.2+i*.03}"/>`}).join(''))};
+  const artLine=values=>{const lo=Math.min(...values),span=Math.max(1,Math.max(...values)-lo),pts=values.map((v,i)=>[50+i*26,74-(v-lo)/span*50]);
+   const path=pts.map(([x,y],i)=>i?`C${x-13} ${pts[i-1][1]} ${x-13} ${y} ${x} ${y}`:`M${x} ${y}`).join('');
+   return art(`<path d="${path}V112H50Z" opacity=".2"/><path d="${path}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>`)};
+  const artBubbles=values=>{const max=Math.max(1,...values);return art([[128,40,34],[78,26,24],[160,84,24],[98,78,17]].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${Math.max(9,r*Math.sqrt((values[i]||0)/max))}" opacity="${[.55,.38,.28,.22][i]}"/>`).join(''))};
+  const ART={
+   recurring:art('<g transform="rotate(12 130 50)"><rect x="82" y="6" width="74" height="50" rx="12" opacity=".2"/><rect x="92" y="22" width="74" height="50" rx="12" opacity=".28"/><rect x="102" y="38" width="74" height="50" rx="12" opacity=".5"/></g>'),
+   personal:art('<g opacity=".3"><circle cx="100" cy="34" r="17"/><path d="M66 112c0-32 14-54 34-54s34 22 34 54Z"/></g><g opacity=".5"><circle cx="142" cy="44" r="18"/><path d="M106 116c0-30 15-48 36-48s36 18 36 48Z"/></g>'),
+   horizon:art('<circle cx="126" cy="46" r="26" opacity=".75"/><path d="M0 74Q44 50 88 70T176 62V112H0Z" opacity=".22"/><path d="M0 92Q50 70 98 88T176 82V112H0Z" opacity=".25"/>'),
+   register:art('<path d="M70 34h72m-20-20 22 20-22 20M166 78H94m20-20L92 78l22 20" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".38"/>')
+  };
   mobileHub=function(){
     const plan=v290BudgetSnapshot(monthKey());
     const people=personalTotals();
-    const subs=activeRecurring();
-    const cats=new Set((db.transactions||[]).filter(t=>String(t.date||'').startsWith(monthKey()) && t.category).map(t=>String(t.category)));
+    const byCategory=new Map();
+    for(const t of db.transactions||[])if(String(t.date||'').startsWith(monthKey())&&t.category)byCategory.set(String(t.category),(byCategory.get(String(t.category))||0)+Math.abs(fx(num(t.amount),t.currency||'DOP')));
     const pending=Math.max(0,people.payable)+Math.max(0,people.receivable);
-    const short=n=>{const x=Number(n)||0;return Math.abs(x)<10000?fmt(x):'RD$'+new Intl.NumberFormat('es-DO',{maximumFractionDigits:1}).format(x/1000)+'K'};
     /* Ingresos y Egresos de Explorar usan las mismas funciones que las páginas Ingresos y Egresos (vIncMonth / vExpMonth), no monthlyTotals: así coinciden con lo que se ve al abrirlas. */
     const months=Array.from({length:6},(_,i)=>{const d=dateObj(monthKey()+'-01');d.setMonth(d.getMonth()-(5-i));const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');return {income:vIncMonth(k).total,expense:vExpMonth(k).total}});
-    const delta=(cur,prev)=>Number.isFinite(cur)&&Number.isFinite(prev)&&Math.abs(prev)>.005?(cur-prev)/Math.abs(prev)*100:null;
-    const chip=(p,goodUp)=>p===null||Math.abs(p)<.05?'':`<span class="vx2-chip ${(p>=0)===goodUp?'is-good':'is-bad'}">${p>=0?'+':'−'}${new Intl.NumberFormat('es-DO',{maximumFractionDigits:1}).format(Math.abs(p))}%</span>`;
-    const budgetPct=plan.percent===null||!Number.isFinite(plan.percent)?null:Math.max(0,Math.min(100,plan.percent));
-    const card=({id,name,ic,val,unit,chipHtml,desc,viz})=>`<button type="button" class="vx2-card vx2-${id}" data-act="navigate" data-id="${id}" aria-label="Abrir ${esc(name)}. ${esc(val)}${unit?' '+esc(unit):''}"><span class="vx2-top">${ic?`<span class="vx2-ic" aria-hidden="true">${icon(ic)}</span>`:''}<strong>${esc(name)}</strong></span><span class="vx2-val">${esc(val)}${unit?`<small>${esc(unit)}</small>`:''}</span>${chipHtml||''}<span class="vx2-desc">${esc(desc)}</span>${viz||''}<span class="vx2-go" aria-hidden="true">${icon('arrow')}</span></button>`;
+    const net=months.map(m=>m.income-m.expense),pct=plan.percent===null||!Number.isFinite(plan.percent)?null:plan.percent;
+    const card=(id,name,value,drawing)=>`<button type="button" class="vx2-card vx2-${id}" ${id==='wrapped'?'data-act="openWrapped"':`data-act="navigate" data-id="${id}"`} aria-label="Abrir ${esc(name)}. ${esc(value)}">${drawing}<strong>${esc(name)}</strong><span class="vx2-val">${esc(value)}</span></button>`;
+    const hz=vHzDisplayModel(),due=hz?[...hz.totals.values()]:[],missing=due.reduce((n,x)=>n+x.missing,0),year=monthKey().slice(0,4);
     const cards=[
-      card({id:'income',name:'Ingresos',ic:'up',val:fmt(months[5].income),chipHtml:chip(delta(months[5].income,months[4].income),true),desc:'Entradas de dinero'}),
-      card({id:'expenses',name:'Egresos',ic:'down',val:fmt(months[5].expense),chipHtml:chip(delta(months[5].expense,months[4].expense),false),desc:'Salidas de dinero'}),
-      card({id:'flow',name:'Neto',ic:'analytics',val:fmt(months[5].income-months[5].expense),chipHtml:chip(delta(months[5].income-months[5].expense,months[4].income-months[4].expense),true),desc:'Ingresos − egresos'}),
-      card({id:'budget',name:'Presupuesto',ic:'chart',val:budgetPct===null?'Sin presupuesto':v85Pct(plan.percent),unit:budgetPct===null?'':'Utilizado',desc:budgetPct===null?'Límites y ejecución':'Límites y ejecución',viz:budgetPct===null?'':`<span class="vx2-prog" aria-hidden="true"><i style="width:${budgetPct}%"></i></span>`}),
-      card({id:'categories',name:'Categorías',ic:'grid',val:cats.size+' categorías',desc:'Gasto por categoría'}),
-      card({id:'recurring',name:'Suscripciones',ic:'calendar',val:subs.length+' activas',desc:short(v80RecurringMonthly())+' / mes'}),
-      card({id:'personal',name:'Entre personas',ic:'users',val:pending<=.005?'RD$0':short(pending),desc:'Pendiente'}),
-      (()=>{const h=vHzDisplayModel(),t=h?[...h.totals.values()]:[],pay=t.reduce((n,x)=>n+x.cents,0),miss=t.reduce((n,x)=>n+x.missing,0);
-       return card({id:'horizon',name:'Horizonte',ic:'calendar',val:h?money(pay/100,h.ccy,2):'—',desc:!h?'Configura la tasa':miss>0?'Faltan '+money(miss/100,h.ccy,2):'Todo cubierto'})})(),
+      card('income','Ingresos',fmt(months[5].income),artBars(months.map(m=>m.income))),
+      card('expenses','Egresos',fmt(months[5].expense),artBars(months.map(m=>m.expense),true)),
+      card('flow','Neto',fmt(net[5]),artLine(net)),
+      card('budget','Presupuesto',pct===null?'Sin presupuesto':v85Pct(pct)+' utilizado',art(`<g fill="none" stroke="#fff" stroke-width="15" transform="rotate(-90 128 46)"><circle cx="128" cy="46" r="32" opacity=".22"/><circle cx="128" cy="46" r="32" opacity=".65" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.max(0,Math.min(100,pct||0))} 100"/></g>`)),
+      card('register','Movimientos','Todo tu historial',ART.register),
+      card('categories','Categorías',byCategory.size+' con actividad',artBubbles([...byCategory.values()].sort((a,b)=>b-a))),
+      card('recurring','Suscripciones',fmt(v80RecurringMonthly())+' / mes',ART.recurring),
+      card('personal','Entre personas',pending<=.005?'Sin pendientes':fmt(pending),ART.personal),
+      card('horizon','Horizonte',!hz?'Configura la tasa':missing>0?'Faltan '+money(missing/100,hz.ccy,0):money(due.reduce((n,x)=>n+x.cents,0)/100,hz.ccy,0),ART.horizon),
+      card('wrapped','Wrapped '+year,'Tu historia',''),
     ];
     v154PrepareMobileIndex();
-    return `<div class="v154-search-hub v711-search-shell v721-search-shell v410-explore v431-explore vx-explore" aria-label="Explorar módulos financieros">
-  <div class="v154-search-heading v711-search-heading vx-head"><div><h1>Explorar</h1><p>Descubre, gestiona y entiende tus finanzas.</p></div><label class="vxm-period v990-month"><span>${esc(monthText())}</span><input id="monthFilter" type="month" value="${esc(monthKey())}" aria-label="Período de análisis"></label></div>
+    return `<div class="v154-search-hub v711-search-shell v721-search-shell v410-explore v431-explore vx-explore${ui.exploreSearch?' is-searching':''}" aria-label="Explorar módulos financieros">
+  <div class="v154-search-heading v711-search-heading vx-head"><h1>Explorar</h1><label class="vxm-period v990-month"><span>${esc(monthText())}</span><input id="monthFilter" type="month" value="${esc(monthKey())}" aria-label="Período de análisis"></label></div>
+  ${vxSearchField()}
   <div class="v154-search-discover" id="v154-mobile-discover"><div class="vx2-grid">${cards.join('')}</div></div>
   <section class="v154-search-results" id="v154-mobile-search-results" aria-label="Resultados de búsqueda" aria-live="polite" hidden></section>
  </div>`;
