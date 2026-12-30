@@ -48,6 +48,17 @@ if (require.main === module) (async () => {
   check('H2', 'La diferencia de Barbería (+RD$100.00) se muestra en su fila ya confirmada', /Barbería/.test(h.txt) && /RD\$100\.00/.test(h.txt), h.txt.replace(/\s+/g, ' ').slice(0, 200));
   check('X1', 'Sin errores de página', errs.length === 0, errs.join('|'));
   await p.context().close();
+  /* PC: franja con cuatro datos, una tarjeta por categoría en dos columnas y sus servicios debajo al pulsarla */
+  {
+    const { p: q, errs: e3 } = await sesion(b, 1440, 900);
+    const w = await q.evaluate(() => { const c = [...document.querySelectorAll('.v1170-card')]; return { kpis: [...document.querySelectorAll('.v1170-kpi small')].map(e => e.textContent).join(), mes: document.querySelector('.v1170-kpi b').textContent, cards: c.map(e => e.innerText.replace(/\s+/g, ' ')), cols: new Set(c.map(e => Math.round(e.getBoundingClientRect().left))).size } });
+    check('P1', 'PC: cuatro datos y el mismo gasto mensual que en móvil', w.kpis === 'Pago mensual,Proyección anual,Activas,Canceladas' && kp.includes(w.mes), w.kpis + ' · ' + w.mes);
+    check('P2', 'PC: una tarjeta por categoría en dos columnas, con servicios, porcentaje, mes y año', w.cards.length === 4 && w.cols === 2 && /^Hogar 3 servicios · 50% del gasto RD\$6,794\/mes RD\$81,528\/año/.test(w.cards[0]), w.cards.join(' | '));
+    await q.click('.v1170-card'); await q.waitForTimeout(300);
+    const d = await q.evaluate(() => ({ h: document.querySelector('.v1170-detail h3')?.textContent, n: document.querySelectorAll('.v1170-detail .v911-svc').length }));
+    check('P3', 'PC: al pulsar Hogar se abren debajo sus 3 servicios', d.h === 'Hogar' && d.n === 3, JSON.stringify(d));
+    check('P4', 'PC: sin errores de página', e3.length === 0, e3.join('|')); await q.context().close();
+  }
   /* 8 · Claro / Black / acento / desborde */
   for (const [label, env] of [['Claro', {}], ['Black', { theme: 'black' }], ['acento rojo', { palhex: '#c0264a' }]]) {
     const { p: q, errs: e2 } = await sesion(b, 390, 844, env);
