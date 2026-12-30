@@ -188,3 +188,51 @@
 }
 /* Pestaña activa de Flujo: color de acento real (sin degradado violeta heredado) */
 @media (max-width:790px){html body #app#app#app#app #page#page .vexp .vflow-tabs button.is-on{background:var(--vx-accent-strong)!important;background-image:none!important;color:var(--vx-on-accent,#fff)!important}}
+/* Detalle Trabajo formal / Joseo: mismas secciones y orden, con el acabado de la portada. */
+@media(max-width:790px){
+ html body #app#app#app#app#app#app #page#page .vincd .v55-overline:not(#v1):not(#v2){display:none!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-section-lead:not(#v1):not(#v2),html body #app#app#app#app#app#app #page#page .vincd .v55-joseo-hero:not(#v1):not(#v2),html body #app#app#app#app#app#app #page#page .vincd .v55-panel:not(#v1):not(#v2){background:var(--vx-glass-1)!important;border:0!important;box-shadow:var(--vx-shadow-1),inset 0 0 0 1px var(--vx-edge)!important;border-radius:22px!important;padding:16px!important;margin:0!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-lead-row:not(#v1):not(#v2),html body #app#app#app#app#app#app #page#page .vincd .v55-joseo-hero:not(#v1):not(#v2){display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-joseo-icon:not(#v1):not(#v2){display:none!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-section-lead h2:not(#v1):not(#v2),html body #app#app#app#app#app#app #page#page .vincd .v55-joseo-hero h2:not(#v1):not(#v2){margin:0!important;font-size:18px!important;font-weight:700!important;line-height:1.3!important;color:var(--m-ink)!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-panel-head h3:not(#v1):not(#v2){margin:0!important;font-size:17px!important;font-weight:700!important;line-height:1.3!important;color:var(--m-ink)!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-panel p:not(#v1):not(#v2),html body #app#app#app#app#app#app #page#page .vincd .v55-panel small:not(#v1):not(#v2),html body #app#app#app#app#app#app #page#page .vincd .v55-muted-note:not(#v1):not(#v2){font-size:13px!important;line-height:1.45!important;color:var(--m-mut)!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-add:not(#v1):not(#v2),html body #app#app#app#app#app#app #page#page .vincd .v949-salary-quick:not(#v1):not(#v2){width:100%!important;min-height:44px!important;height:auto!important;margin:0!important;border-radius:999px!important;border:0!important;background:var(--vx-accent-soft)!important;color:var(--vx-accent-ink)!important;box-shadow:none!important;font-size:14px!important;font-weight:600!important;white-space:normal!important;justify-content:center!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-metrics:not(#v1):not(#v2){background:var(--vx-glass-1)!important;border:0!important;box-shadow:var(--vx-shadow-1),inset 0 0 0 1px var(--vx-edge)!important;border-radius:22px!important;display:grid!important;gap:0!important;padding:4px 14px!important;margin:0!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-metric:not(#v1):not(#v2){display:grid!important;grid-template-columns:36px minmax(0,1fr) auto!important;grid-template-rows:auto auto;column-gap:10px!important;align-items:center!important;min-height:0!important;padding:11px 0!important;margin:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-metric+.v55-metric:not(#v1):not(#v2){border-top:1px solid var(--vx-hairline)!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-metric-top:not(#v1):not(#v2){display:contents!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-metric-icon:not(#v1):not(#v2){grid-column:1;grid-row:1/3;display:grid!important;place-items:center!important;width:36px!important;height:36px!important;margin:0!important;border-radius:11px!important;background:var(--vx-accent-soft)!important;color:var(--vx-accent-ink)!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-metric-icon+span:not(#v1):not(#v2){grid-column:2;grid-row:1;font-size:14px!important;font-weight:600!important;text-transform:none!important;letter-spacing:0!important;color:var(--m-ink)!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-metric>small:not(#v1):not(#v2){grid-column:2;grid-row:2;margin:0!important;font-size:12px!important;line-height:1.35!important;color:var(--m-mut)!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-metric>strong:not(#v1):not(#v2){grid-column:3;grid-row:1/3;margin:0!important;max-width:42vw;text-align:right!important;font-size:15px!important;font-weight:700!important;letter-spacing:0!important;color:var(--m-ink)!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-informal-stats>div:not(#v1):not(#v2){background:var(--vx-accent-soft)!important;border:0!important;border-radius:14px!important;padding:10px 12px!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-informal-stats small:not(#v1):not(#v2){text-transform:none!important;letter-spacing:0!important;font-weight:600!important;font-size:12px!important;color:var(--m-mut)!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-informal-stats b:not(#v1):not(#v2){color:var(--m-ink)!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-tag:not(#v1):not(#v2){text-transform:lowercase!important;letter-spacing:0!important;font-size:12px!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-tag:not(#v1):not(#v2)::first-letter{text-transform:uppercase!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-informal-card:not(#v1):not(#v2),html body #app#app#app#app#app#app #page#page .vincd .v55-choice:not(#v1):not(#v2){border:0!important;background:var(--vx-accent-soft)!important;box-shadow:none!important;border-radius:14px!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-informal-icon:not(#v1):not(#v2){background:var(--vx-glass-1)!important;color:var(--vx-accent-ink)!important;border:0!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-tx strong:not(#v1):not(#v2),html body #app#app#app#app#app#app #page#page .vincd .v55-tx b:not(#v1):not(#v2){font-size:14px!important}
+ html body #app#app#app#app#app#app #page#page .vincd .v55-tx small:not(#v1):not(#v2){font-size:12px!important;color:var(--m-mut)!important}
+ html body #app#app#app#app#app#app#app#app#app#app #page#page#page .vincd .v55-joseo-hero:not(#v1):not(#v2):not(#v3):not(#v4){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ html body #app#app#app#app#app#app#app#app#app#app #page#page#page .vincd .v55-joseo-hero>*:not(#v1):not(#v2):not(#v3):not(#v4){grid-column:1!important;grid-row:auto!important;min-width:0!important}
+ html body #app#app#app#app#app#app#app#app#app#app #page#page#page .vincd .v55-chart-slot span:not(#v1):not(#v2):not(#v3):not(#v4){white-space:nowrap!important;font-size:10px!important;letter-spacing:0!important}
+ html body #app#app#app#app#app#app#app#app#app#app #page#page#page .vincd .v55-tx strong:not(#v1):not(#v2):not(#v3):not(#v4){white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3!important}
+ html body #app#app#app#app#app#app#app#app#app#app #page#page#page .vincd .v55-tag:not(#v1):not(#v2):not(#v3):not(#v4){background:var(--vx-accent-soft)!important;color:var(--vx-accent-ink)!important;border:0!important}
+ html body #app#app#app#app#app#app#app#app#app#app #page#page#page .vincd :is(.v55-tx,.v55-chart,.v55-chart-plot,.v55-chart-slot,.v55-informal-detail h4,.v55-informal-detail .v55-two>div):not(#v1):not(#v2):not(#v3):not(#v4){border-color:var(--m-edge)!important}
+ html body #app#app#app#app#app#app#app#app#app#app #page#page#page .vincd .v55-empty-symbol:not(#v1):not(#v2):not(#v3):not(#v4){background:var(--vx-accent-soft)!important;color:var(--vx-accent-ink)!important}
+ html body #app#app#app#app#app#app#app#app#app#app #page#page#page .vincd .v55-informal-card strong:not(#v1):not(#v2):not(#v3):not(#v4){white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3!important}
+ html body #app#app#app#app#app#app#app#app#app#app #page#page#page .vincd .v55-tx-icon:not(#v1):not(#v2):not(#v3):not(#v4){background:color-mix(in srgb,#17a36b 15%,transparent)!important;border:0!important}
+ html body #app#app#app#app#app#app#app#app#app#app #page#page#page .vincd .v55-bar-old:not(#v1):not(#v2):not(#v3):not(#v4){opacity:.45!important}
+ html body #app#app#app#app#app#app#app#app#app#app #page#page#page .vincd .v55-bars:not(#v1):not(#v2):not(#v3):not(#v4){border-color:var(--m-edge)!important}
+ /* Depósitos y cobros: una línea, fecha y monto. */
+ html body #app#app#app#app#app#app#app#app#app#app #page#page#page .vincd :is(.v55-tx-icon,.v55-tx strong,.v55-tx-extra):not(#v1):not(#v2):not(#v3):not(#v4){display:none!important}
+ html body #app#app#app#app#app#app#app#app#app#app #page#page#page .vincd .v55-tx:not(#v1):not(#v2):not(#v3):not(#v4){display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;min-height:44px!important;padding:8px 0!important}
+ html body #app#app#app#app#app#app#app#app#app#app #page#page#page .vincd .v55-tx small:not(#v1):not(#v2):not(#v3):not(#v4){font-size:14px!important;color:var(--m-ink)!important}
+}
+/* Filas de actividad reciente y de origen del gasto: planas, separadas por una línea. */
+@media(max-width:790px){
+ html body #app#app#app#app#app#app #page#page .vexp :is(.vinc-act,.vexp-inst):not(#v1):not(#v2){background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:10px 0!important;min-height:52px!important;transform:none!important}
+ html body #app#app#app#app#app#app #page#page .vexp :is(.vinc-act+.vinc-act,.vexp-inst+.vexp-inst):not(#v1):not(#v2){border-top:1px solid var(--vx-hairline)!important}
+}
