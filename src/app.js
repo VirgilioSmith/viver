@@ -21919,13 +21919,13 @@ let vIntelLoading=null,vIntelMountPending=false;
 function vIntelEnsure(){
  if(window.ViveIntelligence&&window.ViveIntelUI)return Promise.resolve();
  if(vIntelLoading)return vIntelLoading;
- const css=document.createElement('link');css.rel='stylesheet';css.href='./src/intelligence/intelligence.css?v=22';document.head.appendChild(css);
+ const css=document.createElement('link');css.rel='stylesheet';css.href='./src/intelligence/intelligence.css?v=23';document.head.appendChild(css);
  const load=file=>new Promise((resolve,reject)=>{
   const el=document.createElement('script');
   el.async=false; // Concurrent downloads, ordered execution for the existing dependencies.
   el.src='./src/intelligence/'+file;el.onload=resolve;el.onerror=reject;document.head.appendChild(el);
  });
- const files=['engine.js?v=24','stats.js?v=2','strategy.js?v=9','discovery.js?v=12','ui.js?v=45'];
+ const files=['engine.js?v=24','stats.js?v=2','strategy.js?v=9','discovery.js?v=12','ui.js?v=46'];
  vIntelLoading=Promise.all(files.map(load)).catch(()=>null);
  return vIntelLoading;
 }

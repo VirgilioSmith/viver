@@ -35,7 +35,7 @@ const SEED=`
   await p.evaluate(g=>window.__T.go(g),'overview');await p.waitForTimeout(700);await p.click('.vi-strip');await p.waitForTimeout(600);
   const ui=await p.evaluate(()=>({disc:document.querySelectorAll('.vi-disc').length,how:!!document.querySelector('.vi-disc .vi-how summary'),know:!!document.querySelector('.vi-know summary'),fits:(()=>{const s=document.querySelector('.vi-sheet').getBoundingClientRect();return s.bottom<=innerHeight+1})(),hOver:document.querySelector('.vi-sheet').scrollWidth>document.querySelector('.vi-sheet').clientWidth+1}));
   check(`[${name}] la hoja muestra solo descubrimientos y su explicación: sin centro de conocimiento, configuración ni métricas`,ui.disc>=1&&ui.how&&!ui.know&&ui.fits&&!ui.hOver,ui);
-  await p.evaluate(()=>{document.querySelector('.vi-disc .vi-fold').open=true;document.querySelector('.vi-disc .vi-how summary').click()});
+  await p.evaluate(()=>document.querySelector('.vi-disc .vi-how summary').click());
   const how=await p.evaluate(()=>document.querySelector('.vi-disc .vi-how-body').innerText);
   check(`[${name}] la explicación responde qué, por qué, con qué datos, incertidumbre y alternativas`,/¿Qué detectamos\?/i.test(how)&&/Evidencia/i.test(how)&&/Metodología/i.test(how)&&/Incertidumbre/i.test(how)&&/Alternativas/i.test(how)&&/no es una probabilidad/.test(how),how.slice(0,200));
   /* --- retroalimentación con efectos verificables --- */
