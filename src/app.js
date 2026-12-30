@@ -10672,19 +10672,19 @@ function vExpensesPc(){
   const subBase=subs.reduce((a,s)=>a+Math.max(0,s.amount),0);
   return `<details class="vexp-cat"><summary><span class="vexp-cico">${icon(V255_TAXONOMY.gasto.categories[c.cat]||'bag')}</span><strong>${sanitize(c.cat)}</strong><span class="vexp-bar"><i style="width:${pct.toFixed(1)}%"></i></span><b>${money(v)}</b><em>${pct.toFixed(1)}%</em><span class="vexp-chev" aria-hidden="true">${icon('arrow')}</span></summary>
    <div class="vexp-subs"><div class="vexp-subhead"><span>Subcategorías</span><span>% dentro de ${sanitize(c.cat)}</span></div>${subs.map(s=>`<div class="vexp-sub"><span>${sanitize(s.name)}</span><span class="vexp-bar"><i style="width:${subBase>.005?(Math.max(0,s.amount)/subBase*100).toFixed(1):0}%"></i></span><b>${money(s.amount)}</b><em>${subBase>.005?(s.amount/subBase*100).toFixed(1):'0.0'}%</em></div>`).join('')||'<p class="vexp-empty">Sin subcategorías.</p>'}</div></details>`}).join(''):'<p class="vexp-empty">Sin gastos registrados en este período.</p>';
- const last=M.series.filter(p=>p.value!==null),cur=last[last.length-1],prv=last[last.length-2];
- const evoVar=S.mode==='all'?'':(cur&&prv?vExpVar(cur.value,prv.value,'vs mes anterior'):'');
+ const phone=isMobileViewport(),last=M.series.filter(p=>p.value!==null),cur=last[last.length-1],prv=last[last.length-2];
+ const evoVar=S.mode==='all'||!phone&&S.mode==='month'?'':(cur&&prv?vExpVar(cur.value,prv.value,'vs mes anterior'):'');
  const order=['Tarjetas de crédito','Cuentas y efectivo','Costos de tarjetas','Costos de préstamos','Costos del pago de tarjeta','Costos de la operación'];
  const icons={'Tarjetas de crédito':'card','Cuentas y efectivo':'wallet','Costos de tarjetas':'card','Costos de préstamos':'landmark','Costos del pago de tarjeta':'receipt','Costos de la operación':'settings'};
- const inst=order.map(k=>`<button type="button" class="vexp-inst" data-act="navigate" data-id="register"><span class="vexp-iico">${icon(icons[k])}</span><span>${k}</span><b>${money(M.inst[k]||0)}</b></button>`).join('');
+ const inst=(phone?order:[...order].sort((a,b)=>num(M.inst[b])-num(M.inst[a]))).map(k=>`<button type="button" class="vexp-inst${M.inst[k]?'':' is-zero'}" data-act="navigate" data-id="register"><span class="vexp-iico">${icon(icons[k])}</span><span>${k}</span><b>${money(M.inst[k]||0)}</b></button>`).join('');
+ const detail=`<section class="vexp-panel vexp-detail"><header><span class="vexp-ico">${icon('layers')}</span><div><h2>Detalle de categoría</h2>${phone?`<p>Desglose de tus gastos en el período (${money(total)})</p>`:''}</div>
+    <div class="vexp-kind" role="group" aria-label="Tipo de gasto">${[['all','Todas'],['fixed','Fijas'],['var','Variables']].map(([k,l])=>`<button type="button" data-act="expKind" data-id="${k}" aria-pressed="${kind===k}" class="${kind===k?'is-on':''}">${l}</button>`).join('')}</div></header>
+    ${cats}</section>`,
+  evo=`<section class="vexp-panel vexp-evo"><header><span class="vexp-ico">${icon('analytics')}</span><div><h2>Evolución de egresos</h2><p>${S.mode==='all'?'Total por año':S.mode==='year'?'Tendencia mensual del año':'Tendencia mensual de tus gastos'}</p></div>${evoVar}</header>${vExpLine(M.series)}</section>`;
  return `<div class="vexp" aria-label="Egresos">${vFlowMobileTitle('Egresos','Todo lo que gastas, organizado y bajo control.')}
   ${vFlowTop('expenses')}
   <section class="vexp-kpis" aria-label="Indicadores de egresos">${kpis}</section>
-  <div class="vexp-grid"><section class="vexp-panel vexp-detail"><header><span class="vexp-ico">${icon('layers')}</span><div><h2>Detalle de categoría</h2><p>Desglose de tus gastos en el período (${money(total)})</p></div>
-    <div class="vexp-kind" role="group" aria-label="Tipo de gasto">${[['all','Todas'],['fixed','Fijas'],['var','Variables']].map(([k,l])=>`<button type="button" data-act="expKind" data-id="${k}" aria-pressed="${kind===k}" class="${kind===k?'is-on':''}">${l}</button>`).join('')}</div></header>
-    ${isMobileViewport()?'':`<div class="vexp-cathead"><span></span><span>Categoría / Subcategoría</span><span></span><span>Monto</span><span>Part.</span><span></span></div>`}${cats}</section>
-   <div class="vexp-side"><section class="vexp-panel vexp-evo"><header><span class="vexp-ico">${icon('analytics')}</span><div><h2>Evolución de egresos</h2><p>${S.mode==='all'?'Total por año':S.mode==='year'?'Tendencia mensual del año':'Tendencia mensual de tus gastos'}</p></div>${evoVar}</header>${vExpLine(M.series)}</section>
-    ${isMobileViewport()?vFold('where','wallet','¿Dónde y cómo gastas?','Tarjetas, cuentas y costos',`<div class="vexp-where">${inst}</div>`):`<section class="vexp-panel vexp-where"><header><span class="vexp-ico">${icon('wallet')}</span><div><h2>¿Dónde y cómo gastas?</h2><p>Conceptos e instrumentos de pago registrados</p></div></header><h3>Por instrumento o tipo de costo</h3>${inst}</section>`}</div></div></div>`;
+  <div class="vexp-grid">${phone?detail+`<div class="vexp-side">${evo}${vFold('where','wallet','¿Dónde y cómo gastas?','Tarjetas, cuentas y costos',`<div class="vexp-where">${inst}</div>`)}</div>`:`${evo}<section class="vexp-panel vexp-where"><header><h2>¿Dónde y cómo gastas?</h2></header>${inst}</section>${detail}`}</div></div>`;
 }
 
 /* ===== Flujo (Movimientos → Flujo → Flujo | Ingresos | Egresos) · motor compartido ===== */
@@ -11323,20 +11323,21 @@ function vIncRecent(S,limit=3){
 }
 function vIncSummary(S,d,exp){
  const mode=ui.vIncChart||'monthly';
- const pc=v=>d.total>.005?(v/d.total*100).toFixed(1)+'% del total':'—';
- const kp=[['Ingresos del período',money(d.total,'DOP',2),'wallet','<small>≈ '+vFlowScopeLabel(S)+'</small>','vinc-k1'],
+ const phone=isMobileViewport(),pc=v=>d.total>.005?(v/d.total*100).toFixed(1)+'% del total':'—';
+ const kp=[['Ingresos del período',money(d.total,'DOP',2),'wallet',phone?'<small>≈ '+vFlowScopeLabel(S)+'</small>':vFlowKpiVar(d.total,S.prior?vIncAgg(S.prior).total:null,S.priorLabel,false),'vinc-k1'],
   ['Trabajo formal',money(d.formal,'DOP',2),'briefcase',`<small>${pc(d.formal)}</small>`,'vinc-k2'],
   ['Trabajo informal · Joseo',money(d.informal,'DOP',2),'chart',`<small>${pc(d.informal)}</small>`,'vinc-k3'],
   ['Previsto / mes',money(exp.net,'DOP',2),'target','<small>Proyección mensual</small>','vinc-k4']
- ].map(([l,v,g,sub,c],ix)=>{const kind=ix===1?'formal':ix===2?'informal':'';return kind?`<button type="button" class="vinc-kpi vinc-kpi-link ${c}" data-act="incDetail" data-id="${kind}" aria-label="Abrir ${l}: ${v}"><span class="vexp-ico">${icon(g)}</span><div><span>${l}</span><strong>${v}</strong>${sub}</div><span class="vinc-kpi-go" aria-hidden="true">${icon('arrow')}</span>${isMobileViewport()?'':'<i class="vinc-wave" aria-hidden="true"></i>'}</button>`:`<article class="vinc-kpi ${c}"><span class="vexp-ico">${icon(g)}</span><div><span>${l}</span><strong>${v}</strong>${sub}</div>${isMobileViewport()?'':'<i class="vinc-wave" aria-hidden="true"></i>'}</article>`}).join('');
+ ].map(([l,v,g,sub,c],ix)=>{const kind=ix===1?'formal':ix===2?'informal':'';return kind?`<button type="button" class="vinc-kpi vinc-kpi-link ${c}" data-act="incDetail" data-id="${kind}" aria-label="Abrir ${l}: ${v}"><span class="vexp-ico">${icon(g)}</span><div><span>${l}</span><strong>${v}</strong>${sub}</div><span class="vinc-kpi-go" aria-hidden="true">${icon('arrow')}</span></button>`:`<article class="vinc-kpi ${c}"><span class="vexp-ico">${icon(g)}</span><div><span>${l}</span><strong>${v}</strong>${sub}</div></article>`}).join('');
  const formalScheds=(db.incomeSchedules||[]).filter(s=>s.kind==='formal'),infScheds=(db.incomeSchedules||[]).filter(s=>s.kind!=='formal');
  const lastInf=d.txs.filter(x=>x.c==='informal').map(x=>x.t.date).sort().pop()||(db.transactions||[]).filter(t=>t.type==='income'&&vIncClass(t)==='informal').map(t=>t.date).sort().pop();
  const informalCount=db.transactions.filter(t=>t.type==='income'&&vIncClass(t)==='informal'&&S.months.some(m=>String(t.date).startsWith(m))).length;
  const ded=exp.formalGross>0?(exp.ded/exp.formalGross*100):null;
+ const head=(ico,title,amount,on,off,active,note)=>{const pill=`<span class="vinc-pill ${active?'on':''}">${active?on:off}</span>`;return phone?`<header><span class="vexp-ico">${icon(ico)}</span><h2>${title}</h2></header><div class="vinc-big"><strong>${money(amount,'DOP',2)}</strong>${pill}</div><small>${note}</small>`:`<header><h2>${title}</h2>${pill}</header>`};
  const comp=`<section class="vexp-panel vinc-compsec"><header><div><h2>Composición por origen</h2></div></header>${vIncDonut(d)}</section>`,bottom=`<div class="vinc-bottom">
-  <section class="vexp-panel vinc-card"><header><span class="vexp-ico">${icon('briefcase')}</span><h2>Trabajo formal</h2></header><div class="vinc-big"><strong>${money(d.formal,'DOP',2)}</strong><span class="vinc-pill ${formalScheds.some(s=>s.active!==false)?'on':''}">${formalScheds.some(s=>s.active!==false)?'ACTIVA':'SIN FUENTE'}</span></div><small>Nómina recibida</small>
+  <section class="vexp-panel vinc-card">${head('briefcase','Trabajo formal',d.formal,'Activa','Sin fuente',formalScheds.some(s=>s.active!==false),'Nómina recibida')}
    <div class="vinc-list"><div><span>${icon('briefcase')}Bruto mensual</span><b>${money(exp.formalGross,'DOP',2)}</b></div><div><span>${icon('percent')}Neto mensual</span><b>${money(exp.formalNet,'DOP',2)}</b></div><div><span>${icon('shield')}Deducciones${ded===null?'':' ('+ded.toFixed(1)+'%)'}</span><b>${money(exp.ded,'DOP',2)}</b></div></div></section>
-  <section class="vexp-panel vinc-card"><header><span class="vexp-ico">${icon('up')}</span><h2>Trabajo informal · Joseo</h2></header><div class="vinc-big"><strong>${money(d.informal,'DOP',2)}</strong><span class="vinc-pill on">${infScheds.some(s=>s.active!==false)||d.informal>0?'ACTIVA':'SIN ACTIVIDAD'}</span></div><small>Ingresos adicionales (no garantizados)</small>
+  <section class="vexp-panel vinc-card">${head('up','Trabajo informal · Joseo',d.informal,'Activa','Sin actividad',infScheds.some(s=>s.active!==false)||d.informal>0,'Ingresos adicionales (no garantizados)')}
    <div class="vinc-list"><div><span>${icon('layers')}Actividades registradas</span><b>${informalCount}</b></div><div><span>${icon('target')}Previsto mensual</span><b>${money(exp.informalNet,'DOP',2)}</b></div><div><span>${icon('calendar')}Último ingreso</span><b>${lastInf?prettyDate(lastInf):'—'}</b></div></div></section>
   <section class="vexp-panel vinc-card vinc-activity"><header><span class="vexp-ico">${icon('receipt')}</span><h2>Actividad reciente</h2></header>${vIncRecent(S,3)}</section></div>`;
  return `<section class="vinc-kpis">${kp}</section>

@@ -45974,7 +45974,7 @@ html body #app#app .vfold>summary .vxi-chev svg{width:20px;height:20px}
  html body #app#app#app .vinc .vinc-kpis>.vinc-kpi+.vinc-kpi:not(#vk-x):not(#vk-y):not(#vk-z):not(#vk-w):not(#vk-v):not(#vk-u):not(#vk-t){border-left:1px solid rgba(255,255,255,.2)!important;border-radius:0!important}
  html body #app#app#app .vinc .vinc-kpis>.vinc-kpi :is(span,strong,small):not(#vk-x):not(#vk-y){color:#fff!important;-webkit-text-fill-color:#fff!important}
  html body #app#app#app .vinc .vinc-kpis>.vinc-kpi .vexp-ico:not(#vk-x){background:rgba(255,255,255,.16)!important;color:#fff!important}
- html body #app#app#app .vinc .vinc-kpis .vinc-wave,html body #app#app#app .vinc .vinc-kpis>.vinc-kpi:not(#vk-x):not(#vk-y)::before,html body #app#app#app .vinc .vinc-kpis>.vinc-kpi:not(#vk-x):not(#vk-y)::after{display:none!important}
+html body #app#app#app .vinc .vinc-kpis>.vinc-kpi:not(#vk-x):not(#vk-y)::before,html body #app#app#app .vinc .vinc-kpis>.vinc-kpi:not(#vk-x):not(#vk-y)::after{display:none!important}
  html body.vsplit-on #app#app#app .vinc .vinc-kpis:not(#vk-x){grid-template-columns:1fr 1fr!important}
  html body.vsplit-on #app#app#app .vinc .vinc-kpis>.vinc-k3:not(#vk-x):not(#vk-y):not(#vk-z):not(#vk-w):not(#vk-v):not(#vk-u):not(#vk-t):not(#vk-s){border-left:0!important}
  /* Contenido más pegado al menú en todas las páginas. */

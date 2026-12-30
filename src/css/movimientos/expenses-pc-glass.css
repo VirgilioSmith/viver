@@ -38,9 +38,7 @@
  #page .vexp-panel h2{margin:0;font-size:clamp(19px,1.5vw,24px);font-weight:700;letter-spacing:-.025em}
  #page .vexp-panel header p{margin:2px 0 0;font-size:14px;color:var(--vexp-mut)}
  #page .vexp-panel h3{margin:10px 0 4px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--vexp-mut);font-weight:700}
- #page .vexp-cathead,#page .vexp-cat>summary{display:grid;grid-template-columns:34px 40px minmax(120px,1.1fr) minmax(80px,1.2fr) minmax(104px,auto) 62px 18px;align-items:center;gap:10px}
- #page .vexp-cathead{grid-template-columns:34px minmax(0,1fr) minmax(104px,auto) 62px;font-size:12.5px;font-weight:700;color:var(--vexp-mut);padding:4px 4px 6px;border-bottom:1px solid rgba(120,130,160,.18)}
- #page .vexp-cathead span:nth-child(3),#page .vexp-cathead span:nth-child(4){text-align:right}
+#page .vexp-cat>summary{display:grid;grid-template-columns:34px 40px minmax(120px,1.1fr) minmax(80px,1.2fr) minmax(104px,auto) 62px 18px;align-items:center;gap:10px}
  #page .vexp-cat{border-bottom:1px solid rgba(120,130,160,.14)}
  #page .vexp-cat>summary{list-style:none;cursor:pointer;padding:9px 4px;font-size:15px}
  #page .vexp-cat>summary::-webkit-details-marker{display:none}
@@ -91,14 +89,11 @@
 
 @media(min-width:791px){
  html body #app#app #page .vexp-kpi .vexp-var-row{flex-wrap:wrap}
- html body #app#app #page .vexp-cat>summary,html body #app#app #page .vexp-cathead{grid-template-columns:30px 38px minmax(150px,1.5fr) minmax(48px,.8fr) minmax(100px,auto) 62px 16px}
+ html body #app#app #page .vexp-cat>summary{grid-template-columns:30px 38px minmax(150px,1.5fr) minmax(48px,.8fr) minmax(100px,auto) 62px 16px}
  html body #app#app #page .vexp-cat>summary strong{white-space:normal;line-height:1.15;overflow:visible;text-overflow:clip}
 }
 
 @media(min-width:791px){
- html body #app#app #page .vexp-cathead{grid-template-columns:30px 38px minmax(150px,1.5fr) minmax(48px,.8fr) minmax(100px,auto) 62px 16px}
- html body #app#app #page .vexp-cathead span:nth-child(5),html body #app#app #page .vexp-cathead span:nth-child(6){text-align:right}
- html body #app#app #page .vexp-cathead span:nth-child(3){text-align:left}
  body.theme-black #app#app #page .vexp-cat em,body.theme-dark #app#app #page .vexp-cat em,body.theme-black #app#app #page .vexp-sub em{background:rgba(255,255,255,.1)!important;color:var(--vexp-ink)!important}
  html body #app#app #page .vexp-evo>header{flex-wrap:wrap}
 }
@@ -156,7 +151,6 @@ html body #app#app #page .vflow-tabs button.is-on{background:var(--vx-accent-str
  #page .vinc-kpi>div>span:first-child{font-size:clamp(14.5px,1vw,16.5px);font-weight:600}
  #page .vinc-kpi strong{font-size:clamp(24px,2vw,34px);font-weight:700;letter-spacing:-.035em;line-height:1.08;white-space:nowrap;font-variant-numeric:tabular-nums}
  #page .vinc-kpi small{font-size:13.5px;color:var(--vive-text-secondary,var(--vx-mute))}
- #page .vinc-wave{position:absolute;right:-10px;bottom:-8px;width:60%;height:55%;border-radius:60% 0 0 0;opacity:.55;background:linear-gradient(90deg,transparent,var(--w,rgba(240,120,170,.5)))}
  #page .vinc-k1{--w:color-mix(in srgb,var(--lg-accent,#e0457b) 45%,transparent)}#page .vinc-k2{--w:rgba(60,200,140,.5)}#page .vinc-k3{--w:rgba(244,124,156,.5)}#page .vinc-k4{--w:rgba(150,110,240,.5)}
  #page .vinc-grid{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);gap:14px;align-items:stretch}
  #page .vinc-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}

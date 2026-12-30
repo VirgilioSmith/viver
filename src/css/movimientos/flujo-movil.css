@@ -80,7 +80,6 @@
  .vinc .vinc-kpi small{font-size:12px;color:var(--m-mut)}
  .vinc .vinc-kpi-go{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:24px;height:24px;color:var(--m-mut)}
  .vinc .vinc-kpi-go svg{width:15px;height:15px}
- .vinc .vinc-wave{display:none}
  .vinc .vinc-grid,.vinc .vinc-bottom{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--vx-gap-card)}
  .vinc .vinc-comp{justify-items:center}
  .vinc .vinc-donut{width:min(210px,64vw);aspect-ratio:1}
@@ -134,7 +133,6 @@
  .vexp .vexp-sub>span:first-child{grid-area:nm;overflow:hidden;text-overflow:ellipsis}
  .vexp .vexp-sub>.vexp-bar{grid-area:bar}.vexp .vexp-sub>b{grid-area:amt;font-weight:600;white-space:nowrap}
  .vexp .vexp-sub>em{grid-area:pct;font-style:normal;font-size:12px;color:var(--m-mut);text-align:right}
- .vexp .vexp-where h3{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--m-mut)}
  .vexp .vexp-inst{all:unset;box-sizing:border-box;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--m-glass2);box-shadow:inset 0 0 0 1px var(--m-edge);font-size:14px;cursor:pointer;width:100%}
  .vexp .vexp-inst .vexp-iico{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--vx-accent-soft);color:var(--vx-accent-ink)}
  .vexp .vexp-inst .vexp-iico svg{width:18px;height:18px}

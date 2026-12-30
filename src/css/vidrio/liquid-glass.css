@@ -194,11 +194,9 @@ html body #app#app#app#app #v145-payment-center .v252-hero :is(.v245-pay-summary
  border:0!important;box-shadow:none!important;background:transparent!important;
 }
 @media(min-width:791px){
- html body #app#app#app#app :is(.vexp-cat > summary,.vexp-cathead){
+ html body #app#app#app#app .vexp-cat > summary{
   display:grid;gap:var(--vx-pad-sm);grid-template-columns:36px minmax(0,1fr) minmax(28px,.65fr) minmax(104px,auto) 62px 18px!important;
  }
- html body #app#app#app#app .vexp-cathead > span:nth-child(2){text-align:start}
- html body #app#app#app#app .vexp-cathead > span:nth-child(n+4){text-align:end}
 }
 @media(max-width:790px){
  html body #app#app#app#app .vexp-cat > summary{column-gap:8px;row-gap:4px}
@@ -211,7 +209,6 @@ html body #app#app#app#app :is(.v360-pressure-calendar .v942-next30-summary,.v88
 }
 
 /* Las ondas de los KPI se recortan dentro de su superficie. */
-#app #page .vinc-kpi .vinc-wave{inset-inline-end:0;inset-block-end:0}
 
 /* Matriz Jobs: la pregunta ocupa todo el ancho de su tarjeta. */
 .v985-matrix{container-type:inline-size}
