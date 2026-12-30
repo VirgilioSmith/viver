@@ -18899,12 +18899,11 @@ const quickOriginChoiceKey=(id,currency)=>id+':'+currency;
   // Image 4 is the exact visual/structural reference: two groups, 6 + 4 entries.
   /* Explorar: mosaicos de color con una ilustración dibujada con los datos del mes; el buscador va bajo el título. */
   const art=body=>`<svg class="vx2-art" viewBox="0 0 176 112" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false" fill="#fff">${body}</svg>`;
-  const artBars=(values,down)=>{const max=Math.max(1,...values);return art(values.map((v,i)=>{const h=Math.max(8,v/max*84);return `<rect x="${72+i*17}" y="${down?-8:120-h}" width="12" height="${h}" rx="6" opacity="${i===5?.6:.2+i*.03}"/>`}).join(''))};
-  const artLine=values=>{const lo=Math.min(...values),span=Math.max(1,Math.max(...values)-lo),pts=values.map((v,i)=>[50+i*26,74-(v-lo)/span*50]);
-   const path=pts.map(([x,y],i)=>i?`C${x-13} ${pts[i-1][1]} ${x-13} ${y} ${x} ${y}`:`M${x} ${y}`).join('');
-   return art(`<path d="${path}V112H50Z" opacity=".2"/><path d="${path}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>`)};
   const artBubbles=values=>{const max=Math.max(1,...values);return art([[128,40,34],[78,26,24],[160,84,24],[98,78,17]].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${Math.max(9,r*Math.sqrt((values[i]||0)/max))}" opacity="${[.55,.38,.28,.22][i]}"/>`).join(''))};
   const ART={
+   income:art('<path d="M124 10v42M106 36l18 18 18-18M90 56v8a12 12 0 0 0 12 12h44a12 12 0 0 0 12-12v-8" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".42" transform="translate(33 9) scale(.8)"/>'),
+   expenses:art('<path d="M124 52V10M106 28l18-18 18 18M90 56v8a12 12 0 0 0 12 12h44a12 12 0 0 0 12-12v-8" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".42" transform="translate(33 9) scale(.8)"/>'),
+   flow:art('<path d="M122 14v62M102 76h40M90 24h64M90 24 76 50a15 11 0 0 0 28 0zM154 24l-14 26a15 11 0 0 0 28 0z" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".42" transform="translate(34 9) scale(.8)"/>'),
    recurring:art('<g transform="rotate(12 130 50)"><rect x="82" y="6" width="74" height="50" rx="12" opacity=".2"/><rect x="92" y="22" width="74" height="50" rx="12" opacity=".28"/><rect x="102" y="38" width="74" height="50" rx="12" opacity=".5"/></g>'),
    personal:art('<g opacity=".3"><circle cx="100" cy="34" r="17"/><path d="M66 112c0-32 14-54 34-54s34 22 34 54Z"/></g><g opacity=".5"><circle cx="142" cy="44" r="18"/><path d="M106 116c0-30 15-48 36-48s36 18 36 48Z"/></g>'),
    horizon:art('<circle cx="126" cy="46" r="26" opacity=".75"/><path d="M0 74Q44 50 88 70T176 62V112H0Z" opacity=".22"/><path d="M0 92Q50 70 98 88T176 82V112H0Z" opacity=".25"/>'),
@@ -18917,14 +18916,14 @@ const quickOriginChoiceKey=(id,currency)=>id+':'+currency;
     for(const t of db.transactions||[])if(String(t.date||'').startsWith(monthKey())&&t.category)byCategory.set(String(t.category),(byCategory.get(String(t.category))||0)+Math.abs(fx(num(t.amount),t.currency||'DOP')));
     const pending=Math.max(0,people.payable)+Math.max(0,people.receivable);
     /* Ingresos y Egresos de Explorar usan las mismas funciones que las páginas Ingresos y Egresos (vIncMonth / vExpMonth), no monthlyTotals: así coinciden con lo que se ve al abrirlas. */
-    const months=Array.from({length:6},(_,i)=>{const d=dateObj(monthKey()+'-01');d.setMonth(d.getMonth()-(5-i));const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');return {income:vIncMonth(k).total,expense:vExpMonth(k).total}});
-    const net=months.map(m=>m.income-m.expense),pct=plan.percent===null||!Number.isFinite(plan.percent)?null:plan.percent;
+    const income=vIncMonth(monthKey()).total,expense=vExpMonth(monthKey()).total;
+    const pct=plan.percent===null||!Number.isFinite(plan.percent)?null:plan.percent;
     const card=(id,name,value,drawing)=>`<button type="button" class="vx2-card vx2-${id}" ${id==='wrapped'?'data-act="openWrapped"':`data-act="navigate" data-id="${id}"`} aria-label="Abrir ${esc(name)}. ${esc(value)}">${drawing}<strong>${esc(name)}</strong><span class="vx2-val">${esc(value)}</span></button>`;
     const hz=vHzDisplayModel(),due=hz?[...hz.totals.values()]:[],missing=due.reduce((n,x)=>n+x.missing,0),year=monthKey().slice(0,4);
     const cards=[
-      card('income','Ingresos',fmt(months[5].income),artBars(months.map(m=>m.income))),
-      card('expenses','Egresos',fmt(months[5].expense),artBars(months.map(m=>m.expense),true)),
-      card('flow','Neto',fmt(net[5]),artLine(net)),
+      card('income','Ingresos',fmt(income),ART.income),
+      card('expenses','Egresos',fmt(expense),ART.expenses),
+      card('flow','Neto',fmt(income-expense),ART.flow),
       card('budget','Presupuesto',pct===null?'Sin presupuesto':v85Pct(pct)+' utilizado',art(`<g fill="none" stroke="#fff" stroke-width="15" transform="rotate(-90 128 46)"><circle cx="128" cy="46" r="32" opacity=".22"/><circle cx="128" cy="46" r="32" opacity=".65" stroke-linecap="round" pathLength="100" stroke-dasharray="${Math.max(0,Math.min(100,pct||0))} 100"/></g>`)),
       card('register','Movimientos','Todo tu historial',ART.register),
       card('categories','Categorías',byCategory.size+' con actividad',artBubbles([...byCategory.values()].sort((a,b)=>b-a))),
