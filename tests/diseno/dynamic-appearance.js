@@ -52,7 +52,7 @@ async function checkSharedGlass(page,width,mode){
   ['income','.vexp-panel'],
   ['expenses','.vexp-panel'],
   ...(mobile?[]:[['pressure','.v360-pressure-calendar']]),
-  ['register',mobile?'.v708-movements :is(.v708-row-stack,.v708-empty)':'.ledger-card'],
+  ['register',mobile?'.v708-search':'.ledger-card'],
   mobile?['mobilehub','.vx2-card']:['overview','.ff-balance']
  ];
  if(mobile){ /* Presión financiera en móvil va sin caja contenedora: ni fondo ni degradado alrededor del calendario */

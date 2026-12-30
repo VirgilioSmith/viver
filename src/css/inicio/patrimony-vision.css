@@ -32,7 +32,7 @@ html body #app#app .world-patrimony #page .vPatrimony-vision :is(h2,strong) {
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
-html body #app#app .world-patrimony #page .vPatrimony-vision :is(small,p,.analyst-label) {
+html body #app#app .world-patrimony #page .vPatrimony-vision :is(small,p){
   color: #e3edff !important;
   -webkit-text-fill-color: #e3edff !important;
 }
