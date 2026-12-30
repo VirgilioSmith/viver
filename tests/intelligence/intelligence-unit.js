@@ -46,6 +46,8 @@ check('los cambios mensuales comparan SOLO meses completos',(()=>{const r=run({m
 const crit=run({upcoming:[{id:'u1',kind:'card',name:'Visa',date:'2026-11-20',days:-5,amount:5000,amountDop:5000},{id:'u2',kind:'loan',name:'Préstamo',date:'2026-11-27',days:2,amount:3000,amountDop:3000}]});
 check('vencido = crítico y esencial',crit.findings[0].priority==='critical'&&crit.findings[0].essential,crit.findings[0]);
 check('vencimiento próximo = requiere atención',crit.all.some(x=>x.rule==='risk.due-soon'&&x.priority==='attention'));
+const vence=(...d)=>run({upcoming:d.map((days,i)=>({id:'v'+i,kind:'loan',name:'P'+i,date:T,days,amount:3000,amountDop:3000}))}).all.find(x=>x.rule==='risk.due-soon').title;
+check('el título dice el plazo real: hoy, mañana, en N días o el rango si hay varios',/^Vence hoy:/.test(vence(0))&&/^Vence mañana:/.test(vence(1))&&/^Vence en 3 días:/.test(vence(3))&&/^Vencen hoy:/.test(vence(0,0))&&/^Vencen en los próximos 3 días:/.test(vence(0,2)));
 check('las obligaciones ocupan los primeros lugares sobre cualquier motivacional',crit.findings.findIndex(x=>x.priority==='recognition')===-1||crit.findings.findIndex(x=>x.priority==='recognition')>crit.findings.findIndex(x=>x.priority==='critical'));
 const liq=run({position:{liquid:1000,assets:1000,debt:0,net:1000,series:[]},accounts:[{id:'a',name:'C',balanceDop:1000,kind:'checking'}],upcoming:[{id:'u',kind:'loan',name:'P',date:'2026-12-10',days:15,amount:9000,amountDop:9000}]});
 check('liquidez < compromisos 30 días = crítico',liq.all.some(x=>x.rule==='risk.liquidity-vs-30d'&&x.priority==='critical'),rules(liq));

@@ -114,6 +114,15 @@
   const sorted=l=>[...l].sort((a,b)=>lensScore(b)-lensScore(a));
   const micro=ent?list.filter(h=>h.entity&&h.entity.kind===ent.kind&&String(h.entity.id)===String(ent.id)):[];
   return ent?sorted(micro).map(h=>({...h,__micro:true})):sorted(list.filter(h=>!h.entity))};
+ /* Dos motores pueden medir lo mismo (uso del crédito, cobertura de la liquidez): se muestra una sola vez.
+    Si la regla avisa de un riesgo manda la regla; si solo reconoce algo positivo, manda el descubrimiento, que lleva su explicación. */
+ const SAME={'crd.util-good':['credit-headroom',false],'opp.emergency-ok':['liquidity-coverage',false],'opp.emergency-gap':['liquidity-coverage',true],'risk.liquidity-low':['liquidity-coverage',true]};
+ function noDuplicates(findings,discoveries){
+  const titles=new Set();discoveries=discoveries.filter(h=>!titles.has(h.title)&&titles.add(h.title));
+  const types=new Set(discoveries.map(h=>h.type)),dropped=new Set();
+  const kept=findings.filter(f=>{if([...titles].some(t=>f.title.startsWith(t)))return false;const [type,ruleWins]=SAME[f.rule]||[];if(!type||!types.has(type))return true;if(ruleWins)dropped.add(type);return ruleWins});
+  return [kept,discoveries.filter(h=>!dropped.has(h.type))];
+ }
  function rankAll(page,list,d,mods){
   const strat=STRATEGIC.has(page);const c=[];
   for(const h of lensFor(page,d)){const fake={...h,priority:h.valence==='risk'?'attention':h.valence==='positive'?'recognition':'info',title:h.title,modules:h.modules};c.push({item:fake,disc:h,s:lensScore(h)+.4+(h.__micro?3:0)})}
@@ -126,7 +135,8 @@
   if(d)for(const h of d.discoveries){if(h.repeat)continue;const m=h.modules||['overview'],ent=activeEntity();if(!strat&&(!m.some(x=>mods.includes(x))||(ent&&!belongs(h,ent))))continue;
    const fake={...h,priority:h.valence==='risk'?'attention':h.valence==='positive'?'recognition':'info',title:h.title,modules:m};
    c.push({item:fake,disc:h,s:(h.valence==='risk'?2.6:2.3)+(strat?1.8:.6)+(m[0]&&mods.includes(m[0])?.6:0)})}
-  c.sort((a,b)=>b.s-a.s);return c}
+  const kept=new Set(noDuplicates(c.filter(x=>!x.disc).map(x=>x.item),c.filter(x=>x.disc).map(x=>x.disc)).flat());
+  return c.filter(x=>kept.has(x.disc||x.item)).sort((a,b)=>b.s-a.s)}
 
  const rank=(page,list,d,mods)=>rankAll(page,list,d,mods)[0]||null;
  let retry=null;
@@ -240,11 +250,10 @@ const plainLabel=l=>String(l).replace(/^z robustos?$/i,'Distancia a lo habitual'
   const activeMods=mods||MAP[B().page()]||[];const mine=local??forModule(res,activeMods);const ordered=[...mine];
   let disc=null;if(B().page()!=='advanced'&&!local)try{disc=B().discover()}catch(e){console.warn('[Intelligence] discover',e)}
   try{const pk=mods?rank(B().page(),mine,disc,mods):null;if(pk&&!pk.disc){const i=ordered.indexOf(pk.item);if(i>0){ordered.splice(i,1);ordered.unshift(pk.item)}}}catch(_){}
-  const by=p=>ordered.filter(f=>f.priority===p);
-  const lensList=lensFor(B().page(),disc),global=STRATEGIC.has(B().page()),ent=activeEntity();const gl=(disc?disc.discoveries:[]).filter(h=>!h.repeat&&!lensList.some(l=>l.key===h.key)&&(global||((h.modules||[]).some(m=>activeMods.includes(m))&&(!ent||belongs(h,ent)))));const dlist=global?[...gl,...lensList]:[...lensList,...gl];
+  const lensList=lensFor(B().page(),disc),global=STRATEGIC.has(B().page()),ent=activeEntity();const gl=(disc?disc.discoveries:[]).filter(h=>!h.repeat&&!lensList.some(l=>l.key===h.key)&&(global||((h.modules||[]).some(m=>activeMods.includes(m))&&(!ent||belongs(h,ent)))));const [findings,dlist]=noDuplicates(ordered,global?[...gl,...lensList]:[...lensList,...gl]),by=p=>findings.filter(f=>f.priority===p);
   const dsec=dlist.length?`<section class="vi-group"><h3>Descubrimientos<span>${dlist.length}</span></h3>${dlist.map(discCard).join('')}</section>`:'';
   const body=GROUPS.map(([p,l])=>{const a=by(p);const g=a.length?`<section class="vi-group"><h3>${l}<span>${a.length}</span></h3>${a.map(card).join('')}</section>`:'';return (p==='attention'&&(!lensList.length||STRATEGIC.has(B().page()))?g+dsec:g)}).join('').replace(/^$/,'')||(dsec||'<p class="vi-empty">Por ahora no hay nada que destacar. viver Intelligence sigue aprendiendo en silencio y vuelve a evaluar cuando registres o cambies información.</p>');
-  const bodyFinal=((lensList.length&&!STRATEGIC.has(B().page()))||!/Descubrimientos<span>/.test(body))&&dsec?dsec+body:body;   /* en Inicio lo urgente va primero; en cada módulo, lo propio del módulo */
+  const bodyFinal=body!==dsec&&((lensList.length&&!STRATEGIC.has(B().page()))||!/Descubrimientos<span>/.test(body))&&dsec?dsec+body:body;   /* en Inicio lo urgente va primero; en cada módulo, lo propio del módulo */
   return `<div class="vi-layer" data-vi="backdrop"><section class="vi-sheet" role="dialog" aria-modal="true" aria-labelledby="vi-title">
    <header class="vi-head"><button type="button" class="vi-back" data-vi="close" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><div><h2 id="vi-title">${spark}viver Intelligence</h2><p>Observa, relaciona, anticipa y recomienda. No ejecuta pagos ni cambios.</p></div></header>
    <div class="vi-body">${bodyFinal}</div>

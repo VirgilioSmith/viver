@@ -45,6 +45,8 @@ let ok=0,bad=0;const check=(n,c,x)=>{if(c){ok++;console.log('✓',n)}else{bad++;
   await p.click('.vi-strip');await p.waitForTimeout(500);
   const sh=await p.evaluate(()=>{const s=document.querySelector('.vi-sheet');if(!s)return null;const r=s.getBoundingClientRect();return {cards:document.querySelectorAll('.vi-card').length,groups:[...document.querySelectorAll('.vi-group h3')].map(h=>h.childNodes[0].textContent),h:Math.round(r.height),fits:r.bottom<=innerHeight+1&&r.top>=-1,back:!!document.querySelector('.vi-back'),closeX:document.querySelectorAll('.vi-sheet .close').length,meta:document.querySelector('.vi-meta')?.innerText}});
   check(`[${name}] la hoja abre con hallazgos agrupados por prioridad`,!!sh&&sh.cards>=3&&sh.groups[0]==='Crítico',sh);
+  const reps=await p.evaluate(()=>{const t=[...document.querySelectorAll('.vi-card h4')].map(e=>e.textContent);return {t,igual:t.length-new Set(t).size,credito:t.filter(x=>/^Usas solo/.test(x)).length,liquidez:t.filter(x=>/^Tu (liquidez|reserva) cubre/.test(x)).length}});
+  check(`[${name}] ningún hallazgo se repite (títulos, uso del crédito, cobertura de la liquidez)`,reps.igual===0&&reps.credito<=1&&reps.liquidez<=1,reps);
   check(`[${name}] la hoja cabe en pantalla y tiene flecha atrás (sin ×)`,!!sh&&sh.fits&&sh.back&&sh.closeX===0,sh);
   check(`[${name}] la hoja no muestra pie técnico (reglas, milisegundos, interruptores)`,!!sh&&!sh.meta,sh&&sh.meta);
   // por qué
@@ -55,6 +57,10 @@ let ok=0,bad=0;const check=(n,c,x)=>{if(c){ok++;console.log('✓',n)}else{bad++;
   await p.click('.vi-card .vi-act');await p.waitForTimeout(700);
   const after=await p.evaluate(()=>({page:window.__viveIntel.page(),sheet:!!document.querySelector('.vi-sheet')}));
   check(`[${name}] la acción sugerida navega con el sistema real (${target})`,!after.sheet&&!!target,{target,after});
+  // vista que solo tiene descubrimientos: se pintan una vez
+  await p.evaluate(()=>window.__T.go('banks'));await p.waitForTimeout(900);await p.click('.vi-strip');await p.waitForTimeout(400);
+  const bk=await p.evaluate(()=>[...document.querySelectorAll('.vi-card h4')].map(e=>e.textContent));
+  check(`[${name}] Bancos no repite sus descubrimientos`,bk.length>=1&&new Set(bk).size===bk.length,bk);await p.keyboard.press('Escape');
   // aprendizaje: «No me interesa» sobre un hallazgo no esencial lo oculta; sobre uno esencial no
   await p.evaluate(g=>window.__T.go(g),'overview');await p.waitForTimeout(700);await p.click('.vi-strip');await p.waitForTimeout(400);
   const before=await p.evaluate(()=>[...document.querySelectorAll('.vi-card')].map(c=>({k:c.dataset.viKey,ess:c.classList.contains('vi-p-critical')})));

@@ -29,7 +29,7 @@ const open=require('../harness');
      await line.waitFor({timeout:8000});
      assert.equal(await line.count(),1);
      assert.match(await line.innerText(),reading);
-     const heading=await line.evaluate(el=>el.previousElementSibling?.textContent.trim());
+     const heading=await line.evaluate(el=>{const t=el.previousElementSibling;return (t?.querySelector('h1,h2')||t)?.textContent.trim()});
      assert.equal(heading,title);
      await line.click();
      const sheet=p.getByRole('dialog',{name:/viver Intelligence/i});

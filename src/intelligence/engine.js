@@ -234,10 +234,11 @@
    evidence:o.slice(0,4).map(u=>[u.name,fmt(u.amountDop),'vencimientos']),confidence:.95,action:go('Ver compromisos','pressure'),modules:['overview','pressure','cards','loans','recurring','banks','accounts','patrimony'],magnitude:tot,ttl:2,fingerprint:o.map(u=>u.id).join(',')});
  });
  rule('risk.due-soon','risk',c=>{
+  const when=d=>d===0?'hoy':d===1?'mañana':'en '+d+' días';
   const o=(c.snap.upcoming||[]).filter(u=>u.days>=0&&u.days<=3&&num(u.amountDop)>0);if(!o.length)return null;
   const tot=o.reduce((s,u)=>s+num(u.amountDop),0);
   return make(c,{rule:'risk.due-soon',engine:'risk',priority:'attention',essential:true,urgency:80,
-   title:`Vence${o.length===1?'':'n'} en 3 días: ${fmt(tot)}`,explanation:`${o.slice(0,3).map(u=>`${u.name} (${u.days===0?'hoy':u.days===1?'mañana':'en '+u.days+' días'})`).join(', ')}. Tu liquidez ${c.liquid>=tot?'alcanza para cubrirlo':'no alcanza hoy para cubrirlo'}.`,
+   title:`Vence${o.length===1?'':'n'} ${o.every(u=>u.days===o[0].days)?when(o[0].days):'en los próximos 3 días'}: ${fmt(tot)}`,explanation:`${o.slice(0,3).map(u=>`${u.name} (${when(u.days)})`).join(', ')}. Tu liquidez ${c.liquid>=tot?'alcanza para cubrirlo':'no alcanza hoy para cubrirlo'}.`,
    evidence:[...o.slice(0,3).map(u=>[u.name,fmt(u.amountDop),'vencimientos']),['Liquidez disponible',fmt(c.liquid),'cuentas']],confidence:.95,action:go('Ver compromisos','pressure'),modules:['overview','pressure','cards','loans','recurring','banks','accounts'],magnitude:tot,ttl:2,fingerprint:o.map(u=>u.id).join(',')});
  });
  rule('risk.liquidity-vs-30d','risk',c=>{
