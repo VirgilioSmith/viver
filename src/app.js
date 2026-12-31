@@ -2141,8 +2141,12 @@ function vBanksProducts(groups,bankId,f,mobile){
   .sort(([a],[b])=>(a==='cards'?-1:0)-(b==='cards'?-1:0))
   .map(([key])=>vBanksProductRows(key,groups[key],bankId)).join('');
  const values={accounts:vBanksAccountTotal(groups.accounts),cards:f.cardDebt,loans:f.loanDebt,certificates:f.invested};
+ const owedTotal=Math.max(0,values.cards)+Math.max(0,values.loans),ownTotal=Math.max(0,values.accounts)+Math.max(0,values.certificates);
+ const tile=([key,label,glyph])=>{const debt=key==='cards'||key==='loans',total=debt?owedTotal:ownTotal,share=total>0?Math.max(0,values[key])/total*100:0;
+  return `<button type="button" class="${debt?'is-debt':'is-asset'}" data-act="banksPcProducts" data-id="${key}" aria-pressed="${!!ui.vBanksMobileProducts&&current===key}">${icon(glyph)}<span>${label}</span><small aria-label="${groups[key].length} productos">${groups[key].length}</small><strong ${vBanksAmountSize(money(values[key],'DOP',0))}>${money(values[key],'DOP',0)}</strong><em>${groups[key].length===1?'1 producto':groups[key].length+' productos'} · ${share.toFixed(0)}% ${debt?'de la deuda':'de tus activos'}</em><i aria-hidden="true"><b style="width:${share.toFixed(1)}%"></b></i></button>`;};
  return `<section class="vBanks-mobile-products"><h2><button class="vBanksPc-benefits-link" type="button" data-act="banksMobileProducts" aria-expanded="${!!ui.vBanksMobileProducts}">${icon('layers')}Mis productos ${icon('arrow')}</button></h2>
-  <div class="vBanks-mobile-tiles">${V_BANKS_GROUPS.map(([key,label,glyph])=>`<button type="button" data-act="banksPcProducts" data-id="${key}" aria-pressed="${!!ui.vBanksMobileProducts&&current===key}">${icon(glyph)}<small aria-label="${groups[key].length} productos">${groups[key].length}</small><span>${label}</span><strong ${vBanksAmountSize(money(values[key],'DOP',0))}>${money(values[key],'DOP',0)}</strong></button>`).join('')}</div></section>
+  <div class="vBanks-products-totals"><div class="is-asset"><span>Tienes</span><b>${money(ownTotal,'DOP',0)}</b></div><div class="is-debt"><span>Debes</span><b>${money(owedTotal,'DOP',0)}</b></div></div>
+  <div class="vBanks-mobile-tiles">${V_BANKS_GROUPS.map(tile).join('')}</div></section>
   ${ui.vBanksMobileProducts&&current==='all'?lanes:''}`;
 }
 

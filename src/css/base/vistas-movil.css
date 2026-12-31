@@ -67,7 +67,7 @@
  /* Bancos: resultado en acento, productos en lista y retorno sin cajas */
  html body #app#app#app#app#app#app #page#page .vBanks-mobile-hero:not(#v1){padding:20px!important;border:0!important;border-radius:26px!important;background:linear-gradient(150deg,var(--vx-accent-strong),color-mix(in srgb,var(--vx-accent-strong) 72%,#1b1630))!important;box-shadow:none!important}
  html body #app#app#app#app#app#app #page#page .vBanks-mobile-hero:not(#v1)::before,html body #app#app#app#app#app#app #page#page .vBanks-mobile-hero:not(#v1)::after{content:none!important}
- html body #app#app#app#app#app#app #page#page .vBanks-mobile-hero:not(#v1) .vBanks-net-art,html body #app#app#app#app#app#app #page#page .vBanks-mobile-hero:not(#v1) .vBanks-icon-definition{display:none!important}
+ html body #app#app#app#app#app#app #page#page .vBanks-mobile-hero:not(#v1) .vBanks-icon-definition{display:none!important}
  html body #app#app#app#app#app#app #page#page .vBanks-mobile-hero:not(#v1) :is(small,strong,dt,dd,.vBanks-mobile-utilization>span,.vdelta-lbl):not(#v1){color:#fff!important}
  html body #app#app#app#app#app#app #page#page .vBanks-mobile-hero:not(#v1) .vBanks-mobile-net strong{font-size:clamp(30px,9.4vw,38px)!important;letter-spacing:-.02em}
  html body #app#app#app#app#app#app #page#page .vBanks-mobile-hero:not(#v1) dl{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:14px 12px!important;margin:16px 0 0!important;padding:16px 0 0!important;border:0!important;border-top:1px solid rgba(255,255,255,.2)!important}
