@@ -46114,3 +46114,6 @@ html body #app#app#app#app .v371-return-tile>.v371-fee-paid{grid-column:1/-1;fon
 .v-soma-modal h3{margin:18px 0 2px;font-size:16px}.v-soma-modal p{margin:0 0 10px;font-size:13px;color:var(--muted,#697893)}
 .v-soma-acciones{display:grid;gap:8px;margin-top:18px}.v-soma-acciones .btn{width:100%;min-height:48px;justify-content:center}
 @media(min-width:791px){.v-soma-aviso{max-width:560px}.v-soma-acciones{grid-template-columns:1fr 1fr}.v-soma-acciones .btn.ghost{order:-1}}
+.v-soma-barra{display:block;height:5px;margin-top:5px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--vive-theme-color,#7565ee) 15%,transparent)}.v-soma-barra i{display:block;height:100%;border-radius:9px;background:var(--vive-theme-color,#7565ee)}
+.v-soma-fila[aria-pressed=true]{border-color:var(--vive-theme-color,#7565ee)}.v-soma-fila[data-lugar]:disabled{opacity:.55;border-color:var(--line,rgba(125,125,125,.22));background:transparent}
+@media(min-width:791px){.v-soma-lineas{display:flex;gap:12px}.v-soma-lineas>.v-soma-aviso{flex:1}}

@@ -1449,6 +1449,7 @@ function mobileHome(){
  return `<div class="vive-mobile-home vive-mobile-home-essential" data-mobile-experience="${vis?'vision':'claridad'}">
    <div class="vive-mobile-greeting v51-executive-greeting"><div class="v732-heading-line v1302-home-controls"><label class="v732-period"><span>${sanitize(dateObj((ui.month||today().slice(0,7))+'-01').toLocaleDateString('es-DO',{month:'long',year:'numeric'}))}</span><input id="monthFilter" type="month" value="${sanitize(ui.month||today().slice(0,7))}" aria-label="Período de análisis"></label></div></div>
    ${gastosSomaAviso()}
+   ${metasSomaAviso()}
    ${v242BalancePanel}
    ${v412PremiumMobileWidgets()}
    ${v105Config().visible.includes('applePayInbox')&&v5ApplePayPending().length?v7ApplePayMobileWidget():''}
@@ -4361,7 +4362,7 @@ function overview(){
 
  return `<div class="ff-dashboard summary-space">
   <div class="ff-dashboard-tools"><div class="ff-dashboard-filters"><label class="ff-month-filter" title="Cambiar mes de análisis">${icon('calendar')} <input id="monthFilterDash" data-month-filter type="month" value="${ui.month}" aria-label="Mes de análisis"></label></div></div>
-  ${gastosSomaAviso()}
+  <div class="v-soma-lineas">${gastosSomaAviso()}${metasSomaAviso()}</div>
   <div class="ff-dashboard-grid v105-grid">
    <section class="ff-balance ff-tile v152-position-reference" aria-label="Tu posición financiera"><div class="ff-balance-header ff-executive-header"><div><div class="ff-label">Tu posición financiera</div><button type="button" data-act="v186Deep" data-id="net" class="ff-pos-amount v186-position-trigger ${allNet<-.005?'v176-net-negative':allNet>.005?'v176-net-positive':''}">${money(allNet,'DOP',2)}</button><p>Liquidez + certificados + préstamos por cobrar − todas las deudas. RD$/US$ ${db.settings.fxAcknowledged?'al cambio configurado':'a un cambio sin confirmar'}.</p></div></div><div class="ff-position-divider"></div><div class="ff-bubbles ff-executive-bubbles"><button class="ff-bubble" data-act="v186Deep" data-id="liquidity" data-chart-tip="LIQUIDEZ|Valor exacto: ${money(totalFunds,'DOP',2)}|Cuentas y efectivo RD$: ${money(fundsDOP,'DOP',2)}|Cuentas y efectivo US$: ${money(fundsUSD,'USD',2)}|Equivalente US$ en RD$: ${money(fx(fundsUSD,'USD'),'DOP',2)}"><span class="bubble-amount">${bubbleMoney(totalFunds)}</span>${v105BubblePercent(totalFunds,yoy.position?.liquid,yoy)}<small>Liquidez</small></button><button class="ff-bubble featured" data-act="v186Deep" data-id="debt" data-chart-tip="DEUDAS TOTALES|Valor exacto: ${money(allDebt,'DOP',2)}|Tarjetas RD$: ${money(cardDebtDOP,'DOP',2)}|Tarjetas US$: ${money(cardDebtUSD,'USD',2)}|Préstamos y otras deudas: ${money(totalLoanDebt()+personalDue,'DOP',2)}"><span class="bubble-amount">${bubbleMoney(allDebt)}</span>${v105BubblePercent(allDebt,yoy.position?.debt,yoy,true)}<small>Deudas totales</small></button><button class="ff-bubble ${allNet<0?'ff-bubble-negative':''}" data-act="v186Deep" data-id="net" data-chart-tip="POSICIÓN NETA|Valor exacto: ${money(allNet,'DOP',2)}|Liquidez: ${money(totalFunds,'DOP',2)}|Certificados y por cobrar: ${money(totalCertificates()+personalReceivable,'DOP',2)}|Deudas totales: ${money(allDebt,'DOP',2)}"><span class="bubble-amount">${bubbleMoney(allNet)}</span>${v105BubblePercent(allNet,yoy.position?.net,yoy)}<small>Posición neta</small></button></div><div class="ff-balance-actions"><button data-act="newTransaction" data-type="income">${icon('up')} Recibir dinero</button><button class="dark" data-act="newTransaction" data-type="expense">${icon('down')} Registrar egreso</button></div></section>
    <aside role="region" data-v105-widget="commitments" class="ff-activity ff-obligations" aria-label="Desglose de compromisos"><div class="ff-panel-top"><div><h2>Compromisos</h2><p>¿Cuánto tienes por pagar?</p></div><button class="ff-black-btn" data-act="navigate" data-id="pressure">Ver todo ${icon('arrow')}</button></div><div class="ff-obligation-total"><div class="v82-total-top"><small>COMPROMISOS DEL MES · RD$ EQUIVALENTE</small>${v82CapacityBadge(monthlyTotal)}</div><strong title="Compromisos del mes: ${money(monthlyTotal,'DOP',2)}">${money(monthlyTotal)}</strong>${monthCommit.overdue>0?`<span>+ ${money(monthCommit.overdue)} vencido anterior</span>`:''}</div><div class="ff-obligation-list">${dueRows}</div>${qPopover}</aside>
@@ -16899,7 +16900,7 @@ function gastosSomaPendientes(){
 /* Mismo importe en pesos y como mucho cinco días de diferencia: probablemente es el mismo gasto. */
 const gastosSomaParecidos=g=>(db.transactions||[]).filter(t=>!t.deleted&&!t.somaId&&['expense','card_charge'].includes(t.type)&&(t.currency||'DOP')==='DOP'&&Math.abs(num(t.amount)-g.monto)<.01&&Math.abs(diffDays(t.date,g.fecha))<=5).slice(0,3);
 function gastosSomaAviso(){
- gastosSomaLeer();const p=gastosSomaPendientes();if(!p.length)return '';
+ gastosSomaLeer();metasSomaLeer();const p=gastosSomaPendientes();if(!p.length)return '';
  return `<button type="button" class="v-soma-aviso" data-soma-gastos="lista"><span class="v-soma-ico">${icon('heart2')}</span><span class="v-soma-txt"><b>${p.length} por confirmar</b><small>${p.length===1?'Gasto':'Gastos'} de soma</small></span><strong>${money(p.reduce((a,x)=>a+x.monto,0),'DOP',2).replace('.00','')}</strong>${icon('arrow')}</button>`;
 }
 function gastosSomaAbrir(id=''){
@@ -16940,7 +16941,77 @@ document.addEventListener('click',e=>{
   });
  }
 },true);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ui.page==='overview')gastosSomaLeer()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ui.page==='overview'){gastosSomaLeer();metasSomaLeer()}});
+/* Metas creadas en soma. Vive solo aporta el dinero: el titular dice en qué cuenta o certificado guarda para cada una y su saldo es lo ahorrado.
+   Ese total vuelve a soma en soma_registros (ajustes/ahorro-<meta>); la meta misma no se toca. */
+const metasSoma={uid:'',hasta:0,filas:[],enSoma:null};
+async function metasSomaLeer(){
+ const uid=f33User?.id;if(!uid||!f33Api||(metasSoma.uid===uid&&Date.now()<metasSoma.hasta))return;
+ if(metasSoma.uid!==uid)Object.assign(metasSoma,{uid,filas:[],enSoma:null});metasSoma.hasta=Date.now()+60000;
+ try{
+  const tabla=()=>f33Api.from('soma_registros').select('id,datos').eq('user_id',uid).eq('borrado',false);
+  const [g,a]=await Promise.all([tabla().eq('tipo','goals'),tabla().eq('tipo','ajustes')]);
+  if(g.error||a.error||metasSoma.uid!==uid)return;
+  const antes=JSON.stringify(metasSoma.filas);
+  metasSoma.filas=(g.data||[]).map(({id,datos:d})=>({id:String(id),nombre:String(d?.title||'').trim()||'Meta',objetivo:Math.max(0,rnd(num(d?.target))),anotado:Math.max(0,rnd(num(d?.saved))),pausa:d?.status==='pausada'})).sort((x,y)=>x.pausa-y.pausa||x.nombre.localeCompare(y.nombre,'es'));
+  metasSoma.enSoma=Object.fromEntries((a.data||[]).filter(x=>String(x.id).startsWith('ahorro-')).map(x=>[String(x.id).slice(7),num(x.datos?.v)]));
+  if(antes!==JSON.stringify(metasSoma.filas)&&ui.page==='overview'&&!document.querySelector('#modal-root')?.firstElementChild)render();
+  metasSomaEnviar();
+ }catch(err){console.warn('Metas de soma no disponibles:',err?.message||err)}
+}
+const metasSomaLista=()=>metasSoma.uid&&metasSoma.uid===f33User?.id?metasSoma.filas:[];
+/* Cuentas abiertas y certificados vigentes, con su saldo en pesos al cambio configurado. */
+function metasSomaLugares(){
+ return [...(db.accounts||[]).filter(a=>!a.archived&&!a.hidden).map(a=>({id:'cuenta:'+a.id,nombre:a.name||'Cuenta',banco:bank(a.bankId)?.name||'',ico:'wallet',monto:Math.max(0,rnd(fx(getAccountBalance(a),a.currency)))})),
+  ...(db.certificates||[]).filter(c=>!c.archived).map(c=>({id:'certificado:'+c.id,nombre:c.name||'Certificado',banco:bank(c.bankId)?.name||'',ico:'layers',monto:Math.max(0,rnd(fx(certificateCapital(c),c.currency)))}))];
+}
+function metasSomaEstado(m,lugares=metasSomaLugares()){
+ const lugar=lugares.find(l=>l.id===(db.settings.somaMetas||{})[m.id])||null,monto=lugar?lugar.monto:m.anotado;
+ return {lugar,monto,pct:m.objetivo>0?Math.min(100,Math.floor(monto/m.objetivo*100)):null};
+}
+async function metasSomaEnviar(){
+ /* Solo con las finanzas ya cargadas: con la base a medias el saldo saldría en cero. */
+ const uid=metasSoma.uid,enSoma=metasSoma.enSoma;if(!enSoma||f33Phase!=='ready'||f33User?.id!==uid)return;
+ const lugares=metasSomaLugares(),filas=[],fila=(id,datos,borrado)=>filas.push({user_id:uid,tipo:'ajustes',id:'ahorro-'+id,datos,borrado}),valor={};
+ for(const m of metasSoma.filas){const e=metasSomaEstado(m,lugares);if(e.lugar)valor[m.id]=e.monto}
+ for(const id in valor)if(enSoma[id]!==valor[id])fila(id,{v:valor[id]},false);
+ for(const id in enSoma)if(!(id in valor))fila(id,{},true);
+ if(!filas.length)return;
+ try{const r=await f33Api.from('soma_registros').upsert(filas,{onConflict:'user_id,tipo,id'});if(!r.error&&metasSoma.uid===uid)metasSoma.enSoma=valor}
+ catch(err){console.warn('No se pudo avisar a soma:',err?.message||err)}
+}
+const metasSomaMonto=v=>money(Math.floor(v),'DOP',0);
+const metasSomaTexto=(m,e)=>m.objetivo?`${metasSomaMonto(e.monto)} de ${metasSomaMonto(m.objetivo)}`:e.monto?`${metasSomaMonto(e.monto)} ahorrados`:'Sin monto';
+const metasSomaBarra=e=>e.pct===null?'':`<span class="v-soma-barra" role="img" aria-label="${e.pct}% ahorrado"><i style="width:${e.pct}%"></i></span>`;
+function metasSomaAviso(){
+ const todas=metasSomaLista().filter(m=>!m.pausa&&m.objetivo>0);if(!todas.length)return '';
+ const lugares=metasSomaLugares(),ahorrado=rnd(todas.reduce((a,m)=>a+Math.min(m.objetivo,metasSomaEstado(m,lugares).monto),0)),objetivo=rnd(todas.reduce((a,m)=>a+m.objetivo,0)),e={monto:ahorrado,pct:Math.floor(ahorrado/objetivo*100)};
+ return `<button type="button" class="v-soma-aviso" data-soma-metas="lista"><span class="v-soma-ico">${icon('star')}</span><span class="v-soma-txt"><b>${todas.length===1?sanitize(todas[0].nombre):todas.length+' metas'}</b><small>${metasSomaTexto({objetivo},e)}</small>${metasSomaBarra(e)}</span><strong>${e.pct}%</strong>${icon('arrow')}</button>`;
+}
+function metasSomaAbrir(id=''){
+ const metas=metasSomaLista(),m=metas.find(x=>x.id===id)||(metas.length===1?metas[0]:null),root=document.getElementById('modal-root');if(!root||!metas.length)return;
+ const lugares=metasSomaLugares(),enlaces=db.settings.somaMetas||{};
+ const ficha=(x,attr)=>{const e=metasSomaEstado(x,lugares);return `<button type="button" class="v-soma-fila" ${attr}><span class="v-soma-ico">${icon('star')}</span><span class="v-soma-txt"><b>${sanitize(x.nombre)}</b><small>${metasSomaTexto(x,e)}${x.pausa?' · En pausa':''}</small>${metasSomaBarra(e)}</span>${e.pct===null?'':`<strong>${e.pct}%</strong>`}</button>`};
+ let cuerpo=metas.map(x=>ficha(x,`data-soma-metas="ver" data-id="${sanitize(x.id)}"`)).join('');
+ if(m){
+  const actual=metasSomaEstado(m,lugares).lugar;
+  cuerpo=`${ficha(m,'disabled')}<h3>¿Dónde guardas para esta meta?</h3><p>Su saldo será lo ahorrado, aquí y en soma.</p>${lugares.map(l=>{
+   const de=metas.find(x=>x.id!==m.id&&enlaces[x.id]===l.id),si=actual?.id===l.id;
+   return `<button type="button" class="v-soma-fila" data-soma-metas="enlazar" data-id="${sanitize(m.id)}" data-lugar="${sanitize(l.id)}" aria-pressed="${si}" ${de?'disabled':''}><span class="v-soma-ico">${icon(si?'check':l.ico)}</span><span class="v-soma-txt"><b>${sanitize(l.nombre)}</b><small>${de?`Ya es de «${sanitize(de.nombre)}»`:sanitize(l.banco)}</small></span><strong>${metasSomaMonto(l.monto)}</strong></button>`}).join('')||'<p>Aún no tienes cuentas registradas.</p>'}
+  ${actual?`<div class="v-soma-acciones"><button type="button" class="btn ghost" data-soma-metas="soltar" data-id="${sanitize(m.id)}">Quitar de esta cuenta</button></div>`:''}`;
+ }
+ root.innerHTML=`<div class="modal-layer v8-inbox-layer" data-backdrop="true"><section class="modal v8-inbox-modal v-soma-modal" role="dialog" aria-modal="true" aria-label="Metas de soma"><header class="modal-head"><h2>${m?'Mi meta':'Mis metas'}</h2><button type="button" class="close" data-act="closeModal" aria-label="Cerrar">×</button></header><div class="v8-inbox-list">${cuerpo}</div></section></div>`;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest?.('[data-soma-metas]');if(!b)return;e.preventDefault();e.stopPropagation();
+ const accion=b.dataset.somaMetas,id=b.dataset.id;
+ if(accion==='lista'||accion==='ver'){metasSomaAbrir(id);return}
+ if(!metasSomaLista().some(x=>x.id===id)){closeModal();render();return}
+ const antes=db.settings.somaMetas,nuevo={...(antes||{})};if(accion==='enlazar')nuevo[id]=b.dataset.lugar;else delete nuevo[id];
+ db.settings.somaMetas=nuevo;
+ if(persist()===false){if(antes)db.settings.somaMetas=antes;else delete db.settings.somaMetas;toast('No se pudo guardar. Vuelve a intentarlo.');return}
+ closeModal();render();toast(accion==='enlazar'?'Listo: soma también lo verá.':'Meta sin cuenta.');metasSomaEnviar();
+},true);
 function v212PossibleDuplicate(e,date){ // devuelve el movimiento parecido, si existe
  const amount=Number(e.amount),merchant=String(e.merchant||'').toLocaleLowerCase('es').trim();
  return db.transactions.find(t=>t.cardId===e.instrument_id&&t.type==='card_charge'&&t.currency===e.currency&&t.date===date&&Math.abs(num(t.amount)-amount)<0.01&&(String(t.payee||'').toLocaleLowerCase('es').includes(merchant)||String(t.note||'').toLocaleLowerCase('es').includes(merchant)));
