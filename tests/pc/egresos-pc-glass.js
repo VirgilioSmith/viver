@@ -19,9 +19,9 @@ async function fixture(p){
   d.incomeSchedules=[{id:'sch-1',name:'Nómina prueba',kind:'formal',currency:'DOP',frequency:'monthly'}];
   const base={currency:'DOP',accountId:acc.id};
   d.transactions=[
-   {...base,id:'e1',type:'expense',date:month+'-03',amount:10000,category:'Vivienda',subcategory:'Alquiler'},
+   {...base,id:'e1',type:'expense',date:month+'-03',amount:10000,category:'Hogar',subcategory:'Alquiler'},
    {...base,id:'e2',type:'expense',date:month+'-04',amount:3000,category:'Alimentación',subcategory:'Supermercado'},
-   {...base,id:'e3',type:'expense',date:prev+'-04',amount:8000,category:'Vivienda',subcategory:'Alquiler'},
+   {...base,id:'e3',type:'expense',date:prev+'-04',amount:8000,category:'Hogar',subcategory:'Alquiler'},
    {...base,id:'i1',type:'income',date:month+'-05',amount:80000,category:'Salario y nómina',incomeScheduleId:'sch-1',payrollSnapshot:{gross:90578,afp:1000,sfs:1677,isr:7268,other:633,generalOther:633,companyItems:[]}}
   ].map(x=>({...x,created:x.date+'T10:00:00Z'}));
   t.ui().month=month;t.ui().expenseRange='month';t.inv();
@@ -56,23 +56,23 @@ async function run(browser,{theme,palhex,width=1440,height=900,shot}){
  assert.equal(k[3],'25.2%',`[${tag}] peso sobre ingresos = 22,578 / (80,000 neto + 9,578 retenido) = 26.0%: ${k[3]}`);
  ok(/Gasto reconocido \/ ingreso reconocido/.test(await p.locator('.vexp-kpi-4').innerText()),'texto del KPI');
  const cat=n=>p.locator('.vexp-cat',{hasText:n}).first();
- for(const [c,amt] of [['Impuestos y comisiones',7268],['Salud',1677],['Otros gastos',633]]){
+ for(const [c,amt] of [['Impuestos y comisiones',7268],['Mi salud',1677],['Otros gastos',633]]){
   const row=cat(c);ok(await row.count()===1,`categoría ${c} presente`);
   assert.equal(num(await row.locator('summary b').innerText()),amt,`[${tag}] ${c} = ${amt}`);
  }
  // expandir / contraer y subcategorías
- await cat('Salud').locator('summary').click();ok(await cat('Salud').evaluate(e=>e.open),'expande');
- ok(/Seguro médico/.test(await cat('Salud').innerText()),'subcategoría Seguro médico (SFS / ARS)');
- const subs=await cat('Salud').locator('.vexp-sub b').allInnerTexts();ok(Math.abs(subs.reduce((n,x)=>n+num(x),0)-1677)<.01,'subcategorías suman su categoría');
- ok(/100\.0%/.test(await cat('Salud').locator('.vexp-sub em').first().innerText()),'subcategoría única = 100% de su categoría');
- await cat('Salud').locator('summary').click();ok(!(await cat('Salud').evaluate(e=>e.open)),'contrae');
+ await cat('Mi salud').locator('summary').click();ok(await cat('Mi salud').evaluate(e=>e.open),'expande');
+ ok(/Seguro médico/.test(await cat('Mi salud').innerText()),'subcategoría Seguro médico (SFS / ARS)');
+ const subs=await cat('Mi salud').locator('.vexp-sub b').allInnerTexts();ok(Math.abs(subs.reduce((n,x)=>n+num(x),0)-1677)<.01,'subcategorías suman su categoría');
+ ok(/100\.0%/.test(await cat('Mi salud').locator('.vexp-sub em').first().innerText()),'subcategoría única = 100% de su categoría');
+ await cat('Mi salud').locator('summary').click();ok(!(await cat('Mi salud').evaluate(e=>e.open)),'contrae');
  await cat('Otros gastos').locator('summary').click();
  ok(!/AFP/.test(await p.locator('#page').innerText()),'AFP es ahorro previsional: no aparece como gasto');
  // filtros fijas / variables
  await p.locator('.vexp-kind button',{hasText:'Fijas'}).click();
- ok(await cat('Vivienda').count()===1&&await cat('Alimentación').count()===0,'Fijas: Vivienda sí, Alimentación no');
+ ok(await cat('Hogar').count()===1&&await cat('Alimentación').count()===0,'Fijas: Hogar (alquiler) sí, Alimentación no');
  await p.locator('.vexp-kind button',{hasText:'Variables'}).click();
- ok(await cat('Alimentación').count()===1&&await cat('Vivienda').count()===0,'Variables: Alimentación sí, Vivienda no');
+ ok(await cat('Alimentación').count()===1&&await cat('Hogar').count()===0,'Variables: Alimentación sí, Hogar (alquiler) no');
  await p.locator('.vexp-kind button',{hasText:'Todas'}).click();
  // variación sin flechas
  const varText=await p.locator('.vexp-kpi-1 .vexp-var-row').innerText();ok(/vs mes anterior/.test(varText)&&!/[▲▼↑↓]/.test(varText),'variación sin flechas');

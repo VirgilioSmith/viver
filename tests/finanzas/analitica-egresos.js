@@ -15,7 +15,7 @@ const pw=require('playwright');const open=require('../harness');
   if(!sch){sch={id:'sch-prueba',name:'Empleo de prueba',kind:'formal',currency:'DOP',frequency:'monthly',active:true};db.incomeSchedules=[sch]}
   const acc=db.accounts.find(a=>a.currency==='DOP'&&!a.archived);
   db.transactions.push({id:'tx-nomina-prueba',type:'income',date:'2026-09-05',amount:89090,currency:'DOP',accountId:acc.id,category:'Salario y nómina',subcategory:'Salario',note:'Nómina simulada',incomeScheduleId:sch.id,payrollSnapshot:{kind:'formal',gross:100000,afp:2870,sfs:3040,isr:5000,generalOther:0,companyItems:[]}});
-  db.transactions.push({id:'tx-futuro-prueba',type:'expense',date:'2026-11-20',amount:77777,currency:'DOP',accountId:acc.id,category:'Vivienda',note:'Gasto con fecha futura'});
+  db.transactions.push({id:'tx-futuro-prueba',type:'expense',date:'2026-11-20',amount:77777,currency:'DOP',accountId:acc.id,category:'Hogar',note:'Gasto con fecha futura'});
   window.__T.inv();window.__T.go2('advanced');
  });
  await p.waitForTimeout(900);
@@ -43,7 +43,7 @@ const pw=require('playwright');const open=require('../harness');
  check(Math.abs(r.te.cells[12]-expYear)<.01,'TOTAL EGRESOS fila '+r.te.cells[12]+' ≠ '+expYear);
  check(Math.abs(r.te.cells[13]-expYear/r.obs)<.01,'Promedio egresos '+r.te.cells[13]+' ≠ '+expYear/r.obs);
  check(Math.abs(r.ti.total-incYear)<.01,'Total tabla ingresos '+r.ti.total+' ≠ '+incYear);
- check(r.te.cats.includes('Salud')&&r.te.cats.includes('Impuestos y comisiones'),'Retenciones (SFS/ISR) no aparecen como egreso: '+r.te.cats);
+ check(r.te.cats.includes('Mi salud')&&r.te.cats.includes('Impuestos y comisiones'),'Retenciones (SFS/ISR) no aparecen como egreso: '+r.te.cats);
  check(!r.te.cats.includes('Ahorro previsional'),'AFP no debe contarse como gasto');
  check(r.exp[8]>=8040,'Septiembre debe incluir SFS+ISR (8,040)');
  check(!errors.length,'Errores de página: '+errors.join(' | '));

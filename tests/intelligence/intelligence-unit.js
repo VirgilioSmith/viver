@@ -2,7 +2,7 @@
 const I=require('../../src/intelligence/engine.js');
 let ok=0,bad=0;const check=(n,c,x)=>{if(c){ok++;console.log('✓',n)}else{bad++;console.log('✗ FAIL',n,x===undefined?'':JSON.stringify(x).slice(0,300))}};
 const T='2026-11-25';
-const month=(ym,income,expense,extra={})=>({ym,partial:false,income,expense,interest:0,expenseBy:{Vivienda:expense*.4,Alimentación:expense*.3,Transporte:expense*.3},incomeBy:{Salario:income},txCount:10,...extra});
+const month=(ym,income,expense,extra={})=>({ym,partial:false,income,expense,interest:0,expenseBy:{Hogar:expense*.4,Alimentación:expense*.3,Transporte:expense*.3},incomeBy:{Salario:income},txCount:10,...extra});
 const base=(o={})=>({today:T,fx:60,dayOfMonth:25,daysInMonth:30,txCount:60,hasUsd:false,
  months:[month('2026-05',100000,70000),month('2026-06',100000,72000),month('2026-07',100000,71000),month('2026-08',100000,70000),month('2026-09',100000,73000),month('2026-10',100000,72000),{...month('2026-11',60000,40000),partial:true}],
  accounts:[{id:'a',name:'Cuenta',balanceDop:400000,kind:'checking'}],cards:[],cardsNoLimit:[],cardDebtDop:0,loans:[],loanInstallmentsDop:0,
@@ -109,7 +109,7 @@ check('expiran: un hallazgo vencido no se muestra',(()=>{const r=I.analyze(base(
 const texts=run({upcoming:[{id:'u1',kind:'card',name:'Visa',date:'2026-11-20',days:-5,amount:5000,amountDop:5000}],cards:[{id:'c1',name:'Visa',limit:10000,limitDop:10000,debt:9500,debtDop:9500,util:95}],budget:{allocated:1000,spent:2000,percent:200}},{v:1,fb:{},hidden:{},prefs:{life:true}}).all.map(x=>x.title+' '+x.explanation).join(' ').toLowerCase();
 check('lenguaje no alarmista ni culpabilizante',!/(desastre|irresponsable|culpa|vergüenza|peligro inminente|ruina|fracaso)/.test(texts));
 check('no hace diagnósticos ni infiere emociones',!/(ansiedad|depresi|estrés|estres|adicci|compulsiv|te sientes)/.test(texts.replace('no se infiere nada sobre cómo te sientes',''))&&true);
-const lifeOff=run({},{v:1,fb:{},hidden:{},prefs:{life:false}}),lifeOn=run({months:[month('2026-09',100000,60000,{expenseBy:{Entretenimiento:6000,Vivienda:54000}}),month('2026-10',100000,60000,{expenseBy:{Entretenimiento:6000,Vivienda:54000}}),{...month('2026-11',1,1),partial:true}]},{v:1,fb:{},hidden:{},prefs:{life:true}});
+const lifeOff=run({},{v:1,fb:{},hidden:{},prefs:{life:false}}),lifeOn=run({months:[month('2026-09',100000,60000,{expenseBy:{'Vivir la experiencia':6000,Hogar:54000}}),month('2026-10',100000,60000,{expenseBy:{'Vivir la experiencia':6000,Hogar:54000}}),{...month('2026-11',1,1),partial:true}]},{v:1,fb:{},hidden:{},prefs:{life:true}});
 check('lecturas de vida: apagadas por defecto',!lifeOff.all.some(x=>x.engine==='life'));
 check('lecturas de vida: solo con permiso explícito',lifeOn.all.some(x=>x.engine==='life'),rules(lifeOn));
 check('«¿Por qué lo veo?» incluye evidencia, tipo y vigencia',(()=>{const w=I.engines.narrative.why(crit.findings[0]);return /Evidencia/.test(w)&&/Vigente hasta/.test(w)&&/Observado|Proyección|Interpretación/.test(w)})());

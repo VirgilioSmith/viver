@@ -226,14 +226,10 @@
 
   /* ---------- Prioridades de vida (Inicio: «Las cuatro prioridades» y «Tu espejo financiero») ---------- */
   const TIPOS_GASTO = ['expense', 'card_charge', 'card_refund'];
-  const esExperiencia = (cat, sub) => cat === 'Viajes' || (cat === 'Entretenimiento' && sub !== 'Streaming' && sub !== 'Videojuegos');
   /* Prioridad a la que pertenece un gasto, o null. Una sola definición para sumar y para listar los movimientos. */
-  const prioridadDe = (cat, sub) =>
-    cat === 'Salud' ? 'salud'
-      : cat === 'Regalos y donaciones' && sub === 'Donaciones' ? 'projimo'
-        : esExperiencia(cat, sub) ? 'experiencias'
-          : cat === 'Educación' ? 'invertir' : null;
-  const perteneceAPrioridad = (t, id) => !!t && !t.deleted && TIPOS_GASTO.includes(t.type) && prioridadDe(t.category, t.subcategory) === id;
+  const PRIORIDAD_DE = { 'Mi salud': 'salud', 'Ayudar al prójimo': 'projimo', 'Vivir la experiencia': 'experiencias', Educación: 'invertir' };
+  const prioridadDe = (cat) => (Object.hasOwn(PRIORIDAD_DE, cat || '') ? PRIORIDAD_DE[cat] : null);
+  const perteneceAPrioridad = (t, id) => !!t && !t.deleted && TIPOS_GASTO.includes(t.type) && prioridadDe(t.category) === id;
   /* Fecha del último gasto real de una prioridad hasta `hasta` (inclusive); null si no hay. */
   const ultimoGastoPrioridad = (movimientos, id, hasta) => {
     let ultima = null;
@@ -271,11 +267,11 @@
     return rnd(total);
   };
   /* Cálculo completo de los dos widgets. Todo en RD$; recibe lo ya registrado y no consulta nada. */
-  const prioridadesVida = ({ mes, por = {}, sub = {}, nomina = {}, movimientos = [], cuentas = [], cuentasAhorro = [], certificados = [], fondeados = [], metas = {}, ultimaSalud = null, tasa = 0 }) => {
+  const prioridadesVida = ({ mes, por = {}, nomina = {}, movimientos = [], cuentas = [], cuentasAhorro = [], certificados = [], fondeados = [], metas = {}, ultimaSalud = null, tasa = 0 }) => {
     const neto = (cat) => Math.max(0, rnd(num(por[cat]) - num(nomina[cat])));
-    const salud = neto('Salud'), invertir = neto('Educación'), tecnologia = neto('Tecnología');
-    const projimo = Math.max(0, rnd(sub['Regalos y donaciones||Donaciones']));
-    const experiencias = Math.max(0, rnd(neto('Viajes') + neto('Entretenimiento') - num(sub['Entretenimiento||Streaming']) - num(sub['Entretenimiento||Videojuegos'])));
+    const salud = neto('Mi salud'), invertir = neto('Educación'), tecnologia = neto('Tecnología');
+    const projimo = neto('Ayudar al prójimo');
+    const experiencias = neto('Vivir la experiencia');
     const configurado = (cuentasAhorro || []).length > 0 || (certificados || []).length > 0;
     const ahorro = configurado ? ahorroDelMes({ mes, movimientos, cuentas, cuentasAhorro, certificados, fondeados, tasa }) : null;
     const meta = (k) => (num(metas[k]) > 0 ? rnd(metas[k]) : null);

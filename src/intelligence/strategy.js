@@ -214,7 +214,7 @@
  /* ==========================================================================
     SOMBRA / PARADOJAS / MARIPOSA / TENDENCIA LENTA / EXCEPCIÓN→HÁBITO / COINCIDENCIA TEMPORAL
     ========================================================================== */
- const FIXED=/vivienda|servicios|seguro|deuda|educaci|salud|transporte|impuesto/i;
+ const FIXED=/hogar|servicios|seguro|deuda|educaci|salud|transporte|impuesto/i;
  const Hh=o=>Object.assign({kind:'fact',valence:'neutral',urgency:.2,impact:0,modules:['overview'],category:'habits',alternatives:[],evidence:[],minSeen:2},o);
  function shadow(F,snap,mem,conf){
   const out=[];const d=F.days;

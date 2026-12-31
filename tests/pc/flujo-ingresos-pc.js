@@ -23,7 +23,7 @@ async function fixture(p){
    {...base,id:'o1',type:'income',date:month+'-07',amount:1000,category:'Otros ingresos'},
    {...base,id:'f0',type:'income',date:prev+'-05',amount:80000,category:'Salario y nómina',incomeScheduleId:'sch-f',payrollSnapshot:{...snap}},
    {...base,id:'j0',type:'income',date:prev+'-06',amount:10000,category:'Joseo e ingresos adicionales'},
-   {...base,id:'e1',type:'expense',date:month+'-03',amount:10000,category:'Vivienda',subcategory:'Alquiler'},
+   {...base,id:'e1',type:'expense',date:month+'-03',amount:10000,category:'Hogar',subcategory:'Alquiler'},
    {...base,id:'e2',type:'expense',date:month+'-04',amount:3000,category:'Alimentación',subcategory:'Supermercado'}
   ].map(x=>({...x,created:x.date+'T10:00:00Z'}));
   t.ui().month=month;t.ui().expenseRange='month';t.ui().vIncChart='monthly';t.inv();

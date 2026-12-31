@@ -441,14 +441,14 @@
  /* ----- LIFE (2) — solo con permiso explícito; sin inferir emociones ni salud ----- */
  rule('life.leisure-space','life',c=>{
   if(!c.prefs.life||!c.last||c.last.income<=0)return null;
-  const l=Object.entries(c.last.expenseBy).filter(([k])=>/entreten|viaje|ocio|salidas/i.test(k)).reduce((s,[,v])=>s+v,0);
+  const l=Object.entries(c.last.expenseBy).filter(([k])=>/experiencia|ocio|salidas/i.test(k)).reduce((s,[,v])=>s+v,0);
   const r=pct(l,c.last.income);if(r==null||r<3)return null;
-  return make(c,{rule:'life.leisure-space',engine:'life',priority:'recognition',kind:'interpretation',confidence:.55,period:c.last.ym,title:`Reservaste ${fmtP(r,1)} de tus ingresos para entretenimiento y viajes`,explanation:'Dejar espacio para disfrutar, sin descuidar tus compromisos, es parte de un plan sostenible.',evidence:[['Entretenimiento y viajes',fmt(l)],['Ingresos',fmt(c.last.income)]],modules:['overview'],ttl:14,fingerprint:c.last.ym});
+  return make(c,{rule:'life.leisure-space',engine:'life',priority:'recognition',kind:'interpretation',confidence:.55,period:c.last.ym,title:`Reservaste ${fmtP(r,1)} de tus ingresos para vivir experiencias`,explanation:'Dejar espacio para disfrutar, sin descuidar tus compromisos, es parte de un plan sostenible.',evidence:[['Vivir la experiencia',fmt(l)],['Ingresos',fmt(c.last.income)]],modules:['overview'],ttl:14,fingerprint:c.last.ym});
  });
  rule('life.balance-note','life',c=>{
   if(!c.prefs.life||!c.last||c.last.income<=0)return null;
   const sr=pct(c.last.income-c.last.expense,c.last.income);
-  const l=Object.entries(c.last.expenseBy).filter(([k])=>/entreten|viaje|ocio|salidas/i.test(k)).reduce((s,[,v])=>s+v,0);
+  const l=Object.entries(c.last.expenseBy).filter(([k])=>/experiencia|ocio|salidas/i.test(k)).reduce((s,[,v])=>s+v,0);
   if(sr==null||sr<30||pct(l,c.last.income)>=1)return null;
   return make(c,{rule:'life.balance-note',engine:'life',priority:'info',kind:'interpretation',confidence:.5,period:c.last.ym,title:'Ahorras mucho y casi no registraste gastos de ocio',explanation:'Si fue una decisión, perfecto. Si te interesa, puedes reservar una cantidad fija mensual para disfrutar. No se infiere nada sobre cómo te sientes: solo cifras registradas.',evidence:[['Tasa de ahorro',fmtP(sr)]],modules:['overview'],ttl:21,fingerprint:c.last.ym});
  });

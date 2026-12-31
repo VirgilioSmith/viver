@@ -42,16 +42,16 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
       settings: { lifeSavingsAccounts: ['ah', 'ah2', 'us'] },
       txs: [
         tx({ id: 'nom', type: 'income', category: 'Salario y nómina', amount: 80000, incomeScheduleId: 'sch-1', payrollSnapshot: { gross: 90578, afp: 1000, sfs: 1677, isr: 0, other: 0, generalOther: 0, companyItems: [] } }),
-        tx({ type: 'expense', category: 'Salud', subcategory: 'Consulta', amount: 50, currency: 'USD', fxRateSnapshot: 58, date: m + '-12' }),
+        tx({ type: 'expense', category: 'Mi salud', subcategory: 'Consulta', amount: 50, currency: 'USD', fxRateSnapshot: 58, date: m + '-12' }),
         tx({ type: 'expense', category: 'Educación', amount: 1500, date: m + '-13' }),
-        tx({ type: 'expense', category: 'Regalos y donaciones', subcategory: 'Donaciones', amount: 700, date: m + '-14' }),
-        tx({ type: 'expense', category: 'Regalos y donaciones', subcategory: 'Regalos', amount: 999, date: m + '-14' }),
-        tx({ type: 'expense', category: 'Viajes', subcategory: 'Vuelos', amount: 3000, date: m + '-15' }),
-        tx({ type: 'expense', category: 'Entretenimiento', subcategory: 'Streaming', amount: 400, date: m + '-15' }),
-        tx({ type: 'expense', category: 'Entretenimiento', subcategory: 'Cine', amount: 250, date: m + '-16' }),
+        tx({ type: 'expense', category: 'Ayudar al prójimo', subcategory: 'Donaciones', amount: 700, date: m + '-14' }),
+        tx({ type: 'expense', category: 'Ayudar al prójimo', subcategory: 'Regalos', amount: 999, date: m + '-14' }),
+        tx({ type: 'expense', category: 'Vivir la experiencia', subcategory: 'Vuelos', amount: 3000, date: m + '-15' }),
+        tx({ type: 'expense', category: 'Suscripciones y digital', subcategory: 'Streaming', amount: 400, date: m + '-15' }),
+        tx({ type: 'expense', category: 'Vivir la experiencia', subcategory: 'Cine', amount: 250, date: m + '-16' }),
         tx({ type: 'expense', category: 'Tecnología', amount: 9000, date: m + '-17' }),
-        tx({ type: 'card_charge', category: 'Salud', amount: 1000, cardId: '$card', date: m + '-18' }),
-        tx({ type: 'card_refund', category: 'Salud', amount: 400, cardId: '$card', date: m + '-19' }),
+        tx({ type: 'card_charge', category: 'Mi salud', amount: 1000, cardId: '$card', date: m + '-18' }),
+        tx({ type: 'card_refund', category: 'Mi salud', amount: 400, cardId: '$card', date: m + '-19' }),
         tx({ type: 'income', accountId: 'ah', category: 'Otros ingresos', amount: 10000, date: m + '-03' }),
         tx({ type: 'transfer', accountId: 'ah', toAccountId: 'ch', amount: 2500, targetAmount: 2500, date: m + '-20' }),
         tx({ type: 'transfer', accountId: 'ah', toAccountId: 'ah2', amount: 4000, targetAmount: 4000, date: m + '-21' }),
@@ -62,9 +62,9 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
     const [salud, projimo, exp, inv] = r.filas.map(f => f.monto);
     /* Salud: US$50 × 58 = 2,900 + tarjeta 1,000 − reembolso 400 = 3,500; el SFS (1,677) de la nómina no cuenta */
     ok(salud === 3500, tag + ' salud sin SFS, con US$ y reembolso: ' + salud);
-    ok(projimo === 700 && inv === 1500, tag + ' prójimo solo Donaciones; educación: ' + projimo + '/' + inv);
+    ok(projimo === 1699 && inv === 1500, tag + ' prójimo: regalos y donaciones; educación: ' + projimo + '/' + inv);
     ok(exp === 3000 + 250, tag + ' experiencias sin streaming: ' + exp);
-    ok(r.tecnologia === 9000 && r.bienestar === 3500 + 700 + 3250 + 1500, tag + ' tecnología y bienestar');
+    ok(r.tecnologia === 9000 && r.bienestar === 3500 + 1699 + 3250 + 1500, tag + ' tecnología y bienestar');
     /* Ahorro: ah +10,000 − 2,500 (retiro a corriente) ; ah→ah2 no cuenta ; us 20 × 59 = 1,180 */
     ok(r.ahorro === 10000 - 2500 + 1180, tag + ' ahorro con retiro, sin traslado entre ahorros y con US$: ' + r.ahorro);
     ok(r.frases.length >= 1 && r.frases.length <= 2 && r.frases[0].tipo === 'tecnologiaSalud' && r.frases[0].ultimaSalud, tag + ' mensaje con la fecha real del último gasto en salud');
@@ -96,7 +96,7 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
     await p.evaluate(() => { const e = [...document.querySelectorAll('[data-v1500-open=experiencias]')].find(x => x.offsetParent !== null); e.click(); });
     await p.waitForTimeout(700);
     const mov = await p.evaluate(() => ({ page: document.querySelector('.v708-movements') ? 'ledger' : '', chip: document.querySelector('.v1500-filter')?.innerText || '', texto: document.querySelector('.v708-movements')?.innerText || '' }));
-    ok(mov.page === 'ledger' && /Vivir experiencias/.test(mov.chip), tag + ' abre Movimientos con el filtro de la prioridad: ' + mov.chip);
+    ok(mov.page === 'ledger' && /Vivir la experiencia/.test(mov.chip), tag + ' abre Movimientos con el filtro de la prioridad: ' + mov.chip);
     ok(/Cine/i.test(mov.texto) && /Vuelos|Viajes/i.test(mov.texto) && !/Streaming/i.test(mov.texto) && !/Consulta/i.test(mov.texto), tag + ' la lista contiene Viajes y Cine, no Streaming ni Salud');
     await p.evaluate(() => document.querySelector('.v1500-filter [data-v708=life-clear]').click()); await p.waitForTimeout(300);
     ok(await p.evaluate(() => !document.querySelector('.v1500-filter')), tag + ' «Quitar filtro» lo retira');

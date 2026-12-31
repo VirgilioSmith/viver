@@ -28,7 +28,7 @@ check('Theil–Sen estima la pendiente',Math.abs(S.sen(up)-3)<.6,S.sen(up));
  const F=D.buildFeatures(snap({ledger:L}),D.Memory.empty());const h=G.shadow(F,snap({ledger:L}),{},D.confidence);
  check('1 · combinación atípica sin ningún indicador extremo: o se detecta con evidencia multivariable o no se afirma nada (nunca falsa alarma)',h.every(x=>x.type!=='atypical-combination'||(x.evidence.length>=4&&/Isolation Forest/.test(x.method))));}
 /* 2 · mejora aparente que oculta deterioro */
-{const mm=months(8,i=>({expenseBy:{Vivienda:20000+i*2500,Servicios:5000,Ocio:20000-i*1200,Comida:15000-i*800},income:100000}));
+{const mm=months(8,i=>({expenseBy:{Hogar:20000+i*2500,Servicios:5000,Ocio:20000-i*1200,Comida:15000-i*800},income:100000}));
  const r=twice(snap({months:mm}));check('2 · gasto variable baja pero el fijo sube: se detecta la paradoja (no se celebra el ahorro aparente)',hasKey(r,'paradox.spend-down-fixed-up'),r.internal.map(h=>h.key));
  const sh=[...r.discoveries,...r.internal].find(h=>h.key==='paradox.spend-down-fixed-up');check('2 · la paradoja no se resuelve automáticamente: ofrece alternativas y no ordena actuar',sh&&sh.alternatives.length>=2&&!/debes|tienes que/i.test(sh.summary),sh&&sh.summary);}
 /* 3 · anomalía que es oportunidad */
@@ -106,9 +106,9 @@ const creativeOf=(L,mm)=>{const s=snap({ledger:L,months:mm||months(8)});const F=
  const h=creativeOf(L).find(x=>x.type==='stability-up');check('R1 · «Tu estabilidad está creciendo»: variabilidad semanal menor con intervalo por remuestreo, valencia positiva',h&&h.valence==='positive'&&h.evidence.some(e=>/Intervalo/.test(e[0])),h&&h.title);
  const L2=gen({seed:3,fn:(i,d,R)=>R()<.5?[]:[{a:3000},{a:3000}]});check('R1 · control: sin cambio de variabilidad no se felicita',!creativeOf(L2).some(x=>x.type==='stability-up'));}
 /* R2 · mejora inadvertida */
-{const mm=months(8,i=>({income:100000,expense:60000,expenseBy:{Vivienda:30000,Servicios:5000,Ocio:25000-(i>=5?5000:0)}}));
+{const mm=months(8,i=>({income:100000,expense:60000,expenseBy:{Hogar:30000,Servicios:5000,Ocio:25000-(i>=5?5000:0)}}));
  const h=creativeOf(ledger({days:300,seed:2}),mm).find(x=>x.type==='quiet-improvement');check('R2 · «Estás mejorando sin darte cuenta»: variable baja, fijo e ingreso estables',h&&h.valence==='positive'&&/%/.test(h.summary),h&&h.title);
- const mm2=months(8,i=>({income:100000,expenseBy:{Vivienda:30000+(i>=5?5000:0),Ocio:25000-(i>=5?5000:0)}}));check('R2 · control: si el fijo sube, no se celebra',!creativeOf(ledger({days:300,seed:2}),mm2).some(x=>x.type==='quiet-improvement'));}
+ const mm2=months(8,i=>({income:100000,expenseBy:{Hogar:30000+(i>=5?5000:0),Ocio:25000-(i>=5?5000:0)}}));check('R2 · control: si el fijo sube, no se celebra',!creativeOf(ledger({days:300,seed:2}),mm2).some(x=>x.type==='quiet-improvement'));}
 /* R3 · nueva normalidad con ingreso proporcional: no es un problema */
 {const L=gen({seed:5,incomeAmt:20000,incFrom:202,incAfter:26000,fn:(i,d,R)=>[{a:Math.round(1500*(i>=202?1.3:1)*(1+(R()-.5)*.2))},{a:Math.round(1500*(i>=202?1.3:1)*(1+(R()-.5)*.2))}]});
  const h=creativeOf(L).find(x=>x.type==='new-normal');check('R3 · el gasto sube al mismo ritmo que el ingreso: «Tu normalidad está evolucionando» (neutral, no alarma)',h&&h.valence==='neutral'&&/proporción/.test(h.summary),h&&h.title);
@@ -117,10 +117,10 @@ const creativeOf=(L,mm)=>{const s=snap({ledger:L,months:mm||months(8)});const F=
 {const L=gen({seed:6,fn:(i,d,R)=>[{a:Math.round(1500*(i>=202?.6:1)*(1+(R()-.5)*.2))},{a:Math.round(1500*(i>=202?.6:1)*(1+(R()-.5)*.2))}]});
  const h=creativeOf(L).find(x=>x.type==='lower-normal');check('R4 · gasto asentado en un nivel más bajo y sostenido: reconocimiento con evidencia',h&&h.valence==='positive'&&h.impact>0,h&&h.title);}
 /* R5 · el problema no está donde parecía */
-{const mm=months(8,i=>({income:100000,expense:i===7?73000:61000,expenseBy:{Vivienda:40000,Comida:15000,Ocio:5000,Suscripciones:i===7?13000:1000}}));
+{const mm=months(8,i=>({income:100000,expense:i===7?73000:61000,expenseBy:{Hogar:40000,Comida:15000,Ocio:5000,Suscripciones:i===7?13000:1000}}));
  const h=creativeOf(ledger({days:300,seed:2}),mm).find(x=>x.type==='not-where-seemed');check('R5 · el aumento total se explica por una categoría poco evidente',h&&/Suscripciones/.test(h.summary)&&h.valence==='neutral',h&&h.summary);}
 /* R6 · comportamiento que desaparece */
-{const mm=months(8,i=>({income:100000,expense:60000,expenseBy:{Vivienda:40000,Comida:15000,Gimnasio:i<=5?5000:0}}));
+{const mm=months(8,i=>({income:100000,expense:60000,expenseBy:{Hogar:40000,Comida:15000,Gimnasio:i<=5?5000:0}}));
  const h=creativeOf(ledger({days:300,seed:2}),mm).find(x=>x.type==='fading');check('R6 · una categoría regular deja de aparecer: se señala sin juzgar (puede ser recategorización)',h&&/recategorización/.test(h.summary)&&h.valence==='neutral',h&&h.title);}
 /* R7 · autocrítica: no repetir lo ya comunicado */
 {const L=gen({seed:8,fn:(i,d,R)=>[{a:Math.round(1500*(1+(R()-.5)*.4))},...(dayOf(d)===5?[{a:6000}]:[])]});const s=snap({ledger:L});
@@ -190,7 +190,7 @@ const creativeOf=(L,mm)=>{const s=snap({ledger:L,months:mm||months(8)});const F=
 /* ===== G · lente por pantalla ===== */
 {const cardsSnap={cards:[{id:'c1',name:'Visa Oro',limit:100000,limitDop:100000,debt:70000,debtDop:70000,util:70},{id:'c2',name:'Master',limit:50000,limitDop:50000,debt:5000,debtDop:5000,util:10}],cardPay90:30000,
   loans:[{id:'l1',name:'Auto',balanceDop:300000,installmentDop:25000,rate:12}],recurring:[{name:'Seguro',monthlyDop:3000},{name:'Streaming',monthlyDop:800}],recurringMonthlyDop:3800,
-  accounts:[{id:'a1',name:'Principal',kind:'checking',balanceDop:180000},{id:'a2',name:'Ahorro',kind:'savings',balanceDop:5000}],months:months(8,i=>({income:100000,expense:60000,expenseBy:{Vivienda:30000,Ocio:i===7?30000:10000}})),position:{liquid:185000,assets:600000,debt:375000,net:225000}};
+  accounts:[{id:'a1',name:'Principal',kind:'checking',balanceDop:180000},{id:'a2',name:'Ahorro',kind:'savings',balanceDop:5000}],months:months(8,i=>({income:100000,expense:60000,expenseBy:{Hogar:30000,Ocio:i===7?30000:10000}})),position:{liquid:185000,assets:600000,debt:375000,net:225000}};
  const L1=ledger({days:200,seed:41});for(const e of L1)if(e.k==='x')e.p='c';
  const s=snap({...cardsSnap,ledger:L1});const F=D.buildFeatures(s,D.Memory.empty());const lz=G.lens(F,s,D.confidence);const by=d=>lz.filter(x=>x.lens===d);
  check('G1 · Wallet: utilización alta, dependencia de tarjetas, concentración y balance consumo/pagos se descubren con evidencia',['card-utilization','card-dependence','card-concentration','card-growth'].every(t=>by('cards').some(x=>x.type===t)),by('cards').map(x=>x.type));
@@ -206,7 +206,7 @@ const creativeOf=(L,mm)=>{const s=snap({ledger:L,months:mm||months(8)});const F=
 
 
 /* ===== H · de lo macro a lo micro: nuevos módulos y detalle por producto/persona ===== */
-{const months2=months(8,i=>({income:100000,expense:i>=5?70000:55000,expenseBy:{Vivienda:30000,Ocio:i===7?30000:12000,Comida:15000}}));
+{const months2=months(8,i=>({income:100000,expense:i>=5?70000:55000,expenseBy:{Hogar:30000,Ocio:i===7?30000:12000,Comida:15000}}));
  const base2={cards:[{id:'c1-DOP',productId:'c1',name:'Visa Oro',limit:100000,limitDop:100000,debt:70000,debtDop:70000,util:70,minimum:3500},{id:'c2-DOP',productId:'c2',name:'Master',limit:50000,limitDop:50000,debt:5000,debtDop:5000,util:10}],
   loans:[{id:'l1',name:'Auto',balanceDop:300000,installmentDop:25000,rate:12}],accounts:[{id:'a1',name:'Principal',kind:'checking',balanceDop:180000}],certificates:[{id:'k1',name:'CD Banco',days:20,capitalDop:75000}],
   upcoming:[{name:'Visa Oro',kind:'card',days:-12,amountDop:6000},{name:'Visa Oro',kind:'card',days:6,amountDop:7000}],recurring:[{name:'Seguro',monthlyDop:3000},{name:'Stream',monthlyDop:800}],recurringMonthlyDop:3800,months:months2,

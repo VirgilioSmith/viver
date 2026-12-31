@@ -7,25 +7,22 @@ const MAX_MONEY=9999999999; // tope por importe (el servidor rechaza |valor| > 1
 const APP_BRAND='viver'; // Identidad única en componentes JavaScript; los metadatos PWA son estáticos.
 /* Marca: «vive el» en tinta y «hoy» en el color de acento; sin ornamentos. */
 const brandMark=()=>`<span class="v908-wm" aria-hidden="true"><span class="v908-a">viver</span></span>`;
-const EXP=['Alimentación','Vivienda','Servicios básicos','Transporte','Salud','Educación','Familia e hijos','Entretenimiento','Viajes','Compras personales','Tecnología','Seguros','Mascotas','Regalos y donaciones','Suscripciones','Deudas e intereses','Impuestos y comisiones','Negocio','Otros gastos'];
+const EXP=['Mi salud','Ayudar al prójimo','Vivir la experiencia','Alimentación','Hogar','Servicios básicos','Transporte','Educación','Compras y cuidado personal','Tecnología','Suscripciones y digital','Seguros','Deudas e intereses','Impuestos y comisiones','Negocio','Otros gastos'];
 const INC=['Salario y nómina','Joseo e ingresos adicionales','Negocios y ventas','Servicios profesionales','Inversiones','Ingresos pasivos','Reembolsos','Otros ingresos'];
 const CATALOG={
   gasto:{
+    'Mi salud':['Consultas médicas','Farmacia','Laboratorios','Odontología','Gimnasio','Otros cuidados'],
+    'Ayudar al prójimo':['Regalos','Donaciones','Celebraciones'],
+    'Vivir la experiencia':['Salidas','Cine','Eventos','Hobbies','Vuelos','Hospedaje','Excursiones','Comidas en viaje','Traslados'],
     'Alimentación':['Supermercado','Restaurantes','Delivery','Café y meriendas','Comida en el trabajo','Otros alimentos'],
-    'Vivienda':['Alquiler','Hipoteca (intereses)','Mantenimiento','Muebles','Reparaciones','Condominio'],
+    'Hogar':['Alquiler','Hipoteca (intereses)','Mantenimiento','Muebles','Reparaciones','Condominio'],
     'Servicios básicos':['Electricidad','Agua','Internet hogar','Teléfono móvil','Gas','Otros servicios'],
     'Transporte':['Combustible','Uber y taxi','Pasajes','Mantenimiento vehículo','Parqueo y peajes','Repuestos'],
-    'Salud':['Consultas médicas','Farmacia','Laboratorios','Odontología','Gimnasio','Otros cuidados'],
     'Educación':['Cursos','Universidad','Libros','Certificaciones','Materiales','Matrícula'],
-    'Familia e hijos':['Colegio','Manutención','Ropa infantil','Actividades','Otros familiares'],
-    'Entretenimiento':['Cine','Eventos','Salidas','Videojuegos','Hobbies','Streaming'],
-    'Viajes':['Vuelos','Hospedaje','Excursiones','Comidas en viaje','Traslados'],
-    'Compras personales':['Ropa','Calzado','Cuidado personal','Accesorios','Compras varias'],
-    'Tecnología':['Celulares','Computadoras','Software','Dispositivos','Accesorios','Software y aplicaciones'],
+    'Compras y cuidado personal':['Ropa','Calzado','Cuidado personal','Accesorios','Compras varias'],
+    'Tecnología':['Celulares','Computadoras','Dispositivos','Accesorios'],
+    'Suscripciones y digital':['Streaming','Música','Videojuegos','Software y aplicaciones','Almacenamiento en nube','Membresías'],
     'Seguros':['Médico','Vehículo','Vida','Hogar','Otros seguros','Pago de seguro'],
-    'Mascotas':['Alimento','Veterinario','Accesorios'],
-    'Regalos y donaciones':['Regalos','Donaciones','Celebraciones'],
-    'Suscripciones':['Streaming','Música','Almacenamiento en nube','Aplicaciones','Membresías'],
     'Deudas e intereses':['Intereses de préstamo','Intereses de tarjeta','Seguro de préstamo','Comisiones de deuda','Mora'],
     'Impuestos y comisiones':['Impuestos','Comisión bancaria','Cargos por servicio','Impuesto de tarjeta'],
     'Negocio':['Publicidad','Inventario','Logística','Herramientas','Operaciones'],
@@ -43,7 +40,7 @@ const CATALOG={
      'Beneficios bancarios':['Cashback','Intereses de cuentas','Intereses de certificados','Recompensas','Promociones']
   }
 };
-const OLD_CATEGORIES={Children:'Familia e hijos',Debt:'Deudas e intereses',Education:'Educación',Entertainment:'Entretenimiento',Everyday:'Alimentación',Gifts:'Regalos y donaciones','Health/medical':'Salud',Home:'Vivienda',Insurance:'Seguros',Pets:'Mascotas',Technology:'Tecnología',Transportation:'Transporte',Travel:'Viajes',Utilities:'Servicios básicos',Other:'Otros gastos',Wages:'Salario y nómina',Business:'Negocios y ventas',Investments:'Inversiones',Freelance:'Servicios profesionales'};
+const OLD_CATEGORIES={Children:'Hogar',Debt:'Deudas e intereses',Education:'Educación',Entertainment:'Vivir la experiencia',Everyday:'Alimentación',Gifts:'Ayudar al prójimo','Health/medical':'Mi salud',Home:'Hogar',Insurance:'Seguros',Pets:'Hogar',Technology:'Tecnología',Transportation:'Transporte',Travel:'Vivir la experiencia',Utilities:'Servicios básicos',Other:'Otros gastos',Wages:'Salario y nómina',Business:'Negocios y ventas',Investments:'Inversiones',Freelance:'Servicios profesionales'};
 const normalizedCategory=(c,t='gasto')=>c==='Other'&&t==='ingreso'?'Otros ingresos':OLD_CATEGORIES[c]||c|| (t==='ingreso'?'Otros ingresos':'Otros gastos');
 /* V191: mantener el catálogo original completo; solo ocultar elementos eliminados expresamente. */
 const v191Taxonomy=()=>{
@@ -56,6 +53,38 @@ const v191Taxonomy=()=>{
 const v1292TaxKey=value=>String(value||'').trim().replace(/\s+/g,' ').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es');
 const v191CategoryHidden=(kind,name)=>v191Taxonomy().categories.some(x=>x.kind===kind&&v1292TaxKey(x.name)===v1292TaxKey(name));
 const v191SubHidden=(kind,cat,name)=>v191Taxonomy().subcategories.some(x=>x.kind===kind&&v1292TaxKey(x.category)===v1292TaxKey(cat)&&v1292TaxKey(x.name)===v1292TaxKey(name));
+/* Categorías unificadas (alineadas con soma). La base conserva el nombre con que se guardó cada registro: se traduce al leer, así el historial
+   no se reescribe; un registro solo guarda el nombre nuevo cuando el titular lo edita. */
+const CATEGORIA_UNIDA={'vivienda':'Hogar','familia e hijos':'Hogar','mascotas':'Hogar','salud':'Mi salud','regalos y donaciones':'Ayudar al prójimo','entretenimiento':'Vivir la experiencia','viajes':'Vivir la experiencia','compras personales':'Compras y cuidado personal','cuidado personal':'Compras y cuidado personal','suscripciones':'Suscripciones y digital'};
+function categoriaAlDia(category,subcategory=''){
+ const c=v1292TaxKey(category),s=v1292TaxKey(subcategory),a=CATEGORIA_UNIDA[c];
+ if(c==='entretenimiento'&&(s==='streaming'||s==='videojuegos'))return ['Suscripciones y digital',subcategory];
+ if((c==='tecnologia'&&(s==='software'||s==='software y aplicaciones'))||(c==='suscripciones'&&s==='aplicaciones'))return ['Suscripciones y digital','Software y aplicaciones'];
+ if(c==='mascotas')return [a,'Mascotas'];
+ if(c==='cuidado personal'&&!s)return [a,'Cuidado personal'];
+ return [a||category,subcategory];
+}
+/* «Vivienda» sin detalle conserva esa palabra como subcategoría para seguir contando como gasto fijo; en un presupuesto, vacío significa «toda la categoría».
+   No cambia el orden ni la cantidad de elementos: las listas sin id se guardan por posición. Repetirla no altera nada. */
+function categoriasAlDia(doc){
+ if(!doc||typeof doc!=='object')return doc;
+ const ver=(x,tope=false)=>{
+  if(Array.isArray(x)){x.forEach(y=>ver(y,tope));return}
+  if(!x||typeof x!=='object')return;
+  if(typeof x.category==='string'&&x.category){let [c,s]=categoriaAlDia(x.category,x.subcategory);if(!s&&!tope&&v1292TaxKey(x.category)==='vivienda')s='Vivienda';if(c!==x.category)x.category=c;if(s!==x.subcategory&&s)x.subcategory=s}
+  if(typeof x.generalDeductionCategory==='string')x.generalDeductionCategory=categoriaAlDia(x.generalDeductionCategory)[0];
+  for(const k in x)if(x[k]&&typeof x[k]==='object')ver(x[k],tope);
+ };
+ for(const k in doc)if(k!=='hiddenTaxonomy'&&k!=='customCategories'&&k!=='categoryEmoji')ver(doc[k],/^budget/i.test(k));
+ for(const c of Array.isArray(doc.customCategories)?doc.customCategories:[])if(c&&c.kind==='gasto')c.name=categoriaAlDia(c.name,'·')[0];
+ /* Lo oculto sigue oculto solo si la categoría cambió de nombre sin unirse a otra. */
+ const h=doc.hiddenTaxonomy,simple=new Set(['salud','regalos y donaciones','suscripciones']),queda=n=>!CATEGORIA_UNIDA[v1292TaxKey(n)]||simple.has(v1292TaxKey(n));
+ if(h&&Array.isArray(h.categories))h.categories=h.categories.filter(x=>x.kind!=='gasto'||queda(x.name)).map(x=>x.kind!=='gasto'?x:{...x,name:categoriaAlDia(x.name,'·')[0]});
+ if(h&&Array.isArray(h.subcategories))h.subcategories=h.subcategories.filter(x=>x.kind!=='gasto'||(categoriaAlDia(x.category,x.name)[0]===categoriaAlDia(x.category,'·')[0]&&v1292TaxKey(x.name)!=='cuidado personal')||!CATEGORIA_UNIDA[v1292TaxKey(x.category)]).map(x=>{if(x.kind!=='gasto')return x;const [category,name]=categoriaAlDia(x.category,x.name);return {...x,category,name}});
+ const e=doc.categoryEmoji;
+ if(e&&typeof e==='object'&&!Array.isArray(e))for(const k of Object.keys(e)){const [kind,c,s='']=k.split('||');if(kind!=='gasto')continue;const [nc,ns]=categoriaAlDia(c,s||'·'),n=[kind,nc,...(s?[ns]:[])].join('||');if(n!==k){e[n]??=e[k];delete e[k]}}
+ return doc;
+}
 const v191RemoveCategoryHide=(kind,name)=>{const h=v191Taxonomy();h.categories=h.categories.filter(x=>!(x.kind===kind&&v1292TaxKey(x.name)===v1292TaxKey(name)))};
 const v191RemoveSubHide=(kind,cat,name)=>{const h=v191Taxonomy();h.subcategories=h.subcategories.filter(x=>!(x.kind===kind&&v1292TaxKey(x.category)===v1292TaxKey(cat)&&v1292TaxKey(x.name)===v1292TaxKey(name)))};
 const categoryMap=kind=>{
@@ -63,6 +92,8 @@ const categoryMap=kind=>{
  for(const c of db.customCategories||[]){
   if(c.kind!==kind||!String(c.name||'').trim())continue;
   const canonical=Object.keys(out).find(name=>v1292TaxKey(name)===v1292TaxKey(c.name))||c.name.trim();
+  /* «Apple Pay» no es una categoría: marca las compras por clasificar. Solo aparece mientras quede alguna. */
+  if(kind==='gasto'&&canonical==='Apple Pay'&&!(c.subcategories||[]).length&&!(db.transactions||[]).some(t=>t.category==='Apple Pay'&&!t.deleted))continue;
   if(!out[canonical])out[canonical]=[];
   for(const sub of c.subcategories||[])if(sub&&!out[canonical].some(x=>v1292TaxKey(x)===v1292TaxKey(sub)))out[canonical].push(sub);
  }
@@ -120,7 +151,7 @@ Object.assign(ICONS,{
 
 Object.assign(ICONS,{briefcase:'<rect x="4" y="7" width="16" height="11" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',play:'<path d="M8 5v14l11-7-11-7Z"/>',map:'<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/><path d="M9 4v13.5M15 6.5V20"/>',cpu:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M20 9h3m-3 6h3M1 9h3m-3 6h3"/>',headphones:'<path d="M4 13a8 8 0 1 1 16 0"/><rect x="4" y="13" width="3" height="6" rx="1.5"/><rect x="17" y="13" width="3" height="6" rx="1.5"/>',users:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M4 20v-1a5 5 0 0 1 10 0v1"/><path d="M14 20v-1a4 4 0 0 1 6 0v1"/>',star:'<path d="m12 3 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9 6.7 19.1l1-5.8L3.5 9.2l5.9-.9L12 3Z"/>'});
 Object.assign(ICONS,{cart:'<circle cx="9" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/><path d="M3 4h2l2.1 10.2A2 2 0 0 0 9 16h8.7a2 2 0 0 0 1.95-1.57L21 8H7.2"/>',utensils:'<path d="M4 3v8M7 3v8M4 7h3M12 3v18M17 3c0 4 3 4 3 8v10"/>',coffee:'<path d="M4 8h11v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M15 10h2a3 3 0 1 1 0 6h-2"/><path d="M8 4v2m3-2v2"/>',bag:'<path d="M6 8h12l1 11H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',home2:'<path d="m3 10 9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',wrench:'<path d="M14 6a4 4 0 0 0 4.8 4.8l-8.7 8.7a2 2 0 1 1-2.8-2.8l8.7-8.7A4 4 0 0 0 14 6Z"/><path d="M15 5l4 4"/>',sofa:'<path d="M4 12a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5H4v-5Z"/><path d="M6 9V7a2 2 0 0 1 2-2h1m6 0h1a2 2 0 0 1 2 2v2"/><path d="M4 17v3m16-3v3"/>',bolt2:'<path d="M13 2 6 13h5l-1 9 8-12h-5l0-8Z"/>',droplet2:'<path d="M12 3s-6 6.3-6 10.2A6 6 0 0 0 18 13.2C18 9.3 12 3 12 3Z"/>',wifi2:'<path d="M2 8a16 16 0 0 1 20 0"/><path d="M5 12a11 11 0 0 1 14 0"/><path d="M8.5 16a6 6 0 0 1 7 0"/><circle cx="12" cy="20" r="1.2"/>',smartphone:'<rect x="7" y="2.5" width="10" height="19" rx="2.3"/><path d="M10 5.5h4M11.5 18.2h1"/>',flame2:'<path d="M12 3c2.4 2.1 4 4.6 4 7.4A4 4 0 0 1 8 10c0-1.8.8-3.3 2.1-4.9.5 1.2 1.4 2.1 1.9 2.6C12.9 6.2 13 4.8 12 3Z"/><path d="M12 12c1.7 1.4 2.5 2.6 2.5 4.1A2.5 2.5 0 0 1 9.5 16c0-1.1.5-2 1.5-3 .2.7.7 1.1 1 1.4.7-.7.9-1.3 0-2.4Z"/>',car2:'<path d="M5 16l1.3-4a3 3 0 0 1 2.9-2h5.6a3 3 0 0 1 2.9 2L19 16"/><path d="M4 16h16v3H4z"/><circle cx="7.5" cy="18.5" r="1.4"/><circle cx="16.5" cy="18.5" r="1.4"/>',bus2:'<rect x="5" y="3.5" width="14" height="15" rx="3"/><path d="M5 9h14M8 13h2m4 0h2"/><circle cx="8" cy="19" r="1.2"/><circle cx="16" cy="19" r="1.2"/>',fuel:'<path d="M7 4h7v16H7z"/><path d="M14 7h2l2 2v7a2 2 0 0 0 4 0v-5l-2-2"/><path d="M9 8h3"/>',heart2:'<path d="M12 20s-7-4.7-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.3-7 10-7 10Z"/>',pills:'<path d="M9 3a4 4 0 0 1 5.7 0l2.3 2.3A4 4 0 0 1 11.3 11L9 8.7A4 4 0 0 1 9 3Z"/><path d="m13 5-6 6"/><rect x="4" y="13" width="10" height="6" rx="3"/>',microscope:'<path d="M10 3v5l4 4"/><path d="M8 13h6a4 4 0 0 1 0 8H6"/><path d="M6 21h12"/><path d="M13 8l3-3"/>',tooth:'<path d="M12 4c3.3-2 7 0 7 4 0 3-1.8 5-2.4 8-.3 1.5-.9 3-2.1 3-.9 0-1.5-.7-1.9-1.5l-.6-1.4-.6 1.4c-.4.8-1 1.5-1.9 1.5-1.2 0-1.8-1.5-2.1-3C6.8 13 5 11 5 8c0-4 3.7-6 7-4Z"/>',dumbbell:'<path d="M3 10v4m3-6v8m12-8v8m3-6v4"/><path d="M6 12h12"/>',book2:'<path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v18H7.5A2.5 2.5 0 0 0 5 22V4.5Z"/><path d="M5 4.5A2.5 2.5 0 0 1 7.5 7H19"/>',graduation:'<path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4"/><path d="M22 10v5"/>',badge2:'<circle cx="12" cy="8" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/>',shirt:'<path d="m8 4 4 2 4-2 3 4-3 2v10H8V10L5 8l3-4Z"/>',gift2:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M7.5 8A2.5 2.5 0 1 1 10 5.5V8H7.5Zm9 0H14V5.5A2.5 2.5 0 1 1 16.5 8Z"/>',ticket:'<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7Z"/><path d="M12 7v10"/>',gamepad:'<path d="M7 10h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.1 2.1L13 14H11l-2.9 3.1A3 3 0 0 1 3 15v-1a4 4 0 0 1 4-4Z"/><path d="M8 13h3m-1.5-1.5v3M16.5 12.5h.01M18.5 14.5h.01"/>',plane2:'<path d="m2 12 20-8-5 8 5 8-20-8h8Z"/>',bed2:'<path d="M3 10h18v7H3z"/><path d="M5 10V7a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3"/><path d="M3 17v3m18-3v3"/>',box2:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5m8 4.5 8-4.5M12 12v9"/>',monitor2:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',laptop2:'<path d="M4 6h16v10H4z"/><path d="M2 18h20"/>',cloud2:'<path d="M7 18a4 4 0 1 1 .8-7.9A5 5 0 0 1 18 11a3.5 3.5 0 1 1-.2 7H7Z"/>',shield3:'<path d="m12 2 7 3v6c0 5-3.4 8.3-7 10-3.6-1.7-7-5-7-10V5l7-3Z"/><path d="M9 12h6"/>',paw2:'<circle cx="7" cy="10" r="1.4"/><circle cx="11" cy="7.2" r="1.4"/><circle cx="16" cy="8" r="1.4"/><circle cx="18" cy="12" r="1.4"/><path d="M9 16c1.2-2 4.8-2 6 0 .6 1 .1 2.2-1.3 2.7-1 .4-2 .8-3 .8s-2-.4-3-.8C8.3 18.2 7.8 17 9 16Z"/>',handHeart:'<path d="M15.5 5.5A2.5 2.5 0 0 1 18 8c0 3-4 5.5-4 5.5S10 11 10 8a2.5 2.5 0 0 1 5.5-2.5Z"/><path d="M3 15h5l2 4h8a2 2 0 0 0 0-4h-5"/><path d="M3 11h4a2 2 0 0 1 2 2v6H3z"/>',refresh2:'<path d="M20 6v5h-5"/><path d="M4 18v-5h5"/><path d="M6 9a7 7 0 0 1 11.4-2.3L20 9M4 15l2.6 2.3A7 7 0 0 0 18 15"/>',alert2:'<path d="m12 3 9 16H3L12 3Z"/><path d="M12 9v4m0 4h.01"/>',sparkles:'<path d="M12 3l1.3 3.7L17 8l-3.7 1.3L12 13l-1.3-3.7L7 8l3.7-1.3L12 3Z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14Zm-14 0 .8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8L5 14Z"/>',percent2:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/>',megaphone2:'<path d="M4 11v2a2 2 0 0 0 2 2h2l3 4h2l-1-4h3l5-3V8l-5-3H6a2 2 0 0 0-2 2v4Z"/>',truck2:'<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/>',tools2:'<path d="m4 21 6-6"/><path d="m7 7 10 10"/><path d="M14 4 20 10l-2 2-6-6 2-2ZM4 14l6 6"/>',coins2:'<ellipse cx="12" cy="6" rx="6" ry="3"/><path d="M6 6v6c0 1.7 2.7 3 6 3s6-1.3 6-3V6"/><path d="M6 12v6c0 1.7 2.7 3 6 3s6-1.3 6-3v-6"/>',banknote2:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 9h.01M17 15h.01"/>',trend2:'<path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/>',handshake2:'<path d="M8 12 5 9l3-3 3 3m2 2 3 3 3-3-3-3-3 3"/><path d="M10 10 7 13a2.5 2.5 0 0 0 3.5 3.5L14 13"/>',cup2:'<path d="M5 9h10v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Z"/><path d="M15 10h2a2.5 2.5 0 1 1 0 5h-2"/><path d="M7 5h6"/>',music2:'<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>',film2:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4m10 0h4M3 15h4m10 0h4"/>'});
-const V255_TAXONOMY={gasto:{categories:{'Alimentación':'utensils','Vivienda':'home2','Servicios básicos':'bolt2','Transporte':'car2','Salud':'heart2','Educación':'book2','Familia e hijos':'badge2','Entretenimiento':'ticket','Viajes':'plane2','Compras personales':'bag','Tecnología':'monitor2','Seguros':'shield3','Mascotas':'paw2','Regalos y donaciones':'gift2','Suscripciones':'refresh2','Deudas e intereses':'percent2','Impuestos y comisiones':'receipt','Negocio':'building','Otros gastos':'sparkles'},subcategories:{'Alimentación||Supermercado':'cart','Alimentación||Restaurantes':'utensils','Alimentación||Delivery':'truck2','Alimentación||Café y meriendas':'coffee','Alimentación||Comida en el trabajo':'briefcase','Alimentación||Otros alimentos':'cup2','Vivienda||Alquiler':'home2','Vivienda||Hipoteca (intereses)':'building','Vivienda||Mantenimiento':'wrench','Vivienda||Muebles':'sofa','Vivienda||Reparaciones':'tools2','Vivienda||Condominio':'building','Servicios básicos||Electricidad':'bolt2','Servicios básicos||Agua':'droplet2','Servicios básicos||Internet hogar':'wifi2','Servicios básicos||Teléfono móvil':'smartphone','Servicios básicos||Gas':'flame2','Servicios básicos||Otros servicios':'settings','Transporte||Combustible':'fuel','Transporte||Uber y taxi':'car2','Transporte||Pasajes':'bus2','Transporte||Mantenimiento vehículo':'wrench','Transporte||Parqueo y peajes':'receipt','Transporte||Repuestos':'tools2','Salud||Consultas médicas':'heart2','Salud||Farmacia':'pills','Salud||Laboratorios':'microscope','Salud||Odontología':'tooth','Salud||Gimnasio':'dumbbell','Salud||Otros cuidados':'heart2','Educación||Cursos':'book2','Educación||Universidad':'graduation','Educación||Libros':'book2','Educación||Certificaciones':'badge2','Educación||Materiales':'box2','Educación||Matrícula':'graduation','Familia e hijos||Colegio':'graduation','Familia e hijos||Manutención':'handHeart','Familia e hijos||Ropa infantil':'shirt','Familia e hijos||Actividades':'gamepad','Familia e hijos||Otros familiares':'users','Entretenimiento||Cine':'film2','Entretenimiento||Eventos':'ticket','Entretenimiento||Salidas':'sparkles','Entretenimiento||Videojuegos':'gamepad','Entretenimiento||Hobbies':'star','Entretenimiento||Streaming':'play','Viajes||Vuelos':'plane2','Viajes||Hospedaje':'bed2','Viajes||Excursiones':'map','Viajes||Comidas en viaje':'utensils','Viajes||Traslados':'bus2','Compras personales||Ropa':'shirt','Compras personales||Calzado':'bag','Compras personales||Cuidado personal':'sparkles','Compras personales||Accesorios':'gift2','Compras personales||Compras varias':'bag','Tecnología||Celulares':'smartphone','Tecnología||Computadoras':'laptop2','Tecnología||Software':'monitor2','Tecnología||Dispositivos':'cpu','Tecnología||Accesorios':'headphones','Tecnología||Software y aplicaciones':'cloud2','Seguros||Médico':'shield3','Seguros||Vehículo':'car2','Seguros||Vida':'heart2','Seguros||Hogar':'home2','Seguros||Otros seguros':'shield3','Seguros||Pago de seguro':'receipt','Mascotas||Alimento':'paw2','Mascotas||Veterinario':'heart2','Mascotas||Accesorios':'gift2','Regalos y donaciones||Regalos':'gift2','Regalos y donaciones||Donaciones':'handHeart','Regalos y donaciones||Celebraciones':'sparkles','Suscripciones||Streaming':'play','Suscripciones||Música':'music2','Suscripciones||Almacenamiento en nube':'cloud2','Suscripciones||Aplicaciones':'smartphone','Suscripciones||Membresías':'refresh2','Deudas e intereses||Intereses de préstamo':'percent2','Deudas e intereses||Intereses de tarjeta':'card','Deudas e intereses||Comisiones de deuda':'receipt','Deudas e intereses||Mora':'alert2','Impuestos y comisiones||Impuestos':'receipt','Impuestos y comisiones||Comisión bancaria':'building','Impuestos y comisiones||Cargos por servicio':'receipt','Impuestos y comisiones||Impuesto de tarjeta':'card','Negocio||Publicidad':'megaphone2','Negocio||Inventario':'box2','Negocio||Logística':'truck2','Negocio||Herramientas':'tools2','Negocio||Operaciones':'building','Otros gastos||Imprevistos':'alert2','Otros gastos||Misceláneos':'sparkles'}},ingreso:{categories:{'Salario y nómina':'briefcase','Joseo e ingresos adicionales':'sparkles','Negocios y ventas':'bag','Servicios profesionales':'handshake2','Inversiones':'trend2','Ingresos pasivos':'coins2','Reembolsos':'refresh2','Otros ingresos':'banknote2','Beneficios bancarios':'banknote2'},subcategories:{'Salario y nómina||Sueldo base':'briefcase','Salario y nómina||Bonos':'gift2','Salario y nómina||Comisiones':'percent2','Salario y nómina||Horas extras':'clock','Salario y nómina||Incentivos':'sparkles','Joseo e ingresos adicionales||Ventas ocasionales':'bag','Joseo e ingresos adicionales||Trabajos independientes':'handshake2','Joseo e ingresos adicionales||Ingresos por comisión':'percent2','Joseo e ingresos adicionales||Actividades extra':'sparkles','Negocios y ventas||Venta de productos':'box2','Negocios y ventas||Ventas por internet':'wifi2','Negocios y ventas||Servicios comerciales':'building','Negocios y ventas||Otros negocios':'bag','Servicios profesionales||Consultoría':'handshake2','Servicios profesionales||Freelance':'briefcase','Servicios profesionales||Proyectos':'tools2','Inversiones||Dividendos':'coins2','Inversiones||Intereses ganados':'percent2','Inversiones||Ganancias realizadas':'trend2','Ingresos pasivos||Alquiler recibido':'home2','Ingresos pasivos||Regalías':'star','Ingresos pasivos||Otros pasivos':'coins2','Reembolsos||Devolución de compra':'refresh2','Reembolsos||Reintegro laboral':'briefcase','Reembolsos||Otros reintegros':'refresh2','Otros ingresos||Regalos recibidos':'gift2','Otros ingresos||Otros':'banknote2','Beneficios bancarios||Cashback':'banknote2','Beneficios bancarios||Intereses de cuentas':'percent2','Beneficios bancarios||Intereses de certificados':'coins2','Beneficios bancarios||Recompensas':'gift2','Beneficios bancarios||Promociones':'sparkles','Beneficios bancarios||Cashback acreditado':'banknote2'}}};
+const V255_TAXONOMY={gasto:{categories:{'Mi salud':'heart2','Ayudar al prójimo':'handHeart','Vivir la experiencia':'map','Alimentación':'utensils','Hogar':'home2','Servicios básicos':'bolt2','Transporte':'car2','Educación':'book2','Compras y cuidado personal':'bag','Tecnología':'monitor2','Suscripciones y digital':'refresh2','Seguros':'shield3','Deudas e intereses':'percent2','Impuestos y comisiones':'receipt','Negocio':'building','Otros gastos':'sparkles'},subcategories:{'Alimentación||Supermercado':'cart','Alimentación||Restaurantes':'utensils','Alimentación||Delivery':'truck2','Alimentación||Café y meriendas':'coffee','Alimentación||Comida en el trabajo':'briefcase','Alimentación||Otros alimentos':'cup2','Hogar||Alquiler':'home2','Hogar||Hipoteca (intereses)':'building','Hogar||Mantenimiento':'wrench','Hogar||Muebles':'sofa','Hogar||Reparaciones':'tools2','Hogar||Condominio':'building','Servicios básicos||Electricidad':'bolt2','Servicios básicos||Agua':'droplet2','Servicios básicos||Internet hogar':'wifi2','Servicios básicos||Teléfono móvil':'smartphone','Servicios básicos||Gas':'flame2','Servicios básicos||Otros servicios':'settings','Transporte||Combustible':'fuel','Transporte||Uber y taxi':'car2','Transporte||Pasajes':'bus2','Transporte||Mantenimiento vehículo':'wrench','Transporte||Parqueo y peajes':'receipt','Transporte||Repuestos':'tools2','Mi salud||Consultas médicas':'heart2','Mi salud||Farmacia':'pills','Mi salud||Laboratorios':'microscope','Mi salud||Odontología':'tooth','Mi salud||Gimnasio':'dumbbell','Mi salud||Otros cuidados':'heart2','Educación||Cursos':'book2','Educación||Universidad':'graduation','Educación||Libros':'book2','Educación||Certificaciones':'badge2','Educación||Materiales':'box2','Educación||Matrícula':'graduation','Hogar||Colegio':'graduation','Hogar||Manutención':'handHeart','Hogar||Ropa infantil':'shirt','Hogar||Actividades':'gamepad','Hogar||Otros familiares':'users','Vivir la experiencia||Cine':'film2','Vivir la experiencia||Eventos':'ticket','Vivir la experiencia||Salidas':'sparkles','Suscripciones y digital||Videojuegos':'gamepad','Vivir la experiencia||Hobbies':'star','Suscripciones y digital||Streaming':'play','Vivir la experiencia||Vuelos':'plane2','Vivir la experiencia||Hospedaje':'bed2','Vivir la experiencia||Excursiones':'map','Vivir la experiencia||Comidas en viaje':'utensils','Vivir la experiencia||Traslados':'bus2','Compras y cuidado personal||Ropa':'shirt','Compras y cuidado personal||Calzado':'bag','Compras y cuidado personal||Cuidado personal':'sparkles','Compras y cuidado personal||Accesorios':'gift2','Compras y cuidado personal||Compras varias':'bag','Tecnología||Celulares':'smartphone','Tecnología||Computadoras':'laptop2','Tecnología||Dispositivos':'cpu','Tecnología||Accesorios':'headphones','Suscripciones y digital||Software y aplicaciones':'cloud2','Seguros||Médico':'shield3','Seguros||Vehículo':'car2','Seguros||Vida':'heart2','Seguros||Hogar':'home2','Seguros||Otros seguros':'shield3','Seguros||Pago de seguro':'receipt','Ayudar al prójimo||Regalos':'gift2','Ayudar al prójimo||Donaciones':'handHeart','Ayudar al prójimo||Celebraciones':'sparkles','Suscripciones y digital||Música':'music2','Suscripciones y digital||Almacenamiento en nube':'cloud2','Suscripciones y digital||Membresías':'refresh2','Deudas e intereses||Intereses de préstamo':'percent2','Deudas e intereses||Intereses de tarjeta':'card','Deudas e intereses||Comisiones de deuda':'receipt','Deudas e intereses||Mora':'alert2','Impuestos y comisiones||Impuestos':'receipt','Impuestos y comisiones||Comisión bancaria':'building','Impuestos y comisiones||Cargos por servicio':'receipt','Impuestos y comisiones||Impuesto de tarjeta':'card','Negocio||Publicidad':'megaphone2','Negocio||Inventario':'box2','Negocio||Logística':'truck2','Negocio||Herramientas':'tools2','Negocio||Operaciones':'building','Otros gastos||Imprevistos':'alert2','Otros gastos||Misceláneos':'sparkles','Hogar||Mascotas':'paw2'}},ingreso:{categories:{'Salario y nómina':'briefcase','Joseo e ingresos adicionales':'sparkles','Negocios y ventas':'bag','Servicios profesionales':'handshake2','Inversiones':'trend2','Ingresos pasivos':'coins2','Reembolsos':'refresh2','Otros ingresos':'banknote2','Beneficios bancarios':'banknote2'},subcategories:{'Salario y nómina||Sueldo base':'briefcase','Salario y nómina||Bonos':'gift2','Salario y nómina||Comisiones':'percent2','Salario y nómina||Horas extras':'clock','Salario y nómina||Incentivos':'sparkles','Joseo e ingresos adicionales||Ventas ocasionales':'bag','Joseo e ingresos adicionales||Trabajos independientes':'handshake2','Joseo e ingresos adicionales||Ingresos por comisión':'percent2','Joseo e ingresos adicionales||Actividades extra':'sparkles','Negocios y ventas||Venta de productos':'box2','Negocios y ventas||Ventas por internet':'wifi2','Negocios y ventas||Servicios comerciales':'building','Negocios y ventas||Otros negocios':'bag','Servicios profesionales||Consultoría':'handshake2','Servicios profesionales||Freelance':'briefcase','Servicios profesionales||Proyectos':'tools2','Inversiones||Dividendos':'coins2','Inversiones||Intereses ganados':'percent2','Inversiones||Ganancias realizadas':'trend2','Ingresos pasivos||Alquiler recibido':'home2','Ingresos pasivos||Regalías':'star','Ingresos pasivos||Otros pasivos':'coins2','Reembolsos||Devolución de compra':'refresh2','Reembolsos||Reintegro laboral':'briefcase','Reembolsos||Otros reintegros':'refresh2','Otros ingresos||Regalos recibidos':'gift2','Otros ingresos||Otros':'banknote2','Beneficios bancarios||Cashback':'banknote2','Beneficios bancarios||Intereses de cuentas':'percent2','Beneficios bancarios||Intereses de certificados':'coins2','Beneficios bancarios||Recompensas':'gift2','Beneficios bancarios||Promociones':'sparkles','Beneficios bancarios||Cashback acreditado':'banknote2'}}};
 const V255_ICON_TEXT={cart:'⌂',utensils:'⌁',coffee:'◌',bag:'◈',home2:'⌂',wrench:'⌘',sofa:'◫',bolt2:'⌁',droplet2:'◍',wifi2:'◔',smartphone:'▣',flame2:'◇',car2:'▤',bus2:'▥',fuel:'▧',heart2:'♡',pills:'◍',microscope:'◔',tooth:'◌',dumbbell:'▭',book2:'▤',graduation:'◫',badge2:'◉',shirt:'◈',gift2:'✦',ticket:'◭',gamepad:'◪',plane2:'△',bed2:'▤',box2:'▣',monitor2:'▥',laptop2:'▦',cloud2:'◔',shield3:'⬒',paw2:'✣',handHeart:'♡',refresh2:'◌',alert2:'△',sparkles:'✦',percent2:'％',megaphone2:'◍',truck2:'▧',tools2:'⌘',coins2:'◎',banknote2:'▤',trend2:'↗',handshake2:'◈',cup2:'◌',music2:'♪',film2:'◫',briefcase:'▣',play:'▷',map:'◇',cpu:'▦',headphones:'◖'};
 function v255TaxonomyKindForCategory(name){if(name&&categoryMap('gasto')[name])return 'gasto';if(name&&categoryMap('ingreso')[name])return 'ingreso';return 'gasto'}
 function v255TaxonomyIconName(kind,category='',subcategory=''){const pack=V255_TAXONOMY[kind]||{};const key=`${category}||${subcategory}`;const em=db&&db.categoryEmoji||{};const own=subcategory&&em[`${kind}||${category}||${subcategory}`],parent=em[`${kind}||${category}`];if(own)return 'emoji:'+own;const builtin=(subcategory&&pack.subcategories&&pack.subcategories[key]);if(!builtin&&parent)return 'emoji:'+parent;return builtin||((pack.categories||{})[category])||(kind==='ingreso'?'banknote2':'receipt')}
@@ -344,6 +375,7 @@ function migrateData(d){delete d.pendingOperations;/* borradores retirados: una 
   for(const l of d.personalLoans){if(l.contactId&&d.personalContacts.some(c=>c.id===l.contactId))continue;const name=String(l.person||'').trim();if(!name)continue;let contact=d.personalContacts.find(c=>personKey([c.firstName,c.lastName].filter(Boolean).join(' '))===personKey(name));if(!contact){const parts=name.split(/\s+/);contact={id:uuid(),firstName:parts.shift()||name,lastName:parts.join(' ')||'Sin apellido',alias:'',phone:'',email:'',notes:'Importado de una relación anterior',createdAt:new Date().toISOString()};d.personalContacts.push(contact)}l.contactId=contact.id;}
   for(const c of d.cards||[]){c.benefitRules=Array.isArray(c.benefitRules)?c.benefitRules:[];c.annualFeeDOP=num(c.annualFeeDOP||0);c.annualFeeUSD=num(c.annualFeeUSD||0);c.rewardsProgram=c.rewardsProgram||'cashback';c.rewardsName=c.rewardsName||''}
   for(let collection of [d.accounts,d.cards,d.loans,d.certificates])for(let item of collection){let raw=String(item.bank||'').trim();if(item.bankId&&d.banks.some(b=>b.id===item.bankId))continue;if(raw){let b=d.banks.find(b=>b.name.toLocaleLowerCase('es')===raw.toLocaleLowerCase('es'));if(!b){b={id:uuid(),name:raw,kind:'Banco',notes:'Importado de la versión anterior',color:'#3868e8'};d.banks.push(b)}item.bankId=b.id}else item.bankId=''}
+  categoriasAlDia(d);
   for(let t of d.transactions){let kind=t.type==='income'?'ingreso':'gasto';if(t.category)t.category=normalizedCategory(t.category,kind);t.subcategory=t.subcategory||''}
   for(let r of d.recurring){r.category=normalizedCategory(r.category,'gasto');r.subcategory=r.subcategory||''}
   for(let b of d.budgets){b.category=normalizedCategory(b.category,'gasto');b.subcategory=b.subcategory||''}
@@ -5743,7 +5775,7 @@ function v147WireRecurring(form){
    // Un acceso rápido nuevo propone una clasificación válida del catálogo de Gastos.
    // No reemplaza la clasificación histórica ni las elecciones manuales del usuario.
    if(!form.dataset.id&&form.dataset.v160CategoryManual!=='1'){
-    const taxonomy={netflix:['Entretenimiento','Streaming'],spotify:['Suscripciones','Música'],internet:['Servicios básicos','Internet hogar'],utilities:['Servicios básicos','Otros servicios'],gym:['Salud','Gimnasio'],insurance:['Seguros','Pago de seguro']};
+    const taxonomy={netflix:['Suscripciones y digital','Streaming'],spotify:['Suscripciones y digital','Música'],internet:['Servicios básicos','Internet hogar'],utilities:['Servicios básicos','Otros servicios'],gym:['Mi salud','Gimnasio'],insurance:['Seguros','Pago de seguro']};
     const pair=taxonomy[k];
     if(pair&&subcategoryOptions('gasto',pair[0]).includes(pair[1])){
      const category=form.querySelector('#recCategory'),sub=form.querySelector('#subCategory');
@@ -5996,8 +6028,8 @@ const SERVICE_PRESETS={
  water:{label:'Agua',category:'Servicios básicos',sub:'Agua',cardOnly:false},
  internet:{label:'Internet hogar',category:'Servicios básicos',sub:'Internet hogar',cardOnly:false},
  mobile:{label:'Telefonía y datos',category:'Servicios básicos',sub:'Teléfono móvil',cardOnly:false},
- streaming:{label:'Streaming / Netflix',category:'Entretenimiento',sub:'Streaming',cardOnly:true},
- app:{label:'Suscripción de aplicación',category:'Tecnología',sub:'Software y aplicaciones',cardOnly:true},
+ streaming:{label:'Streaming / Netflix',category:'Suscripciones y digital',sub:'Streaming',cardOnly:true},
+ app:{label:'Suscripción de aplicación',category:'Suscripciones y digital',sub:'Software y aplicaciones',cardOnly:true},
  insurance:{label:'Seguro',category:'Seguros',sub:'Pago de seguro',cardOnly:false},
  education:{label:'Educación',category:'Educación',sub:'Matrícula',cardOnly:false},
  taxes:{label:'Impuestos del Estado',category:'Impuestos y comisiones',sub:'Impuestos',cardOnly:false},
@@ -6530,7 +6562,7 @@ function v1028IncomeAdvisorMarkup(f){
 */
 const FASTX_POPULAR={
  income:['Salario y nómina','Negocios y ventas','Joseo e ingresos adicionales','Servicios profesionales','Reembolsos','Inversiones'],
- spend:['Alimentación','Transporte','Vivienda','Servicios básicos','Compras personales','Tecnología']
+ spend:['Alimentación','Transporte','Hogar','Mi salud','Vivir la experiencia','Ayudar al prójimo']
 };
 const FASTX_ICONS=Object.fromEntries([...Object.keys(V255_TAXONOMY.gasto.categories),...Object.keys(V255_TAXONOMY.ingreso.categories)].map(name=>[name,V255_ICON_TEXT[v255TaxonomyIconName(v255TaxonomyKindForCategory(name),name)]||'•']));
 function fastxSync(f){
@@ -8200,6 +8232,7 @@ case 'categoryForm':{
   if(!defined){let custom=db.customCategories.find(c=>c.kind===kind&&c.name===chosen);if(!custom)db.customCategories.push(custom={kind,name:chosen,subcategories:[]});custom.subcategories.push(sub)}
  }else{
   if(!newName)throw Error('Escribe el nombre de la categoría nueva.');
+  if(kind==='gasto'&&CATEGORIA_UNIDA[v1292TaxKey(newName)])throw Error(`«${newName}» ya forma parte de «${CATEGORIA_UNIDA[v1292TaxKey(newName)]}». Agrégala allí como subcategoría.`);
   const existingName=[...Object.keys(CATALOG[kind]||{}),...(db.customCategories||[]).filter(x=>x.kind===kind).map(x=>x.name)].find(x=>v1292TaxKey(x)===v1292TaxKey(newName));
   if(existingName&&!v191CategoryHidden(kind,existingName))throw Error('Esa categoría ya existe. Selecciónala para agregarle una subcategoría.');
   if(existingName)newName=existingName;
@@ -9529,7 +9562,7 @@ function v405Assemble(items,fields){
   }else if(item.record_id==='__root__')result[item.collection]=value;
  }
  for(const key of v405ArrayCollections)if(Array.isArray(result[key]))result[key]=result[key].sort((a,b)=>a.position-b.position).map(x=>x.value);
- return result;
+ return categoriasAlDia(result);
 }
 async function v405ReadAll(signal){
  /* Todo en un pedido (una sola foto de la base). Si falla, v405Read pagina como antes. */
@@ -10402,7 +10435,7 @@ v43NormalizeCompanyDeductions=function(items){
 };
 const v45PrevDeductionRow=v43DeductionsRow;
 v43DeductionsRow=function(item={name:'',amount:0}){
- const opts=[...new Set(['Otros gastos','Salud','Deudas e intereses','Impuestos y comisiones','Suscripciones','Vivienda','Transporte','Alimentación','Educación','Negocio',...(Array.isArray(EXP)?EXP:[])])];
+ const opts=[...new Set(['Otros gastos','Mi salud','Deudas e intereses','Impuestos y comisiones','Suscripciones y digital','Hogar','Transporte','Alimentación','Educación','Negocio',...(Array.isArray(EXP)?EXP:[])])];
  const select=`<label class="v45-company-category"><span class="filter-label">Categoría de gastos</span><select class="field v45-company-category-select" aria-label="Categoría contable de la deducción">${opts.map(cat=>`<option value="${sanitize(cat)}" ${cat===(item.category||'Otros gastos')?'selected':''}>${sanitize(cat)}</option>`).join('')}</select></label>`;
  return v45PrevDeductionRow(item).replace('<button type="button" class="btn sm ghost v43-remove"',select+'<button type="button" class="btn sm ghost v43-remove"');
 };
@@ -10445,7 +10478,7 @@ v40IncomeForm=function(id){
  <p class="v45-note">Un asiento automático registra un depósito estimado en viver. No consulta ni ejecuta movimientos en el banco.</p></section>`;
  const top=f.querySelector('.smart-sub-intro');if(top)top.insertAdjacentHTML('afterend',block);else f.insertAdjacentHTML('afterbegin',block);
  const general=f.elements.otherDeduction;
- if(general){general.closest('label')?.insertAdjacentHTML('afterend',`<label class="v45-general-category"><span class="filter-label">Categoría</span><select class="field" name="generalDeductionCategory">${['Otros gastos','Deudas e intereses','Salud','Impuestos y comisiones','Negocio'].map(x=>`<option value="${x}" ${x===(old.generalDeductionCategory||'Otros gastos')?'selected':''}>${x}</option>`).join('')}</select></label>`);}
+ if(general){general.closest('label')?.insertAdjacentHTML('afterend',`<label class="v45-general-category"><span class="filter-label">Categoría</span><select class="field" name="generalDeductionCategory">${['Otros gastos','Deudas e intereses','Mi salud','Impuestos y comisiones','Negocio'].map(x=>`<option value="${x}" ${x===(old.generalDeductionCategory||'Otros gastos')?'selected':''}>${x}</option>`).join('')}</select></label>`);}
  v45UpdateIncomeFields(f);v42IncomePreview(f);
 };
 const v45OldSaveIncome=v40SaveIncome;
@@ -10577,7 +10610,7 @@ function v45PayrollHistoricalRows(){
   const s=t.payrollSnapshot,sch=db.incomeSchedules.find(x=>x.id===t.incomeScheduleId);
   const push=(name,category,amount,kind='expense',extra={})=>{if(Number(amount)>0)result.push({id:t.id,sourceId:t.incomeScheduleId,date:t.date,category,name,amount:Number(amount),currency:t.currency,kind,...extra})};
   push('AFP (Pensiones)','Ahorro previsional',s.afp,'savings');
-  push('SFS (Salud)','Salud',s.sfs);
+  push('SFS (Salud)','Mi salud',s.sfs);
   push(t.extraIncomeId?'ISR de '+(VXI_KINDS[t.laborExtraKind]?.label||'ingreso extraordinario').toLowerCase():'ISR (Impuesto)','Impuestos y comisiones',s.isr,'expense',{concept:t.extraIncomeId?(t.laborExtraKind||'bonus'):'salary'});
   push('Descuento general',sch?.generalDeductionCategory||'Otros gastos',s.generalOther||0);
   for(const c of s.companyItems||[]){
@@ -10616,8 +10649,10 @@ document.addEventListener('click',event=>{const el=event.target.closest?.('[data
    Lógica central única: gasto reconocido = monthlyTotals().expenseBy + deducciones de nómina (retenciones del bruto, congeladas en
    payrollSnapshot). Las deducciones NO crean movimientos bancarios ni alteran saldos: el neto depositado ya excluye lo retenido,
    por eso solo se reconocen aquí, una vez, desde su comprobante. Los pagos de tarjeta y el capital de préstamos no se suman. */
-const V_EXP_FIXED=new Set(['Vivienda','Servicios básicos','Seguros','Educación','Suscripciones','Deudas e intereses','Impuestos y comisiones']);
-const vExpFixedPart=(month,category,amount)=>V_EXP_FIXED.has(category)?num(amount):num(month.payFixed[category]);
+const V_EXP_FIXED=new Set(['Servicios básicos','Seguros','Educación','Suscripciones y digital','Deudas e intereses','Impuestos y comisiones']);
+/* En «Hogar» lo fijo son los gastos de la vivienda; lo demás (familia, mascotas) sigue siendo variable. */
+const V_HOME_FIXED=['Vivienda','Alquiler','Hipoteca (intereses)','Mantenimiento','Muebles','Reparaciones','Condominio'];
+const vExpFixedPart=(month,category,amount)=>V_EXP_FIXED.has(category)?num(amount):num(month.payFixed[category])+(category==='Hogar'?V_HOME_FIXED.reduce((a,x)=>a+(month.paySubs?.['Hogar||'+x]?0:num(month.sub?.['Hogar||'+x])),0):0);
 const V_EXP_PAYROLL_NAME={'AFP (Pensiones)':'AFP · pensiones','SFS (Salud)':'Seguro médico (SFS / ARS)','ISR (Impuesto)':'ISR · impuesto sobre la renta'};
 const V_EXP_METHOD_MAP={'Préstamos de consumo':'Préstamos de consumo','Tarjetas de crédito':'Tarjetas de crédito','Cuentas y efectivo':'Cuentas y efectivo','Costos de tarjetas':'Costos de tarjetas','Costos de préstamos':'Costos de préstamos','Costos del pago de préstamo':'Costos de préstamos','Costos del pago de tarjeta':'Costos del pago de tarjeta','Costos de la operación':'Costos de la operación','Costos de transferencia':'Costos de la operación'};
 const V_EXP_MEMO=new Map();
@@ -10649,7 +10684,7 @@ function vExpModel(){
  for(const m of S.months){const d=vExpMonth(m);
   for(const [cat,val] of Object.entries(d.by)){const v=num(val);const c=cats.get(cat)||{cat,total:0,fixed:0,subs:new Map()};
    const fixedPart=vExpFixedPart(d,cat,v);c.total+=v;c.fixed+=fixedPart;cats.set(cat,c);total+=v;fixedTotal+=fixedPart}
-  for(const [k,val] of Object.entries(d.sub)){const [cat,name]=k.split('||');const c=cats.get(cat);if(!c)continue;const s=c.subs.get(name)||{name,amount:0,fixed:V_EXP_FIXED.has(cat)||!!d.paySubs[k]};s.amount+=num(val);c.subs.set(name,s)}
+  for(const [k,val] of Object.entries(d.sub)){const [cat,name]=k.split('||');const c=cats.get(cat);if(!c)continue;const s=c.subs.get(name)||{name,amount:0,fixed:V_EXP_FIXED.has(cat)||(cat==='Hogar'&&V_HOME_FIXED.includes(name))||!!d.paySubs[k]};s.amount+=num(val);c.subs.set(name,s)}
  }
  for(const c of cats.values()){const sum=[...c.subs.values()].reduce((a,s)=>a+s.amount,0);const rest=rnd(c.total-sum);if(Math.abs(rest)>.005)c.subs.set('Sin subcategoría',{name:'Sin subcategoría',amount:rest,fixed:V_EXP_FIXED.has(c.cat)})}
  const priorTotal=S.prior?S.prior.reduce((a,m)=>a+vExpMonth(m).total,0):null;
@@ -14548,7 +14583,7 @@ const V1500_SVG={
 const V1500_LIFE=[
  {id:'salud',name:'Mi salud',hint:'Cuidar de mi cuerpo y mi mente',goal:'salud'},
  {id:'projimo',name:'Ayudar al prójimo',hint:'Tender la mano a los demás',goal:null},
- {id:'experiencias',name:'Vivir experiencias',hint:'Construir momentos que recordar',goal:'experiencias'},
+ {id:'experiencias',name:'Vivir la experiencia',hint:'Construir momentos que recordar',goal:'experiencias'},
  {id:'invertir',name:'Invertir en mí',hint:'Crecer, aprender y descansar',goal:'invertir'}
 ];
 function v1500LifeData(month=ui.month){
@@ -14559,7 +14594,7 @@ function v1500LifeData(month=ui.month){
   const buckets=vMonthlyTransactionBuckets().get(m)||[];
   const fondeados=[...new Set((db.transactions||[]).filter(t=>!t.deleted&&t.type==='certificate_funding'&&t.certificateId!=null).map(t=>t.certificateId))];
   return R.prioridadesVida({
-   mes:m,por:e.by,sub:e.sub,nomina:e.payFixed,movimientos:buckets,cuentas:db.accounts||[],
+   mes:m,por:e.by,nomina:e.payFixed,movimientos:buckets,cuentas:db.accounts||[],
    cuentasAhorro:(db.settings.lifeSavingsAccounts||[]).filter(id=>ids.has(id)),certificados:db.certificates||[],fondeados,
    metas:db.settings.lifeGoals||{},tasa:num(db.settings.fx),
    ultimaSalud:R.ultimoGastoPrioridad(db.transactions,'salud',periodEnd(year,mon))
@@ -14612,7 +14647,7 @@ function v1500Editor(){
  const accounts=(db.accounts||[]).filter(a=>!a.archived&&!a.hidden);
  const list=accounts.length?accounts.map(a=>`<label class="v1500-check"><input type="checkbox" data-v1500-account="${sanitize(a.id)}" ${chosen.has(a.id)?'checked':''}/><span><b>${sanitize(a.name||'Cuenta')}</b><small>${sanitize(a.currency||'DOP')}${a.bankId?' · '+sanitize(db.banks.find(b=>b.id===a.bankId)?.name||''):''}</small></span></label>`).join(''):'<p class="v1500-empty">Aún no tienes cuentas registradas.</p>';
  document.getElementById('modal-root').innerHTML=`<div class="modal-layer" data-backdrop="true"><section class="modal v105-config-modal v1500-modal" role="dialog" aria-modal="true" aria-label="Prioridades: metas y ahorro"><div class="modal-head"><div><h2>Tus prioridades</h2><p>Metas mensuales opcionales en RD$ y las cuentas donde guardas tu ahorro.</p></div><button type="button" class="close" data-act="closeModal" aria-label="Cerrar">×</button></div>
-  <div class="v1500-form"><h3>Meta mensual</h3>${goal('salud','Mi salud')}${goal('experiencias','Vivir experiencias')}${goal('invertir','Invertir en mí')}<small class="v1500-hint">«Ayudar al prójimo» no lleva meta. Déjalo vacío para no usar meta.</small>
+  <div class="v1500-form"><h3>Meta mensual</h3>${goal('salud','Mi salud')}${goal('experiencias','Vivir la experiencia')}${goal('invertir','Invertir en mí')}<small class="v1500-hint">«Ayudar al prójimo» no lleva meta. Déjalo vacío para no usar meta.</small>
   <h3>Cuentas de ahorro</h3><small class="v1500-hint">Elige solo donde de verdad guardas tu ahorro: una cuenta donde cae tu nómina no es ahorro. También cuentan tus certificados.</small><div class="v1500-checks">${list}</div></div>
   <div class="v105-config-actions"><span></span><span><button type="button" class="btn soft" data-act="closeModal">Cancelar</button><button type="button" class="btn" data-v1500-save>Guardar</button></span></div></section></div>`;
 }
@@ -19952,7 +19987,7 @@ if(matchMedia('(max-width:790px)').matches)review.querySelector('.v1295-confirm-
 
 function v768Illustrate(label){
  const s=normalize(label);
- const symbol=/alimen|restaurant|comida|cafe|merienda|delivery/.test(s)?'food':/transporte|combust|uber|taxi|vehicul|auto/.test(s)?'car':/vivienda|hogar|alquiler|hipoteca/.test(s)?'house':/salud|farmacia|odont/.test(s)?'health':/educacion|universidad|curso/.test(s)?'study':/salario|nomina|ingres|negocios|inversion/.test(s)?'income':/viaje|vuelo/.test(s)?'plane':/compras|tienda|ropa|calzado/.test(s)?'bag':'wallet';
+ const symbol=/alimen|restaurant|comida|cafe|merienda|delivery/.test(s)?'food':/transporte|combust|uber|taxi|vehicul|auto/.test(s)?'car':/vivienda|hogar|alquiler|hipoteca/.test(s)?'house':/salud|farmacia|odont/.test(s)?'health':/educacion|universidad|curso/.test(s)?'study':/salario|nomina|ingres|negocios|inversion/.test(s)?'income':/viaje|vuelo|experiencia/.test(s)?'plane':/compras|tienda|ropa|calzado/.test(s)?'bag':'wallet';
  const shapes={
  food:'<path d="M16 45Q35 66 56 45"/><path d="M17 45h39"/><path d="M23 17v19m7-19v19m7-19v19m-14-19h14m15 0v21"/>',
  car:'<path d="M10 43h53l-4-16-10-8H26l-9 8z"/><circle cx="23" cy="45" r="5"/><circle cx="53" cy="45" r="5"/><path d="M24 28h27"/>',
@@ -21953,7 +21988,7 @@ function vIntelEnsure(){
   el.async=false; // Concurrent downloads, ordered execution for the existing dependencies.
   el.src='./src/intelligence/'+file;el.onload=resolve;el.onerror=reject;document.head.appendChild(el);
  });
- const files=['engine.js?v=24','stats.js?v=2','strategy.js?v=9','discovery.js?v=12','ui.js?v=47'];
+ const files=['engine.js?v=25','stats.js?v=2','strategy.js?v=10','discovery.js?v=12','ui.js?v=47'];
  vIntelLoading=Promise.all(files.map(load)).catch(()=>null);
  return vIntelLoading;
 }

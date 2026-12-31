@@ -227,29 +227,28 @@ test('prioridades: mes vacío → ceros, sin movimientos y ahorro sin configurar
   assert.deepEqual(r.frases, []);
 });
 test('prioridades: solo el SFS de la nómina no cuenta como cuidarse', () => {
-  const r = R.prioridadesVida({ ...PV, por: { Salud: 1677 }, nomina: { Salud: 1677 }, movimientos: [{ type: 'income', date: '2026-12-05', amount: 1 }] });
+  const r = R.prioridadesVida({ ...PV, por: { 'Mi salud': 1677 }, nomina: { 'Mi salud': 1677 }, movimientos: [{ type: 'income', date: '2026-12-05', amount: 1 }] });
   assert.equal(r.filas[0].monto, 0);
   assert.equal(r.bienestar, 0);
   assert.equal(r.sinMovimientos, false);
   assert.deepEqual(r.frases, [{ tipo: 'neutral' }]);
   /* Salud real + SFS: solo cuenta lo que registró */
-  const r2 = R.prioridadesVida({ ...PV, por: { Salud: 1677 + 2500 }, nomina: { Salud: 1677 } });
+  const r2 = R.prioridadesVida({ ...PV, por: { 'Mi salud': 1677 + 2500 }, nomina: { 'Mi salud': 1677 } });
   assert.equal(r2.filas[0].monto, 2500);
 });
-test('prioridades: cada una suma solo lo suyo (donaciones, experiencias sin streaming ni videojuegos, educación sin nómina)', () => {
+test('prioridades: cada una suma solo lo suyo (regalos y donaciones, experiencias sin streaming ni videojuegos, educación sin nómina)', () => {
   const r = R.prioridadesVida({
     ...PV,
-    por: { 'Regalos y donaciones': 900, Viajes: 4000, Entretenimiento: 1500, Educación: 3000, Tecnología: 800 },
-    sub: { 'Regalos y donaciones||Donaciones': 300, 'Regalos y donaciones||Regalos': 600, 'Entretenimiento||Streaming': 400, 'Entretenimiento||Videojuegos': 100 },
+    por: { 'Ayudar al prójimo': 900, 'Vivir la experiencia': 5000, 'Suscripciones y digital': 500, Educación: 3000, Tecnología: 800 },
     nomina: { Educación: 1000 },
   });
   const [salud, projimo, exp, inv] = r.filas.map((f) => f.monto);
   assert.equal(salud, 0);
-  assert.equal(projimo, 300);
-  assert.equal(exp, 4000 + 1500 - 400 - 100);
+  assert.equal(projimo, 900);
+  assert.equal(exp, 5000);
   assert.equal(inv, 2000);
   assert.equal(r.tecnologia, 800);
-  assert.equal(r.bienestar, 300 + 5000 + 2000);
+  assert.equal(r.bienestar, 900 + 5000 + 2000);
 });
 test('prioridades: metas opcionales; «Ayudar al prójimo» nunca lleva meta', () => {
   const r = R.prioridadesVida({ ...PV, metas: { salud: 6500, experiencias: 0, invertir: -5, projimo: 3000 } });
@@ -257,30 +256,30 @@ test('prioridades: metas opcionales; «Ayudar al prójimo» nunca lleva meta', (
 });
 test('prioridades: la prioridad de un gasto es una sola definición (suma y lista de movimientos)', () => {
   const g = (category, subcategory, type = 'expense') => ({ type, category, subcategory });
-  assert.equal(R.perteneceAPrioridad(g('Salud'), 'salud'), true);
-  assert.equal(R.perteneceAPrioridad(g('Salud', '', 'card_refund'), 'salud'), true);
-  assert.equal(R.perteneceAPrioridad(g('Salud', '', 'income'), 'salud'), false);
-  assert.equal(R.perteneceAPrioridad(g('Regalos y donaciones', 'Regalos'), 'projimo'), false);
-  assert.equal(R.perteneceAPrioridad(g('Regalos y donaciones', 'Donaciones'), 'projimo'), true);
-  assert.equal(R.perteneceAPrioridad(g('Entretenimiento', 'Streaming'), 'experiencias'), false);
-  assert.equal(R.perteneceAPrioridad(g('Entretenimiento', 'Cine'), 'experiencias'), true);
-  assert.equal(R.perteneceAPrioridad({ ...g('Viajes', 'Vuelos'), deleted: true }, 'experiencias'), false);
+  assert.equal(R.perteneceAPrioridad(g('Mi salud'), 'salud'), true);
+  assert.equal(R.perteneceAPrioridad(g('Mi salud', '', 'card_refund'), 'salud'), true);
+  assert.equal(R.perteneceAPrioridad(g('Mi salud', '', 'income'), 'salud'), false);
+  assert.equal(R.perteneceAPrioridad(g('Ayudar al prójimo', 'Regalos'), 'projimo'), true);
+  assert.equal(R.perteneceAPrioridad(g('Ayudar al prójimo', 'Donaciones'), 'projimo'), true);
+  assert.equal(R.perteneceAPrioridad(g('Suscripciones y digital', 'Streaming'), 'experiencias'), false);
+  assert.equal(R.perteneceAPrioridad(g('Vivir la experiencia', 'Cine'), 'experiencias'), true);
+  assert.equal(R.perteneceAPrioridad({ ...g('Vivir la experiencia', 'Vuelos'), deleted: true }, 'experiencias'), false);
 });
 test('prioridades: último gasto en salud (fecha real, ignora reembolsos y lo posterior al mes)', () => {
   const tx = [
-    { type: 'expense', category: 'Salud', date: '2026-10-03' },
-    { type: 'card_charge', category: 'Salud', date: '2026-11-20' },
-    { type: 'card_refund', category: 'Salud', date: '2026-11-28' },
-    { type: 'expense', category: 'Salud', date: '2027-01-02' },
+    { type: 'expense', category: 'Mi salud', date: '2026-10-03' },
+    { type: 'card_charge', category: 'Mi salud', date: '2026-11-20' },
+    { type: 'card_refund', category: 'Mi salud', date: '2026-11-28' },
+    { type: 'expense', category: 'Mi salud', date: '2027-01-02' },
     { type: 'expense', category: 'Alimentación', date: '2026-11-30' },
   ];
   assert.equal(R.ultimoGastoPrioridad(tx, 'salud', '2026-12-31'), '2026-11-20');
   assert.equal(R.ultimoGastoPrioridad([], 'salud', '2026-12-31'), null);
 });
 test('mensajes: tecnología > salud × 1.6 compara y da la fecha; sin gasto en salud pregunta', () => {
-  const base = { ...PV, movimientos: [{ type: 'expense', date: '2026-12-02', amount: 1 }], por: { Tecnología: 1600, Salud: 1000 } };
+  const base = { ...PV, movimientos: [{ type: 'expense', date: '2026-12-02', amount: 1 }], por: { Tecnología: 1600, 'Mi salud': 1000 } };
   assert.deepEqual(R.prioridadesVida(base).frases, [{ tipo: 'neutral' }], '1600 no supera 1000 × 1.6');
-  const r = R.prioridadesVida({ ...base, por: { Tecnología: 1601, Salud: 1000 }, ultimaSalud: '2026-11-20' });
+  const r = R.prioridadesVida({ ...base, por: { Tecnología: 1601, 'Mi salud': 1000 }, ultimaSalud: '2026-11-20' });
   assert.deepEqual(r.frases, [{ tipo: 'tecnologiaSalud', tecnologia: 1601, salud: 1000, ultimaSalud: '2026-11-20' }]);
   const sin = R.prioridadesVida({ ...base, por: { Tecnología: 500 } });
   assert.equal(sin.frases[0].tipo, 'tecnologiaSalud');
@@ -290,9 +289,9 @@ test('mensajes: ahorro > experiencias × 4, y ambos mensajes a la vez (máximo d
   const mov = [
     { type: 'income', date: '2026-12-02', amount: 50000, accountId: 'a1' },
   ];
-  const r = R.prioridadesVida({ ...PV, movimientos: mov, cuentas: [cuenta('a1')], cuentasAhorro: ['a1'], por: { Tecnología: 5000, Salud: 100, Viajes: 1000 } });
+  const r = R.prioridadesVida({ ...PV, movimientos: mov, cuentas: [cuenta('a1')], cuentasAhorro: ['a1'], por: { Tecnología: 5000, 'Mi salud': 100, 'Vivir la experiencia': 1000 } });
   assert.deepEqual(r.frases.map((f) => f.tipo), ['tecnologiaSalud', 'ahorroExperiencias']);
-  assert.equal(R.prioridadesVida({ ...PV, movimientos: mov, cuentas: [cuenta('a1')], cuentasAhorro: ['a1'], por: { Viajes: 20000 } }).frases[0].tipo, 'neutral');
+  assert.equal(R.prioridadesVida({ ...PV, movimientos: mov, cuentas: [cuenta('a1')], cuentasAhorro: ['a1'], por: { 'Vivir la experiencia': 20000 } }).frases[0].tipo, 'neutral');
 });
 test('ahorro: entra − sale de las cuentas marcadas; retiro de ahorro resta', () => {
   const cuentas = [cuenta('ah'), cuenta('ch')];

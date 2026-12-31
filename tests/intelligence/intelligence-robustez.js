@@ -3,7 +3,7 @@ const S=require('../../src/intelligence/stats.js');const D=require('../../src/in
 let ok=0,bad=0;const check=(n,c,x)=>{if(c){ok++;console.log('✓',n)}else{bad++;console.log('✗ FAIL',n,x===undefined?'':JSON.stringify(x).slice(0,500))}};
 const T='2026-11-25';const dms=d=>Date.parse(d+'T00:00:00Z');const addDays=(d,n)=>new Date(dms(d)+n*86400000).toISOString().slice(0,10);
 function ledger(seed,days=240){const R=S.rng(seed),out=[];const start=addDays(T,-days);for(let i=0;i<days;i++){const d=addDays(start,i);if(R()<.7)for(let k=0;k<2;k++)out.push({d,a:Math.round(1500*Math.exp((R()-.5))),k:'x',c:'Alimentación',l:'Compra '+Math.floor(R()*4),p:R()<.4?'c':'a'});if(i%14===0)out.push({d,a:40000,k:'i',c:'Salario',l:'Nómina',p:'a'})}return out}
-const months=n=>Array.from({length:n+1},(_,i)=>({ym:'m'+i,partial:i===n,income:100000,expense:60000,interest:200,txCount:20,expenseBy:{Vivienda:30000,Ocio:20000,Comida:10000}}));
+const months=n=>Array.from({length:n+1},(_,i)=>({ym:'m'+i,partial:i===n,income:100000,expense:60000,interest:200,txCount:20,expenseBy:{Hogar:30000,Ocio:20000,Comida:10000}}));
 const base=()=>({today:T,fx:60,position:{liquid:300000,assets:600000,debt:200000,net:400000,series:[{ym:'a',net:1},{ym:'b',net:2},{ym:'c',net:3},{ym:'d',net:4}]},cardDebtDop:50000,loanInstallmentsDop:12000,recurringMonthlyDop:5000,
  cards:[{id:'c1',name:'Visa',limit:100000,limitDop:100000,debt:50000,debtDop:50000,util:50}],cardsNoLimit:[],loans:[{id:'l1',name:'Auto',balanceDop:300000,installmentDop:12000,rate:12}],
  accounts:[{id:'a1',name:'P',kind:'checking',balanceDop:200000},{id:'a2',name:'A',kind:'savings',balanceDop:100000}],upcoming:[{name:'Tarjeta',kind:'card',days:3,amountDop:20000},{name:'Préstamo',kind:'loan',days:5,amountDop:12000}],
