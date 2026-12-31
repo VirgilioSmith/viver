@@ -1448,6 +1448,7 @@ function mobileHome(){
  }).join('');
  return `<div class="vive-mobile-home vive-mobile-home-essential" data-mobile-experience="${vis?'vision':'claridad'}">
    <div class="vive-mobile-greeting v51-executive-greeting"><div class="v732-heading-line v1302-home-controls"><label class="v732-period"><span>${sanitize(dateObj((ui.month||today().slice(0,7))+'-01').toLocaleDateString('es-DO',{month:'long',year:'numeric'}))}</span><input id="monthFilter" type="month" value="${sanitize(ui.month||today().slice(0,7))}" aria-label="Período de análisis"></label></div></div>
+   ${gastosSomaAviso()}
    ${v242BalancePanel}
    ${v412PremiumMobileWidgets()}
    ${v105Config().visible.includes('applePayInbox')&&v5ApplePayPending().length?v7ApplePayMobileWidget():''}
@@ -4360,6 +4361,7 @@ function overview(){
 
  return `<div class="ff-dashboard summary-space">
   <div class="ff-dashboard-tools"><div class="ff-dashboard-filters"><label class="ff-month-filter" title="Cambiar mes de análisis">${icon('calendar')} <input id="monthFilterDash" data-month-filter type="month" value="${ui.month}" aria-label="Mes de análisis"></label></div></div>
+  ${gastosSomaAviso()}
   <div class="ff-dashboard-grid v105-grid">
    <section class="ff-balance ff-tile v152-position-reference" aria-label="Tu posición financiera"><div class="ff-balance-header ff-executive-header"><div><div class="ff-label">Tu posición financiera</div><button type="button" data-act="v186Deep" data-id="net" class="ff-pos-amount v186-position-trigger ${allNet<-.005?'v176-net-negative':allNet>.005?'v176-net-positive':''}">${money(allNet,'DOP',2)}</button><p>Liquidez + certificados + préstamos por cobrar − todas las deudas. RD$/US$ ${db.settings.fxAcknowledged?'al cambio configurado':'a un cambio sin confirmar'}.</p></div></div><div class="ff-position-divider"></div><div class="ff-bubbles ff-executive-bubbles"><button class="ff-bubble" data-act="v186Deep" data-id="liquidity" data-chart-tip="LIQUIDEZ|Valor exacto: ${money(totalFunds,'DOP',2)}|Cuentas y efectivo RD$: ${money(fundsDOP,'DOP',2)}|Cuentas y efectivo US$: ${money(fundsUSD,'USD',2)}|Equivalente US$ en RD$: ${money(fx(fundsUSD,'USD'),'DOP',2)}"><span class="bubble-amount">${bubbleMoney(totalFunds)}</span>${v105BubblePercent(totalFunds,yoy.position?.liquid,yoy)}<small>Liquidez</small></button><button class="ff-bubble featured" data-act="v186Deep" data-id="debt" data-chart-tip="DEUDAS TOTALES|Valor exacto: ${money(allDebt,'DOP',2)}|Tarjetas RD$: ${money(cardDebtDOP,'DOP',2)}|Tarjetas US$: ${money(cardDebtUSD,'USD',2)}|Préstamos y otras deudas: ${money(totalLoanDebt()+personalDue,'DOP',2)}"><span class="bubble-amount">${bubbleMoney(allDebt)}</span>${v105BubblePercent(allDebt,yoy.position?.debt,yoy,true)}<small>Deudas totales</small></button><button class="ff-bubble ${allNet<0?'ff-bubble-negative':''}" data-act="v186Deep" data-id="net" data-chart-tip="POSICIÓN NETA|Valor exacto: ${money(allNet,'DOP',2)}|Liquidez: ${money(totalFunds,'DOP',2)}|Certificados y por cobrar: ${money(totalCertificates()+personalReceivable,'DOP',2)}|Deudas totales: ${money(allDebt,'DOP',2)}"><span class="bubble-amount">${bubbleMoney(allNet)}</span>${v105BubblePercent(allNet,yoy.position?.net,yoy)}<small>Posición neta</small></button></div><div class="ff-balance-actions"><button data-act="newTransaction" data-type="income">${icon('up')} Recibir dinero</button><button class="dark" data-act="newTransaction" data-type="expense">${icon('down')} Registrar egreso</button></div></section>
    <aside role="region" data-v105-widget="commitments" class="ff-activity ff-obligations" aria-label="Desglose de compromisos"><div class="ff-panel-top"><div><h2>Compromisos</h2><p>¿Cuánto tienes por pagar?</p></div><button class="ff-black-btn" data-act="navigate" data-id="pressure">Ver todo ${icon('arrow')}</button></div><div class="ff-obligation-total"><div class="v82-total-top"><small>COMPROMISOS DEL MES · RD$ EQUIVALENTE</small>${v82CapacityBadge(monthlyTotal)}</div><strong title="Compromisos del mes: ${money(monthlyTotal,'DOP',2)}">${money(monthlyTotal)}</strong>${monthCommit.overdue>0?`<span>+ ${money(monthCommit.overdue)} vencido anterior</span>`:''}</div><div class="ff-obligation-list">${dueRows}</div>${qPopover}</aside>
@@ -6472,6 +6474,7 @@ function guidedTransactionForm(partial={},editId=null){
  body+=`<div class="form-full flow-receipt flow-receipt-v4" id="guidedReceipt" aria-live="polite"></div>`;
  body+=formItem('note','Nota (opcional)',o.note||'','text','maxlength="180" placeholder="Referencia del movimiento"');
   body+=`<details class="form-full flow-minor-details"><summary><span><strong>Etiquetas</strong><small>Organización opcional</small></span><span class="smart-chevron">⌄</span></summary><div class="smart-fold-grid">${formItem('tags','Etiquetas de búsqueda',o.tags||'','text','maxlength="100" placeholder="Hogar, negocio, personal…"')}</div></details>`;
+ if(o.somaId&&!editing&&mode==='spend')body+=`<input type="hidden" name="somaId" value="${sanitize(o.somaId)}">`;
  if(o.recurringId)body+=`<input type="hidden" name="recurringId" value="${sanitize(o.recurringId)}">`;
  if(editing)body+=para('Al guardar se actualizará el registro existente, sin duplicarlo. Verifica los saldos antes de confirmar.');
  modal(editing?'Editar · '+p.name:p.name,body,'transactionForm',true);
@@ -6616,7 +6619,7 @@ function enhanceIncomeExpenseExpress(f,mode,editing=false){
  const amountZone=document.createElement('section');amountZone.className='fastx-amount-zone';amountZone.innerHTML=`<div class="fastx-amount-cap"><span>${mode==='income'?'IMPORTE RECIBIDO':'IMPORTE DEL GASTO'}</span><span class="fastx-currency-badge" data-fast-currency>RD$ · Pesos</span></div>`;
  append(amountZone,take('amount'));if(editing)vMoneyEditTwin(amountZone.querySelector('input[name=amount]'));amountZone.insertAdjacentHTML('beforeend','<span class="fastx-amount-hint">Importe del movimiento, sin duplicar operaciones posteriores.</span>');body.appendChild(amountZone);
  // Shortcuts for six popular categories with exact names from the real catalog.
- const kind=mode==='income'?'ingreso':'gasto';const all=Object.keys(categoryMap(kind));const popular=[...new Set([...v1300TopCategories(kind,3),...FASTX_POPULAR[mode].filter(x=>all.includes(x))])].slice(0,3);
+ const kind=mode==='income'?'ingreso':'gasto';const all=Object.keys(categoryMap(kind));const popular=[...new Set([...(hidden.querySelector('[name=somaId]')?[f.elements.category?.value].filter(x=>all.includes(x)):[]),...v1300TopCategories(kind,3),...FASTX_POPULAR[mode].filter(x=>all.includes(x))])].slice(0,3);
  const cat=document.createElement('section');cat.className='fastx-category-section';cat.setAttribute('aria-label','Clasificación del movimiento');
  cat.innerHTML=`<div class="fastx-section-title"><strong><span class="v700-index">02</span> ${mode==='income'?'¿De dónde viene?':'¿En qué gastaste?'}</strong><small>Elige la categoría y, si aplica, la subcategoría</small></div><div class="fastx-category-grid">${popular.map(name=>`<button type="button" class="fastx-cat" data-fast-category="${sanitize(name)}"><span class="fastx-cat-ico">${FASTX_ICONS[name]||'•'}</span><span>${sanitize(name)}</span></button>`).join('')}<button type="button" class="fastx-cat fastx-cat-other" data-fast-other="1"><span class="fastx-cat-ico">＋</span><span>Otra categoría</span></button></div>`;
  const catControls=document.createElement('div');catControls.className='fastx-category-controls';append(catControls,take('category'));append(catControls,take('subcategory'));cat.appendChild(catControls);body.appendChild(cat);
@@ -7391,6 +7394,11 @@ if(v.recurringId||previous?.recurringId){
  base.recurringId=linkedId;if(!previous)base.reviewed=true;
  base.scheduleKey=previous?.scheduleKey||(editId?'':`recurring:${linkedId}:${recurring.nextDue}`);
  if(!previous&&db.transactions.some(t=>t.scheduleKey&&t.scheduleKey===base.scheduleKey))throw Error('Este vencimiento ya está registrado como pagado. Actualiza Próximos pagos.');
+}
+if(v.somaId||previous?.somaId){
+ base.somaId=String(previous?.somaId||v.somaId);
+ if(!previous&&db.transactions.some(t=>!t.deleted&&t.somaId===base.somaId))throw Error('Este gasto de soma ya está registrado en Vive.');
+ if(!previous&&base.currency!=='DOP')throw Error('El monto de soma está en pesos. Elige una cuenta o tarjeta en pesos.');
 }
 db.transactions.push(base);if(v.recurringId&&!previous){let recurring=db.recurring.find(x=>x.id===v.recurringId);if(recurring)recurring.nextDue=nextRecurringDate(recurring);}if(previous){financeTxRevision(previous,base);}const v156Saved=persist();if(!v156Saved)throw Error('No se pudo preparar el guardado seguro. El movimiento no se confirmó. Verifica tu sesión y almacenamiento antes de reintentarlo.');
 closeModal();render();toast(previous?'Movimiento corregido; balances recalculados.':'Movimiento registrado y balances actualizados.');
@@ -16867,6 +16875,72 @@ function v212Date(iso){
  const out=`${f('year')}-${f('month')}-${f('day')}`;
  return out>today()?today():out;
 }
+/* Gastos anotados en soma (actividades hechas, chequeos, experiencias y ayudas con monto). Vive solo los lee y nunca los registra por su cuenta:
+   el titular elige con qué pagó, los enlaza con un gasto que ya existe (p. ej. Apple Pay) o decide no registrarlos. */
+const SOMA_CATEGORIA={health:'Mi salud',give:'Ayudar al prójimo',live:'Vivir la experiencia'};
+const gastosSoma={uid:'',hasta:0,filas:[]};
+async function gastosSomaLeer(){
+ const uid=f33User?.id;if(!uid||!f33Api||(gastosSoma.uid===uid&&Date.now()<gastosSoma.hasta))return;
+ if(gastosSoma.uid!==uid)Object.assign(gastosSoma,{uid,filas:[]});gastosSoma.hasta=Date.now()+60000;
+ try{
+  const r=await f33Api.from('soma_registros').select('id,datos').eq('user_id',uid).eq('tipo','movements').eq('borrado',false).gte('datos->>date',addDays(today(),-90)).lte('datos->>date',today());
+  if(r.error||gastosSoma.uid!==uid)return;
+  const antes=JSON.stringify(gastosSomaPendientes());
+  gastosSoma.filas=(r.data||[]).map(({id,datos:d})=>({id:String(id),nombre:String(d?.name||'').trim()||'Gasto de soma',fecha:String(d?.date||''),monto:rnd(num(d?.amount)),categoria:SOMA_CATEGORIA[d?.cat]||'Vivir la experiencia'}))
+   .filter(x=>x.monto>0&&/^\d{4}-\d{2}-\d{2}$/.test(x.fecha)).sort((a,b)=>b.fecha.localeCompare(a.fecha)||a.id.localeCompare(b.id));
+  if(antes!==JSON.stringify(gastosSomaPendientes())&&ui.page==='overview'&&!document.querySelector('#modal-root')?.firstElementChild)render();
+ }catch(err){console.warn('Gastos de soma no disponibles:',err?.message||err)}
+}
+function gastosSomaPendientes(){
+ if(!gastosSoma.filas.length||gastosSoma.uid!==f33User?.id)return [];
+ const hechos=new Set([...(db.transactions||[]).filter(t=>t.somaId&&!t.deleted).map(t=>String(t.somaId)),...(db.settings.somaOmitidos||[]).map(String)]);
+ return gastosSoma.filas.filter(x=>!hechos.has(x.id));
+}
+/* Mismo importe en pesos y como mucho cinco días de diferencia: probablemente es el mismo gasto. */
+const gastosSomaParecidos=g=>(db.transactions||[]).filter(t=>!t.deleted&&!t.somaId&&['expense','card_charge'].includes(t.type)&&(t.currency||'DOP')==='DOP'&&Math.abs(num(t.amount)-g.monto)<.01&&Math.abs(diffDays(t.date,g.fecha))<=5).slice(0,3);
+function gastosSomaAviso(){
+ gastosSomaLeer();const p=gastosSomaPendientes();if(!p.length)return '';
+ return `<button type="button" class="v-soma-aviso" data-soma-gastos="lista"><span class="v-soma-ico">${icon('heart2')}</span><span class="v-soma-txt"><b>${p.length} por confirmar</b><small>${p.length===1?'Gasto':'Gastos'} de soma</small></span><strong>${money(p.reduce((a,x)=>a+x.monto,0),'DOP',2).replace('.00','')}</strong>${icon('arrow')}</button>`;
+}
+function gastosSomaAbrir(id=''){
+ const p=gastosSomaPendientes(),g=p.find(x=>x.id===id)||(p.length===1?p[0]:null),root=document.getElementById('modal-root');if(!root)return;
+ if(!p.length){closeModal();return}
+ const fila=(x,attr,sub)=>`<button type="button" class="v-soma-fila" ${attr}><span class="v-soma-ico">${icon(x.ico)}</span><span class="v-soma-txt"><b>${sanitize(x.nombre)}</b><small>${sanitize(sub)}</small></span><strong>${money(x.monto,'DOP',2).replace('.00','')}</strong></button>`;
+ const parecidos=g?gastosSomaParecidos(g):[];
+ const cuerpo=g?`${fila({...g,ico:v255TaxonomyIconName('gasto',g.categoria,'')},'disabled',prettyDate(g.fecha)+' · '+g.categoria)}
+  ${parecidos.length?`<h3>¿Es alguno de estos?</h3><p>Ya está en Vive con el mismo monto. Tócalo y no se duplica.</p>${parecidos.map(t=>fila({nombre:t.payee||t.note||t.category,monto:num(t.amount),ico:t.type==='card_charge'?'card':'wallet'},`data-soma-gastos="enlazar" data-id="${sanitize(g.id)}" data-tx="${sanitize(String(t.id))}"`,prettyDate(t.date)+' · '+v922MovementProduct(t))).join('')}`:''}
+  <div class="v-soma-acciones"><button type="button" class="btn" data-soma-gastos="registrar" data-id="${sanitize(g.id)}">Elegir con qué pagué</button><button type="button" class="btn ghost" data-soma-gastos="omitir" data-id="${sanitize(g.id)}">No registrar en Vive</button></div>`
+  :p.map(x=>fila({...x,ico:v255TaxonomyIconName('gasto',x.categoria,'')},`data-soma-gastos="ver" data-id="${sanitize(x.id)}"`,prettyDate(x.fecha)+' · '+x.categoria)).join('');
+ root.innerHTML=`<div class="modal-layer v8-inbox-layer" data-backdrop="true"><section class="modal v8-inbox-modal v-soma-modal" role="dialog" aria-modal="true" aria-label="Gastos de soma por confirmar"><header class="modal-head"><h2>${g?'Confirmar gasto':'Gastos de soma'}</h2><button type="button" class="close" data-act="closeModal" aria-label="Cerrar">×</button></header><div class="v8-inbox-list">${cuerpo}</div></section></div>`;
+}
+function gastosSomaSeguir(mensaje){closeModal();render();if(gastosSomaPendientes().length)gastosSomaAbrir();toast(mensaje)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest?.('[data-soma-gastos]');if(!b)return;e.preventDefault();e.stopPropagation();
+ const accion=b.dataset.somaGastos,g=gastosSomaPendientes().find(x=>x.id===b.dataset.id);
+ if(accion==='lista'){gastosSomaAbrir();return}
+ if(!g){toast('Este gasto ya no está pendiente.');closeModal();render();return}
+ if(accion==='ver'){gastosSomaAbrir(g.id);return}
+ if(accion==='registrar'){
+  /* El monto de soma está en pesos: solo se ofrecen cuentas en pesos y el consumo en pesos de la tarjeta. */
+  closeModal();if(isMobileViewport()&&window.v749OpenSoma){window.v749OpenSoma(g);return}
+  transactionForm({type:'expense',flowMode:'spend',date:g.fecha,amount:g.monto,currency:'DOP',inboxCurrency:'DOP',category:g.categoria,note:g.nombre.slice(0,180),somaId:g.id});return;
+ }
+ if(accion==='enlazar'){
+  const t=(db.transactions||[]).find(x=>String(x.id)===b.dataset.tx);if(!t||t.somaId)return;
+  const antes={category:t.category,subcategory:t.subcategory};t.somaId=g.id;
+  if(v5NeedsAppleCategory(t)){t.category=g.categoria;t.subcategory=''}/* compra de Apple Pay sin clasificar: soma ya dice qué fue */
+  if(persist()===false){delete t.somaId;Object.assign(t,antes);toast('No se pudo guardar. Vuelve a intentarlo.');return}
+  gastosSomaSeguir('Enlazado: no se duplicó.');return;
+ }
+ if(accion==='omitir'){
+  window.vConfirma({title:'¿No registrar este gasto?',text:`«${g.nombre}» no contará en tus gastos de Vive. Seguirá anotado en soma.`,ok:'No registrar',cancel:'Volver'},()=>{
+   const antes=db.settings.somaOmitidos;db.settings.somaOmitidos=[...(antes||[]),g.id];
+   if(persist()===false){if(antes)db.settings.somaOmitidos=antes;else delete db.settings.somaOmitidos;toast('No se pudo guardar. Vuelve a intentarlo.');return}
+   gastosSomaSeguir('No se registrará en Vive.');
+  });
+ }
+},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ui.page==='overview')gastosSomaLeer()});
 function v212PossibleDuplicate(e,date){ // devuelve el movimiento parecido, si existe
  const amount=Number(e.amount),merchant=String(e.merchant||'').toLocaleLowerCase('es').trim();
  return db.transactions.find(t=>t.cardId===e.instrument_id&&t.type==='card_charge'&&t.currency===e.currency&&t.date===date&&Math.abs(num(t.amount)-amount)<0.01&&(String(t.payee||'').toLocaleLowerCase('es').includes(merchant)||String(t.note||'').toLocaleLowerCase('es').includes(merchant)));
@@ -19875,7 +19949,7 @@ const mostUsedCategories=mode=>{
 };
 const quick=s=>{
  if(s.mode==='transfer')return '';
- const labels=mostUsedCategories(s.mode);
+ const labels=mostUsedCategories(s.mode);if(s.somaId&&s.mode==='spend'){const c=realCategories('spend').find(x=>x===s.somaCategoria);if(c)labels.splice(0,3,...[...new Set([c,...labels])].slice(0,3))}
  return `<div class="v749-quick v770-quick-four" role="group" aria-label="Tres categorías más usadas y todas las demás">${labels.map(c=>`<button type="button" data-v749="quick" data-value="${esc(c)}" aria-pressed="${s.preset===c}" title="${esc(c)}"><span class="v770-quick-emoji" aria-hidden="true">${catIcon(s.mode,c)}</span><span class="v770-quick-label">${esc(c.replace(' personales','').replace(' básicos',''))}</span></button>`).join('')}<button type="button" class="v770-quick-more" data-v749="category" aria-label="Más categorías"><span class="v770-quick-emoji" aria-hidden="true">${moreIcon}</span><span class="v770-quick-label">Más</span></button></div>`;
 };
 const transferCurrencies=s=>{
@@ -19971,7 +20045,7 @@ function validateEntry(s){const own=s.editId?[s.editTx?.accountId,s.editTx?.toAc
 function continueToReview(){const s=state(),error=validateEntry(s);if(error){setError(error);return}
 if(transferCurrencies(s)&&!(transferReceived(s)>0)){setError('Introduce una tasa de cambio positiva que produzca un monto a recibir mayor que cero.');return}
 const isSpend=s.mode==='spend',mode=s.mode==='transfer'?(s.transferKind==='outgoing'?'outgoing':'own'):s.mode;
-const p={flowMode:mode,type:s.mode==='income'?'income':s.mode==='transfer'&&s.transferKind!=='outgoing'?'transfer':isSpend&&s.v749Source==='card'?'card_charge':'expense',amount:String(s.amount),date:s.v749Date,category:s.preset,subcategory:s.v749Subcategory,note:s.v749Note,accountId:s.v749Account,toAccountId:s.v749ToAccount,cardId:s.v749Card,paymentSource:s.v749Source,currency:cur(s),paymentChannel:acc(s.v749Account)?.kind==='cash'?'presencial':'internet_banking',payee:s.v749Payee,...(s.mode==='transfer'&&s.v749Speed==='instant'&&acc(s.v749Account)?.kind!=='cash'?{transferSpeed:'instant'}:{}),...(transferCurrencies(s)?{fxRate:transferRate(s)}:{})};
+const p={flowMode:mode,type:s.mode==='income'?'income':s.mode==='transfer'&&s.transferKind!=='outgoing'?'transfer':isSpend&&s.v749Source==='card'?'card_charge':'expense',amount:String(s.amount),date:s.v749Date,category:s.preset,subcategory:s.v749Subcategory,note:s.v749Note,accountId:s.v749Account,toAccountId:s.v749ToAccount,cardId:s.v749Card,paymentSource:s.v749Source,currency:cur(s),paymentChannel:acc(s.v749Account)?.kind==='cash'?'presencial':'internet_banking',payee:s.v749Payee,...(s.somaId&&isSpend&&!s.editId?{somaId:s.somaId}:{}),...(s.mode==='transfer'&&s.v749Speed==='instant'&&acc(s.v749Account)?.kind!=='cash'?{transferSpeed:'instant'}:{}),...(transferCurrencies(s)?{fxRate:transferRate(s)}:{})};
 // Native form remains the only data model and accounting submission mechanism.
 ui.mobileQuickInDetail=true;try{if(s.editId)guidedTransactionForm({...s.editTx,...p},s.editId);else guidedTransactionForm(p)}finally{ui.mobileQuickInDetail=false}
 const f=document.getElementById('transactionForm');if(!f)return;
@@ -20044,6 +20118,12 @@ try{const submit=f.querySelector('button[type=submit]');if(typeof f.requestSubmi
 queueMicrotask(()=>{if(!f.isConnected){confirmationBusy=false;return}const msg=f.querySelector('#formError')?.textContent?.trim();if(msg){setError(msg,true)}else{setError('La operación no se ha confirmado. Revisa los campos obligatorios antes de reintentar.',true)}confirmationBusy=false;if(b){b.disabled=false;b.textContent='✓ Confirmar movimiento'}});
 }catch(e){setError(e.message||'No se pudo enviar el movimiento.',true);confirmationBusy=false;if(b){b.disabled=false;b.textContent='✓ Confirmar movimiento'}}}
 openMobileQuickRegister=function(mode='income',amount=''){const chosen=mode==='expense'||mode==='card_charge'?'spend':mode==='transfer'||mode==='outgoing'?'transfer':mode;ui.mobileQuickRegister={mode:['income','spend','transfer'].includes(chosen)?chosen:'income',amount:String(amount||''),preset:'',transferKind:mode==='outgoing'?'outgoing':'own',v749Source:'account',v749Currency:'DOP',v749Date:today(),v749Note:'',v749Subcategory:'',v749Account:(db.accounts.find(a=>!a.archived&&a.currency==='DOP')||db.accounts.find(a=>!a.archived))?.id||'',v749Card:db.cards.find(c=>!c.archived)?.id||'',v749ToAccount:'',v749Payee:''};if(ui.mobileQuickRegister.mode==='spend'){/* Gasto: tarjeta y cuenta de más uso real (180 días, más peso a lo reciente); abre en tarjeta si es tu medio habitual */const u=v1300Usage('gasto'),q=ui.mobileQuickRegister,topCard=u.cards.find(id=>db.cards.some(c=>c.id===id&&!c.archived)),topAcc=u.accounts.find(id=>db.accounts.some(a=>a.id===id&&!a.archived));if(topCard)q.v749Card=topCard;if(topAcc)q.v749Account=topAcc;if(u.preferCard&&db.cards.some(c=>!c.archived))q.v749Source='card'}const s=state();s.v749ToAccount=db.accounts.find(a=>!a.archived&&a.id!==s.v749Account)?.id||'';renderEntry()};
+/* Gasto que viene de soma: la misma captura del teléfono, ya rellena. El monto está en pesos, así que propone una cuenta en pesos. */
+window.v749OpenSoma=function(g){
+ openMobileQuickRegister('spend',g.monto);const q=ui.mobileQuickRegister;
+ if(acc(q.v749Account)?.currency!=='DOP')q.v749Account=db.accounts.find(a=>!a.archived&&a.currency==='DOP')?.id||q.v749Account;
+ Object.assign(q,{somaId:g.id,somaCategoria:g.categoria,preset:g.categoria,v749Date:g.fecha,v749Note:g.nombre.slice(0,180),v749Currency:'DOP'});renderEntry();
+};
 /* Editar un movimiento con la misma pantalla nueva de captura (teclado, categorías y revisión). Devuelve false si el movimiento
    tiene datos que esta pantalla no puede representar sin perderlos; entonces se usa el editor especializado de siempre. */
 window.v749OpenEdit=function(t){
