@@ -43,7 +43,7 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
       txs: [
         tx({ id: 'nom', type: 'income', category: 'Salario y nómina', amount: 80000, incomeScheduleId: 'sch-1', payrollSnapshot: { gross: 90578, afp: 1000, sfs: 1677, isr: 0, other: 0, generalOther: 0, companyItems: [] } }),
         tx({ type: 'expense', category: 'Mi salud', subcategory: 'Consulta', amount: 50, currency: 'USD', fxRateSnapshot: 58, date: m + '-12' }),
-        tx({ type: 'expense', category: 'Educación', amount: 1500, date: m + '-13' }),
+        tx({ type: 'expense', category: 'Invertir en mí', amount: 1500, date: m + '-13' }),
         tx({ type: 'expense', category: 'Ayudar al prójimo', subcategory: 'Donaciones', amount: 700, date: m + '-14' }),
         tx({ type: 'expense', category: 'Ayudar al prójimo', subcategory: 'Regalos', amount: 999, date: m + '-14' }),
         tx({ type: 'expense', category: 'Vivir la experiencia', subcategory: 'Vuelos', amount: 3000, date: m + '-15' }),

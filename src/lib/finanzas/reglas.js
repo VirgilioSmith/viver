@@ -227,7 +227,7 @@
   /* ---------- Prioridades de vida (Inicio: «Las cuatro prioridades» y «Tu espejo financiero») ---------- */
   const TIPOS_GASTO = ['expense', 'card_charge', 'card_refund'];
   /* Prioridad a la que pertenece un gasto, o null. Una sola definición para sumar y para listar los movimientos. */
-  const PRIORIDAD_DE = { 'Mi salud': 'salud', 'Ayudar al prójimo': 'projimo', 'Vivir la experiencia': 'experiencias', Educación: 'invertir' };
+  const PRIORIDAD_DE = { 'Mi salud': 'salud', 'Ayudar al prójimo': 'projimo', 'Vivir la experiencia': 'experiencias', 'Invertir en mí': 'invertir' };
   const prioridadDe = (cat) => (Object.hasOwn(PRIORIDAD_DE, cat || '') ? PRIORIDAD_DE[cat] : null);
   const perteneceAPrioridad = (t, id) => !!t && !t.deleted && TIPOS_GASTO.includes(t.type) && prioridadDe(t.category) === id;
   /* Fecha del último gasto real de una prioridad hasta `hasta` (inclusive); null si no hay. */
@@ -269,7 +269,7 @@
   /* Cálculo completo de los dos widgets. Todo en RD$; recibe lo ya registrado y no consulta nada. */
   const prioridadesVida = ({ mes, por = {}, nomina = {}, movimientos = [], cuentas = [], cuentasAhorro = [], certificados = [], fondeados = [], metas = {}, ultimaSalud = null, tasa = 0 }) => {
     const neto = (cat) => Math.max(0, rnd(num(por[cat]) - num(nomina[cat])));
-    const salud = neto('Mi salud'), invertir = neto('Educación'), tecnologia = neto('Tecnología');
+    const salud = neto('Mi salud'), invertir = neto('Invertir en mí'), tecnologia = neto('Tecnología');
     const projimo = neto('Ayudar al prójimo');
     const experiencias = neto('Vivir la experiencia');
     const configurado = (cuentasAhorro || []).length > 0 || (certificados || []).length > 0;

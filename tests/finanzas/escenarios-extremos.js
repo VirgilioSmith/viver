@@ -12,7 +12,7 @@ const ESC=[
  ['sin ingresos','db.transactions=db.transactions.filter(t=>t.type!=="income")'],
  ['sin egresos','db.transactions=db.transactions.filter(t=>!["expense","card_charge"].includes(t.type))'],
  ['límites de crédito en cero','db.cards.forEach(c=>{c.limitDOP=0;c.limitUSD=0})'],
- ['tarjeta sobregirada','db.cards.forEach(c=>{c.limitDOP=1000;c.limitUSD=10});db.transactions.push({id:"x-sobre",type:"card_charge",date:"2026-11-20",amount:5e6,currency:"DOP",cardId:db.cards[0].id,category:"Compras y cuidado personal",description:"sobregiro"})'],
+ ['tarjeta sobregirada','db.cards.forEach(c=>{c.limitDOP=1000;c.limitUSD=10});db.transactions.push({id:"x-sobre",type:"card_charge",date:"2026-11-20",amount:5e6,currency:"DOP",cardId:db.cards[0].id,category:"Compras personales",description:"sobregiro"})'],
  ['patrimonio negativo','db.accounts.forEach(a=>{a.opening=0;a.openingBalance=0;a.balance=0});db.transactions=db.transactions.filter(t=>!["income","expense"].includes(t.type)||!t.accountId)'],
  ['importes enormes','db.accounts.forEach(a=>{a.opening=9e12;a.openingBalance=9e12})'],
  ['sin tasa RD$/US$','db.settings.fx=0'],

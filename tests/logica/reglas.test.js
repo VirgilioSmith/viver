@@ -239,8 +239,8 @@ test('prioridades: solo el SFS de la nómina no cuenta como cuidarse', () => {
 test('prioridades: cada una suma solo lo suyo (regalos y donaciones, experiencias sin streaming ni videojuegos, educación sin nómina)', () => {
   const r = R.prioridadesVida({
     ...PV,
-    por: { 'Ayudar al prójimo': 900, 'Vivir la experiencia': 5000, 'Suscripciones y digital': 500, Educación: 3000, Tecnología: 800 },
-    nomina: { Educación: 1000 },
+    por: { 'Ayudar al prójimo': 900, 'Vivir la experiencia': 5000, 'Suscripciones y digital': 500, 'Invertir en mí': 3000, Tecnología: 800 },
+    nomina: { 'Invertir en mí': 1000 },
   });
   const [salud, projimo, exp, inv] = r.filas.map((f) => f.monto);
   assert.equal(salud, 0);
