@@ -322,3 +322,7 @@ html body #app#app#app #page .vbd-face .vbd-kicker:not(#vk-x){color:#fff!importa
  html body #app#app#app#app #page#page #loan-workspace .loan-compare-row>b::before{content:attr(data-l);font-size:13px}
  html body #app#app#app#app #page#page #loan-workspace .vbd-btn{padding:0 8px;font-size:13px;white-space:nowrap}
 }
+/* Móvil: rótulos en frase normal, como el resto de la app. */
+@media(max-width:790px){
+ html body #app#app#app#app#app#app#app#app#app .vbd :is(.vbd-kicker,.vbd-amt small,.vbd-facts dt,.vbd-stat small):not(#v1):not(#v2){text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important}
+}

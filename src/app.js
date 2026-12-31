@@ -7924,7 +7924,7 @@ case 'banksOpenProduct':
  if(!isMobileViewport()){vBanksOpenDesktopProduct(el.dataset.kind,id);break;}
  ui.vBanksProductDetail={kind:el.dataset.kind,id};ui.vBanksPcBenefits=false;
  if(el.dataset.kind==='loans'){ui.loanId=id;loanWorkspace.tab='vision';}
- render();document.querySelector('.vBanks-detail')?.focus();break;
+ render();window.scrollTo(0,0);document.querySelector('.vBanks-detail')?.focus({preventScroll:true});break;
 case 'banksCloseProduct':{
  const id=ui.vBanksProductDetail?.id;
  ui.vBanksProductDetail=null;ui.vBanksPcBenefits=false;ui.loanId=null;
@@ -17422,7 +17422,7 @@ document.addEventListener('click',function(event){
   const bankCaption=b=>sanitize(String(b||'Sin institución'));
   const btn=(label,act,o={})=>`<button type="button" class="vbd-btn${o.primary?' is-primary':''}" data-act="${act}"${o.id?` data-id="${sanitize(o.id)}"`:''}${o.mode?` data-mode="${o.mode}"`:''}${o.kind?` data-kind="${o.kind}"`:''}>${o.ico?icon(o.ico):''}<span>${label}</span></button>`;
   const facts=(title,rows,note)=>`<section class="vbd-card"><h3>${title}</h3><dl class="vbd-facts">${rows.map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>${note?`<p class="vbd-note">${note}</p>`:''}</section>`;
-  const tx=(list,currency)=>list.length?`<ul class="vbd-tx">${list.slice(0,15).map(t=>`<li><span class="vbd-tx-mark">${icon(t.type==='income'?'up':t.type==='transfer'?'cycle':'down')}</span><span class="vbd-tx-copy"><strong>${sanitize(transactionTitle(t))}</strong><small>${cDate(t.date)} · ${sanitize(TRANSL[t.type]||t.type)}</small></span><b>${txDisplay(t)}</b><button type="button" class="vbd-tx-edit" data-act="editTransaction" data-id="${t.id}" aria-label="Editar movimiento">${icon('receipt')}</button></li>`).join('')}</ul>`:'<p class="vbd-empty">Aún no hay movimientos vinculados a este producto.</p>';
+  const tx=(list,currency)=>list.length?`<ul class="vbd-tx">${list.slice(0,15).map(t=>`<li><span class="vbd-tx-mark">${icon(t.category&&['expense','card_charge','charge'].includes(t.type)?v255TaxonomyIconName('gasto',t.category,t.subcategory):t.type==='income'?'up':t.type==='transfer'?'cycle':'down')}</span><span class="vbd-tx-copy"><strong>${sanitize(transactionTitle(t))}</strong><small>${cDate(t.date)} · ${sanitize(TRANSL[t.type]||t.type)}</small></span><b>${txDisplay(t)}</b><button type="button" class="vbd-tx-edit" data-act="editTransaction" data-id="${t.id}" aria-label="Editar movimiento">${icon('receipt')}</button></li>`).join('')}</ul>`:'<p class="vbd-empty">Aún no hay movimientos vinculados a este producto.</p>';
   const activity=(title,list,currency)=>`<section class="vbd-card"><header class="vbd-card-head"><h3>${title}</h3><span>${list.length}</span></header>${tx(list,currency)}</section>`;
   const manage=(label,kind,id,archived)=>`<details class="vbd-more"><summary>${label} ${icon('arrow')}</summary><div class="vbd-more-body">${productControls(kind,id,archived)}</div></details>`;
   const shell=o=>`<div class="vbd vbd-${o.kind}"><button type="button" class="vbd-back" data-act="banksCloseProduct">${icon('arrow')}<span>${o.back}</span></button>
@@ -17434,7 +17434,7 @@ document.addEventListener('click',function(event){
   vBanksAccountDetail=function(selected){
     const list=recentTx().filter(t=>t.accountId===selected.id||t.toAccountId===selected.id);
     const isCash=cash(selected),balance=num(getAccountBalance(selected));
-    return shell({kind:'account',back:'Todas mis cuentas',kicker:`${isCash?'EFECTIVO PERSONAL':selected.archived?'CUENTA CERRADA':'CUENTA BANCARIA'} · ${selected.currency}`,title:sanitize(selected.name),sub:isCash?'Billetera permanente':bankCaption(bankOf(selected)),label:'SALDO DISPONIBLE',amount:fmt(balance,selected.currency),
+    return shell({kind:'account',back:'Todas mis cuentas',kicker:`${isCash?'Efectivo personal':selected.archived?'Cuenta cerrada':'Cuenta bancaria'} · ${selected.currency}`,title:sanitize(selected.name),sub:isCash?'Billetera permanente':bankCaption(bankOf(selected)),label:'Saldo disponible',amount:fmt(balance,selected.currency),
       foot:[isCash?'No depende de un banco':selected.kind==='savings'?'Ahorros':'Corriente',selected.last4?'•••• '+sanitize(selected.last4):'Movimientos reales'],
       actions:selected.archived?btn('Reabrir','productArchive',{id:selected.id,ico:'cycle',kind:'account'}):btn('Recibir','guidedFlow',{mode:'income',ico:'up',primary:true,id:isCash?selected.id:undefined})+(isCash?btn('Pagar','guidedFlow',{mode:'spend',ico:'down',id:selected.id}):'')+btn(isCash?'Transferir':'Enviar','guidedFlow',{mode:'own',ico:'cycle',id:isCash?selected.id:undefined})+btn(isCash?'Editar efectivo':'Editar',isCash?'addCashWallet':'editAccount',{id:selected.id,ico:'receipt'}),
       facts:facts('Información de la cuenta',[['Saldo inicial',fmt(selected.opening,selected.currency)],['Fecha de apertura',cDate(selected.opened)],...(selected.archived&&selected.closedOn?[['Fecha de cierre',cDate(selected.closedOn)]]:[]),['Interés mensual orientativo',fmt(Math.max(0,balance)*num(selected.annualRate)/1200,selected.currency)],['Movimientos registrados',String(list.length)]],'El interés es una estimación, no un ingreso contabilizado.'),
@@ -17443,7 +17443,7 @@ document.addEventListener('click',function(event){
   vBanksCertificateDetail=function(selected){
     const p=certProjection(selected),capital=certificateCapital(selected),days=validDate(selected.maturityDate)?diffDays(selected.maturityDate,today()):null;
     const list=recentTx().filter(t=>t.certificateId===selected.id);
-    return shell({kind:'certificate',back:'Mis certificados',kicker:`INVERSIÓN · ${selected.currency}`,title:sanitize(selected.name),sub:bankCaption(bankOf(selected)),label:'CAPITAL CONSTITUIDO',amount:fmt(capital,selected.currency),
+    return shell({kind:'certificate',back:'Mis certificados',kicker:`Inversión · ${selected.currency}`,title:sanitize(selected.name),sub:bankCaption(bankOf(selected)),label:'Capital constituido',amount:fmt(capital,selected.currency),
       foot:[`Tasa anual ${num(selected.rate).toFixed(2)}%`,days===null?'Sin vencimiento':days<0?'Vencido':days===0?'Vence hoy':'En '+days+' días'],
       actions:btn('Cobrar interés','certificateInterest',{id:selected.id,ico:'up',primary:true})+btn('Rescatar','certificateRedeem',{id:selected.id,ico:'wallet'})+btn('Editar','editCertificate',{id:selected.id,ico:'receipt'}),
       extra:selected.capitalMode==='pending'?`<div class="vbd-actions vbd-pending">${btn('Constituir capital pendiente','certificateFund',{id:selected.id,ico:'plus',primary:true})}</div>`:'',
