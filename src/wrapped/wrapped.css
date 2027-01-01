@@ -280,3 +280,5 @@ dialog.vw-dialog:not(#vwa) .vw-milestones{font-size:15px;gap:16px}
  dialog.vw-dialog:not(#vwa) .vw-scene-head h2{max-width:none}
 }
 @media(max-width:600px) and (max-height:700px){dialog.vw-dialog:not(#vwa) .vw-cover-art .vw-art{max-height:140px}dialog.vw-dialog[data-scene=cover]:not(#vwa) .vw-value{font-size:72px}}
+.vn-dialog .vw-upcoming:not(#vwa) .vw-upcoming-copy :is(small,strong){white-space:normal;min-width:0;line-height:1.3}
+.vn-dialog .vw-upcoming:not(#vwa) .vw-upcoming-copy{min-width:0;white-space:normal}

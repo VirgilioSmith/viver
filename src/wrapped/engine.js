@@ -27,7 +27,9 @@
    const nextAt=new Date(nextDate+'T08:00:00-04:00');
    return {kind,p,release,nextDate,nextAt:nextAt.toISOString(),fresh:release===today&&released};
   });
-  return {today,anchor,released,items,fresh:items.filter(x=>x.fresh).reverse(),next:items.slice().sort((a,b)=>a.nextAt.localeCompare(b.nextAt)||kinds.indexOf(b.kind)-kinds.indexOf(a.kind))[0]};
+  const coming=items.slice().sort((a,b)=>a.nextAt.localeCompare(b.nextAt)||kinds.indexOf(b.kind)-kinds.indexOf(a.kind));
+  /* Varios cierres pueden estrenarse a la misma hora: el 1 de enero salen anual, trimestral, mensual y diario. */
+  return {today,anchor,released,items,fresh:items.filter(x=>x.fresh).reverse(),next:coming[0],together:coming.filter(x=>x.nextAt===coming[0].nextAt)};
  }
  function containing(kind,anchor,date){
   if(!validDate(date)||!validDate(anchor)||!kinds.includes(kind))return null;

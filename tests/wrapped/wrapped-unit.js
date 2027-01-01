@@ -22,6 +22,11 @@ assert.deepEqual(s('2026-11-30T12:00:00Z').fresh.map(x=>x.kind),['week','day']);
 assert.deepEqual(s('2027-01-01T12:00:00Z').fresh.map(x=>x.kind),['year','quarter','month','day']);
 assert.equal(s('2027-01-01T11:59:59Z').items.find(x=>x.kind==='year').p.end,'2025-12-31');
 assert.equal(s('2027-01-01T11:59:59Z').next.kind,'year');
+const juntos=t=>s(t).together.map(x=>x.kind).join();
+assert.equal(juntos('2027-01-01T11:59:59Z'),'year,quarter,month,day');
+assert.equal(juntos('2027-01-04T11:00:00Z'),'week,day');
+assert.equal(juntos('2027-01-05T13:00:00Z'),'day');
+assert.equal(juntos('2027-02-01T11:00:00Z'),'month,week,day');
 console.log('OK Wrapped: horarios, historias, períodos cerrados y datos insuficientes.');
 
 assert.deepEqual(E.story(p('day'),a,b).map(x=>x.scene),['cover','income','expense','balance','category','comparison','final']);
