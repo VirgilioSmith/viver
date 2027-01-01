@@ -100,3 +100,11 @@ html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not
 html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vbm .vbm-due button{grid-column:1/-1;width:100%;min-height:44px;border-radius:14px!important;border:0!important;background:var(--accent,#514caf)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:inherit;font-size:14px;font-weight:600}
 html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vBanks-return-secondary .v371-fee-paid{display:block;font-style:normal;font-size:12px;opacity:.75;margin-top:2px}
 }
+/* Explorar: relato del mes y mosaicos por secciones, con sus colores de siempre. */
+@media(max-width:790px){
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vx-explore .vx-say{margin:16px 2px 4px}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vx-explore .vx-say h3{margin:0;font-size:clamp(25px,7vw,31px)!important;line-height:1.15!important;letter-spacing:-.035em!important;font-weight:700!important}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vx-explore .vx-say p{margin:6px 0 0;font-size:16px!important;line-height:1.35;opacity:.75}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vx-explore .vx2-grid .vx-sec{grid-column:1/-1;margin:14px 2px 0;font-size:20px;font-weight:700;letter-spacing:-.025em}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vx-explore.is-searching .vx-say{display:none}
+}

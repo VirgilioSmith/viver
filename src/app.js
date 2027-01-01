@@ -19364,10 +19364,19 @@ const quickOriginChoiceKey=(id,currency)=>id+':'+currency;
       card('horizon','Horizonte',!hz?'Configura la tasa':missing>0?'Faltan '+money(missing/100,hz.ccy,0):money(due.reduce((n,x)=>n+x.cents,0)/100,hz.ccy,0),ART.horizon),
       card('wrapped','Wrapped '+year,'Tu historia',''),
     ];
+    /* Relato del mes, con las mismas cifras que los mosaicos. */
+    const net=income-expense,current=monthKey()===today().slice(0,7),mes=dateObj(monthKey()+'-01').toLocaleDateString('es-DO',{month:'long'});
+    const [title,story]=income<=0&&expense<=0?['Tu mes está en blanco','Registra un movimiento y aquí verás cómo vas.']
+      :income<=0?[`${current?'Llevas':'Gastaste'} ${fmt(expense)} en ${mes}`,'Todavía no hay ingresos registrados en este mes.']
+      :net>=0?[current?`En ${mes} vas con ${fmt(net)} a favor`:`Cerraste ${mes} con ${fmt(net)} a favor`,`${current?'Has gastado':'Gastaste'} el ${Math.round(expense/income*100)}% de lo que entró.`]
+      :[`En ${mes} ${current?'gastas':'gastaste'} ${fmt(-net)} de más`,`Los egresos ${current?'superan':'superaron'} a los ingresos.`];
+    const section=name=>`<h2 class="vx-sec">${name}</h2>`;
+    cards.splice(8,0,section('Mira más lejos'));cards.splice(4,0,section('Tu día a día'));cards.unshift(section('Tu mes'));
     v154PrepareMobileIndex();
     return `<div class="v154-search-hub v711-search-shell v721-search-shell v410-explore v431-explore vx-explore${ui.exploreSearch?' is-searching':''}" aria-label="Explorar módulos financieros">
   <div class="v154-search-heading v711-search-heading vx-head"><h1>Explorar</h1><label class="vxm-period v990-month"><span>${esc(monthText())}</span><input id="monthFilter" type="month" value="${esc(monthKey())}" aria-label="Período de análisis"></label></div>
   ${vxSearchField()}
+  <header class="vx-say"><h3>${esc(title)}</h3><p>${esc(story)}</p></header>
   <div class="v154-search-discover" id="v154-mobile-discover"><div class="vx2-grid">${cards.join('')}</div></div>
   <section class="v154-search-results" id="v154-mobile-search-results" aria-label="Resultados de búsqueda" aria-live="polite" hidden></section>
  </div>`;
