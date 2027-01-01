@@ -7,7 +7,7 @@ let fails = 0; const check = (n, name, ok, extra = '') => { if (!ok) fails++; co
 (async () => {
   const b = await chromium.launch(); const { p } = await open(b, 390, 844); const errs = []; p.on('pageerror', e => errs.push(e.message.slice(0, 160)));
   const edit = id => p.evaluate(id => { try { closeModal(); } catch (_) {} const x = document.createElement('button'); x.dataset.act = 'editTransaction'; x.dataset.id = id; x.hidden = true; document.body.append(x); x.click(); x.remove(); }, id);
-  const info = () => p.evaluate(() => { const l = document.querySelector('#modal-root .v749-layer'); return l ? { etapa: l.dataset.v749Stage, edit: l.dataset.v749Edit === '1', titulo: (l.querySelector('.v749-title') || {}).textContent, segmento: !!l.querySelector('.v749-segment') && getComputedStyle(l.querySelector('.v749-segment')).display !== 'none', monto: (l.querySelector('#v749Amount') || {}).value, boton: (l.querySelector('[data-v749=confirm]') || {}).textContent } : null; });
+  const info = () => p.evaluate(() => { const l = document.querySelector('#modal-root .v749-layer'); return l ? { etapa: l.dataset.v749Stage, edit: l.dataset.v749Edit === '1', titulo: (l.querySelector('.v749-title,.v749-edit-title') || {}).textContent, segmento: !!l.querySelector('.v749-segment') && getComputedStyle(l.querySelector('.v749-segment')).display !== 'none', monto: (l.querySelector('#v749Amount') || {}).value, boton: (l.querySelector('[data-v749=confirm]') || {}).textContent } : null; });
   await p.evaluate(() => { const d = window.__T.dbg(); const ac = d.accounts.filter(a => !a.archived && a.currency === 'DOP'); d.transactions.push({ id: 'tr-prueba', type: 'transfer', amount: 500, currency: 'DOP', accountId: ac[0].id, toAccountId: ac[1].id, date: '2026-11-10', note: 'ida y vuelta', category: 'Transferencias' }); });
   await p.evaluate(() => window.__T.go('register')); await p.waitForTimeout(600);
   const tx = await p.evaluate(() => { const d = window.__T.dbg(); const pick = t => d.transactions.find(x => x.type === t && x.amount > 0 && x.date <= (new Date().toISOString().slice(0, 10))); return ['expense', 'income', 'card_charge', 'transfer'].map(t => { const x = pick(t); return x ? { id: x.id, type: x.type, amount: x.amount, note: x.note || '', category: x.category, acc: x.accountId, card: x.cardId, extra: JSON.stringify(Object.keys(x).sort()) } : null; }); });
@@ -15,8 +15,8 @@ let fails = 0; const check = (n, name, ok, extra = '') => { if (!ok) fails++; co
     const n0 = await p.evaluate(() => window.__T.dbg().transactions.length);
     await edit(t.id); await p.waitForTimeout(900);
     const a = await info();
-    const nueva = !!a && a.etapa === 'entry' && a.edit && /Editar movimiento/.test(a.titulo) && /Guardar|Continuar/.test(a.boton || 'Continuar');
-    check(`E-${t.type}-1`, `Editar un ${t.type} abre la pantalla nueva en modo edición (título «Editar movimiento»)`, nueva, JSON.stringify(a));
+    const nueva = !!a && a.etapa === 'entry' && a.edit && /^Editar$/.test(a.titulo) && a.segmento && /Guardar|Continuar/.test(a.boton || 'Continuar');
+    check(`E-${t.type}-1`, `Editar un ${t.type} abre la pantalla nueva en modo edición (título «Editar», con el tipo a la vista)`, nueva, JSON.stringify(a));
     check(`E-${t.type}-2`, 'El importe original llega precargado', a && a && Number(a.monto.replace(/,/g, '')) === t.amount && a.monto === t.amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), a && a.monto + ' esperado ' + t.amount);
     const imp = await p.evaluate(() => [...document.querySelectorAll('#modal-root .v749-impact-grid strong')].slice(0, 2).map(e => e.textContent));
     check(`E-${t.type}-2b`, 'Abrir para editar sin cambiar nada no suma el movimiento otra vez en «Tus pagos del mes»', imp.length === 2 && imp[0] === imp[1], imp.join(' → '));
