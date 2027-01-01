@@ -1489,8 +1489,12 @@ function mobileHome(){
    const kindName=o.kind==='card'?'Tarjeta':o.kind==='loan'?'Préstamo':o.kind==='personal'?'Entre personas':'Suscripción';
    return `<div class="vive-mobile-due-row v105-mobile-due"><span class="v360-due-symbol" aria-hidden="true">${icon(o.kind==='card'?'card':o.kind==='loan'?'receipt':o.kind==='personal'?'wallet':'cycle')}</span><div><strong title="${sanitize(o.name)}">${sanitize(o.name)}</strong><small>${overdue?'<span class="vive-mobile-late-label">Vencido</span> · ':''}${prettyDate(o.date)} · ${kindName}</small></div><b>${money(o.amount,o.currency)}</b><button type="button" class="v105-pay-mini" data-v105-pay-menu="1" data-kind="${o.kind}" data-ref="${sanitize(o.ref)}" data-ccy="${sanitize(o.ccy||o.currency||'DOP')}" data-due="${sanitize(o.date)}" data-amount="${Number(o.amount)||0}" aria-label="Opciones para pagar ${sanitize(o.name)}">Pagar</button></div>`;
  }).join('');
- if(db.settings.panorama==='horizonte')return vHorizonteHome(liquid,commitments);
- return vSaludHome(liquid,commitments,`${v242BalancePanel}
+ if(db.settings.panorama==='horizonte')return vHorizonteHome(liquid,commitments,`<section class="vive-mobile-dues" aria-label="Próximos pagos"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">TU CALENDARIO</span><h2>Próximos pagos</h2></div><button type="button" class="vive-mobile-view-all" data-act="navigate" data-id="pressure">Ver todos ${icon('up')}</button></div>${paymentsHtml||'<p class="vive-mobile-empty-dues">No tienes pagos pendientes registrados.</p>'}</section>`);
+ return `<div class="vive-mobile-home vive-mobile-home-essential vsa vsa-full" data-mobile-experience="${vis?'vision':'claridad'}">
+   <div class="vive-mobile-greeting v51-executive-greeting"><div class="v732-heading-line v1302-home-controls"><label class="v732-period"><span>${sanitize(dateObj((ui.month||today().slice(0,7))+'-01').toLocaleDateString('es-DO',{month:'long',year:'numeric'}))}</span><input id="monthFilter" type="month" value="${sanitize(ui.month||today().slice(0,7))}" aria-label="Período de análisis"></label></div></div>
+   ${gastosSomaAviso()}
+   ${metasSomaAviso()}
+${v242BalancePanel}
    ${v412PremiumMobileWidgets()}
    ${v105Config().visible.includes('applePayInbox')&&v5ApplePayPending().length?v7ApplePayMobileWidget():''}
    ${v105CapacityWidget(true)}
@@ -1501,7 +1505,7 @@ function mobileHome(){
    <section data-v105-widget="chart" class="v105-mobile-extra" aria-label="Gráfico de ingresos y egresos"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">EVOLUCIÓN</span><h2>Ingresos y egresos</h2></div></div>${mobileMiniTrend()}</section>
    <section data-v105-widget="people" class="v105-mobile-extra" aria-label="Compromisos entre personas"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">RELACIONES</span><h2>Entre personas</h2></div><button type="button" class="vive-mobile-view-all" data-act="navigate" data-id="personal">Ver relaciones ${icon('up')}</button></div><div class="v105-mobile-people"><span><small>Por cobrar</small><strong>${money(personalTotals().receivable)}</strong></span><span><small>Por devolver</small><strong>${money(personalTotals().payable)}</strong></span></div></section>
    ${v273OverviewExtraWidgets()}
-`);
+  </div>`;
 }
 /* Movimiento día a día del mes, con el mismo criterio que vMonthFlow. */
 function vhDaily(m,kind){
@@ -1513,7 +1517,7 @@ function vhDaily(m,kind){
  let sum=0;return out.map(v=>sum=rnd(sum+v));
 }
 const VH_KINDS=[['expense','Gastos','down'],['income','Ingresos','up'],['net','Ahorro','wallet']];
-function vSaludHome(liquid,commitments,extra){
+function vHorizonteHome(liquid,commitments,extra){
  const kind=VH_KINDS.some(k=>k[0]===ui.vhKind)?ui.vhKind:'expense',label=VH_KINDS.find(k=>k[0]===kind)[1];
  const now=today(),month=v99Period(ui.month),[y,mm]=month.split('-').map(Number),current=month===now.slice(0,7);
  const length=new Date(y,mm,0).getDate(),day=current?Number(now.slice(8,10)):month<now.slice(0,7)?length:0;
@@ -1537,9 +1541,10 @@ function vSaludHome(liquid,commitments,extra){
  const debt=totalCardDebt()+totalLoanDebt()+personalTotals().payable;
  const h=vHorizonte(liquid,commitments),alcanza=h.days===null?'—':h.days>=3653?'+10 años':h.days<60?vDias(h.days):Math.floor(h.days/30.44)+' meses';
  const stat=(page,t,v,foot)=>`<button type="button" class="vsa-stat" data-act="navigate" data-id="${page}"><span>${t} <i aria-hidden="true">›</i></span><strong>${v}</strong><small>${foot}</small></button>`;
- return `<div class="vive-mobile-home vive-mobile-home-essential vsa">
+ return `<div class="vive-mobile-home vive-mobile-home-essential vsa vsa-view">
   <div class="vive-mobile-greeting v51-executive-greeting"><div class="v732-heading-line v1302-home-controls"><label class="v732-period"><span>${sanitize(dateObj(month+'-01').toLocaleDateString('es-DO',{month:'long',year:'numeric'}))}</span><input id="monthFilter" type="month" value="${sanitize(month)}" aria-label="Período de análisis"></label></div></div>
   ${gastosSomaAviso()}${metasSomaAviso()}
+  <header class="vsa-title"><h2>Tu horizonte</h2><button type="button" data-v273-open-personalization="1">Personalizar</button></header>
   <div class="vsa-chips" role="group" aria-label="Qué quieres ver">${VH_KINDS.map(([id,t,g])=>`<button type="button" data-vhk="${id}" aria-pressed="${id===kind}"><b class="vsa-ring" style="--p:${ring(id)}" aria-hidden="true">${icon(g)}</b><span><small>${t}</small><strong>${money(totals[id])}</strong></span></button>`).join('')}</div>
   <header class="vsa-head"><h2>${headline}</h2><p>${story}</p></header>
   <section class="vsa-day" aria-label="${label} frente a tu promedio">
@@ -1566,29 +1571,6 @@ function vHorizonte(liquid,commitments){
  return {available,monthly,daily,days,months:spent.length,next,net:num(vMonthFlow(now.slice(0,7)).net)};
 }
 const vDias=n=>n+(n===1?' día':' días');
-function vHorizonteHome(liquid,commitments){
- const h=vHorizonte(liquid,commitments),d=h.days,long=d!==null&&d>=3653;
- const whole=d===null?0:Math.floor(d/30.44),rest=d===null?0:Math.round(d-whole*30.44);
- const big=d===null?'—':long?'+10':d<60?String(d):String(whole);
- const unit=d===null?'':long?'años':d<60?(d===1?'día':'días'):'meses'+(rest?' y '+vDias(rest):'');
- let until='';
- if(d!==null&&!long){const x=dateObj(today());x.setDate(x.getDate()+d);until=x.toLocaleDateString('es-DO',d<60?{day:'numeric',month:'long'}:{month:'long',year:'numeric'})}
- const lit=d===null?0:Math.min(12,d/30.44);
- const gained=h.daily>0?Math.round(Math.abs(h.net)/h.daily):0;
- const cost=h.next&&h.daily>0?Math.max(1,Math.round(fx(h.next.amount,h.next.currency)/h.daily)):0;
- return `<div class="vive-mobile-home vive-mobile-home-essential vhz">
-  ${gastosSomaAviso()}${metasSomaAviso()}
-  <header class="vhz-title"><h2>Tu horizonte</h2><button type="button" data-v273-open-personalization="1">Personalizar</button></header>
-  <button type="button" class="vhz-sky" data-act="navigate" data-id="patrimony" aria-label="${d===null?'Horizonte sin datos suficientes':'Tu dinero alcanza para '+big+' '+unit}">
-   <small>${d===null?'Tu horizonte':'Sin un peso más, vives'}</small>
-   <span class="vhz-dial" style="--u:${(lit/12*100).toFixed(1)}"><span><strong>${big}</strong><b>${d===null?'Registra un mes de gastos':unit}</b></span></span>
-   ${until?`<em>Hasta ${d<60?'el ':''}${sanitize(until)}</em>`:''}
-   ${d===null?'':`<span class="vhz-base">${money(h.available)} disponibles · ${money(h.monthly)} al mes</span>`}
-  </button>
-  <button type="button" class="vhz-line" data-act="navigate" data-id="register"><span>Este mes</span><strong class="${h.net<0?'is-down':'is-up'}">${h.daily>0?(h.net<0?'−':'+')+vDias(gained):money(h.net)}</strong><small>${h.net<0?'Estás gastando más de lo que entra: '+money(-h.net):'Libertad que ganaste: '+money(h.net)+' sin gastar'}</small></button>
-  ${h.next?`<button type="button" class="vhz-line" data-act="navigate" data-id="pressure"><span>${h.next.date<today()?'Vencido':'Lo próximo'} · ${prettyDate(h.next.date)}</span><strong>${sanitize(h.next.name)}</strong><small>${money(h.next.amount,h.next.currency)}${cost?' · equivale a '+vDias(cost)+' de tu vida':''}</small></button>`:''}
- </div>`;
-}
 /* V243 · Contextual return, only when a module was opened from Explorar. */
 let v243ExploreDestination=null;
 // Paso 8: reuse the existing contextual breadcrumb for journeys originating in Buscar.
@@ -17911,7 +17893,7 @@ function vPzRow(id,on,i,n){
 function vPersonalizePage(){
  const cfg=v105Config(),vis=new Set(cfg.visible),ids=vPzIds(cfg),on=ids.filter(id=>vis.has(id)),off=ids.filter(id=>!vis.has(id));
  return `<div class="vpz" aria-label="Personalización de viver"><header class="vpz-head"><button type="button" class="vpz-back" data-v296-back="1">${icon('arrow')}<span>Inicio</span></button><h1>Personaliza tu Inicio</h1><p>Decide qué ves y en qué orden.</p></header>
- <section class="vpz-sec vpz-pan" aria-label="Tu panorama"><h2>Tu panorama</h2><div role="group">${[['completo','Completo','Gráficas y todas tus secciones'],['horizonte','Horizonte','Tu dinero contado en tiempo']].map(([id,t,h])=>`<button type="button" data-vpan="${id}" aria-pressed="${(db.settings.panorama||'completo')===id}"><strong>${t}</strong><small>${h}</small></button>`).join('')}</div></section>
+ <section class="vpz-sec vpz-pan" aria-label="Tu panorama"><h2>Tu panorama</h2><div role="group">${[['completo','Completo','Tu panorama y todas tus secciones'],['horizonte','Horizonte','Tu mes en gráficas']].map(([id,t,h])=>`<button type="button" data-vpan="${id}" aria-pressed="${(db.settings.panorama||'completo')===id}"><strong>${t}</strong><small>${h}</small></button>`).join('')}</div></section>
  <div class="vpz-sum"><b>${on.length}<small> de ${ids.length}</small></b><span>secciones en tu Inicio</span><i class="vpz-map" aria-hidden="true">${ids.map((id,i)=>`<u class="${i<on.length?'is-on':''}"></u>`).join('')}</i></div>
  <section class="vpz-sec" aria-label="En tu Inicio"><h2>En tu Inicio</h2>${on.length?`<ul class="vpz-list" data-vpz-list="1">${on.map((id,i)=>vPzRow(id,true,i,on.length)).join('')}</ul>`:'<p class="vpz-empty">No hay secciones visibles. Activa alguna de abajo.</p>'}</section>
  ${off.length?`<section class="vpz-sec" aria-label="Ocultas"><h2>Ocultas</h2><ul class="vpz-list">${off.map(id=>vPzRow(id,false)).join('')}</ul></section>`:''}</div>`;

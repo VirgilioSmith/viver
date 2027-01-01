@@ -716,42 +716,6 @@ html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not
 html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button:not(#v1)>:is(span,strong,em){text-align:left!important;justify-self:start!important;align-self:flex-start!important;margin:0!important}
 html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button:not(#v1)::after{position:absolute!important;top:16px!important;right:14px!important;bottom:auto!important;transform:none!important;margin:0!important}
 html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button:not(#v1)>svg:first-child{align-self:flex-start!important;justify-self:start!important;margin:0 0 8px!important}
-/* Inicio · panorama Horizonte: un dial gigante. */
-html body:has(#app .vhz){--bk-base:#f3f1fd;--bk-ink:#14112b;--bk-muted:#57537a;--bk-glass:rgba(255,255,255,.72);--bk-line:rgba(60,45,150,.13);--bk-panel:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,255,255,.84));--bk-solid:#fff;--bk-dial:radial-gradient(circle at 50% 30%,#fff,#f1eeff 75%);--bk-track:rgba(60,45,150,.13);--bk-shadow:rgba(70,50,170,.35);--bk-a:42%;--bk-late:#c9243f;--bk-late-ink:#fff}
-html body:is(.theme-dark,.theme-black):has(#app .vhz){--bk-base:#07060f;--bk-ink:#fff;--bk-muted:#a9a6c8;--bk-glass:rgba(255,255,255,.055);--bk-line:rgba(255,255,255,.09);--bk-panel:linear-gradient(180deg,#191730,#100e1d);--bk-solid:#0e0c1c;--bk-dial:radial-gradient(circle at 50% 30%,#221d4a,#0b0918 72%);--bk-track:rgba(255,255,255,.1);--bk-shadow:#000;--bk-a:62%;--bk-late:#ff5a6e;--bk-late-ink:#1a0508}
-html body.theme-black:has(#app .vhz){--bk-base:#000;--bk-a:0%}
-html body:has(#app .vhz){background:radial-gradient(900px 620px at 50% 130px,color-mix(in srgb,var(--accent,#6d5cf5) var(--bk-a),transparent),transparent 70%) no-repeat,radial-gradient(700px 520px at 50% 820px,rgba(240,130,90,.22),transparent 70%) no-repeat,var(--bk-base)!important}
-html body.theme-black:has(#app .vhz){background:#000!important}
-html body:has(#app .vhz) #app#app{background:transparent!important}
-html body #app#app#app#app main.world-overview:has(.vhz){background:transparent!important;min-height:100vh}
-html body #app#app#app#app main.world-overview:has(.vhz)::before{display:none!important}
-html body #app#app#app#app main.world-overview:has(.vhz) :is(.vi-strip,.vi-strip *,h2,.vhz-line strong){color:var(--bk-ink)!important;-webkit-text-fill-color:currentColor!important}
-html body #app#app#app#app .vhz{display:grid;gap:14px}
-html body #app#app#app#app .vhz button{font:inherit;border:0;cursor:pointer;box-shadow:none}
-html body #app#app#app#app .vhz .vhz-title{display:flex;align-items:center;justify-content:space-between}
-html body #app#app#app#app .vhz .vhz-title h2{margin:0;font-size:28px;letter-spacing:-.03em}
-html body #app#app#app#app .vhz .vhz-title button{min-height:44px;padding:0 16px;border-radius:99px;background:var(--bk-glass);border:1px solid var(--bk-line)!important;color:var(--bk-ink);font-size:13px;font-weight:600}
-html body #app#app#app#app .vhz .vhz-sky{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 0 6px;background:none!important}
-html body #app#app#app#app .vhz .vhz-sky :is(small,strong,b,em,span){color:var(--bk-ink)!important;-webkit-text-fill-color:var(--bk-ink)!important;font-style:normal}
-html body #app#app#app#app .vhz .vhz-sky small{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
-html body #app#app#app#app .vhz .vhz-dial{display:grid;place-items:center;width:min(86vw,340px);aspect-ratio:1;margin:18px 0 14px;border-radius:50%;background:conic-gradient(#ffb347,#ff7a66 calc(var(--u)*.5%),#a78bff calc(var(--u)*1%),var(--bk-track) 0);box-shadow:0 0 90px -20px rgba(150,120,255,.9);position:relative}
-html body #app#app#app#app .vhz .vhz-dial::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:repeating-conic-gradient(var(--bk-muted) 0 .5deg,transparent .5deg 30deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px))}
-html body #app#app#app#app .vhz .vhz-dial>span{display:grid;place-items:center;align-content:center;width:calc(100% - 28px);aspect-ratio:1;border-radius:50%;background:var(--bk-dial)}
-html body #app#app#app#app .vhz .vhz-dial strong{font-size:clamp(100px,34vw,140px);line-height:.95;letter-spacing:-.06em;font-weight:700}
-html body #app#app#app#app .vhz .vhz-dial b{font-size:19px;font-weight:600;padding:0 22px}
-html body #app#app#app#app .vhz .vhz-sky em{font-size:19px;font-weight:600}
-html body #app#app#app#app .vhz .vhz-sky .vhz-base{margin-top:10px;font-size:12.5px;opacity:.75}
-html body #app#app#app#app .vhz .vhz-line{display:grid;gap:4px;padding:20px;border-radius:26px;text-align:left;background:var(--bk-panel)!important;border:1px solid var(--bk-line)}
-html body #app#app#app#app .vhz .vhz-line :is(span,small){font-size:13px;color:var(--bk-muted)!important}
-html body #app#app#app#app .vhz .vhz-line strong{font-size:28px;letter-spacing:-.03em}
-html body #app#app#app#app .vhz .vhz-line strong.is-up{color:#12915f!important}
-html body #app#app#app#app .vhz .vhz-line strong.is-down{color:#c9243f!important}
-html body #app#app#app#app#app#app#app :is(main,div):has(.vhz) .vive-mobile-top :is(button,.v36-notifications button){background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.12)!important;color:#fff!important;box-shadow:none!important}
-html body #app#app#app#app#app#app#app :is(main,div):has(.vhz) .vive-mobile-top button:first-child strong{color:#fff!important}
-html body #app#app#app#app#app#app#app :is(main,div):has(.vhz) .vive-mobile-top button svg{color:#fff!important}
-html body #app#app#app#app#app#app#app :is(main,div):has(.vhz) .vive-mobile-top :is(.viver-wordmark,[class*="brand"],[class*="logo"]){color:var(--bk-ink)!important;-webkit-text-fill-color:var(--bk-ink)!important}
-html body:is(.theme-dark,.theme-black) #app#app#app#app .vhz .vhz-line strong.is-up{color:#4ee0a6!important;-webkit-text-fill-color:#4ee0a6!important}
-html body:is(.theme-dark,.theme-black) #app#app#app#app .vhz .vhz-line strong.is-down{color:#ff7d8c!important;-webkit-text-fill-color:#ff7d8c!important}
 /* Personalizar · elegir panorama. */
 .vpz-pan>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 html body #app#app .vpz .vpz-pan button{display:grid;gap:3px;min-height:72px;padding:14px;border-radius:18px;border:2px solid transparent;text-align:left;font:inherit;background:var(--vx-glass-1,rgba(255,255,255,.7));color:var(--vx-ink,#14213a);cursor:pointer}
