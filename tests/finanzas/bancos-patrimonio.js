@@ -191,8 +191,8 @@ async function testBanks(browser,width,theme='light'){
   }
   if(mobile)assert.ok(await root.locator('.vBanks-mobile-tiles').evaluate(el=>{
    const f=[...el.children].map(x=>x.getBoundingClientRect());
-   return f.length===4&&f.every((r,i)=>!i||r.top>=f[i-1].bottom-1)&&[...el.querySelectorAll('strong')].every(x=>getComputedStyle(x).textOverflow!=='ellipsis'&&x.scrollWidth<=x.clientWidth+1);
-  }),'Los importes móviles deben ser legibles, una fila por producto.');
+   return f.length===4&&Math.abs(f[0].top-f[1].top)<2&&f[2].top>=f[0].bottom-1&&[...el.querySelectorAll('strong')].every(x=>getComputedStyle(x).textOverflow!=='ellipsis'&&x.scrollWidth<=x.clientWidth+1);
+  }),'Los importes móviles deben ser legibles, cuadrícula de productos.');
   const checkUsage=async bankId=>{
    const expected=await p.evaluate(bankId=>{
     const t=window.__T,db=t.dbg(),cards=db.cards.filter(c=>!bankId||c.bankId===bankId),rate=db.settings.fx;

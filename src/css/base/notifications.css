@@ -110,3 +110,10 @@ body[data-vive-bg]:not([data-vive-bg="original"]):not(.theme-black):not(.theme-d
 body:is(.theme-black,.theme-dark) .vn-dialog{--vn-glass:#ffffff12;background:#000}
 body:is(.theme-black,.theme-dark) .vn-dialog::after{display:none}
 @media (min-width:791px){.vn-dialog.vn-side{--vn-x:var(--vn-left,76px);clip-path:inset(0 -90px 0 0);border-block-width:0;box-shadow:24px 0 70px -34px color-mix(in srgb,var(--vn-ink) 50%,transparent)}}
+/* Wrapped abierto desde Explorar: pantalla completa que se vuelve con «atrás» o deslizando. */
+@media(max-width:790px){
+ html body dialog.vn-dialog.vn-page{position:fixed;inset:0;width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;border-radius:0!important}
+ html body dialog.vn-dialog.vn-page,html body dialog.vn-dialog.vn-page *{touch-action:pan-y}
+ html body dialog.vn-dialog.vn-page :is(.vn-grabber,.vn-close){display:none!important}
+ html body dialog.vn-dialog.vn-page .vn-header{padding-top:calc(env(safe-area-inset-top) + 10px)}
+}

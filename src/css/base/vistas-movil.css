@@ -91,7 +91,7 @@
  html body #app#app#app#app#app#app #page#page .vBanks-mobile-tiles>button>*:not(#v1){position:static!important;margin:0!important;align-self:center!important}
  html body #app#app#app#app#app#app #page#page .vBanks-mobile-tiles>button>svg:not(#v1){grid-area:1/1!important;width:40px!important;min-width:0!important;max-width:40px!important;height:40px!important;min-height:0!important;max-height:40px!important;padding:10px!important;box-sizing:border-box!important;border:0!important;border-radius:13px!important;background:color-mix(in srgb,var(--vx-accent-strong) 14%,transparent)!important;box-shadow:none!important}
  html body #app#app#app#app#app#app #page#page .vBanks-mobile-tiles>button>span:not(#v1){grid-area:1/2!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
- html body #app#app#app#app#app#app #page#page .vBanks-mobile-tiles>button>small:not(#v1){grid-area:1/3!important;justify-self:start!important;width:auto!important;min-width:0!important;height:auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:13px!important;font-weight:500!important;color:var(--g-muted)!important}
+ html body #app#app#app#app#app#app #page#page .vBanks-mobile-tiles>button>small:not(#v1){display:none!important}
  html body #app#app#app#app#app#app #page#page .vBanks-mobile-tiles>button>strong:not(#v1){grid-area:1/3!important;justify-self:end!important;font-size:15px!important;font-weight:700!important}
  html body #app#app#app#app#app#app #page#page .vBanks-mobile-return :is(.vBanks-return-main,.vBanks-return-secondary):not(#v1){padding:10px 0!important;border:0!important;background:none!important}
  /* Wallet: tarjeta física arriba; debajo, paneles con filas y sin globitos */
@@ -701,3 +701,43 @@
  html body #app#app#app#app#app#app#app#app #page#page .analytics-world .kpi:not(#v1):not(#v2):not(#v3),html body #app#app#app#app#app#app#app#app #page#page .analytics-world .panel:not(#v1):not(#v2):not(#v3){background:var(--vx-glass-1)!important;border:0!important;border-radius:22px!important;box-shadow:var(--vx-shadow-1),inset 0 0 0 1px var(--vx-edge)!important}
 }
 @media(max-width:790px){html body #app#app#app#app#app#app#app #page#page .vBanks-products-totals>div b.vx-money:not(#v1){white-space:normal!important;overflow-wrap:anywhere!important;min-width:0!important;max-width:100%!important}}
+/* Bancos · Mis productos: cuatro tarjetas, cada una con su color. */
+html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button:not(#v1){--c:#17845a;display:flex!important;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;min-height:138px;padding:16px 14px!important;border:0!important;border-radius:22px!important;overflow:hidden!important;position:relative;text-align:left;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,var(--vx-glass-1,#fff)),color-mix(in srgb,var(--c) 3%,var(--vx-glass-1,#fff)))!important;box-shadow:0 8px 22px -14px color-mix(in srgb,var(--c) 55%,transparent)!important}
+html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button[data-id="cards"]:not(#v1){--c:#c26a0a}
+html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button[data-id="loans"]:not(#v1){--c:#a8384f}
+html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button[data-id="certificates"]:not(#v1){--c:#4f46c4}
+html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button>svg:not(#v1){box-sizing:border-box!important;width:38px!important;height:38px!important;padding:9px!important;margin:0 0 8px!important;border-radius:13px;color:#fff!important;background:var(--c)!important}
+html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button>span:not(#v1){padding:0!important;font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;line-height:1.2}
+html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button>strong:not(#v1){max-width:100%;white-space:nowrap!important;line-height:1.15;font-weight:700!important;font-size:clamp(11px,calc((50vw - 66px) / (max(10,var(--bank-chars,10)) * .6)),21px)!important}
+html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button>em:not(#v1){position:static!important;display:block;min-width:0;height:auto;padding:0;background:none!important;box-shadow:none!important;color:var(--vx-muted,#5b6480)!important;-webkit-text-fill-color:currentColor!important;font-size:12px;font-style:normal;text-align:left}
+html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button>small:not(#v1){display:none!important}
+html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button:not(#v1){align-items:flex-start!important;justify-content:flex-start!important}
+html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button:not(#v1)>:is(span,strong,em){text-align:left!important;justify-self:start!important;align-self:flex-start!important;margin:0!important}
+html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button:not(#v1)::after{position:absolute!important;top:16px!important;right:14px!important;bottom:auto!important;transform:none!important;margin:0!important}
+html body #app#app#app#app#app#app#app#app#app#app #page#page .vBanks-mobile:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5):not(#m6) .vBanks-mobile-tiles>button:not(#v1)>svg:first-child{align-self:flex-start!important;justify-self:start!important;margin:0 0 8px!important}
+/* Inicio · panorama Horizonte. */
+.vhz{display:grid;gap:14px}
+.vhz button{font:inherit;border:0;text-align:left;cursor:pointer}
+.vhz-title{display:flex;align-items:center;justify-content:space-between}
+.vhz-title h2{margin:0;font-size:26px;letter-spacing:-.02em}
+html body #app#app .vhz .vhz-title button{min-height:44px;background:none;color:var(--vx-accent,#4f46c4);font-size:14px;font-weight:600}
+html body #app#app#app .vhz .vhz-sky{position:relative;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;padding:26px 24px 20px;border-radius:32px;color:#fff!important;background:linear-gradient(180deg,#141238 0%,#322d7c 48%,#8a5aa8 76%,#f0a06a 100%)!important;box-shadow:0 22px 44px -22px #2a2370}
+html body #app#app#app .vhz .vhz-sky :is(small,strong,b,em,span){color:#fff!important;-webkit-text-fill-color:#fff!important;font-style:normal;position:relative}
+.vhz-sky small{font-size:14px;opacity:.85}
+.vhz-sky strong{font-size:clamp(84px,30vw,128px);line-height:1;letter-spacing:-.05em;font-weight:700}
+.vhz-sky b{font-size:21px;font-weight:600}
+.vhz-sky em{margin-top:4px;font-size:14px;opacity:.9}
+.vhz-sun{position:absolute!important;right:-46px;bottom:18px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#ffe6ab 0 34%,rgba(255,196,130,.45) 52%,transparent 70%)}
+.vhz-months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;width:100%;margin-top:22px}
+.vhz-months i{height:6px;border-radius:9px;background:linear-gradient(90deg,#fff calc(var(--f)*100%),rgba(255,255,255,.28) 0)}
+html body #app#app#app .vhz .vhz-sky .vhz-base{margin-top:12px;font-size:12.5px;color:#241d4a!important;-webkit-text-fill-color:#241d4a!important;background:rgba(255,255,255,.82);border-radius:99px;padding:5px 11px}
+html body #app#app .vhz .vhz-line{display:grid;gap:3px;padding:16px 18px;border-radius:22px;background:var(--vx-glass-1,rgba(255,255,255,.75))!important;color:var(--vx-ink,#14213a)}
+.vhz-line span,.vhz-line small{font-size:12.5px;color:var(--vx-muted,#5b6480)}
+.vhz-line strong{font-size:21px;letter-spacing:-.02em}
+.vhz-line strong.is-up{color:#17845a}.vhz-line strong.is-down{color:#c0392f}
+/* Personalizar · elegir panorama. */
+.vpz-pan>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html body #app#app .vpz .vpz-pan button{display:grid;gap:3px;min-height:72px;padding:14px;border-radius:18px;border:2px solid transparent;text-align:left;font:inherit;background:var(--vx-glass-1,rgba(255,255,255,.7));color:var(--vx-ink,#14213a);cursor:pointer}
+html body #app#app .vpz .vpz-pan button[aria-pressed="true"]{border-color:var(--vx-accent,#4f46c4)}
+.vpz-pan button small{font-size:12px;color:var(--vx-muted,#5b6480)}

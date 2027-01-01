@@ -1003,7 +1003,8 @@ function v36OpenCenter(opener,tab='all'){
  vnTab=tab;
  const side=!isMobileViewport()&&matchMedia('(min-width:791px)').matches;
  const dialog=document.createElement('dialog');
- dialog.className='vn-dialog'+(side?' vn-side':'');dialog.setAttribute('aria-labelledby','vn-title');
+ const page=tab==='wrapped'&&!side; // abierto directo desde Explorar: pantalla con «atrás», sin «×»
+ dialog.className='vn-dialog'+(side?' vn-side':'')+(page?' vn-page':'');dialog.setAttribute('aria-labelledby','vn-title');
  dialog.innerHTML='<div class="vn-inner"><header class="vn-header"><div class="vn-grabber" aria-hidden="true"></div><div class="vn-heading"><button type="button" class="vn-back" data-vn-tab-jump="all" aria-label="Volver a Notificaciones" hidden>'+icon('arrow')+'</button><div><h1 id="vn-title"></h1><p class="vn-count-line"></p></div><button type="button" class="vn-close" data-vn-close aria-label="Cerrar Notificaciones">×</button></div><span class="vn-status" role="status" aria-live="polite"></span></header>'
   +'<div class="vn-body"><div class="vn-feature"></div><div class="vn-rows"></div></div></div>';
  const rowsEl=dialog.querySelector('.vn-rows'),feature=dialog.querySelector('.vn-feature'),status=dialog.querySelector('.vn-status'),body=dialog.querySelector('.vn-body');
@@ -1039,6 +1040,7 @@ function v36OpenCenter(opener,tab='all'){
   if(e.target===dialog){const r=dialog.getBoundingClientRect();if(side&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))close();return}
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-vn-close'))close();
+  else if(page&&b.classList.contains('vn-back'))close();
   else if(b.dataset.vnTabJump)select(b.dataset.vnTabJump);
   else if(b.hasAttribute('data-vn-markall')){const ids=vnItems().filter(i=>!vnIsRead(i.id)).map(i=>i.id);if(ids.length&&vnSetRead(ids,true)){status.textContent='Todas las notificaciones quedaron como leídas.';paint()}}
   else if(b.dataset.vnToggle){const id=b.dataset.vnToggle,read=vnIsRead(id);if(vnSetRead([id],!read)){status.textContent=read?'Marcada como no leída.':'Marcada como leída.';paint();rowsEl.querySelector('[data-vn-toggle="'+CSS.escape(id)+'"]')?.focus({preventScroll:true})}}
@@ -1058,6 +1060,7 @@ function v36OpenCenter(opener,tab='all'){
  header.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!e.target.closest('button'))touch={x:e.clientX,y:e.clientY}});
  header.addEventListener('pointercancel',()=>{touch=null});
  header.addEventListener('pointerup',e=>{if(touch&&e.clientY-touch.y>75&&Math.abs(e.clientX-touch.x)<55)close();touch=null});
+ if(page)vnSwipeBack(dialog,close);
  dialog.addEventListener('close',()=>{dialog.remove();window.ViveWrapped?.sync();vnRefreshBadges();if(!document.querySelector('dialog[open],.modal-layer'))opener?.focus?.({preventScroll:true})});
  document.body.append(dialog);
  const doc=document.documentElement.getBoundingClientRect();dialog.style.setProperty('--vn-page-h',Math.max(doc.height,innerHeight)+'px');dialog.style.setProperty('--vn-page-y',doc.top+'px'); // el fondo de la página se mide sobre todo el documento
@@ -1068,7 +1071,19 @@ function v36OpenCenter(opener,tab='all'){
  /* Intelligence se carga bajo demanda: al estar listo se añaden sus hallazgos sin recargar el panel. */
  if(!window.ViveIntelligence)vIntelEnsure().then(()=>{v99Invalidate();if(dialog.isConnected){paint()}}).catch(()=>{});
  window.ViveWrapped?.sync();
- dialog.querySelector('[data-vn-close]').focus({preventScroll:true});
+ if(page){dialog.querySelector('.vn-back').setAttribute('aria-label','Volver');dialog.querySelector('.vn-close').hidden=true}
+ dialog.querySelector(page?'.vn-back':'[data-vn-close]').focus({preventScroll:true});
+}
+/* Deslizar hacia la derecha vuelve atrás; un arrastre no activa la tarjeta que quede debajo. */
+function vnSwipeBack(dialog,close){
+ let s=null,dragged=false;
+ const end=()=>{if(!s)return;const dx=s.dx;s=null;dialog.style.transform='';dialog.style.transition='';if(dx>90)close()};
+ dialog.addEventListener('pointerdown',e=>{dragged=false;if(e.pointerType==='touch')s={x:e.clientX,y:e.clientY,dx:0}});
+ dialog.addEventListener('pointermove',e=>{if(!s)return;const dx=e.clientX-s.x,dy=Math.abs(e.clientY-s.y);
+  if(!dragged){if(dy>12&&dy>dx){s=null;return}if(dx<14||dx<dy*1.4)return;dragged=true;dialog.style.transition='none'}
+  s.dx=Math.max(0,dx);dialog.style.transform='translateX('+s.dx+'px)'});
+ dialog.addEventListener('pointerup',end);dialog.addEventListener('pointercancel',end);
+ dialog.addEventListener('click',e=>{if(dragged){dragged=false;e.stopPropagation();e.preventDefault()}},true);
 }
 document.addEventListener('click',e=>{
  const button=e.target.closest?.('[data-vn-open]');
@@ -1474,6 +1489,7 @@ function mobileHome(){
    const kindName=o.kind==='card'?'Tarjeta':o.kind==='loan'?'Préstamo':o.kind==='personal'?'Entre personas':'Suscripción';
    return `<div class="vive-mobile-due-row v105-mobile-due"><span class="v360-due-symbol" aria-hidden="true">${icon(o.kind==='card'?'card':o.kind==='loan'?'receipt':o.kind==='personal'?'wallet':'cycle')}</span><div><strong title="${sanitize(o.name)}">${sanitize(o.name)}</strong><small>${overdue?'<span class="vive-mobile-late-label">Vencido</span> · ':''}${prettyDate(o.date)} · ${kindName}</small></div><b>${money(o.amount,o.currency)}</b><button type="button" class="v105-pay-mini" data-v105-pay-menu="1" data-kind="${o.kind}" data-ref="${sanitize(o.ref)}" data-ccy="${sanitize(o.ccy||o.currency||'DOP')}" data-due="${sanitize(o.date)}" data-amount="${Number(o.amount)||0}" aria-label="Opciones para pagar ${sanitize(o.name)}">Pagar</button></div>`;
  }).join('');
+ if(db.settings.panorama==='horizonte')return vHorizonteHome(liquid,commitments);
  return `<div class="vive-mobile-home vive-mobile-home-essential" data-mobile-experience="${vis?'vision':'claridad'}">
    <div class="vive-mobile-greeting v51-executive-greeting"><div class="v732-heading-line v1302-home-controls"><label class="v732-period"><span>${sanitize(dateObj((ui.month||today().slice(0,7))+'-01').toLocaleDateString('es-DO',{month:'long',year:'numeric'}))}</span><input id="monthFilter" type="month" value="${sanitize(ui.month||today().slice(0,7))}" aria-label="Período de análisis"></label></div></div>
    ${gastosSomaAviso()}
@@ -1490,6 +1506,44 @@ function mobileHome(){
    <section data-v105-widget="people" class="v105-mobile-extra" aria-label="Compromisos entre personas"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">RELACIONES</span><h2>Entre personas</h2></div><button type="button" class="vive-mobile-view-all" data-act="navigate" data-id="personal">Ver relaciones ${icon('up')}</button></div><div class="v105-mobile-people"><span><small>Por cobrar</small><strong>${money(personalTotals().receivable)}</strong></span><span><small>Por devolver</small><strong>${money(personalTotals().payable)}</strong></span></div></section>
    ${v273OverviewExtraWidgets()}
   </div>`;
+}
+/* Panorama «Horizonte»: el dinero contado en tiempo. Solo lee cifras existentes. */
+function vHorizonte(liquid,commitments){
+ const now=today(),[y,m]=now.slice(0,7).split('-').map(Number);
+ const spent=[1,2,3].map(i=>{const d=new Date(y,m-1-i,1);return num(vExpMonth(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')).total)}).filter(v=>v>0);
+ const quota=(db.loans||[]).filter(l=>!l.archived).reduce((a,l)=>{try{const x=loanStatus(l);return a+(num(x.balance)>0?fx(num(x.installment),l.currency||'DOP'):0)}catch(_){return a}},0);
+ const monthly=spent.length?spent.reduce((a,v)=>a+v,0)/spent.length+quota:0;
+ const available=Math.max(0,liquid-totalCardDebt()),daily=monthly/30.44;
+ const days=daily>0?Math.floor(available/daily):null;
+ const next=commitments.slice().sort((a,b)=>a.date.localeCompare(b.date))[0]||null;
+ return {available,monthly,daily,days,months:spent.length,next,net:num(vMonthFlow(now.slice(0,7)).net)};
+}
+const vDias=n=>n+(n===1?' día':' días');
+function vHorizonteHome(liquid,commitments){
+ const h=vHorizonte(liquid,commitments),d=h.days,long=d!==null&&d>=3653;
+ const whole=d===null?0:Math.floor(d/30.44),rest=d===null?0:Math.round(d-whole*30.44);
+ const big=d===null?'—':long?'+10':d<60?String(d):String(whole);
+ const unit=d===null?'':long?'años':d<60?(d===1?'día':'días'):'meses'+(rest?' y '+vDias(rest):'');
+ let until='';
+ if(d!==null&&!long){const x=dateObj(today());x.setDate(x.getDate()+d);until=x.toLocaleDateString('es-DO',d<60?{day:'numeric',month:'long'}:{month:'long',year:'numeric'})}
+ const lit=d===null?0:Math.min(12,d/30.44);
+ const ticks=Array.from({length:12},(_,i)=>`<i style="--f:${Math.max(0,Math.min(1,lit-i)).toFixed(2)}"></i>`).join('');
+ const gained=h.daily>0?Math.round(Math.abs(h.net)/h.daily):0;
+ const cost=h.next&&h.daily>0?Math.max(1,Math.round(fx(h.next.amount,h.next.currency)/h.daily)):0;
+ return `<div class="vive-mobile-home vive-mobile-home-essential vhz">
+  ${gastosSomaAviso()}${metasSomaAviso()}
+  <header class="vhz-title"><h2>Tu horizonte</h2><button type="button" data-v273-open-personalization="1">Personalizar</button></header>
+  <button type="button" class="vhz-sky" data-act="navigate" data-id="patrimony" aria-label="${d===null?'Horizonte sin datos suficientes':'Tu dinero alcanza para '+big+' '+unit}">
+   <span class="vhz-sun" aria-hidden="true"></span>
+   <small>${d===null?'Tu horizonte':'Sin un peso más, vives'}</small>
+   <strong>${big}</strong><b>${d===null?'Registra tus gastos de un mes para calcularlo':unit}</b>
+   ${until?`<em>Hasta ${d<60?'el ':''}${sanitize(until)}</em>`:''}
+   <span class="vhz-months" aria-hidden="true">${ticks}</span>
+   ${d===null?'':`<span class="vhz-base">${money(h.available)} disponibles · ${money(h.monthly)} al mes</span>`}
+  </button>
+  <button type="button" class="vhz-line" data-act="navigate" data-id="register"><span>Este mes</span><strong class="${h.net<0?'is-down':'is-up'}">${h.daily>0?(h.net<0?'−':'+')+vDias(gained):money(h.net)}</strong><small>${h.net<0?'Estás gastando más de lo que entra: '+money(-h.net):'Libertad que ganaste: '+money(h.net)+' sin gastar'}</small></button>
+  ${h.next?`<button type="button" class="vhz-line" data-act="navigate" data-id="pressure"><span>${h.next.date<today()?'Vencido':'Lo próximo'} · ${prettyDate(h.next.date)}</span><strong>${sanitize(h.next.name)}</strong><small>${money(h.next.amount,h.next.currency)}${cost?' · equivale a '+vDias(cost)+' de tu vida':''}</small></button>`:''}
+ </div>`;
 }
 /* V243 · Contextual return, only when a module was opened from Explorar. */
 let v243ExploreDestination=null;
@@ -2202,9 +2256,8 @@ function vBanksProducts(groups,bankId,f,mobile){
   .sort(([a],[b])=>(a==='cards'?-1:0)-(b==='cards'?-1:0))
   .map(([key])=>vBanksProductRows(key,groups[key],bankId)).join('');
  const values={accounts:vBanksAccountTotal(groups.accounts),cards:f.cardDebt,loans:f.loanDebt,certificates:f.invested};
- const owedTotal=Math.max(0,values.cards)+Math.max(0,values.loans),ownTotal=Math.max(0,values.accounts)+Math.max(0,values.certificates);
- const tile=([key,label,glyph])=>{const debt=key==='cards'||key==='loans',total=debt?owedTotal:ownTotal,share=total>0?Math.max(0,values[key])/total*100:0;
-  return `<button type="button" class="${debt?'is-debt':'is-asset'}" data-act="banksPcProducts" data-id="${key}" aria-pressed="${!!ui.vBanksMobileProducts&&current===key}">${icon(glyph)}<span>${label}</span><small aria-label="${groups[key].length} productos">${groups[key].length}</small><strong ${vBanksAmountSize(money(values[key],'DOP',0))}>${money(values[key],'DOP',0)}</strong><em>${groups[key].length===1?'1 producto':groups[key].length+' productos'} · ${share.toFixed(0)}% ${debt?'de la deuda':'de tus activos'}</em><i aria-hidden="true"><b style="width:${share.toFixed(1)}%"></b></i></button>`;};
+ const tile=([key,label,glyph])=>{const debt=key==='cards'||key==='loans';
+  return `<button type="button" class="${debt?'is-debt':'is-asset'}" data-act="banksPcProducts" data-id="${key}" aria-pressed="${!!ui.vBanksMobileProducts&&current===key}">${icon(glyph)}<span>${label}</span><small aria-label="${groups[key].length} productos">${groups[key].length}</small><strong ${vBanksAmountSize(money(values[key],'DOP',0))}>${money(values[key],'DOP',0)}</strong><em>${groups[key].length===1?'1 producto':groups[key].length+' productos'}</em></button>`;};
  return `<section class="vBanks-mobile-products"><h2><button class="vBanksPc-benefits-link" type="button" data-act="banksMobileProducts" aria-expanded="${!!ui.vBanksMobileProducts}">${icon('layers')}Mis productos ${icon('arrow')}</button></h2>
   <div class="vBanks-mobile-tiles">${V_BANKS_GROUPS.map(tile).join('')}</div></section>
   ${ui.vBanksMobileProducts&&current==='all'?lanes:''}`;
@@ -17814,10 +17867,17 @@ function vPzRow(id,on,i,n){
 function vPersonalizePage(){
  const cfg=v105Config(),vis=new Set(cfg.visible),ids=vPzIds(cfg),on=ids.filter(id=>vis.has(id)),off=ids.filter(id=>!vis.has(id));
  return `<div class="vpz" aria-label="Personalización de viver"><header class="vpz-head"><button type="button" class="vpz-back" data-v296-back="1">${icon('arrow')}<span>Inicio</span></button><h1>Personaliza tu Inicio</h1><p>Decide qué ves y en qué orden.</p></header>
+ <section class="vpz-sec vpz-pan" aria-label="Tu panorama"><h2>Tu panorama</h2><div role="group">${[['completo','Completo','Todas tus secciones'],['horizonte','Horizonte','Tu dinero contado en tiempo']].map(([id,t,h])=>`<button type="button" data-vpan="${id}" aria-pressed="${(db.settings.panorama||'completo')===id}"><strong>${t}</strong><small>${h}</small></button>`).join('')}</div></section>
  <div class="vpz-sum"><b>${on.length}<small> de ${ids.length}</small></b><span>secciones en tu Inicio</span><i class="vpz-map" aria-hidden="true">${ids.map((id,i)=>`<u class="${i<on.length?'is-on':''}"></u>`).join('')}</i></div>
  <section class="vpz-sec" aria-label="En tu Inicio"><h2>En tu Inicio</h2>${on.length?`<ul class="vpz-list" data-vpz-list="1">${on.map((id,i)=>vPzRow(id,true,i,on.length)).join('')}</ul>`:'<p class="vpz-empty">No hay secciones visibles. Activa alguna de abajo.</p>'}</section>
  ${off.length?`<section class="vpz-sec" aria-label="Ocultas"><h2>Ocultas</h2><ul class="vpz-list">${off.map(id=>vPzRow(id,false)).join('')}</ul></section>`:''}</div>`;
 }
+document.addEventListener('click',e=>{
+ const b=e.target.closest?.('[data-vpan]');if(!b)return;
+ const prior=db.settings.panorama;db.settings.panorama=b.dataset.vpan;
+ if(persist()===false){db.settings.panorama=prior;toast('No se pudo guardar. Comprueba la conexión.')}
+ render();document.querySelector(`[data-vpan="${b.dataset.vpan}"]`)?.focus({preventScroll:true});
+},true);
 document.addEventListener('click',e=>{
  const b=e.target.closest?.('[data-vpz]');if(!b||b.disabled)return;
  e.preventDefault();e.stopImmediatePropagation();
