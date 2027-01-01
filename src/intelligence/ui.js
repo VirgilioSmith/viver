@@ -156,6 +156,8 @@
    const list=local??forModule(annual?null:b.run(),mods);
    let d=null;if(!annual&&!local)try{d=B().discover()}catch(_){}
    let all=rankAll(b.page(),list,d,mods);
+   /* Un dato informativo que ya abre Inicio no abre también su módulo; los avisos sí conservan su puesto. */
+   if(!STRATEGIC.has(b.page())&&!activeEntity()&&all[1]&&['info','recognition'].includes(all[0].item.priority)&&rank('overview',list,d,MAP.overview)?.item.title===all[0].item.title)all=[all[1],all[0],...all.slice(2)];
    /* No importar hallazgos globales a una vista local sin evidencia propia. */
    const seen=new Set(),items=[];
    for(const c of all){const t=c.item.title;if(!t||seen.has(t))continue;seen.add(t);items.push({title:t,priority:c.item.priority||'info'})}

@@ -22373,7 +22373,7 @@ function vIntelEnsure(){
   el.async=false; // Concurrent downloads, ordered execution for the existing dependencies.
   el.src='./src/intelligence/'+file;el.onload=resolve;el.onerror=reject;document.head.appendChild(el);
  });
- const files=['engine.js?v=26','stats.js?v=2','strategy.js?v=10','discovery.js?v=12','ui.js?v=47'];
+ const files=['engine.js?v=26','stats.js?v=2','strategy.js?v=10','discovery.js?v=12','ui.js?v=48'];
  vIntelLoading=Promise.all(files.map(load)).catch(()=>null);
  return vIntelLoading;
 }

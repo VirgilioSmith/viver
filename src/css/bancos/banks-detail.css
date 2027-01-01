@@ -261,7 +261,7 @@ html body #app#app#app .vbd-face :is(.vbd-ring b,.vbd-ring small,.vbd-loan-bal s
 }
 /* cuentas cerradas: plegadas al final de la lista; su historial sigue a un toque */
 #app#app .vBanks-closed{margin-top:8px}
-#app#app .vBanks-closed>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;font-size:13.5px;font-weight:650;color:var(--vx-accent-strong)}
+#app#app .vBanks-closed>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;font-size:13.5px;font-weight:600;color:var(--vx-accent-strong)}
 #app#app .vBanks-closed .vBanksPc-product{opacity:.72}
 #modal-root .account-close{display:grid;gap:8px}
 #modal-root .account-close strong{font-size:17px}
