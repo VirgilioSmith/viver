@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const source=fs.readFileSync(require('node:path').join(__dirname,'../../src/app.js'),'utf8');
 const between=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.indexOf(a)+a.length));
-const code=[between('function adjustmentCard(value)','function legacyTransactionForm'),between('function validReferences(v,type)','function saveTx'),between('function saveTx(v,editId','function nextRecurringDate'),between('function v102CardStatusRaw','const monthStats'),between('function v12CardHistorical','function v14HistoricalAvailable')].join('\n');
+const code=['const financeRuleList=()=>[];',between('const ajusteCorte=','/* Cuánto hay que mover'),between('function adjustmentCard(value)','function legacyTransactionForm'),between('function validReferences(v,type)','function saveTx'),between('function saveTx(v,editId','function nextRecurringDate'),between('function v102CardStatusRaw','const monthStats'),between('function v12CardHistorical','function v14HistoricalAvailable')].join('\n');
 const test=new Function(code+`
  const c={id:'c',opened:'2026-01-01',openingDOP:1000,openingUSD:100,limitDOP:2000,limitUSD:500,cutDay:12,dueDay:30};
  const a={id:'a',currency:'DOP'};

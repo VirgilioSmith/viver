@@ -551,6 +551,7 @@
  html body #app#app#app#app#app#app #page#page .v708-movements .v708-detail-actions .v709-delete-action svg:not(#v1):not(#v2){background:color-mix(in srgb,#d63352 13%,transparent)!important;color:#c22747!important}
  html body #app#app#app#app#app#app #page#page .v708-movements .v708-detail-lines:not(#v1):not(#v2){margin-top:20px!important;padding:4px 18px!important}
  html body #app#app#app#app#app#app #page#page .v708-movements .v708-detail-lines>div:not(#v1):not(#v2){display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:16px!important;align-items:center!important;min-height:52px!important;margin:0!important;padding:9px 0!important;border:0!important;background:none!important}
+ html body #app#app#app#app#app#app #page#page .v708-movements .v708-detail-lines>.v708-toca.v708-toca:not(#v1):not(#v2){grid-template-columns:auto minmax(0,1fr) 14px!important;gap:12px!important;min-height:52px!important}
  html body #app#app#app#app#app#app #page#page .v708-movements .v708-detail-lines>div+div:not(#v1):not(#v2){border-top:1px solid rgba(125,125,150,.2)!important}
  html body #app#app#app#app#app#app #page#page .v708-movements .v708-detail-lines span:not(#v1):not(#v2){font-size:13.5px!important;font-weight:400!important;color:var(--g-muted)!important}
  html body #app#app#app#app#app#app #page#page .v708-movements .v708-detail-lines strong:not(#v1):not(#v2){font-size:13.5px!important;font-weight:700!important;text-align:right!important;overflow-wrap:anywhere!important;color:var(--vx-text)!important}
