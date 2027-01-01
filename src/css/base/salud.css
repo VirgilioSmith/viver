@@ -117,3 +117,7 @@ html body #app#app#app#app#app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#
 html body #app#app#app#app#app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page #v911-list>[data-v911-group]+[data-v911-group]{border-top:1px solid rgba(125,125,150,.2)!important}
 html body:is(.theme-black,.theme-dark) #app#app#app#app#app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page #v911-list{background:rgba(28,28,31,.86)!important}
 }
+/* En teléfonos muy angostos la ilustración no pisa la cifra grande. */
+@media(max-width:340px){
+html body #app#app#app#app#app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vBanks-net-art{opacity:.22!important}
+}
