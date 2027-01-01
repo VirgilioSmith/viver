@@ -17,7 +17,7 @@ const readGeometry=async page=>page.evaluate(()=>{
  const rect=e=>{let r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};
  const isVisible=e=>{let c=getComputedStyle(e),r=e.getBoundingClientRect();return c.display!=='none'&&c.visibility!=='hidden'&&r.width>0&&r.height>0};
  const wallet=document.querySelector('.v68-wallet'),dock=document.querySelector('.vive-mobile-dock');
- const panels=wallet?[...wallet.children].filter(e=>e.matches('.wallet-mobile-summary,.v1244-state,.v1244-cutpanel,.v371-card-return,.v1301-distribution,.wallet-benefits-cards')).filter(isVisible):[];
+ const panels=wallet?[...wallet.children].flatMap(e=>e.matches('.v144-benefit-world')?[...e.children]:[e]).filter(e=>e.matches('.wallet-mobile-summary,.v1244-state,.v1244-cutpanel,.v371-card-return,.v1301-distribution,.wallet-benefits-cards,.vbm-hero,.vbm-list')).filter(isVisible):[];
  /* scrollWidth en .v1301-rank incluye una decoración de 9px;
     sus tres hijos están íntegramente dentro del renglón. Validar contenido real. */
  const overflowing=e=>{

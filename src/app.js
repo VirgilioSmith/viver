@@ -1708,7 +1708,7 @@ function v371CardReturnWidget(c,consolidatedCards=null,bankView=false,walletPc=f
  if(bankView&&isMobileViewport()&&ui.page==='banks')return `<section class="v371-card-return vBanks-mobile-return" aria-label="Beneficios y retorno">
   <h2><button type="button" class="vBanksPc-benefits-link" data-v144-action="open-benefits" data-id="${benefitId}">${icon('gift2')}Beneficios y retorno ${icon('arrow')}</button></h2>
   <div class="vBanks-return-main ${tone}"><div><small>Retorno neto</small><strong ${vBanksAmountSize(net)}>${net}</strong></div><span class="vBanks-return-percent">${percentage}</span></div>
-  <div class="vBanks-return-secondary"><div><small>Anualidad</small><strong ${vBanksAmountSize(fee)}>${fee}</strong></div><div class="${d.benefit>0?'positive':''}"><small>Beneficios recibidos</small><strong ${vBanksAmountSize(benefit)}>${benefit}</strong></div></div>
+  <div class="vBanks-return-secondary"><div><small>Anualidad</small><strong ${vBanksAmountSize(fee)}>${fee}</strong>${paid}</div><div class="${d.benefit>0?'positive':''}"><small>Beneficios recibidos</small><strong ${vBanksAmountSize(benefit)}>${benefit}</strong></div></div>
   <p class="v371-return-note">${d.missingRate?'Falta la tasa RD$/US$ para calcular el retorno.':!d.hasAnnual?'Configura la anualidad para calcular el retorno.':'Retorno = beneficios recibidos − costos pagados.'}</p>
  </section>`;
  const title=compact?`<h2><button type="button" class="vBanksPc-benefits-link" data-v144-action="open-benefits" data-id="${benefitId}">${icon('gift2')}Beneficios y retorno ${icon('arrow')}</button></h2>`:`<h2>${inWallet?icon('gift2'):''}Beneficios y retorno</h2>`;
@@ -1927,8 +1927,10 @@ function v68Wallet(){
 
 function v68WalletBenefits(cards){
  const selected=cards.find(c=>String(c.id)===ui.v144BenefitsCard),shown=selected?[selected]:cards;
+ const head=`<header class="wallet-benefits-mobile-header"><button type="button" class="wallet-glass-round" data-act="walletPcCloseBenefits" aria-label="Volver a Wallet">${icon('arrow')}</button><h1>Beneficios y retorno</h1></header>`;
+ if(isMobileViewport())return `<section class="v68-wallet v266-wallet v279-wallet wallet-benefits-mobile" aria-label="Beneficios y retorno de Wallet">${head}${v144BenefitsPage(cards)}</section>`;
  return `<section class="v68-wallet v266-wallet v279-wallet wallet-benefits-mobile" aria-label="Beneficios y retorno de Wallet">
- <header class="wallet-benefits-mobile-header"><button type="button" class="wallet-glass-round" data-act="walletPcCloseBenefits" aria-label="Volver a Wallet">${icon('arrow')}</button><h1>Beneficios y retorno</h1></header>
+ ${head}
  ${v371CardReturnWidget(selected||{name:'tus tarjetas'},selected?null:cards)}
  ${selected?`<button type="button" class="wallet-benefits-all" data-v144-action="open-benefits" data-id="all">Ver todas las tarjetas</button>`:''}
  <div class="v266-wallet-panel wallet-benefits-cards">${cards.map(c=>`<button type="button" data-v144-action="open-benefits" data-id="${sanitize(c.id)}" aria-pressed="${c===selected}"><span class="v1301-bank">${v1002BankGlyph(c,'card')}</span><span><strong>${sanitize(c.name)}</strong><small>${vWalletPcSplit(c.limitDOP,c.limitUSD,0)}</small></span>${icon('arrow')}</button>`).join('')}</div>
@@ -15496,15 +15498,19 @@ function vBanksAnnualBenefitsAction(cards,hero=false){
 }
 /* Beneficios · móvil: un resultado con lo recuperado de la anualidad y una lista de tarjetas que se abren al tocarlas (mismos datos y acciones). */
 function v144BenefitsMobile(cards,shown){
- const rows=shown.map(c=>{const f=v144CardDue(c);return {c,s:v144CardStats(c),fee:f.amount>0?v144AmountDOP(f.amount,f.currency):0}});
+ /* Anualidad del año elegido: la cargada; si no, la del historial informativo; si no, la configurada. */
+ const feeOf=c=>{const y=String(ui.v144BenefitYear||nowYear()),sum=list=>rnd(list.filter(t=>String(t.date||'').startsWith(y)).reduce((n,t)=>n+txDop(t),0)),f=v144CardDue(c);
+  return sum(v144AllCosts(c).filter(t=>t.chargeKind==='annual_fee'))||sum(v1290InfoRows(c).filter(x=>x.kind==='annual_fee'))||(f.amount>0?v144AmountDOP(f.amount,f.currency):0)};
+ const rows=shown.map(c=>({c,s:v144CardStats(c),fee:feeOf(c)}));
  const total=k=>rnd(rows.reduce((n,x)=>n+x.s[k],0)),gross=total('gross'),paid=total('paidAmount'),net=rnd(gross-paid),fee=rnd(rows.reduce((n,x)=>n+x.fee,0));
- const year=String(ui.v144BenefitYear||nowYear()),month=ui.v144BenefitMonth||'all',whole=month==='all',one=rows.length===1,inBanks=ui.page==='banks';
+ const year=String(ui.v144BenefitYear||nowYear()),month=ui.v144BenefitMonth||'all',whole=month==='all',one=rows.length===1,inBanks=ui.page==='banks'||ui.page==='wallet';
  const months=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
  const select=(key,label,options,value)=>`<select data-v144-filter="${key}" aria-label="${label}">${options.map(([v,t])=>`<option value="${v}" ${v===value?'selected':''}>${t}</option>`).join('')}</select>`;
  const part=(g,f)=>Math.min(100,Math.round(g/f*100));
  const record=(c,x,source)=>`<li><span><strong>${sanitize(x.name||x.note||'Beneficio')}</strong><small>${v905ShortDate(x.date)}${source==='pending'?' · pendiente':''}</small></span><b>${v144Value(x.amount,x.currency)}</b><button type="button" data-v144-action="edit-cashback" data-id="${sanitize(c.id)}" data-ref="${sanitize(x.id)}" data-source="${source}" aria-label="Editar beneficio">${icon('edit')}</button></li>`;
  const row=({c,s,fee})=>`<details class="vbm-row" data-vbm-card="${sanitize(c.id)}"${one?' open':''}><summary><span class="vbm-logo">${v1002BankGlyph(c,'card')}</span><span class="vbm-name"><strong>${sanitize(c.name)}</strong><small>${fee>0?(whole?`${part(s.gross,fee)}% de su anualidad`:'Anualidad '+v144Value(fee)):'Sin anualidad configurada'}</small></span><b class="${s.net>0?'pos':s.net<0?'neg':''}">${v144Value(s.net)}</b>${icon('chevron-right')}</summary>
   <div class="vbm-detail"><dl><div><dt>Recibido</dt><dd>${v144Value(s.gross)}</dd></div><div><dt>Pagado</dt><dd>${v144Value(s.paidAmount)}</dd></div><div><dt>Anualidad</dt><dd>${fee>0?v144Value(fee):'—'}</dd></div><div><dt>Sin conciliar</dt><dd>${v144Value(s.billedAmount)}</dd></div></dl>
+  ${s.billed.length?`<ul class="vbm-due">${s.billed.map(t=>`<li><span><strong>${sanitize(t.subcategory||t.note||'Cargo')}</strong><small>${v905ShortDate(t.date)} · sin pagar</small></span><b>${v144Value(t.amount,t.currency)}</b><button type="button" data-v144-action="settle-cost" data-id="${sanitize(c.id)}" data-ref="${sanitize(t.id)}">Ya la pagué</button></li>`).join('')}</ul>`:''}
   ${s.rewards.length||s.pending.length?`<ul>${[...s.rewards.map(x=>[x,'posted']),...s.pending.map(x=>[x,'pending'])].sort((a,b)=>String(b[0].date).localeCompare(String(a[0].date))).map(([x,k])=>record(c,x,k)).join('')}</ul>`:'<p>Sin beneficios registrados en este período.</p>'}
   </div></details>`;
  return `<div class="v144-benefit-world vbm" id="v144Benefits"><section class="vbm-hero" aria-label="Resultado de beneficios"><span class="vbm-kick">Resultado neto</span><strong class="vbm-net">${v144Value(net)}</strong>

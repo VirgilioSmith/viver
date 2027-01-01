@@ -94,3 +94,9 @@ html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not
 html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vmov-kpi span{font-size:13px;opacity:.9}
 html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vmov-kpi strong{font-size:clamp(20px,6.2vw,28px);letter-spacing:-.04em;white-space:nowrap}
 }
+/* Beneficios: cargos sin pagar y lo ya pagado. */
+@media(max-width:790px){
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vbm .vbm-due li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vbm .vbm-due button{grid-column:1/-1;width:100%;min-height:44px;border-radius:14px!important;border:0!important;background:var(--accent,#514caf)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:inherit;font-size:14px;font-weight:600}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vBanks-return-secondary .v371-fee-paid{display:block;font-style:normal;font-size:12px;opacity:.75;margin-top:2px}
+}

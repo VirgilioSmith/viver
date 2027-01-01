@@ -224,11 +224,8 @@ const moneyText=s=>Number(s.replace(/[^\d.\-]/g,''));
     await p.locator('.v371-return-action').click();
     assert.equal(await p.evaluate(()=>window.__T.ui().v144BenefitsCard),'all');
     await p.locator('.wallet-benefits-mobile').waitFor();
-    assert.equal(await p.locator('.wallet-benefits-cards button').count(),2);
-    await p.locator('.wallet-benefits-cards button').first().click();
-    assert.equal(await p.locator('.wallet-benefits-cards button[aria-pressed="true"]').count(),1);
-    await p.getByRole('button',{name:'Ver todas las tarjetas'}).click();
-    assert.equal(await p.locator('.wallet-benefits-cards button[aria-pressed="true"]').count(),0);
+    assert.equal(await p.locator('.wallet-benefits-mobile .vbm').count(),1,'una sola vista de beneficios');
+    assert.equal(await p.locator('.wallet-benefits-mobile .vbm-row').count(),2);
     await p.getByRole('button',{name:'Volver a Wallet'}).click();
     await waitSelected(GLOBAL);
     // Consumo real: compras históricas, meses sin actividad y cargos no computables.
