@@ -21,7 +21,7 @@ const open=require('../harness');
   const ledger0=JSON.stringify(d.transactions),bal0=F.getAccountBalance(acc);
   // 2 · AFP: ahorro previsional, fuera del gasto
   d.transactions=[mk('p1',month+'-05',snap())];out.s2=run();
-  // 3 · préstamo de nómina sin desglose: el total cuenta como gasto en Deudas e intereses (conservador, marcado sin desglosar)
+  // 3 · préstamo de nómina sin desglose: el total cuenta como gasto en Deudas e impuestos (conservador, marcado sin desglosar)
   d.transactions=[mk('p1',month+'-05',snap({companyItems:[{name:'Préstamo nómina',amount:1079}]}))];out.s3=run();
   // 4 · préstamo con intereses/cargos 179 y capital 900
   d.transactions=[mk('p1',month+'-05',snap({companyItems:[{name:'Préstamo nómina',amount:1079,interest:179}]}))];out.s4=run();
@@ -45,7 +45,7 @@ const open=require('../harness');
  const eq=(a,b,m)=>assert.equal(Math.round(a*100)/100,b,m);
  eq(R.s1.total,2756,'1 · ISR 1,079 + ARS 1,677 = gasto 2,756');eq(R.s1.pay,2756,'1 · retenciones gasto = 2,756');eq(R.s1.flowInc,R.s1.inc+2756,'1 · ingreso de Flujo = neto + retenciones gasto');
  eq(R.s2.total,2756,'2 · AFP no suma a gastos');eq(R.s2.prev,1512,'2 · AFP = ahorro previsional 1,512');
- eq(R.s3.total,2756+1079,'3 · préstamo sin desglose = gasto completo (conservador)');eq(R.s3.by['Deudas e intereses'],1079,'3 · en Deudas e intereses');
+ eq(R.s3.total,2756+1079,'3 · préstamo sin desglose = gasto completo (conservador)');eq(R.s3.by['Deudas e impuestos'],1079,'3 · en Deudas e impuestos');
  eq(R.s4.total,2756+179,'4 · solo intereses y cargos 179 son gasto');eq(R.s4.cap,900,'4 · capital 900 reduce deuda, no gasto');
  eq(R.s5.total,R.s4.total,'5 · editar la programación no cambia comprobantes ya registrados');
  eq(R.s6.prev,1500,'6 · mes previo con su propio salario: 500 + 1,000');eq(R.s6.cur,2756,'6 · mes actual intacto');eq(R.s6.prevAfp,1200,'6 · AFP previa 1,200');

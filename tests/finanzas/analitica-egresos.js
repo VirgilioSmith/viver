@@ -43,7 +43,7 @@ const pw=require('playwright');const open=require('../harness');
  check(Math.abs(r.te.cells[12]-expYear)<.01,'TOTAL EGRESOS fila '+r.te.cells[12]+' ≠ '+expYear);
  check(Math.abs(r.te.cells[13]-expYear/r.obs)<.01,'Promedio egresos '+r.te.cells[13]+' ≠ '+expYear/r.obs);
  check(Math.abs(r.ti.total-incYear)<.01,'Total tabla ingresos '+r.ti.total+' ≠ '+incYear);
- check(r.te.cats.includes('Mi salud')&&r.te.cats.includes('Impuestos y comisiones'),'Retenciones (SFS/ISR) no aparecen como egreso: '+r.te.cats);
+ check(r.te.cats.includes('Mi salud')&&r.te.cats.includes('Deudas e impuestos'),'Retenciones (SFS/ISR) no aparecen como egreso: '+r.te.cats);
  check(!r.te.cats.includes('Ahorro previsional'),'AFP no debe contarse como gasto');
  check(r.exp[8]>=8040,'Septiembre debe incluir SFS+ISR (8,040)');
  check(!errors.length,'Errores de página: '+errors.join(' | '));

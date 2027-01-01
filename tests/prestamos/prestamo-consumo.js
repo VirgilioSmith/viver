@@ -78,9 +78,9 @@ async function exerciseLoans() {
   paymentKind:'regular',paymentChannel:'presencial',note:'Pago de prueba'});
  const analysis=T.advancedMonth(year,month);
  check(analysis.expenseSubBy['Tecnología||'+sub],6000,'El capital abonado no duplica el consumo');
- check(analysis.expenseSubBy['Deudas e intereses||Intereses de préstamo'],195,'Interés como gasto financiero');
- check(analysis.expenseSubBy['Deudas e intereses||Comisiones de deuda'],60,'Comisión como gasto financiero');
- check(analysis.expenseSubBy['Deudas e intereses||Seguro de préstamo'],30,'Seguro como gasto financiero');
+ check(analysis.expenseSubBy['Deudas e impuestos||Intereses de préstamo'],195,'Interés como gasto financiero');
+ check(analysis.expenseSubBy['Deudas e impuestos||Comisiones de deuda'],60,'Comisión como gasto financiero');
+ check(analysis.expenseSubBy['Deudas e impuestos||Seguro de préstamo'],30,'Seguro como gasto financiero');
  check(analysis.expense,6285,'Gasto total sin sumar la amortización');
  check(T.fn.getAccountBalance(db.accounts[1]),485.25,'La cuota completa reduce caja');
  check(T.wealth(date,'USD').loans,90,'Solo el capital de la cuota reduce el pasivo');

@@ -39,7 +39,7 @@ const assert=require('node:assert/strict'),pw=require('playwright'),open=require
   assert.match(await p.locator('.v176-cr-dates').first().innerText(),/Próximo corte 26 ene.*Vence 20 feb/);
   await p.evaluate(()=>{document.getElementById('modal-root').innerHTML=''});
   /* 4 · Anualidad: configurada → informativa → cargada; el retorno solo descuenta lo pagado */
-  const anual=(hist,tx)=>p.evaluate(([hist,tx])=>{const T=window.__T,d=T.dbg();d.cards=d.cards.slice(0,1);const c=d.cards[0];Object.assign(c,{annualFeeAmount:3600,annualFeeCurrency:'DOP',annualFeeHistory:hist});d.transactions=tx.map(t=>({cardId:c.id,currency:'DOP',category:'Deudas e intereses',...t}));T.inv();T.go('wallet');
+  const anual=(hist,tx)=>p.evaluate(([hist,tx])=>{const T=window.__T,d=T.dbg();d.cards=d.cards.slice(0,1);const c=d.cards[0];Object.assign(c,{annualFeeAmount:3600,annualFeeCurrency:'DOP',annualFeeHistory:hist});d.transactions=tx.map(t=>({cardId:c.id,currency:'DOP',category:'Deudas e impuestos',...t}));T.inv();T.go('wallet');
    const q=document.querySelector('.v371-return-tile');return [q.querySelector('strong').textContent,q.querySelector('em').textContent]},[hist,tx]);
   assert.deepEqual(await anual([],[]),['RD$3,600.00','Pagado RD$0.00']);
   assert.deepEqual(await anual([{id:'h',kind:'annual_fee',date:'2026-12-28',amount:3500,currency:'DOP'}],[]),['RD$3,500.00','Pagado RD$0.00']);

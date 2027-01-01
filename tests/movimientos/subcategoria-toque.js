@@ -1,0 +1,22 @@
+/* Registrar en el teléfono: tocar otra vez la categoría elegida abre sus subcategorías; el pie de «Confirma el movimiento» no lleva recuadro.
+   Uso: node tests/movimientos/subcategoria-toque.js */
+const pw=require('playwright'),open=require('../harness.js');
+(async()=>{const b=await pw.chromium.launch();let n=0,mal=0;const check=(t,ok,d='')=>{n++;if(!ok)mal++;console.log((ok?'✓ ':'✕ ')+t+(ok?'':' — '+JSON.stringify(d)))};
+for(const th of ['light','black']){process.env.TOUCH='1';process.env.THEME=th;const {p,ctx}=await open(b,390,844),errs=[];p.on('pageerror',e=>errs.push(e.message));
+ const W=ms=>p.waitForTimeout(ms),hoja=()=>p.evaluate(()=>document.querySelector('#modal-root .v749-sheet:not([hidden]) h3')?.textContent||''),T=t=>`[${th}] ${t}`;
+ await p.evaluate(()=>document.querySelector('#app [data-act=newTransaction]').click());await W(700);await p.evaluate(()=>[...document.querySelectorAll('#modal-root button')].find(x=>/^\s*Gasto/.test(x.textContent)).click());await W(800);
+ await p.fill('#v749Amount','850');const q=p.locator('[data-v749=quick]'),uno=await q.nth(1).getAttribute('data-value');
+ await q.nth(1).click();await W(200);check(T('El primer toque solo selecciona'),await hoja()===''&&await q.nth(1).getAttribute('aria-pressed')==='true');check(T('E invita a elegir la subcategoría'),/Subcategoría/.test(await q.nth(1).innerText()));
+ check(T('No borra el importe'),/850/.test(await p.inputValue('#v749Amount')));
+ await q.nth(1).click();await W(300);check(T('El segundo toque abre sus subcategorías'),await hoja()===uno,await hoja());
+ const sub=await p.locator('.v749-sheet [data-v749=pickSub]').nth(1).getAttribute('data-value');await p.locator('.v749-sheet [data-v749=pickSub]').nth(1).click();await W(300);check(T('La tarjeta muestra la elegida'),(await q.nth(1).innerText()).includes(sub)&&/850/.test(await p.inputValue('#v749Amount')));
+ await q.nth(0).click();await W(200);check(T('Cambiar de categoría quita la subcategoría anterior'),!(await p.locator('.v749-quick').innerText()).includes(sub));
+ await p.click('.v770-quick-more');await W(300);check(T('«Más» abre todas las categorías'),/categoría/i.test(await hoja()));const tres=await q.evaluateAll(x=>x.map(e=>e.dataset.value)),otra=await p.locator('#v749CategoryGrid button').evaluateAll((x,t)=>x.map(e=>e.dataset.value).find(v=>!t.includes(v)&&/Salud|Bebidas|Invertir/.test(v)),tres);
+ await p.click(`#v749CategoryGrid [data-value="${otra}"]`);await W(300);check(T('Elegirla lleva a sus subcategorías'),await hoja()===otra);const s2=await p.locator('.v749-sheet [data-v749=pickSub]').nth(1).getAttribute('data-value');await p.locator('.v749-sheet [data-v749=pickSub]').nth(1).click();await W(300);
+ const mas=p.locator('.v770-quick-more');check(T('La cuarta tarjeta enseña la categoría y la subcategoría elegidas'),(await mas.innerText()).includes(otra)&&(await mas.innerText()).includes(s2),await mas.innerText());
+ await mas.click();await W(300);check(T('Tocarla otra vez abre sus subcategorías'),await hoja()===otra);await p.click('.v749-otra-cat');await W(300);check(T('Y se puede cambiar de categoría'),await p.locator('#v749CategoryGrid').isVisible());await p.click('.v749-sheet [data-v749=sheetClose]');await W(200);
+ check(T('Nada se desborda'),await p.evaluate(()=>[...document.querySelectorAll('.v749-quick button')].every(e=>e.scrollWidth<=e.clientWidth+1)&&document.documentElement.scrollWidth<=innerWidth));
+ await p.click('.v749-foot .v749-primary');await W(800);const pie=await p.evaluate(()=>{const f=document.querySelector('.v749-review-overlay .v749-foot'),c=getComputedStyle(f),r=s=>{const e=f.querySelector(s);return Math.min(parseFloat(getComputedStyle(e).borderTopLeftRadius),e.offsetHeight/2)};const pant=getComputedStyle(f.closest('.v749-screen')).backgroundColor;return [c.backgroundColor==='rgba(0, 0, 0, 0)'||c.backgroundColor===pant?'igual':c.backgroundColor,c.backgroundImage,c.borderTopWidth,r('.v749-primary')===r('.v749-secondary')]});
+ check(T('El pie no lleva recuadro y los dos botones tienen la misma forma'),pie.join()==='igual,none,0px,true',pie);check(T('Llega a la confirmación con lo elegido'),await p.evaluate(([a,b])=>{const t=document.querySelector('.v749-confirm-rows').innerText;return t.includes(a)&&t.includes(b)},[otra,s2]));
+ check(T('Sin errores'),!errs.length,errs);await ctx.close()}
+await b.close();console.log(mal?`FALLAN: ${mal} de ${n}`:`OK: ${n} comprobaciones superadas`);process.exit(mal?1:0)})().catch(e=>{console.error(e);process.exit(2)});

@@ -9,12 +9,12 @@ const {chromium}=require('playwright');const open=require('../harness');
   if(touch)process.env.TOUCH='1';else delete process.env.TOUCH;
   const {ctx,p}=await open(b,w,900);const errs=[];p.on('pageerror',e=>errs.push(e.message));
   const base=await p.evaluate(()=>{const t=window.__T,F=t.fn,d=t.dbg(),month=F.today().slice(0,7),acc=d.accounts.find(a=>a.currency==='DOP')||d.accounts[0],loan=d.loans[0];
-   const before=F.vExpMonth(month).by['Deudas e intereses']||0;
+   const before=F.vExpMonth(month).by['Deudas e impuestos']||0;
    d.transactions=[{id:'lp1',type:'loan_payment',date:month+'-10',amount:11650,currency:'DOP',accountId:acc.id,loanId:loan.id,interest:1200,insurance:300,fee:150,note:'Cuota mensual',created:month+'-10T10:00:00Z'},
     {id:'lp2',type:'loan_payment',date:month+'-11',amount:5000,currency:'DOP',accountId:acc.id,loanId:loan.id,note:'Abono a capital',created:month+'-11T10:00:00Z'},
     {id:'ex1',type:'expense',date:month+'-12',amount:3000,currency:'DOP',accountId:acc.id,category:'Alimentación',subcategory:'Supermercado',created:month+'-12T10:00:00Z'}];
    t.ui().month=month;t.ui().expenseRange='month';t.inv();
-   const after=F.vExpMonth(month);return {before,costo:(after.by['Deudas e intereses']||0),ledger:JSON.stringify(d.transactions)}});
+   const after=F.vExpMonth(month);return {before,costo:(after.by['Deudas e impuestos']||0),ledger:JSON.stringify(d.transactions)}});
   // contabilidad: solo intereses + seguro + comisión (1,650) son gasto; el capital no se duplica
   assert.equal(Math.round(base.costo-base.before),1650,'intereses+seguros+comisiones = 1,650 como gasto (capital fuera)');
   await p.evaluate(()=>window.__T.go('register'));await p.waitForSelector('#searchTx,#v708-search-input');

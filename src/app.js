@@ -7,7 +7,7 @@ const MAX_MONEY=9999999999; // tope por importe (el servidor rechaza |valor| > 1
 const APP_BRAND='viver'; // Identidad única en componentes JavaScript; los metadatos PWA son estáticos.
 /* Marca: «vive el» en tinta y «hoy» en el color de acento; sin ornamentos. */
 const brandMark=()=>`<span class="v908-wm" aria-hidden="true"><span class="v908-a">viver</span></span>`;
-const EXP=['Mi salud','Ayudar al prójimo','Vivir la experiencia','Invertir en mí','Alimentación','Hogar','Servicios básicos','Transporte','Compras personales','Tecnología','Suscripciones y digital','Seguros','Deudas e intereses','Impuestos y comisiones','Negocio','Otros gastos'];
+const EXP=['Mi salud','Ayudar al prójimo','Vivir la experiencia','Invertir en mí','Alimentación','Bebidas y alcohol','Hogar','Servicios básicos','Transporte','Compras personales','Tecnología','Suscripciones y digital','Seguros','Deudas e impuestos','Negocio','Otros gastos'];
 const INC=['Salario y nómina','Joseo e ingresos adicionales','Negocios y ventas','Servicios profesionales','Inversiones','Ingresos pasivos','Reembolsos','Otros ingresos'];
 const CATALOG={
   gasto:{
@@ -16,6 +16,7 @@ const CATALOG={
     'Vivir la experiencia':['Salidas','Cine','Eventos','Hobbies','Vuelos','Hospedaje','Excursiones','Comidas en viaje','Traslados'],
     'Invertir en mí':['Educación','Cursos','Universidad','Libros','Certificaciones','Materiales','Matrícula','Cuidado personal','Descanso y bienestar'],
     'Alimentación':['Supermercado','Restaurantes','Delivery','Café y meriendas','Comida en el trabajo','Otros alimentos'],
+    'Bebidas y alcohol':['Cerveza','Vino','Ron y whisky','Tragos','Otras bebidas'],
     'Hogar':['Alquiler','Hipoteca (intereses)','Mantenimiento','Muebles','Reparaciones','Condominio'],
     'Servicios básicos':['Electricidad','Agua','Internet hogar','Teléfono móvil','Gas','Otros servicios'],
     'Transporte':['Combustible','Uber y taxi','Pasajes','Mantenimiento vehículo','Parqueo y peajes','Repuestos'],
@@ -23,8 +24,7 @@ const CATALOG={
     'Tecnología':['Celulares','Computadoras','Dispositivos','Accesorios'],
     'Suscripciones y digital':['Streaming','Música','Videojuegos','Software y aplicaciones','Almacenamiento en nube','Membresías'],
     'Seguros':['Médico','Vehículo','Vida','Hogar','Otros seguros','Pago de seguro'],
-    'Deudas e intereses':['Intereses de préstamo','Intereses de tarjeta','Seguro de préstamo','Comisiones de deuda','Mora'],
-    'Impuestos y comisiones':['Impuestos','Comisión bancaria','Cargos por servicio','Impuesto de tarjeta'],
+    'Deudas e impuestos':['Intereses de préstamo','Intereses de tarjeta','Seguro de préstamo','Comisiones de deuda','Mora','Impuestos','Comisión bancaria','Cargos por servicio','Impuesto de tarjeta'],
     'Negocio':['Publicidad','Inventario','Logística','Herramientas','Operaciones'],
     'Otros gastos':['Imprevistos','Misceláneos']
   },
@@ -40,7 +40,7 @@ const CATALOG={
      'Beneficios bancarios':['Cashback','Intereses de cuentas','Intereses de certificados','Recompensas','Promociones']
   }
 };
-const OLD_CATEGORIES={Children:'Hogar',Debt:'Deudas e intereses',Education:'Invertir en mí',Entertainment:'Vivir la experiencia',Everyday:'Alimentación',Gifts:'Ayudar al prójimo','Health/medical':'Mi salud',Home:'Hogar',Insurance:'Seguros',Pets:'Hogar',Technology:'Tecnología',Transportation:'Transporte',Travel:'Vivir la experiencia',Utilities:'Servicios básicos',Other:'Otros gastos',Wages:'Salario y nómina',Business:'Negocios y ventas',Investments:'Inversiones',Freelance:'Servicios profesionales'};
+const OLD_CATEGORIES={Children:'Hogar',Debt:'Deudas e impuestos',Education:'Invertir en mí',Entertainment:'Vivir la experiencia',Everyday:'Alimentación',Gifts:'Ayudar al prójimo','Health/medical':'Mi salud',Home:'Hogar',Insurance:'Seguros',Pets:'Hogar',Technology:'Tecnología',Transportation:'Transporte',Travel:'Vivir la experiencia',Utilities:'Servicios básicos',Other:'Otros gastos',Wages:'Salario y nómina',Business:'Negocios y ventas',Investments:'Inversiones',Freelance:'Servicios profesionales'};
 const normalizedCategory=(c,t='gasto')=>c==='Other'&&t==='ingreso'?'Otros ingresos':OLD_CATEGORIES[c]||c|| (t==='ingreso'?'Otros ingresos':'Otros gastos');
 /* V191: mantener el catálogo original completo; solo ocultar elementos eliminados expresamente. */
 const v191Taxonomy=()=>{
@@ -55,7 +55,10 @@ const v191CategoryHidden=(kind,name)=>v191Taxonomy().categories.some(x=>x.kind==
 const v191SubHidden=(kind,cat,name)=>v191Taxonomy().subcategories.some(x=>x.kind===kind&&v1292TaxKey(x.category)===v1292TaxKey(cat)&&v1292TaxKey(x.name)===v1292TaxKey(name));
 /* Categorías unificadas (alineadas con soma). La base conserva el nombre con que se guardó cada registro: se traduce al leer, así el historial
    no se reescribe; un registro solo guarda el nombre nuevo cuando el titular lo edita. */
-const CATEGORIA_UNIDA={'vivienda':'Hogar','familia e hijos':'Hogar','mascotas':'Hogar','salud':'Mi salud','regalos y donaciones':'Ayudar al prójimo','entretenimiento':'Vivir la experiencia','viajes':'Vivir la experiencia','educacion':'Invertir en mí','cuidado personal':'Invertir en mí','compras y cuidado personal':'Compras personales','suscripciones':'Suscripciones y digital'};
+const CATEGORIA_UNIDA={'vivienda':'Hogar','familia e hijos':'Hogar','mascotas':'Hogar','salud':'Mi salud','regalos y donaciones':'Ayudar al prójimo','entretenimiento':'Vivir la experiencia','viajes':'Vivir la experiencia','educacion':'Invertir en mí','cuidado personal':'Invertir en mí','compras y cuidado personal':'Compras personales','suscripciones':'Suscripciones y digital','deudas e intereses':'Deudas e impuestos','impuestos y comisiones':'Deudas e impuestos'};
+/* Deudas e impuestos van juntos a la vista; los cálculos de tarjetas y préstamos siguen separando lo que es impuesto o cargo del banco. */
+const SUB_IMPUESTO=new Set(['impuestos','impuestos y comisiones','comision bancaria','cargos por servicio','impuesto de tarjeta','impuesto bancario','lbtr','otros cargos bancarios']);
+const esCostoDeuda=t=>t.category==='Deudas e impuestos'&&!SUB_IMPUESTO.has(v1292TaxKey(t.subcategory));
 function categoriaAlDia(category,subcategory=''){
  const c=v1292TaxKey(category),s=v1292TaxKey(subcategory),a=CATEGORIA_UNIDA[c];
  if(c==='entretenimiento'&&(s==='streaming'||s==='videojuegos'))return ['Suscripciones y digital',subcategory];
@@ -65,14 +68,14 @@ function categoriaAlDia(category,subcategory=''){
  if(c==='cuidado personal'&&!s)return [a,'Cuidado personal'];
  return [a||category,subcategory];
 }
-/* «Vivienda» y «Educación» sin detalle conservan esa palabra como subcategoría para seguir contando como gasto fijo; en un presupuesto, vacío significa «toda la categoría».
+/* «Vivienda», «Educación» e «Impuestos y comisiones» sin detalle conservan esa palabra como subcategoría para seguir contando como antes; en un presupuesto, vacío significa «toda la categoría».
    No cambia el orden ni la cantidad de elementos: las listas sin id se guardan por posición. Repetirla no altera nada. */
 function categoriasAlDia(doc){
  if(!doc||typeof doc!=='object')return doc;
  const ver=(x,tope=false)=>{
   if(Array.isArray(x)){x.forEach(y=>ver(y,tope));return}
   if(!x||typeof x!=='object')return;
-  if(typeof x.category==='string'&&x.category){let [c,s]=categoriaAlDia(x.category,x.subcategory);if(!s&&!tope)s={vivienda:'Vivienda',educacion:'Educación'}[v1292TaxKey(x.category)]||s;if(c!==x.category)x.category=c;if(s!==x.subcategory&&s)x.subcategory=s}
+  if(typeof x.category==='string'&&x.category){let [c,s]=categoriaAlDia(x.category,x.subcategory);if(!s&&!tope)s={vivienda:'Vivienda',educacion:'Educación','impuestos y comisiones':'Impuestos y comisiones'}[v1292TaxKey(x.category)]||s;if(c!==x.category)x.category=c;if(s!==x.subcategory&&s)x.subcategory=s}
   if(typeof x.generalDeductionCategory==='string')x.generalDeductionCategory=categoriaAlDia(x.generalDeductionCategory)[0];
   for(const k in x)if(x[k]&&typeof x[k]==='object')ver(x[k],tope);
  };
@@ -151,14 +154,14 @@ Object.assign(ICONS,{
 
 
 Object.assign(ICONS,{briefcase:'<rect x="4" y="7" width="16" height="11" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',play:'<path d="M8 5v14l11-7-11-7Z"/>',map:'<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/><path d="M9 4v13.5M15 6.5V20"/>',cpu:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M20 9h3m-3 6h3M1 9h3m-3 6h3"/>',headphones:'<path d="M4 13a8 8 0 1 1 16 0"/><rect x="4" y="13" width="3" height="6" rx="1.5"/><rect x="17" y="13" width="3" height="6" rx="1.5"/>',users:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M4 20v-1a5 5 0 0 1 10 0v1"/><path d="M14 20v-1a4 4 0 0 1 6 0v1"/>',star:'<path d="m12 3 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.9 6.7 19.1l1-5.8L3.5 9.2l5.9-.9L12 3Z"/>'});
-Object.assign(ICONS,{cart:'<circle cx="9" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/><path d="M3 4h2l2.1 10.2A2 2 0 0 0 9 16h8.7a2 2 0 0 0 1.95-1.57L21 8H7.2"/>',utensils:'<path d="M4 3v8M7 3v8M4 7h3M12 3v18M17 3c0 4 3 4 3 8v10"/>',coffee:'<path d="M4 8h11v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M15 10h2a3 3 0 1 1 0 6h-2"/><path d="M8 4v2m3-2v2"/>',bag:'<path d="M6 8h12l1 11H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',home2:'<path d="m3 10 9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',wrench:'<path d="M14 6a4 4 0 0 0 4.8 4.8l-8.7 8.7a2 2 0 1 1-2.8-2.8l8.7-8.7A4 4 0 0 0 14 6Z"/><path d="M15 5l4 4"/>',sofa:'<path d="M4 12a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5H4v-5Z"/><path d="M6 9V7a2 2 0 0 1 2-2h1m6 0h1a2 2 0 0 1 2 2v2"/><path d="M4 17v3m16-3v3"/>',bolt2:'<path d="M13 2 6 13h5l-1 9 8-12h-5l0-8Z"/>',droplet2:'<path d="M12 3s-6 6.3-6 10.2A6 6 0 0 0 18 13.2C18 9.3 12 3 12 3Z"/>',wifi2:'<path d="M2 8a16 16 0 0 1 20 0"/><path d="M5 12a11 11 0 0 1 14 0"/><path d="M8.5 16a6 6 0 0 1 7 0"/><circle cx="12" cy="20" r="1.2"/>',smartphone:'<rect x="7" y="2.5" width="10" height="19" rx="2.3"/><path d="M10 5.5h4M11.5 18.2h1"/>',flame2:'<path d="M12 3c2.4 2.1 4 4.6 4 7.4A4 4 0 0 1 8 10c0-1.8.8-3.3 2.1-4.9.5 1.2 1.4 2.1 1.9 2.6C12.9 6.2 13 4.8 12 3Z"/><path d="M12 12c1.7 1.4 2.5 2.6 2.5 4.1A2.5 2.5 0 0 1 9.5 16c0-1.1.5-2 1.5-3 .2.7.7 1.1 1 1.4.7-.7.9-1.3 0-2.4Z"/>',car2:'<path d="M5 16l1.3-4a3 3 0 0 1 2.9-2h5.6a3 3 0 0 1 2.9 2L19 16"/><path d="M4 16h16v3H4z"/><circle cx="7.5" cy="18.5" r="1.4"/><circle cx="16.5" cy="18.5" r="1.4"/>',bus2:'<rect x="5" y="3.5" width="14" height="15" rx="3"/><path d="M5 9h14M8 13h2m4 0h2"/><circle cx="8" cy="19" r="1.2"/><circle cx="16" cy="19" r="1.2"/>',fuel:'<path d="M7 4h7v16H7z"/><path d="M14 7h2l2 2v7a2 2 0 0 0 4 0v-5l-2-2"/><path d="M9 8h3"/>',heart2:'<path d="M12 20s-7-4.7-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.3-7 10-7 10Z"/>',pills:'<path d="M9 3a4 4 0 0 1 5.7 0l2.3 2.3A4 4 0 0 1 11.3 11L9 8.7A4 4 0 0 1 9 3Z"/><path d="m13 5-6 6"/><rect x="4" y="13" width="10" height="6" rx="3"/>',microscope:'<path d="M10 3v5l4 4"/><path d="M8 13h6a4 4 0 0 1 0 8H6"/><path d="M6 21h12"/><path d="M13 8l3-3"/>',tooth:'<path d="M12 4c3.3-2 7 0 7 4 0 3-1.8 5-2.4 8-.3 1.5-.9 3-2.1 3-.9 0-1.5-.7-1.9-1.5l-.6-1.4-.6 1.4c-.4.8-1 1.5-1.9 1.5-1.2 0-1.8-1.5-2.1-3C6.8 13 5 11 5 8c0-4 3.7-6 7-4Z"/>',dumbbell:'<path d="M3 10v4m3-6v8m12-8v8m3-6v4"/><path d="M6 12h12"/>',book2:'<path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v18H7.5A2.5 2.5 0 0 0 5 22V4.5Z"/><path d="M5 4.5A2.5 2.5 0 0 1 7.5 7H19"/>',graduation:'<path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4"/><path d="M22 10v5"/>',badge2:'<circle cx="12" cy="8" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/>',shirt:'<path d="m8 4 4 2 4-2 3 4-3 2v10H8V10L5 8l3-4Z"/>',gift2:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M7.5 8A2.5 2.5 0 1 1 10 5.5V8H7.5Zm9 0H14V5.5A2.5 2.5 0 1 1 16.5 8Z"/>',ticket:'<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7Z"/><path d="M12 7v10"/>',gamepad:'<path d="M7 10h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.1 2.1L13 14H11l-2.9 3.1A3 3 0 0 1 3 15v-1a4 4 0 0 1 4-4Z"/><path d="M8 13h3m-1.5-1.5v3M16.5 12.5h.01M18.5 14.5h.01"/>',plane2:'<path d="m2 12 20-8-5 8 5 8-20-8h8Z"/>',bed2:'<path d="M3 10h18v7H3z"/><path d="M5 10V7a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3"/><path d="M3 17v3m18-3v3"/>',box2:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5m8 4.5 8-4.5M12 12v9"/>',monitor2:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',laptop2:'<path d="M4 6h16v10H4z"/><path d="M2 18h20"/>',cloud2:'<path d="M7 18a4 4 0 1 1 .8-7.9A5 5 0 0 1 18 11a3.5 3.5 0 1 1-.2 7H7Z"/>',shield3:'<path d="m12 2 7 3v6c0 5-3.4 8.3-7 10-3.6-1.7-7-5-7-10V5l7-3Z"/><path d="M9 12h6"/>',paw2:'<circle cx="7" cy="10" r="1.4"/><circle cx="11" cy="7.2" r="1.4"/><circle cx="16" cy="8" r="1.4"/><circle cx="18" cy="12" r="1.4"/><path d="M9 16c1.2-2 4.8-2 6 0 .6 1 .1 2.2-1.3 2.7-1 .4-2 .8-3 .8s-2-.4-3-.8C8.3 18.2 7.8 17 9 16Z"/>',handHeart:'<path d="M15.5 5.5A2.5 2.5 0 0 1 18 8c0 3-4 5.5-4 5.5S10 11 10 8a2.5 2.5 0 0 1 5.5-2.5Z"/><path d="M3 15h5l2 4h8a2 2 0 0 0 0-4h-5"/><path d="M3 11h4a2 2 0 0 1 2 2v6H3z"/>',refresh2:'<path d="M20 6v5h-5"/><path d="M4 18v-5h5"/><path d="M6 9a7 7 0 0 1 11.4-2.3L20 9M4 15l2.6 2.3A7 7 0 0 0 18 15"/>',alert2:'<path d="m12 3 9 16H3L12 3Z"/><path d="M12 9v4m0 4h.01"/>',sparkles:'<path d="M12 3l1.3 3.7L17 8l-3.7 1.3L12 13l-1.3-3.7L7 8l3.7-1.3L12 3Z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14Zm-14 0 .8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8L5 14Z"/>',percent2:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/>',megaphone2:'<path d="M4 11v2a2 2 0 0 0 2 2h2l3 4h2l-1-4h3l5-3V8l-5-3H6a2 2 0 0 0-2 2v4Z"/>',truck2:'<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/>',tools2:'<path d="m4 21 6-6"/><path d="m7 7 10 10"/><path d="M14 4 20 10l-2 2-6-6 2-2ZM4 14l6 6"/>',coins2:'<ellipse cx="12" cy="6" rx="6" ry="3"/><path d="M6 6v6c0 1.7 2.7 3 6 3s6-1.3 6-3V6"/><path d="M6 12v6c0 1.7 2.7 3 6 3s6-1.3 6-3v-6"/>',banknote2:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 9h.01M17 15h.01"/>',trend2:'<path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/>',handshake2:'<path d="M8 12 5 9l3-3 3 3m2 2 3 3 3-3-3-3-3 3"/><path d="M10 10 7 13a2.5 2.5 0 0 0 3.5 3.5L14 13"/>',cup2:'<path d="M5 9h10v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Z"/><path d="M15 10h2a2.5 2.5 0 1 1 0 5h-2"/><path d="M7 5h6"/>',music2:'<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>',film2:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4m10 0h4M3 15h4m10 0h4"/>'});
-const V255_TAXONOMY={gasto:{categories:{'Mi salud':'heart2','Ayudar al prójimo':'handHeart','Vivir la experiencia':'map','Alimentación':'utensils','Hogar':'home2','Servicios básicos':'bolt2','Transporte':'car2','Invertir en mí':'graduation','Compras personales':'bag','Tecnología':'monitor2','Suscripciones y digital':'refresh2','Seguros':'shield3','Deudas e intereses':'percent2','Impuestos y comisiones':'receipt','Negocio':'building','Otros gastos':'sparkles'},subcategories:{'Alimentación||Supermercado':'cart','Alimentación||Restaurantes':'utensils','Alimentación||Delivery':'truck2','Alimentación||Café y meriendas':'coffee','Alimentación||Comida en el trabajo':'briefcase','Alimentación||Otros alimentos':'cup2','Hogar||Alquiler':'home2','Hogar||Hipoteca (intereses)':'building','Hogar||Mantenimiento':'wrench','Hogar||Muebles':'sofa','Hogar||Reparaciones':'tools2','Hogar||Condominio':'building','Servicios básicos||Electricidad':'bolt2','Servicios básicos||Agua':'droplet2','Servicios básicos||Internet hogar':'wifi2','Servicios básicos||Teléfono móvil':'smartphone','Servicios básicos||Gas':'flame2','Servicios básicos||Otros servicios':'settings','Transporte||Combustible':'fuel','Transporte||Uber y taxi':'car2','Transporte||Pasajes':'bus2','Transporte||Mantenimiento vehículo':'wrench','Transporte||Parqueo y peajes':'receipt','Transporte||Repuestos':'tools2','Mi salud||Consultas médicas':'heart2','Mi salud||Farmacia':'pills','Mi salud||Laboratorios':'microscope','Mi salud||Odontología':'tooth','Mi salud||Gimnasio':'dumbbell','Mi salud||Otros cuidados':'heart2','Invertir en mí||Cursos':'book2','Invertir en mí||Universidad':'graduation','Invertir en mí||Libros':'book2','Invertir en mí||Certificaciones':'badge2','Invertir en mí||Materiales':'box2','Invertir en mí||Matrícula':'graduation','Hogar||Colegio':'graduation','Hogar||Manutención':'handHeart','Hogar||Ropa infantil':'shirt','Hogar||Actividades':'gamepad','Hogar||Otros familiares':'users','Vivir la experiencia||Cine':'film2','Vivir la experiencia||Eventos':'ticket','Vivir la experiencia||Salidas':'sparkles','Suscripciones y digital||Videojuegos':'gamepad','Vivir la experiencia||Hobbies':'star','Suscripciones y digital||Streaming':'play','Vivir la experiencia||Vuelos':'plane2','Vivir la experiencia||Hospedaje':'bed2','Vivir la experiencia||Excursiones':'map','Vivir la experiencia||Comidas en viaje':'utensils','Vivir la experiencia||Traslados':'bus2','Compras personales||Ropa':'shirt','Compras personales||Calzado':'bag','Invertir en mí||Educación':'book2','Invertir en mí||Cuidado personal':'sparkles','Invertir en mí||Descanso y bienestar':'star','Compras personales||Accesorios':'gift2','Compras personales||Compras varias':'bag','Tecnología||Celulares':'smartphone','Tecnología||Computadoras':'laptop2','Tecnología||Dispositivos':'cpu','Tecnología||Accesorios':'headphones','Suscripciones y digital||Software y aplicaciones':'cloud2','Seguros||Médico':'shield3','Seguros||Vehículo':'car2','Seguros||Vida':'heart2','Seguros||Hogar':'home2','Seguros||Otros seguros':'shield3','Seguros||Pago de seguro':'receipt','Ayudar al prójimo||Regalos':'gift2','Ayudar al prójimo||Donaciones':'handHeart','Ayudar al prójimo||Celebraciones':'sparkles','Suscripciones y digital||Música':'music2','Suscripciones y digital||Almacenamiento en nube':'cloud2','Suscripciones y digital||Membresías':'refresh2','Deudas e intereses||Intereses de préstamo':'percent2','Deudas e intereses||Intereses de tarjeta':'card','Deudas e intereses||Comisiones de deuda':'receipt','Deudas e intereses||Mora':'alert2','Impuestos y comisiones||Impuestos':'receipt','Impuestos y comisiones||Comisión bancaria':'building','Impuestos y comisiones||Cargos por servicio':'receipt','Impuestos y comisiones||Impuesto de tarjeta':'card','Negocio||Publicidad':'megaphone2','Negocio||Inventario':'box2','Negocio||Logística':'truck2','Negocio||Herramientas':'tools2','Negocio||Operaciones':'building','Otros gastos||Imprevistos':'alert2','Otros gastos||Misceláneos':'sparkles','Hogar||Mascotas':'paw2'}},ingreso:{categories:{'Salario y nómina':'briefcase','Joseo e ingresos adicionales':'sparkles','Negocios y ventas':'bag','Servicios profesionales':'handshake2','Inversiones':'trend2','Ingresos pasivos':'coins2','Reembolsos':'refresh2','Otros ingresos':'banknote2','Beneficios bancarios':'banknote2'},subcategories:{'Salario y nómina||Sueldo base':'briefcase','Salario y nómina||Bonos':'gift2','Salario y nómina||Comisiones':'percent2','Salario y nómina||Horas extras':'clock','Salario y nómina||Incentivos':'sparkles','Joseo e ingresos adicionales||Ventas ocasionales':'bag','Joseo e ingresos adicionales||Trabajos independientes':'handshake2','Joseo e ingresos adicionales||Ingresos por comisión':'percent2','Joseo e ingresos adicionales||Actividades extra':'sparkles','Negocios y ventas||Venta de productos':'box2','Negocios y ventas||Ventas por internet':'wifi2','Negocios y ventas||Servicios comerciales':'building','Negocios y ventas||Otros negocios':'bag','Servicios profesionales||Consultoría':'handshake2','Servicios profesionales||Freelance':'briefcase','Servicios profesionales||Proyectos':'tools2','Inversiones||Dividendos':'coins2','Inversiones||Intereses ganados':'percent2','Inversiones||Ganancias realizadas':'trend2','Ingresos pasivos||Alquiler recibido':'home2','Ingresos pasivos||Regalías':'star','Ingresos pasivos||Otros pasivos':'coins2','Reembolsos||Devolución de compra':'refresh2','Reembolsos||Reintegro laboral':'briefcase','Reembolsos||Otros reintegros':'refresh2','Otros ingresos||Regalos recibidos':'gift2','Otros ingresos||Otros':'banknote2','Beneficios bancarios||Cashback':'banknote2','Beneficios bancarios||Intereses de cuentas':'percent2','Beneficios bancarios||Intereses de certificados':'coins2','Beneficios bancarios||Recompensas':'gift2','Beneficios bancarios||Promociones':'sparkles','Beneficios bancarios||Cashback acreditado':'banknote2'}}};
-const V255_ICON_TEXT={cart:'⌂',utensils:'⌁',coffee:'◌',bag:'◈',home2:'⌂',wrench:'⌘',sofa:'◫',bolt2:'⌁',droplet2:'◍',wifi2:'◔',smartphone:'▣',flame2:'◇',car2:'▤',bus2:'▥',fuel:'▧',heart2:'♡',pills:'◍',microscope:'◔',tooth:'◌',dumbbell:'▭',book2:'▤',graduation:'◫',badge2:'◉',shirt:'◈',gift2:'✦',ticket:'◭',gamepad:'◪',plane2:'△',bed2:'▤',box2:'▣',monitor2:'▥',laptop2:'▦',cloud2:'◔',shield3:'⬒',paw2:'✣',handHeart:'♡',refresh2:'◌',alert2:'△',sparkles:'✦',percent2:'％',megaphone2:'◍',truck2:'▧',tools2:'⌘',coins2:'◎',banknote2:'▤',trend2:'↗',handshake2:'◈',cup2:'◌',music2:'♪',film2:'◫',briefcase:'▣',play:'▷',map:'◇',cpu:'▦',headphones:'◖'};
+Object.assign(ICONS,{cart:'<circle cx="9" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/><path d="M3 4h2l2.1 10.2A2 2 0 0 0 9 16h8.7a2 2 0 0 0 1.95-1.57L21 8H7.2"/>',utensils:'<path d="M4 3v8M7 3v8M4 7h3M12 3v18M17 3c0 4 3 4 3 8v10"/>',coffee:'<path d="M4 8h11v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M15 10h2a3 3 0 1 1 0 6h-2"/><path d="M8 4v2m3-2v2"/>',bag:'<path d="M6 8h12l1 11H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',home2:'<path d="m3 10 9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',wrench:'<path d="M14 6a4 4 0 0 0 4.8 4.8l-8.7 8.7a2 2 0 1 1-2.8-2.8l8.7-8.7A4 4 0 0 0 14 6Z"/><path d="M15 5l4 4"/>',sofa:'<path d="M4 12a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5H4v-5Z"/><path d="M6 9V7a2 2 0 0 1 2-2h1m6 0h1a2 2 0 0 1 2 2v2"/><path d="M4 17v3m16-3v3"/>',bolt2:'<path d="M13 2 6 13h5l-1 9 8-12h-5l0-8Z"/>',droplet2:'<path d="M12 3s-6 6.3-6 10.2A6 6 0 0 0 18 13.2C18 9.3 12 3 12 3Z"/>',wifi2:'<path d="M2 8a16 16 0 0 1 20 0"/><path d="M5 12a11 11 0 0 1 14 0"/><path d="M8.5 16a6 6 0 0 1 7 0"/><circle cx="12" cy="20" r="1.2"/>',smartphone:'<rect x="7" y="2.5" width="10" height="19" rx="2.3"/><path d="M10 5.5h4M11.5 18.2h1"/>',flame2:'<path d="M12 3c2.4 2.1 4 4.6 4 7.4A4 4 0 0 1 8 10c0-1.8.8-3.3 2.1-4.9.5 1.2 1.4 2.1 1.9 2.6C12.9 6.2 13 4.8 12 3Z"/><path d="M12 12c1.7 1.4 2.5 2.6 2.5 4.1A2.5 2.5 0 0 1 9.5 16c0-1.1.5-2 1.5-3 .2.7.7 1.1 1 1.4.7-.7.9-1.3 0-2.4Z"/>',car2:'<path d="M5 16l1.3-4a3 3 0 0 1 2.9-2h5.6a3 3 0 0 1 2.9 2L19 16"/><path d="M4 16h16v3H4z"/><circle cx="7.5" cy="18.5" r="1.4"/><circle cx="16.5" cy="18.5" r="1.4"/>',bus2:'<rect x="5" y="3.5" width="14" height="15" rx="3"/><path d="M5 9h14M8 13h2m4 0h2"/><circle cx="8" cy="19" r="1.2"/><circle cx="16" cy="19" r="1.2"/>',fuel:'<path d="M7 4h7v16H7z"/><path d="M14 7h2l2 2v7a2 2 0 0 0 4 0v-5l-2-2"/><path d="M9 8h3"/>',heart2:'<path d="M12 20s-7-4.7-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.3-7 10-7 10Z"/>',pills:'<path d="M9 3a4 4 0 0 1 5.7 0l2.3 2.3A4 4 0 0 1 11.3 11L9 8.7A4 4 0 0 1 9 3Z"/><path d="m13 5-6 6"/><rect x="4" y="13" width="10" height="6" rx="3"/>',microscope:'<path d="M10 3v5l4 4"/><path d="M8 13h6a4 4 0 0 1 0 8H6"/><path d="M6 21h12"/><path d="M13 8l3-3"/>',tooth:'<path d="M12 4c3.3-2 7 0 7 4 0 3-1.8 5-2.4 8-.3 1.5-.9 3-2.1 3-.9 0-1.5-.7-1.9-1.5l-.6-1.4-.6 1.4c-.4.8-1 1.5-1.9 1.5-1.2 0-1.8-1.5-2.1-3C6.8 13 5 11 5 8c0-4 3.7-6 7-4Z"/>',dumbbell:'<path d="M3 10v4m3-6v8m12-8v8m3-6v4"/><path d="M6 12h12"/>',book2:'<path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v18H7.5A2.5 2.5 0 0 0 5 22V4.5Z"/><path d="M5 4.5A2.5 2.5 0 0 1 7.5 7H19"/>',graduation:'<path d="m2 9 10-5 10 5-10 5-10-5Z"/><path d="M6 11v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4"/><path d="M22 10v5"/>',badge2:'<circle cx="12" cy="8" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/>',shirt:'<path d="m8 4 4 2 4-2 3 4-3 2v10H8V10L5 8l3-4Z"/>',gift2:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M7.5 8A2.5 2.5 0 1 1 10 5.5V8H7.5Zm9 0H14V5.5A2.5 2.5 0 1 1 16.5 8Z"/>',ticket:'<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7Z"/><path d="M12 7v10"/>',gamepad:'<path d="M7 10h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.1 2.1L13 14H11l-2.9 3.1A3 3 0 0 1 3 15v-1a4 4 0 0 1 4-4Z"/><path d="M8 13h3m-1.5-1.5v3M16.5 12.5h.01M18.5 14.5h.01"/>',plane2:'<path d="m2 12 20-8-5 8 5 8-20-8h8Z"/>',bed2:'<path d="M3 10h18v7H3z"/><path d="M5 10V7a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3"/><path d="M3 17v3m18-3v3"/>',box2:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5m8 4.5 8-4.5M12 12v9"/>',monitor2:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',laptop2:'<path d="M4 6h16v10H4z"/><path d="M2 18h20"/>',cloud2:'<path d="M7 18a4 4 0 1 1 .8-7.9A5 5 0 0 1 18 11a3.5 3.5 0 1 1-.2 7H7Z"/>',shield3:'<path d="m12 2 7 3v6c0 5-3.4 8.3-7 10-3.6-1.7-7-5-7-10V5l7-3Z"/><path d="M9 12h6"/>',paw2:'<circle cx="7" cy="10" r="1.4"/><circle cx="11" cy="7.2" r="1.4"/><circle cx="16" cy="8" r="1.4"/><circle cx="18" cy="12" r="1.4"/><path d="M9 16c1.2-2 4.8-2 6 0 .6 1 .1 2.2-1.3 2.7-1 .4-2 .8-3 .8s-2-.4-3-.8C8.3 18.2 7.8 17 9 16Z"/>',handHeart:'<path d="M15.5 5.5A2.5 2.5 0 0 1 18 8c0 3-4 5.5-4 5.5S10 11 10 8a2.5 2.5 0 0 1 5.5-2.5Z"/><path d="M3 15h5l2 4h8a2 2 0 0 0 0-4h-5"/><path d="M3 11h4a2 2 0 0 1 2 2v6H3z"/>',refresh2:'<path d="M20 6v5h-5"/><path d="M4 18v-5h5"/><path d="M6 9a7 7 0 0 1 11.4-2.3L20 9M4 15l2.6 2.3A7 7 0 0 0 18 15"/>',alert2:'<path d="m12 3 9 16H3L12 3Z"/><path d="M12 9v4m0 4h.01"/>',sparkles:'<path d="M12 3l1.3 3.7L17 8l-3.7 1.3L12 13l-1.3-3.7L7 8l3.7-1.3L12 3Z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14Zm-14 0 .8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8L5 14Z"/>',wine2:'<path d="M7 3h10l-.6 6a4.4 4.4 0 0 1-8.8 0L7 3Z"/><path d="M7.4 7.5h9.2M12 13.4V21M8.5 21h7"/>',percent2:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/>',megaphone2:'<path d="M4 11v2a2 2 0 0 0 2 2h2l3 4h2l-1-4h3l5-3V8l-5-3H6a2 2 0 0 0-2 2v4Z"/>',truck2:'<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/>',tools2:'<path d="m4 21 6-6"/><path d="m7 7 10 10"/><path d="M14 4 20 10l-2 2-6-6 2-2ZM4 14l6 6"/>',coins2:'<ellipse cx="12" cy="6" rx="6" ry="3"/><path d="M6 6v6c0 1.7 2.7 3 6 3s6-1.3 6-3V6"/><path d="M6 12v6c0 1.7 2.7 3 6 3s6-1.3 6-3v-6"/>',banknote2:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 9h.01M17 15h.01"/>',trend2:'<path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/>',handshake2:'<path d="M8 12 5 9l3-3 3 3m2 2 3 3 3-3-3-3-3 3"/><path d="M10 10 7 13a2.5 2.5 0 0 0 3.5 3.5L14 13"/>',cup2:'<path d="M5 9h10v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Z"/><path d="M15 10h2a2.5 2.5 0 1 1 0 5h-2"/><path d="M7 5h6"/>',music2:'<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="16" r="2"/>',film2:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4m10 0h4M3 15h4m10 0h4"/>'});
+const V255_TAXONOMY={gasto:{categories:{'Mi salud':'heart2','Ayudar al prójimo':'handHeart','Vivir la experiencia':'map','Alimentación':'utensils','Hogar':'home2','Servicios básicos':'bolt2','Transporte':'car2','Invertir en mí':'graduation','Compras personales':'bag','Tecnología':'monitor2','Suscripciones y digital':'refresh2','Seguros':'shield3','Deudas e impuestos':'percent2','Bebidas y alcohol':'wine2','Negocio':'building','Otros gastos':'sparkles'},subcategories:{'Alimentación||Supermercado':'cart','Alimentación||Restaurantes':'utensils','Alimentación||Delivery':'truck2','Alimentación||Café y meriendas':'coffee','Alimentación||Comida en el trabajo':'briefcase','Alimentación||Otros alimentos':'cup2','Hogar||Alquiler':'home2','Hogar||Hipoteca (intereses)':'building','Hogar||Mantenimiento':'wrench','Hogar||Muebles':'sofa','Hogar||Reparaciones':'tools2','Hogar||Condominio':'building','Servicios básicos||Electricidad':'bolt2','Servicios básicos||Agua':'droplet2','Servicios básicos||Internet hogar':'wifi2','Servicios básicos||Teléfono móvil':'smartphone','Servicios básicos||Gas':'flame2','Servicios básicos||Otros servicios':'settings','Transporte||Combustible':'fuel','Transporte||Uber y taxi':'car2','Transporte||Pasajes':'bus2','Transporte||Mantenimiento vehículo':'wrench','Transporte||Parqueo y peajes':'receipt','Transporte||Repuestos':'tools2','Mi salud||Consultas médicas':'heart2','Mi salud||Farmacia':'pills','Mi salud||Laboratorios':'microscope','Mi salud||Odontología':'tooth','Mi salud||Gimnasio':'dumbbell','Mi salud||Otros cuidados':'heart2','Invertir en mí||Cursos':'book2','Invertir en mí||Universidad':'graduation','Invertir en mí||Libros':'book2','Invertir en mí||Certificaciones':'badge2','Invertir en mí||Materiales':'box2','Invertir en mí||Matrícula':'graduation','Hogar||Colegio':'graduation','Hogar||Manutención':'handHeart','Hogar||Ropa infantil':'shirt','Hogar||Actividades':'gamepad','Hogar||Otros familiares':'users','Vivir la experiencia||Cine':'film2','Vivir la experiencia||Eventos':'ticket','Vivir la experiencia||Salidas':'sparkles','Suscripciones y digital||Videojuegos':'gamepad','Vivir la experiencia||Hobbies':'star','Suscripciones y digital||Streaming':'play','Vivir la experiencia||Vuelos':'plane2','Vivir la experiencia||Hospedaje':'bed2','Vivir la experiencia||Excursiones':'map','Vivir la experiencia||Comidas en viaje':'utensils','Vivir la experiencia||Traslados':'bus2','Compras personales||Ropa':'shirt','Compras personales||Calzado':'bag','Invertir en mí||Educación':'book2','Invertir en mí||Cuidado personal':'sparkles','Invertir en mí||Descanso y bienestar':'star','Compras personales||Accesorios':'gift2','Compras personales||Compras varias':'bag','Tecnología||Celulares':'smartphone','Tecnología||Computadoras':'laptop2','Tecnología||Dispositivos':'cpu','Tecnología||Accesorios':'headphones','Suscripciones y digital||Software y aplicaciones':'cloud2','Seguros||Médico':'shield3','Seguros||Vehículo':'car2','Seguros||Vida':'heart2','Seguros||Hogar':'home2','Seguros||Otros seguros':'shield3','Seguros||Pago de seguro':'receipt','Ayudar al prójimo||Regalos':'gift2','Ayudar al prójimo||Donaciones':'handHeart','Ayudar al prójimo||Celebraciones':'sparkles','Suscripciones y digital||Música':'music2','Suscripciones y digital||Almacenamiento en nube':'cloud2','Suscripciones y digital||Membresías':'refresh2','Deudas e impuestos||Intereses de préstamo':'percent2','Deudas e impuestos||Intereses de tarjeta':'card','Deudas e impuestos||Comisiones de deuda':'receipt','Deudas e impuestos||Mora':'alert2','Deudas e impuestos||Impuestos':'receipt','Deudas e impuestos||Comisión bancaria':'building','Deudas e impuestos||Cargos por servicio':'receipt','Deudas e impuestos||Impuesto de tarjeta':'card','Negocio||Publicidad':'megaphone2','Negocio||Inventario':'box2','Negocio||Logística':'truck2','Negocio||Herramientas':'tools2','Negocio||Operaciones':'building','Otros gastos||Imprevistos':'alert2','Otros gastos||Misceláneos':'sparkles','Hogar||Mascotas':'paw2'}},ingreso:{categories:{'Salario y nómina':'briefcase','Joseo e ingresos adicionales':'sparkles','Negocios y ventas':'bag','Servicios profesionales':'handshake2','Inversiones':'trend2','Ingresos pasivos':'coins2','Reembolsos':'refresh2','Otros ingresos':'banknote2','Beneficios bancarios':'banknote2'},subcategories:{'Salario y nómina||Sueldo base':'briefcase','Salario y nómina||Bonos':'gift2','Salario y nómina||Comisiones':'percent2','Salario y nómina||Horas extras':'clock','Salario y nómina||Incentivos':'sparkles','Joseo e ingresos adicionales||Ventas ocasionales':'bag','Joseo e ingresos adicionales||Trabajos independientes':'handshake2','Joseo e ingresos adicionales||Ingresos por comisión':'percent2','Joseo e ingresos adicionales||Actividades extra':'sparkles','Negocios y ventas||Venta de productos':'box2','Negocios y ventas||Ventas por internet':'wifi2','Negocios y ventas||Servicios comerciales':'building','Negocios y ventas||Otros negocios':'bag','Servicios profesionales||Consultoría':'handshake2','Servicios profesionales||Freelance':'briefcase','Servicios profesionales||Proyectos':'tools2','Inversiones||Dividendos':'coins2','Inversiones||Intereses ganados':'percent2','Inversiones||Ganancias realizadas':'trend2','Ingresos pasivos||Alquiler recibido':'home2','Ingresos pasivos||Regalías':'star','Ingresos pasivos||Otros pasivos':'coins2','Reembolsos||Devolución de compra':'refresh2','Reembolsos||Reintegro laboral':'briefcase','Reembolsos||Otros reintegros':'refresh2','Otros ingresos||Regalos recibidos':'gift2','Otros ingresos||Otros':'banknote2','Beneficios bancarios||Cashback':'banknote2','Beneficios bancarios||Intereses de cuentas':'percent2','Beneficios bancarios||Intereses de certificados':'coins2','Beneficios bancarios||Recompensas':'gift2','Beneficios bancarios||Promociones':'sparkles','Beneficios bancarios||Cashback acreditado':'banknote2'}}};
+const V255_ICON_TEXT={cart:'⌂',utensils:'⌁',coffee:'◌',bag:'◈',home2:'⌂',wrench:'⌘',sofa:'◫',bolt2:'⌁',droplet2:'◍',wifi2:'◔',smartphone:'▣',flame2:'◇',car2:'▤',bus2:'▥',fuel:'▧',heart2:'♡',pills:'◍',microscope:'◔',tooth:'◌',dumbbell:'▭',book2:'▤',graduation:'◫',badge2:'◉',shirt:'◈',gift2:'✦',ticket:'◭',gamepad:'◪',plane2:'△',bed2:'▤',box2:'▣',monitor2:'▥',laptop2:'▦',cloud2:'◔',shield3:'⬒',paw2:'✣',handHeart:'♡',refresh2:'◌',alert2:'△',sparkles:'✦',percent2:'％',wine2:'◍',megaphone2:'◍',truck2:'▧',tools2:'⌘',coins2:'◎',banknote2:'▤',trend2:'↗',handshake2:'◈',cup2:'◌',music2:'♪',film2:'◫',briefcase:'▣',play:'▷',map:'◇',cpu:'▦',headphones:'◖'};
 function v255TaxonomyKindForCategory(name){if(name&&categoryMap('gasto')[name])return 'gasto';if(name&&categoryMap('ingreso')[name])return 'ingreso';return 'gasto'}
 function v255TaxonomyIconName(kind,category='',subcategory=''){const pack=V255_TAXONOMY[kind]||{};const key=`${category}||${subcategory}`;const em=db&&db.categoryEmoji||{};const own=subcategory&&em[`${kind}||${category}||${subcategory}`],parent=em[`${kind}||${category}`];if(own)return 'emoji:'+own;const builtin=(subcategory&&pack.subcategories&&pack.subcategories[key]);if(!builtin&&parent)return 'emoji:'+parent;return builtin||((pack.categories||{})[category])||(kind==='ingreso'?'banknote2':'receipt')}
 function v255TaxonomyOptionLabel(kind,category,subcategory=''){const iconName=String(v255TaxonomyIconName(kind,category,subcategory)),label=subcategory||category||'';return iconName.startsWith('emoji:')?`${iconName.slice(6)} ${label}`:label}
 function v255TaxonomyBadge(kind,category,subcategory='',opts={}){const label=(opts.subOnly&&subcategory)?subcategory:(subcategory||category||'Sin categoría');const iconName=v255TaxonomyIconName(kind,category,subcategory);const cls=`v255-tax-badge${subcategory?' sub':''}${opts.compact?' compact':''}`;const title=subcategory?`${category} / ${subcategory}`:category||label;return `<span class="${cls}" title="${sanitize(title)}"><span class="v255-tax-ico">${icon(iconName)}</span><span class="v255-tax-label">${sanitize(label)}</span></span>`}
-function v255TransactionCategoryCell(t){const kind=['income','bank_reward','card_reward'].includes(t.type)?'ingreso':'gasto';const cat=t.category||(['income','bank_reward','card_reward'].includes(t.type)?'Otros ingresos':(['loan_payment','card_payment'].includes(t.type)?'Deudas e intereses':'Otros gastos'));return `${v255TaxonomyBadge(kind,cat,'',{compact:true})}${v5NeedsAppleCategory(t)?`<button type="button" class="v5-apple-cat-action" data-v5-apple="categorize" data-id="${sanitize(String(t.id))}">Cambiar categoría</button>`:''}${t.subcategory?`<div class="subtitle">${v255TaxonomyBadge(kind,cat,t.subcategory,{compact:true,subOnly:true})}</div>`:''}`}
+function v255TransactionCategoryCell(t){const kind=['income','bank_reward','card_reward'].includes(t.type)?'ingreso':'gasto';const cat=t.category||(['income','bank_reward','card_reward'].includes(t.type)?'Otros ingresos':(['loan_payment','card_payment'].includes(t.type)?'Deudas e impuestos':'Otros gastos'));return `${v255TaxonomyBadge(kind,cat,'',{compact:true})}${v5NeedsAppleCategory(t)?`<button type="button" class="v5-apple-cat-action" data-v5-apple="categorize" data-id="${sanitize(String(t.id))}">Cambiar categoría</button>`:''}${t.subcategory?`<div class="subtitle">${v255TaxonomyBadge(kind,cat,t.subcategory,{compact:true,subOnly:true})}</div>`:''}`}
 function v255DecorateTaxonomyUI(){const root=document.getElementById('app');if(!root)return;root.querySelectorAll('label').forEach(label=>{const catSel=label.querySelector('select[name="category"]');if(catSel){const parentForm=catSel.form||label.closest('form');let preview=label.querySelector('.v255-tax-select-preview');if(!preview){preview=document.createElement('div');preview.className='v255-tax-select-preview';label.appendChild(preview)}const kind=()=>{if(catSel.id==='customParent')return document.getElementById('customKind')?.value||'gasto';if(catSel.id==='txCategory')return parentForm?.elements?.type?.value==='income'?'ingreso':'gasto';if(['recCategory','budgetCategory'].includes(catSel.id))return 'gasto';if(parentForm?.elements?.kind?.value==='ingreso')return 'ingreso';return v255TaxonomyKindForCategory(catSel.value)};const paint=()=>{preview.innerHTML=catSel.value?`<span class="v255-tax-select-note">Categoría</span>${v255TaxonomyBadge(kind(),catSel.value)}`:''};paint();catSel.addEventListener('change',paint)}const subSel=label.querySelector('select[name="subcategory"]');if(subSel){const parentForm=subSel.form||label.closest('form');const catSel=parentForm?.querySelector('select[name="category"]');let preview=label.querySelector('.v255-tax-select-preview');if(!preview){preview=document.createElement('div');preview.className='v255-tax-select-preview';label.appendChild(preview)}const kind=()=>{if(catSel?.id==='txCategory')return parentForm?.elements?.type?.value==='income'?'ingreso':'gasto';if(['recCategory','budgetCategory'].includes(catSel?.id))return 'gasto';if(parentForm?.elements?.kind?.value==='ingreso')return 'ingreso';return v255TaxonomyKindForCategory(catSel?.value)};const paint=()=>{preview.innerHTML=(subSel.value&&catSel?.value)?`<span class="v255-tax-select-note">Subcategoría</span>${v255TaxonomyBadge(kind(),catSel.value,subSel.value,{subOnly:true})}`:''};paint();subSel.addEventListener('change',paint);if(catSel)catSel.addEventListener('change',paint)}})}
 
 let v1235TodayAt=0,v1235Today='';
@@ -657,22 +660,22 @@ function loanPaymentCosts(t){
  ].filter(part=>part.amount>0);
 }
 function v102MonthlyTotalsRaw(year,month,transactions=db.transactions,includeEnding=true){const start=year==null?null:periodStart(year,month),end=year==null?null:periodEnd(year,month);let income=0,expense=0,incomeBy={},expenseBy={},incomeSubBy={},expenseSubBy={},cashIn=0,cashOut=0,cardPay=0,debtPay=0,principal=0,interest=0;
-for(const t of transactions){if(start&&(t.date<start||t.date>end))continue;const fx=(n,c)=>num(n)*(c==='USD'?num(t.fxRateSnapshot||db.settings.fx):1);let v=fx(t.amount,t.currency||'DOP');if(['expense','card_payment'].includes(t.type)){let fee=fx(num(t.paymentTax)+num(t.paymentFee),t.paymentFeeCurrency||account(t.accountId)?.currency||t.currency||'DOP');if(fee>0){expense+=fee;cashOut+=fee;expenseBy['Impuestos y comisiones']=(expenseBy['Impuestos y comisiones']||0)+fee;for(const [name,val] of [['Impuesto bancario',fx(num(t.paymentTax),t.paymentFeeCurrency||account(t.accountId)?.currency||t.currency||'DOP')],[t.paymentSpeed==='instant'?'LBTR':'Otros cargos bancarios',fx(num(t.paymentFee),t.paymentFeeCurrency||account(t.accountId)?.currency||t.currency||'DOP')]])if(val>0)expenseSubBy['Impuestos y comisiones||'+name]=(expenseSubBy['Impuestos y comisiones||'+name]||0)+val;}}if(['income','card_reward','bank_reward'].includes(t.type)){income+=v;if(['income','bank_reward'].includes(t.type))cashIn+=v;incomeBy[t.category||'Otros ingresos']=(incomeBy[t.category||'Otros ingresos']||0)+v;if(t.subcategory){let key=(t.category||'Otros ingresos')+'||'+t.subcategory;incomeSubBy[key]=(incomeSubBy[key]||0)+v}}
+for(const t of transactions){if(start&&(t.date<start||t.date>end))continue;const fx=(n,c)=>num(n)*(c==='USD'?num(t.fxRateSnapshot||db.settings.fx):1);let v=fx(t.amount,t.currency||'DOP');if(['expense','card_payment'].includes(t.type)){let fee=fx(num(t.paymentTax)+num(t.paymentFee),t.paymentFeeCurrency||account(t.accountId)?.currency||t.currency||'DOP');if(fee>0){expense+=fee;cashOut+=fee;expenseBy['Deudas e impuestos']=(expenseBy['Deudas e impuestos']||0)+fee;for(const [name,val] of [['Impuesto bancario',fx(num(t.paymentTax),t.paymentFeeCurrency||account(t.accountId)?.currency||t.currency||'DOP')],[t.paymentSpeed==='instant'?'LBTR':'Otros cargos bancarios',fx(num(t.paymentFee),t.paymentFeeCurrency||account(t.accountId)?.currency||t.currency||'DOP')]])if(val>0)expenseSubBy['Deudas e impuestos||'+name]=(expenseSubBy['Deudas e impuestos||'+name]||0)+val;}}if(['income','card_reward','bank_reward'].includes(t.type)){income+=v;if(['income','bank_reward'].includes(t.type))cashIn+=v;incomeBy[t.category||'Otros ingresos']=(incomeBy[t.category||'Otros ingresos']||0)+v;if(t.subcategory){let key=(t.category||'Otros ingresos')+'||'+t.subcategory;incomeSubBy[key]=(incomeSubBy[key]||0)+v}}
 if(t.type==='expense'||t.type==='card_charge'||t.type==='card_refund'){let delta=t.type==='card_refund'?-v:v;expense+=delta;expenseBy[t.category||'Otros gastos']=(expenseBy[t.category||'Otros gastos']||0)+delta;if(t.subcategory){let key=(t.category||'Otros gastos')+'||'+t.subcategory;expenseSubBy[key]=(expenseSubBy[key]||0)+delta};if(t.type==='expense'&&!t.loanAcquisition)cashOut+=delta}
  if(t.type==='loan_disbursement')cashIn+=v;
 if(t.type==='loan_payment'){
  for(const {subcategory,amount} of loanPaymentCosts(t)){
-  const cost=fx(amount,t.currency||'DOP'),key='Deudas e intereses||'+subcategory;
+  const cost=fx(amount,t.currency||'DOP'),key='Deudas e impuestos||'+subcategory;
   expense+=cost;interest+=cost;
-  expenseBy['Deudas e intereses']=(expenseBy['Deudas e intereses']||0)+cost;
+  expenseBy['Deudas e impuestos']=(expenseBy['Deudas e impuestos']||0)+cost;
   expenseSubBy[key]=(expenseSubBy[key]||0)+cost;
  }
- const ccy=t.paymentFeeCurrency||account(t.accountId)?.currency||t.currency;const taxCost=fx(num(t.paymentTax)+num(t.paymentFee),ccy);if(taxCost){expense+=taxCost;expenseBy['Impuestos y comisiones']=(expenseBy['Impuestos y comisiones']||0)+taxCost;for(const [sub,cost] of [['Impuesto bancario',fx(num(t.paymentTax),ccy)],['Otros cargos bancarios',fx(num(t.paymentFee),ccy)]])if(cost>0)expenseSubBy['Impuestos y comisiones||'+sub]=(expenseSubBy['Impuestos y comisiones||'+sub]||0)+cost;}{const paid=fx(t.sourceAmount||t.amount,account(t.accountId)?.currency||t.currency);debtPay+=paid;cashOut+=paid+taxCost}}
+ const ccy=t.paymentFeeCurrency||account(t.accountId)?.currency||t.currency;const taxCost=fx(num(t.paymentTax)+num(t.paymentFee),ccy);if(taxCost){expense+=taxCost;expenseBy['Deudas e impuestos']=(expenseBy['Deudas e impuestos']||0)+taxCost;for(const [sub,cost] of [['Impuesto bancario',fx(num(t.paymentTax),ccy)],['Otros cargos bancarios',fx(num(t.paymentFee),ccy)]])if(cost>0)expenseSubBy['Deudas e impuestos||'+sub]=(expenseSubBy['Deudas e impuestos||'+sub]||0)+cost;}{const paid=fx(t.sourceAmount||t.amount,account(t.accountId)?.currency||t.currency);debtPay+=paid;cashOut+=paid+taxCost}}
 if(t.type==='personal_issue'){let l=personalLoan(t.personalLoanId);if(l&&!t.cardId){if(l.direction==='borrowed')cashIn+=v;else cashOut+=v}}
- if(t.type==='personal_settlement'){let l=personalLoan(t.personalLoanId);if(l){let interest=fx(num(t.interest),t.currency);if(l.direction==='lent'){if(!t.cardId)cashIn+=v;income+=interest;incomeBy['Intereses personales']=(incomeBy['Intereses personales']||0)+interest}else{debtPay+=v;if(!t.cardId)cashOut+=v;expense+=interest;expenseBy['Deudas e intereses']=(expenseBy['Deudas e intereses']||0)+interest}}}
+ if(t.type==='personal_settlement'){let l=personalLoan(t.personalLoanId);if(l){let interest=fx(num(t.interest),t.currency);if(l.direction==='lent'){if(!t.cardId)cashIn+=v;income+=interest;incomeBy['Intereses personales']=(incomeBy['Intereses personales']||0)+interest}else{debtPay+=v;if(!t.cardId)cashOut+=v;expense+=interest;expenseBy['Deudas e impuestos']=(expenseBy['Deudas e impuestos']||0)+interest}}}
  if(t.type==='card_payment'){let v2=fx(t.sourceAmount||t.amount,account(t.accountId)?.currency||t.currency);cardPay+=v2;debtPay+=v2;cashOut+=v2}
-if(t.type==='transfer'){let src=account(t.accountId),fee=fx(num(t.transferFee),src?.currency||t.currency);cashOut+=fx(t.amount,src?.currency||t.currency)+fee;cashIn+=fx(t.targetAmount,account(t.toAccountId)?.currency||t.currency);if(fee){expense+=fee;expenseBy['Impuestos y comisiones']=(expenseBy['Impuestos y comisiones']||0)+fee;for(const [name,val] of [['Impuesto bancario',fx(num(t.transferTax),src?.currency||t.currency)],[t.transferSpeed==='instant'?'LBTR':'Otros cargos bancarios',fx(num(t.transferFixedFee??Math.max(0,num(t.transferFee)-num(t.transferTax))),src?.currency||t.currency)]])if(val>0)expenseSubBy['Impuestos y comisiones||'+name]=(expenseSubBy['Impuestos y comisiones||'+name]||0)+val}}
- if(t.type==='card_advance'){const fee=fx(num(t.advanceFee),t.currency||'DOP');expense+=fee;interest+=0;expenseBy['Deudas e intereses']=(expenseBy['Deudas e intereses']||0)+fee;expenseSubBy['Deudas e intereses||Comisión de avance de efectivo']=(expenseSubBy['Deudas e intereses||Comisión de avance de efectivo']||0)+fee;cashIn+=fx(num(t.advanceNet),t.currency||'DOP');}
+if(t.type==='transfer'){let src=account(t.accountId),fee=fx(num(t.transferFee),src?.currency||t.currency);cashOut+=fx(t.amount,src?.currency||t.currency)+fee;cashIn+=fx(t.targetAmount,account(t.toAccountId)?.currency||t.currency);if(fee){expense+=fee;expenseBy['Deudas e impuestos']=(expenseBy['Deudas e impuestos']||0)+fee;for(const [name,val] of [['Impuesto bancario',fx(num(t.transferTax),src?.currency||t.currency)],[t.transferSpeed==='instant'?'LBTR':'Otros cargos bancarios',fx(num(t.transferFixedFee??Math.max(0,num(t.transferFee)-num(t.transferTax))),src?.currency||t.currency)]])if(val>0)expenseSubBy['Deudas e impuestos||'+name]=(expenseSubBy['Deudas e impuestos||'+name]||0)+val}}
+ if(t.type==='card_advance'){const fee=fx(num(t.advanceFee),t.currency||'DOP');expense+=fee;interest+=0;expenseBy['Deudas e impuestos']=(expenseBy['Deudas e impuestos']||0)+fee;expenseSubBy['Deudas e impuestos||Comisión de avance de efectivo']=(expenseSubBy['Deudas e impuestos||Comisión de avance de efectivo']||0)+fee;cashIn+=fx(num(t.advanceNet),t.currency||'DOP');}
  if(t.type==='certificate_funding')cashOut+=fx(t.amount,t.currency);
  if(t.type==='certificate_redemption')cashIn+=fx(t.amount,t.currency)
 }
@@ -1655,7 +1658,7 @@ function v68WalletCards(){
 function v1301WalletConsumption(cards,byType=null,corte=null){
  const now=corte&&corte<today()?corte:today(),zero=()=>({DOP:0,USD:0,equivalent:0,missingFx:false}),byCard=new Map(cards.map(c=>[c.id,zero()])),months=new Map(),totals=zero();
  const transactions=v1303CardTransactions(),originals=new Map(transactions.map(t=>[t.id,t]));
- const isCost=t=>!!t.v144CardCost||['annual_fee','interest','commission','insurance','issuance','renewal'].includes(t.chargeKind)||(!t.chargeKind&&t.category==='Deudas e intereses'&&/anualidad|membres[ií]a|seguro|comisi[oó]n|inter[eé]s/i.test(t.subcategory||''));
+ const isCost=t=>!!t.v144CardCost||['annual_fee','interest','commission','insurance','issuance','renewal'].includes(t.chargeKind)||(!t.chargeKind&&esCostoDeuda(t)&&/anualidad|membres[ií]a|seguro|comisi[oó]n|inter[eé]s/i.test(t.subcategory||''));
  const purchase=t=>t.type==='card_charge'&&!isCost(t);
  const accumulate=(row,ccy,amount,rate)=>{row[ccy]+=amount;if(rate>0)row.equivalent+=amount*rate;else row.missingFx=true};
  for(const t of transactions){
@@ -2642,7 +2645,7 @@ function benefitBreakdown(c,cur,year=null,month=null){
  const scope=t=>t.cardId===c.id&&t.currency===cur&&(!year||t.date.startsWith(String(year)))&&(!month||t.date.slice(0,7)===month);
  const purchases=db.transactions.filter(t=>scope(t)&&rewardExpense(t));
  const realized=db.transactions.filter(t=>scope(t)&&['card_reward','bank_reward'].includes(t.type));
- const costs=db.transactions.filter(t=>scope(t)&&t.type==='card_charge'&&(['annual_fee','interest','commission'].includes(t.chargeKind)||t.category==='Deudas e intereses'));
+ const costs=db.transactions.filter(t=>scope(t)&&t.type==='card_charge'&&(['annual_fee','interest','commission'].includes(t.chargeKind)||esCostoDeuda(t)));
  const credited=rnd(realized.reduce((v,t)=>v+num(t.amount),0));
  const costTotal=rnd(costs.reduce((v,t)=>v+num(t.amount),0));
  const fees=rnd(costs.filter(t=>t.chargeKind==='annual_fee'||rwNorm(t.subcategory).includes('anualidad')||rwNorm(t.subcategory).includes('membresía')).reduce((v,t)=>v+num(t.amount),0));
@@ -3381,22 +3384,22 @@ function v143BankCostLines(t){
  const chargedFee=t.paymentSpeed==='instant'||t.transferSpeed==='instant'?'LBTR':'Comisión bancaria';
  const arr=[];
  if(tax>.004)arr.push({id:t.id+':tax',title:'Impuesto bancario',amount:rnd(tax),currency:ccy,
-  category:'Impuestos y comisiones',subcategory:'Impuesto bancario',percent:pct,kind:'tax'});
+  category:'Deudas e impuestos',subcategory:'Impuesto bancario',percent:pct,kind:'tax'});
  if(fee>.004)arr.push({id:t.id+':fee',title:chargedFee,amount:rnd(fee),currency:ccy,
-  category:'Impuestos y comisiones',subcategory:chargedFee,percent:null,kind:'fee'});
+  category:'Deudas e impuestos',subcategory:chargedFee,percent:null,kind:'fee'});
  return arr;
 }
 function v143CostMobile(t){
  const lines=v143BankCostLines(t);if(!lines.length)return '';
- return `<div class="v143-cost-children" aria-label="Impuestos y comisiones vinculados al movimiento">
-  ${lines.map(x=>`<div class="v143-cost-mobile-line"><div><strong>${sanitize(x.title)}${x.percent>0?' · '+x.percent.toFixed(3)+'%':''}</strong><small>Impuestos y comisiones · parte de ${sanitize(transactionTitle(t))}</small></div><b>−${money(x.amount,x.currency,2)}</b></div>`).join('')}
+ return `<div class="v143-cost-children" aria-label="Deudas e impuestos vinculados al movimiento">
+  ${lines.map(x=>`<div class="v143-cost-mobile-line"><div><strong>${sanitize(x.title)}${x.percent>0?' · '+x.percent.toFixed(3)+'%':''}</strong><small>Deudas e impuestos · parte de ${sanitize(transactionTitle(t))}</small></div><b>−${money(x.amount,x.currency,2)}</b></div>`).join('')}
  </div>`;
 }
 /* V1180 · Tabla de Movimientos (web): una responsabilidad por columna. Sin inferir datos que el registro no tiene. */
 const v1180Concept=t=>{const m=String(t.merchant||t.payee||'').trim(),n=String(t.note||t.description||'').trim();if(n&&n.toLowerCase()!==m.toLowerCase())return n;if(typeof transactionTitle==='function'){const tt=String(transactionTitle(t)||'');if(tt&&tt.toLowerCase()!==m.toLowerCase()&&!/^Transferencia o pago a /.test(tt))return tt}return TRANSL[t.type]||'Movimiento'};
 const v1180Channel=t=>t.paymentChannel==='internet_banking'?'Online':t.paymentChannel==='presencial'?'Presencial':'Sin especificar';
 function v143CostDesktop(t){
- return v143BankCostLines(t).map(x=>`<tr class="v143-cost-desktop-row"><td>${prettyDate(t.date)}</td><td><strong>↳ ${sanitize(x.title)}</strong>${x.percent>0?`<small>Tarifa aplicada: ${x.percent.toFixed(3)}%</small>`:''}<small>Vinculado a ${sanitize(transactionTitle(t))}</small></td><td>Costo bancario</td><td>${sanitize(account(t.accountId)?.name||'Cuenta origen')}</td><td>Impuestos y comisiones</td><td>—</td><td>—</td><td class="right money">−${money(x.amount,x.currency,2)}</td><td class="v265-linked-balance" title="Desglose vinculado: el balance corresponde al movimiento principal">—</td><td class="right"><span class="v143-cost-linked">Incluido en operación</span></td></tr>`).join('');
+ return v143BankCostLines(t).map(x=>`<tr class="v143-cost-desktop-row"><td>${prettyDate(t.date)}</td><td><strong>↳ ${sanitize(x.title)}</strong>${x.percent>0?`<small>Tarifa aplicada: ${x.percent.toFixed(3)}%</small>`:''}<small>Vinculado a ${sanitize(transactionTitle(t))}</small></td><td>Costo bancario</td><td>${sanitize(account(t.accountId)?.name||'Cuenta origen')}</td><td>Deudas e impuestos</td><td>—</td><td>—</td><td class="right money">−${money(x.amount,x.currency,2)}</td><td class="v265-linked-balance" title="Desglose vinculado: el balance corresponde al movimiento principal">—</td><td class="right"><span class="v143-cost-linked">Incluido en operación</span></td></tr>`).join('');
 }
 function v143CostSearch(t){return v143BankCostLines(t).map(x=>[x.title,x.category,x.subcategory,x.percent>0?x.percent.toFixed(3)+'%':''].join(' ')).join(' ')}
 
@@ -4167,28 +4170,28 @@ function expenseTransactionItems(t){
   if(['expense','card_charge','card_refund'].includes(t.type)){
     const sign=t.type==='card_refund'?-1:1;
     const items=[{t,amount:sign*base,category:t.category||'Otros gastos',subcategory:t.subcategory||'Sin subcategoría',method:t.loanAcquisition?'Préstamos de consumo':t.cardId?'Tarjetas de crédito':'Cuentas y efectivo',detail:t.merchant||t.description||t.note||transactionTitle(t)}];
-    if(t.type==='expense')for(const [label,amount] of [['Impuesto bancario',num(t.paymentTax)],[t.paymentSpeed==='instant'?'LBTR':'Otros cargos bancarios',num(t.paymentFee)]])if(amount>0)items.push({t,amount:fx(amount,t.paymentFeeCurrency||account(t.accountId)?.currency||currency),category:'Impuestos y comisiones',subcategory:label,method:'Costos de la operación',detail:label+' · '+transactionTitle(t)});
+    if(t.type==='expense')for(const [label,amount] of [['Impuesto bancario',num(t.paymentTax)],[t.paymentSpeed==='instant'?'LBTR':'Otros cargos bancarios',num(t.paymentFee)]])if(amount>0)items.push({t,amount:fx(amount,t.paymentFeeCurrency||account(t.accountId)?.currency||currency),category:'Deudas e impuestos',subcategory:label,method:'Costos de la operación',detail:label+' · '+transactionTitle(t)});
     return items;
   }
   if(t.type==='card_payment'){
-    return [['Impuesto bancario',num(t.paymentTax)],['Otros cargos bancarios',num(t.paymentFee)]].filter(([,amount])=>amount>0).map(([label,amount])=>({t,amount:fx(amount,t.paymentFeeCurrency||account(t.accountId)?.currency||currency),category:'Impuestos y comisiones',subcategory:label,method:'Costos del pago de tarjeta',detail:label}));
+    return [['Impuesto bancario',num(t.paymentTax)],['Otros cargos bancarios',num(t.paymentFee)]].filter(([,amount])=>amount>0).map(([label,amount])=>({t,amount:fx(amount,t.paymentFeeCurrency||account(t.accountId)?.currency||currency),category:'Deudas e impuestos',subcategory:label,method:'Costos del pago de tarjeta',detail:label}));
   }
   if(t.type==='loan_payment'){
     const parts=loanPaymentCosts(t).map(({label,subcategory,amount})=>({
-      t,amount:txDop(t,amount),category:'Deudas e intereses',subcategory:label,method:'Costos de préstamos',
+      t,amount:txDop(t,amount),category:'Deudas e impuestos',subcategory:label,method:'Costos de préstamos',
       detail:(loan(t.loanId)?.name||'Préstamo bancario')+' · '+subcategory
      }));
     for(const [subcategory,amount] of [['Impuesto bancario',num(t.paymentTax)],['Otros cargos bancarios',num(t.paymentFee)]]){
-      if(amount>0)parts.push({t,amount:txDop({...t,currency:t.paymentFeeCurrency||account(t.accountId)?.currency||currency},amount),category:'Impuestos y comisiones',subcategory,method:'Costos del pago de préstamo',detail:subcategory});
+      if(amount>0)parts.push({t,amount:txDop({...t,currency:t.paymentFeeCurrency||account(t.accountId)?.currency||currency},amount),category:'Deudas e impuestos',subcategory,method:'Costos del pago de préstamo',detail:subcategory});
      }
     return parts;
   }
   if(t.type==='card_advance'&&num(t.advanceFee)>0)
-    return [{t,amount:fx(num(t.advanceFee),currency),category:'Deudas e intereses',subcategory:'Comisión de avance de efectivo',method:'Costos de tarjetas',detail:'Comisión '+num(t.advanceFeePct).toFixed(2)+'% · '+(card(t.cardId)?.name||'Tarjeta')}];
+    return [{t,amount:fx(num(t.advanceFee),currency),category:'Deudas e impuestos',subcategory:'Comisión de avance de efectivo',method:'Costos de tarjetas',detail:'Comisión '+num(t.advanceFeePct).toFixed(2)+'% · '+(card(t.cardId)?.name||'Tarjeta')}];
   if(t.type==='personal_settlement'&&personalLoan(t.personalLoanId)?.direction==='borrowed'&&num(t.interest)>0)
-    return [{t,amount:fx(num(t.interest),currency),category:'Deudas e intereses',subcategory:'Intereses entre personas',method:'Costos de préstamos',detail:personalLoan(t.personalLoanId)?.person||'Préstamo personal'}];
+    return [{t,amount:fx(num(t.interest),currency),category:'Deudas e impuestos',subcategory:'Intereses entre personas',method:'Costos de préstamos',detail:personalLoan(t.personalLoanId)?.person||'Préstamo personal'}];
   if(t.type==='transfer'&&num(t.transferFee)>0){const a=account(t.accountId),tax=num(t.transferTax??0),fixed=num(t.transferFixedFee??Math.max(0,t.transferFee-tax));
-    return [['Impuesto bancario',tax],[t.transferSpeed==='instant'?'LBTR':'Otros cargos bancarios',fixed]].filter(([,amount])=>amount>0).map(([label,amount])=>({t,amount:fx(amount,a?.currency||currency),category:'Impuestos y comisiones',subcategory:label,method:'Costos de transferencia',detail:label}));
+    return [['Impuesto bancario',tax],[t.transferSpeed==='instant'?'LBTR':'Otros cargos bancarios',fixed]].filter(([,amount])=>amount>0).map(([label,amount])=>({t,amount:fx(amount,a?.currency||currency),category:'Deudas e impuestos',subcategory:label,method:'Costos de transferencia',detail:label}));
   }
   return [];
 }
@@ -5358,7 +5361,7 @@ const LOAN_KIND_LABELS={normal:'Préstamo normal',consumption:'Préstamo de cons
 const isLoanOrigination=t=>t.type==='loan_disbursement'||(t.type==='expense'&&t.loanAcquisition===true);
 const loanOrigination=id=>id?db.transactions.find(t=>t.loanId===id&&isLoanOrigination(t)):undefined;
 const loanConsumptionCategories=()=>Object.fromEntries(Object.entries(categoryMap('gasto')).filter(
- ([name,subs])=>subs.length&&!['Deudas e intereses','Impuestos y comisiones'].includes(name)
+ ([name,subs])=>subs.length&&name!=='Deudas e impuestos'
 ));
 
 function prepareLoanOrigination(entry,v){
@@ -5910,7 +5913,7 @@ if(type==='transfer')body+=formItem('fxRate','Tasa real de esta operación · RD
 if(type==='adjustment')body+=para('Los ajustes de saldo positivos o negativos no cuentan como ingresos ni gastos. Úsalos para conciliaciones puntuales.');
 body+=formItem('tags','Etiquetas de búsqueda (opcional)',o.tags||'','text','maxlength="100" placeholder="Joseo, negocio, viaje, personal"');
 body+=`<label class="form-full"><span class="filter-label">Concepto o nota (opcional)</span><input class="field" type="text" name="note" maxlength="180" value="${sanitize(o.note)}" placeholder="Descripción del movimiento"/></label>`;
-if(editId){body+=para('Corrección de un registro existente: se conserva el identificador y se recalculan saldos, presupuesto, deuda y reportes. Si existen cortes automáticos posteriores, revisa la conciliación con el banco.')}modal(type==='loan_payment'?(editId?'Editar cuota registrada':'Registrar cuota de préstamo'):(editId?'Editar movimiento · sin duplicar':'Registrar movimiento'),body,'transactionForm',true);document.getElementById('transactionForm').dataset.id=editId||'';queueMicrotask(()=>{if(type==='transfer')refreshTransferFee();if(type==='card_payment')refreshCardPaymentPreview(!editId);if(type==='loan_payment')refreshLegacyLoanPayment();});}
+if(editId){body+=para('Corrección de un registro existente: se conserva el identificador y se recalculan saldos, presupuesto, deuda y reportes. Si existen cortes automáticos posteriores, revisa la conciliación con el banco.')}modal(type==='loan_payment'?(editId?'Editar cuota registrada':'Registrar cuota de préstamo'):(editId?'Editar movimiento':'Registrar movimiento'),body,'transactionForm',true);document.getElementById('transactionForm').dataset.id=editId||'';queueMicrotask(()=>{if(type==='transfer')refreshTransferFee();if(type==='card_payment')refreshCardPaymentPreview(!editId);if(type==='loan_payment')refreshLegacyLoanPayment();});}
 
 /* ========================================================================
    viver · MOTOR DE OPERACIONES CONTEXTUALES 2026
@@ -6036,7 +6039,7 @@ const SERVICE_PRESETS={
  app:{label:'Suscripción de aplicación',category:'Suscripciones y digital',sub:'Software y aplicaciones',cardOnly:true},
  insurance:{label:'Seguro',category:'Seguros',sub:'Pago de seguro',cardOnly:false},
  education:{label:'Educación',category:'Invertir en mí',sub:'Matrícula',cardOnly:false},
- taxes:{label:'Impuestos del Estado',category:'Impuestos y comisiones',sub:'Impuestos',cardOnly:false},
+ taxes:{label:'Impuestos del Estado',category:'Deudas e impuestos',sub:'Impuestos',cardOnly:false},
  other:{label:'Otro servicio',category:'Otros gastos',sub:'',cardOnly:false}
 };
 /* V117 · Etiquetas coherentes de las cuentas en TODOS los selectores móviles.
@@ -7364,7 +7367,7 @@ if(['expense','card_payment'].includes(v.type)){let taxable=v.paymentTaxable==='
 if(v.type==='card_charge'){base.paymentTax=0;base.paymentFee=0;}
 
  if(v.type==='income'&&v.certificateId){const cert=certificate(v.certificateId),acc=account(v.accountId);if(!cert||cert.archived||!acc||acc.archived||cert.currency!==acc.currency)throw Error('Para cobrar intereses, el certificado y la cuenta deben estar activos y tener la misma moneda.');base.certificateId=cert.id;}
- if(v.type==='card_charge'&&['annual_fee','interest','commission'].includes(v.chargeKind)){base.chargeKind=v.chargeKind;base.category='Deudas e intereses';base.subcategory=({annual_fee:'Anualidad / membresía',interest:'Intereses de tarjeta',commission:'Comisiones bancarias'})[v.chargeKind]}
+ if(v.type==='card_charge'&&['annual_fee','interest','commission'].includes(v.chargeKind)){base.chargeKind=v.chargeKind;base.category='Deudas e impuestos';base.subcategory=({annual_fee:'Anualidad / membresía',interest:'Intereses de tarjeta',commission:'Comisiones bancarias'})[v.chargeKind]}
  if(['card_reward','bank_reward'].includes(v.type)){base.category='Beneficios bancarios';base.subcategory='Cashback acreditado';base.currency=v.type==='bank_reward'?account(v.accountId).currency:v.currency;base.cardId=v.cardId}
  if(['certificate_funding','certificate_redemption'].includes(v.type)){let cert=certificate(v.certificateId),acc=account(v.accountId);if(!cert||!acc||cert.currency!==acc.currency||acc.archived&&previous?.accountId!==acc.id||cert.archived||bank(cert.bankId)?.archived)throw Error('Selecciona un certificado activo y una cuenta activa de la misma moneda.');base.certificateId=cert.id;if(v.type==='certificate_redemption'&&amount>certificateCapital(cert)+.01)throw Error('El rescate supera el capital del certificado.');if(v.type==='certificate_funding'){if(cert.capitalMode!=='pending')throw Error('Este certificado ya consta como constituido al iniciar. No descuentes otra vez el capital; cambia la opción solo si aún no se ha financiado.');let previous=db.transactions.filter(t=>t.type==='certificate_funding'&&t.certificateId===cert.id).reduce((a,t)=>a+num(t.amount),0);if(previous+amount>num(cert.principal)+.01)throw Error('Ya se registró el fondeo por el capital del certificado.')}}
 if(v.type==='transfer'){let a=account(v.accountId),b=account(v.toAccountId);base.currency=a.currency;if(v.flowMode==='own'&&(a.kind==='cash'||b.kind==='cash')&&v.transferSpeed==='instant')throw Error('LBTR solo está disponible entre cuentas bancarias.');let taxSelected=v.flowMode==='own'?false:v.transferTaxable!==undefined?v.transferTaxable==='yes':num(previous?.transferTaxPct??db.settings.transferTaxPct)>0;let pct=taxSelected?num(v.transferTaxPct??previous?.transferTaxPct??db.settings.transferTaxPct):0,fixed=v.transferFixedFee!==undefined?num(v.transferFixedFee):num(previous?.transferFixedFee??(a.currency==='USD'?db.settings.transferFeeUSD:db.settings.transferFeeDOP));if(v.flowMode==='own'&&(a.kind==='cash'||b.kind==='cash')){pct=0;fixed=0;taxSelected=false;}if(pct<0||pct>100||fixed<0||!Number.isFinite(fixed))throw Error('Revisa el impuesto y el cargo por transferencia.');if(v.flowMode==='own'){const expect=rnd((v.transferSpeed==='instant'?lbtrFee(a.currency):0)+(v.extraChargeMode==='custom'?num(v.extraBankFee):0));if(Math.abs(fixed-expect)>.015)throw Error('El costo del LBTR cambió. Revisa la operación.');}base.transferTaxable=taxSelected?'yes':'no';base.transferTaxPct=pct;base.transferFixedFee=fixed;base.transferTax=rnd(amount*pct/100);base.fxRate=a.currency===b.currency?null:num(v.flowMode==='own'?v.fxRate:(v.fxRate||previous?.fxRate||db.settings.fx));if(a.currency!==b.currency){if(!(base.fxRate>0)||!Number.isFinite(base.fxRate))throw Error('Introduce una tasa de cambio válida.');base.fxRateSnapshot=base.fxRate;}base.transferFee=rnd(amount*pct/100+fixed);if(base.transferFee<0||!Number.isFinite(base.transferFee))throw Error('El cargo por transferencia no es válido.');base.targetAmount=rnd(a.currency===b.currency?amount:(v.receiveMode==='manual'&&v.targetAmount!==''?num(v.targetAmount):flowConvert(base.amount,a.currency,b.currency,base.fxRate)));if(base.targetAmount<=0)throw Error('El importe recibido debe ser positivo.')}
@@ -8196,8 +8199,8 @@ try{
  }
  if(b>0&&db.transactions.some(x=>x.cardId===c.id&&x.chargeKind==='insurance'&&['card_charge','expense'].includes(x.type)&&x.date===day&&x.currency===bc&&Math.abs(num(x.amount)-b)<.005))throw Error('Ya existe un seguro con igual fecha e importe.');
  const batch=uuid(),created=new Date().toISOString();
- if(a>0)db.transactions.push({id:uuid(),created,type:'card_charge',cardId:c.id,currency:ac,date:day,amount:rnd(a),category:'Deudas e intereses',subcategory:'Anualidad / membresía',chargeKind:'annual_fee',v144CardCost:true,v1290Batch:batch,note:'Anualidad · '+c.name});
- if(b>0)db.transactions.push({id:uuid(),created,type:'card_charge',cardId:c.id,currency:bc,date:day,amount:rnd(b),category:'Deudas e intereses',subcategory:'Seguro de tarjeta',chargeKind:'insurance',v144CardCost:true,v1290Batch:batch,note:'Seguro · '+c.name});
+ if(a>0)db.transactions.push({id:uuid(),created,type:'card_charge',cardId:c.id,currency:ac,date:day,amount:rnd(a),category:'Deudas e impuestos',subcategory:'Anualidad / membresía',chargeKind:'annual_fee',v144CardCost:true,v1290Batch:batch,note:'Anualidad · '+c.name});
+ if(b>0)db.transactions.push({id:uuid(),created,type:'card_charge',cardId:c.id,currency:bc,date:day,amount:rnd(b),category:'Deudas e impuestos',subcategory:'Seguro de tarjeta',chargeKind:'insurance',v144CardCost:true,v1290Batch:batch,note:'Seguro · '+c.name});
  persist();closeModal();render();toast('Anualidad y seguros registrados; total consolidado.');return;
  }
  if(form.id==='rewardReceivedForm'){let c=card(v.cardId),amount=num(v.amount),a=account(v.accountId);if(!c||!(amount>0)||v.date>today())throw Error('Verifica tarjeta, importe y fecha del abono.');if(v.destination==='account'&&(!a||a.currency!==v.currency))throw Error('La cuenta receptora debe estar en la misma moneda del cashback. Si el banco convierte divisas, registra el cambio por separado.');if(v.destination!=='account'&&!['DOP','USD'].includes(v.currency))throw Error('Moneda inválida.');db.transactions.push({id:uuid(),created:new Date().toISOString(),type:v.destination==='account'?'bank_reward':'card_reward',cardId:c.id,accountId:v.destination==='account'?a.id:'',currency:v.destination==='account'?a.currency:v.currency,date:v.date,amount:rnd(amount),category:'Beneficios bancarios',subcategory:'Cashback acreditado',rewardRuleId:v.ruleId||'',note:v.note.trim().slice(0,160)});persist();closeModal();render();toast('Cashback acreditado en '+(v.destination==='account'?'cuenta bancaria.':'saldo de tarjeta.'));return}
@@ -8215,7 +8218,7 @@ try{
   let l=personalLoan(v.personalLoanId),principal=num(v.principal),interest=num(v.interest);
   if(!l||!Number.isFinite(Number(v.principal))||!Number.isFinite(Number(v.interest))||principal<0||interest<0||principal+interest<=0||principal>personalBalance(l)+.005||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(v.date||'')||v.date>today()||v.date<l.date)throw Error('Revisa importes, saldo disponible y fecha real: el pago no puede ser anterior al acuerdo.');
   let instrument=personalInstrumentChoice(v.instrumentId,l.currency);
-  db.transactions.push({id:uuid(),created:new Date().toISOString(),type:'personal_settlement',date:v.date,principal:rnd(principal),interest:rnd(interest),amount:rnd(principal+interest),currency:l.currency,personalLoanId:l.id,accountId:instrument.accountId,cardId:instrument.cardId,note:v.note?.trim()||'Abono · '+l.person,category:l.direction==='lent'?'Intereses personales':'Deudas e intereses'});
+  db.transactions.push({id:uuid(),created:new Date().toISOString(),type:'personal_settlement',date:v.date,principal:rnd(principal),interest:rnd(interest),amount:rnd(principal+interest),currency:l.currency,personalLoanId:l.id,accountId:instrument.accountId,cardId:instrument.cardId,note:v.note?.trim()||'Abono · '+l.person,category:l.direction==='lent'?'Intereses personales':'Deudas e impuestos'});
   
   persist();closeModal();render();toast('Abono confirmado y aplicado a '+instrument.kind.toLowerCase()+'.');return;
  }
@@ -10132,7 +10135,7 @@ function v40PostLoan(l,due){
  const principal=rnd(Math.min(st.balance,Math.max(0,installment-interest)));
  const insurance=v49LoanPeriodInsurance(l,st.periods),fee=v49LoanPeriodFee(l,st.periods),amount=rnd(principal+interest+insurance+fee);
  if(getAccountBalance(a,due)<amount-.001)throw Error('Saldo insuficiente para '+l.name);
- db.transactions.push({id:uuid(),created:new Date().toISOString(),date:due,type:'loan_payment',note:(l.name+' · Cuota automática').slice(0,180),category:'Deudas e intereses',loanId:l.id,accountId:a.id,currency:l.currency,principal,interest,insurance,fee,amount,sourceAmount:amount,paymentKind:'regular',installmentPeriod:v49LoanPeriodKey(l,due),paymentChannel:'presencial',paymentTax:0,paymentFee:0,scheduleKey:key,postingOrigin:'automático estimado',reviewed:true,fxRateSnapshot:num(db.settings.fx),scheduleSnapshot:{name:l.name,currentRate:rate,installment,insurance,fee,bankName:bankOf(l),accountName:a.name,expectedDate:due}});
+ db.transactions.push({id:uuid(),created:new Date().toISOString(),date:due,type:'loan_payment',note:(l.name+' · Cuota automática').slice(0,180),category:'Deudas e impuestos',loanId:l.id,accountId:a.id,currency:l.currency,principal,interest,insurance,fee,amount,sourceAmount:amount,paymentKind:'regular',installmentPeriod:v49LoanPeriodKey(l,due),paymentChannel:'presencial',paymentTax:0,paymentFee:0,scheduleKey:key,postingOrigin:'automático estimado',reviewed:true,fxRateSnapshot:num(db.settings.fx),scheduleSnapshot:{name:l.name,currentRate:rate,installment,insurance,fee,bankName:bankOf(l),accountName:a.name,expectedDate:due}});
  v40RecordEvent('loan',l.name,due,'Cuota automática registrada');return true;
 }
 let v40Processing=false;
@@ -10445,7 +10448,7 @@ v43NormalizeCompanyDeductions=function(items){
 };
 const v45PrevDeductionRow=v43DeductionsRow;
 v43DeductionsRow=function(item={name:'',amount:0}){
- const opts=[...new Set(['Otros gastos','Mi salud','Deudas e intereses','Impuestos y comisiones','Suscripciones y digital','Hogar','Transporte','Alimentación','Invertir en mí','Negocio',...(Array.isArray(EXP)?EXP:[])])];
+ const opts=[...new Set(['Otros gastos','Mi salud','Deudas e impuestos','Suscripciones y digital','Hogar','Transporte','Alimentación','Invertir en mí','Negocio',...(Array.isArray(EXP)?EXP:[])])];
  const select=`<label class="v45-company-category"><span class="filter-label">Categoría de gastos</span><select class="field v45-company-category-select" aria-label="Categoría contable de la deducción">${opts.map(cat=>`<option value="${sanitize(cat)}" ${cat===(item.category||'Otros gastos')?'selected':''}>${sanitize(cat)}</option>`).join('')}</select></label>`;
  return v45PrevDeductionRow(item).replace('<button type="button" class="btn sm ghost v43-remove"',select+'<button type="button" class="btn sm ghost v43-remove"');
 };
@@ -10488,7 +10491,7 @@ v40IncomeForm=function(id){
  <p class="v45-note">Un asiento automático registra un depósito estimado en viver. No consulta ni ejecuta movimientos en el banco.</p></section>`;
  const top=f.querySelector('.smart-sub-intro');if(top)top.insertAdjacentHTML('afterend',block);else f.insertAdjacentHTML('afterbegin',block);
  const general=f.elements.otherDeduction;
- if(general){general.closest('label')?.insertAdjacentHTML('afterend',`<label class="v45-general-category"><span class="filter-label">Categoría</span><select class="field" name="generalDeductionCategory">${['Otros gastos','Deudas e intereses','Mi salud','Impuestos y comisiones','Negocio'].map(x=>`<option value="${x}" ${x===(old.generalDeductionCategory||'Otros gastos')?'selected':''}>${x}</option>`).join('')}</select></label>`);}
+ if(general){general.closest('label')?.insertAdjacentHTML('afterend',`<label class="v45-general-category"><span class="filter-label">Categoría</span><select class="field" name="generalDeductionCategory">${['Otros gastos','Deudas e impuestos','Mi salud','Negocio'].map(x=>`<option value="${x}" ${x===(old.generalDeductionCategory||'Otros gastos')?'selected':''}>${x}</option>`).join('')}</select></label>`);}
  v45UpdateIncomeFields(f);v42IncomePreview(f);
 };
 const v45OldSaveIncome=v40SaveIncome;
@@ -10621,13 +10624,13 @@ function v45PayrollHistoricalRows(){
   const push=(name,category,amount,kind='expense',extra={})=>{if(Number(amount)>0)result.push({id:t.id,sourceId:t.incomeScheduleId,date:t.date,category,name,amount:Number(amount),currency:t.currency,kind,...extra})};
   push('AFP (Pensiones)','Ahorro previsional',s.afp,'savings');
   push('SFS (Salud)','Mi salud',s.sfs);
-  push(t.extraIncomeId?'ISR de '+(VXI_KINDS[t.laborExtraKind]?.label||'ingreso extraordinario').toLowerCase():'ISR (Impuesto)','Impuestos y comisiones',s.isr,'expense',{concept:t.extraIncomeId?(t.laborExtraKind||'bonus'):'salary'});
+  push(t.extraIncomeId?'ISR de '+(VXI_KINDS[t.laborExtraKind]?.label||'ingreso extraordinario').toLowerCase():'ISR (Impuesto)','Deudas e impuestos',s.isr,'expense',{concept:t.extraIncomeId?(t.laborExtraKind||'bonus'):'salary'});
   push('Descuento general',sch?.generalDeductionCategory||'Otros gastos',s.generalOther||0);
   for(const c of s.companyItems||[]){
-   if(isLoan(c.name)||c.category==='Deudas e intereses'){
+   if(isLoan(c.name)||(esCostoDeuda(c)&&!/impuesto|\bisr\b|comisi[oó]n/i.test(c.name))){
     const total=Number(c.amount)||0,hasSplit=c.interest!=null&&Number.isFinite(Number(c.interest)),interest=hasSplit?Math.min(total,Math.max(0,Number(c.interest))):total;
-    push(c.name+(hasSplit?' · intereses y cargos':''),'Deudas e intereses',interest,'expense',{unsplit:!hasSplit});
-    if(hasSplit)push(c.name+' · capital','Deudas e intereses',rnd(total-interest),'capital');
+    push(c.name+(hasSplit?' · intereses y cargos':''),'Deudas e impuestos',interest,'expense',{unsplit:!hasSplit});
+    if(hasSplit)push(c.name+' · capital','Deudas e impuestos',rnd(total-interest),'capital');
    }else push(c.name,c.category||'Otros gastos',c.amount);
   }
  }
@@ -10659,7 +10662,7 @@ document.addEventListener('click',event=>{const el=event.target.closest?.('[data
    Lógica central única: gasto reconocido = monthlyTotals().expenseBy + deducciones de nómina (retenciones del bruto, congeladas en
    payrollSnapshot). Las deducciones NO crean movimientos bancarios ni alteran saldos: el neto depositado ya excluye lo retenido,
    por eso solo se reconocen aquí, una vez, desde su comprobante. Los pagos de tarjeta y el capital de préstamos no se suman. */
-const V_EXP_FIXED=new Set(['Servicios básicos','Seguros','Suscripciones y digital','Deudas e intereses','Impuestos y comisiones']);
+const V_EXP_FIXED=new Set(['Servicios básicos','Seguros','Suscripciones y digital','Deudas e impuestos']);
 /* En «Hogar» lo fijo son los gastos de la vivienda y en «Invertir en mí», los estudios; lo demás (familia, cuidado personal) es variable. */
 const V_SUB_FIXED={'Hogar':['Vivienda','Alquiler','Hipoteca (intereses)','Mantenimiento','Muebles','Reparaciones','Condominio'],'Invertir en mí':['Educación','Cursos','Universidad','Libros','Certificaciones','Materiales','Matrícula']};
 const vExpFixedPart=(month,category,amount)=>V_EXP_FIXED.has(category)?num(amount):num(month.payFixed[category])+(V_SUB_FIXED[category]||[]).reduce((a,x)=>{const k=category+'||'+x;return a+(month.paySubs?.[k]?0:num(month.sub?.[k]))},0);
@@ -15217,7 +15220,7 @@ function v144PeriodMatch(date){const y=String(ui.v144BenefitYear||nowYear()),m=S
 function v144AllCosts(c){return db.transactions.filter(t=>t.cardId===c.id&&(
  ((t.type==='card_charge'||t.type==='expense')&&(
   t.v144CardCost===true||['annual_fee','commission','insurance','issuance','renewal'].includes(t.chargeKind)||
-  (t.type==='card_charge'&&t.category==='Deudas e intereses'&&/anualidad|membres[ií]a|seguro|comisi[oó]n/i.test(t.subcategory||''))
+  (t.type==='card_charge'&&esCostoDeuda(t)&&/anualidad|membres[ií]a|seguro|comisi[oó]n/i.test(t.subcategory||''))
  ))));}
 function v144CostPaid(t){
  if(t.type==='expense')return true;
@@ -15470,7 +15473,7 @@ function v144SaveCost(form){v144Ready();const f=form.elements,c=card(f.cardId.va
  if(status==='planned'){
   const old=db.v144ScheduledCosts.find(x=>x.id===ref&&x.cardId===c.id);const item={id:old?.id||uuid(),cardId:c.id,date,amount:rnd(amount),currency:cur,kind,status,frequency,note};if(old)Object.assign(old,item);else db.v144ScheduledCosts.push(item);
  }else{
-  db.transactions.push({id:uuid(),created:new Date().toISOString(),type:status==='paid'?'expense':'card_charge',date,cardId:c.id,accountId:status==='paid'?a.id:'',currency:cur,amount:rnd(amount),category:'Deudas e intereses',subcategory:kind==='annual_fee'?'Anualidad / membresía':'Cargos de tarjeta',chargeKind:kind,v144CardCost:true,v144CostStatus:status,v144Frequency:frequency,fxRateSnapshot:num(db.settings.fx),note});
+  db.transactions.push({id:uuid(),created:new Date().toISOString(),type:status==='paid'?'expense':'card_charge',date,cardId:c.id,accountId:status==='paid'?a.id:'',currency:cur,amount:rnd(amount),category:'Deudas e impuestos',subcategory:kind==='annual_fee'?'Anualidad / membresía':'Cargos de tarjeta',chargeKind:kind,v144CardCost:true,v144CostStatus:status,v144Frequency:frequency,fxRateSnapshot:num(db.settings.fx),note});
   if(ref)db.v144ScheduledCosts=db.v144ScheduledCosts.filter(p=>p.id!==ref);
  }
  persist();closeModal();render();toast(status==='planned'?'Costo previsto guardado; no cambia saldos.':status==='paid'?'Costo pagado y debitado de la cuenta.':'Costo cargado a la deuda de la tarjeta.');}
@@ -17369,23 +17372,23 @@ function v216Amounts(start,end,currency=null,confirmedOnly=!!currency){
   if(['expense','card_charge','card_refund'].includes(t.type))addExpense(t.type==='card_refund'?-value:value,t.category||'Otros gastos');
   if(['expense','card_payment'].includes(t.type)){
    const cost=convert(num(t.paymentTax)+num(t.paymentFee),feeCcy,rate);
-   if(cost)addExpense(cost,'Impuestos y comisiones');
+   if(cost)addExpense(cost,'Deudas e impuestos');
   }
   if(t.type==='loan_payment'){
    const cost=convert(num(t.interest)+num(t.fee)+num(t.insurance),ccy,rate);
-   if(cost)addExpense(cost,'Deudas e intereses');
+   if(cost)addExpense(cost,'Deudas e impuestos');
    const tax=convert(num(t.paymentTax)+num(t.paymentFee),feeCcy,rate);
-   if(tax)addExpense(tax,'Impuestos y comisiones');
+   if(tax)addExpense(tax,'Deudas e impuestos');
   }
   if(t.type==='transfer'){
    const cost=convert(num(t.transferFee),account(t.accountId)?.currency||ccy,rate);
-   if(cost)addExpense(cost,'Impuestos y comisiones');
+   if(cost)addExpense(cost,'Deudas e impuestos');
   }
   if(t.type==='personal_settlement'){
    const relation=personalLoan(t.personalLoanId);
    const interest=convert(t.interest,ccy,rate);
    if(relation?.direction==='lent')income+=interest;
-   else if(relation?.direction==='borrowed'&&interest)addExpense(interest,'Deudas e intereses');
+   else if(relation?.direction==='borrowed'&&interest)addExpense(interest,'Deudas e impuestos');
   }
  }
  return {income:rnd(income),expense:rnd(expense),net:rnd(income-expense),count,appleCount,byCategory};
@@ -20019,10 +20022,12 @@ const mostUsedCategories=mode=>{
   return y.count-x.count||y.latest.localeCompare(x.latest)||x.index-y.index;
  }).slice(0,3);
 };
+/* La categoría elegida dice su subcategoría, o invita a elegirla: tocarla otra vez abre la lista. */
+const chipSub=(s,c)=>s.preset===c&&subcategories(s.mode,c).length?`<small class="v770-quick-sub">${esc(s.v749Subcategory||'Subcategoría ›')}</small>`:'';
 const quick=s=>{
  if(s.mode==='transfer')return '';
  const labels=mostUsedCategories(s.mode);if(s.somaId&&s.mode==='spend'){const c=realCategories('spend').find(x=>x===s.somaCategoria);if(c)labels.splice(0,3,...[...new Set([c,...labels])].slice(0,3))}
- return `<div class="v749-quick v770-quick-four" role="group" aria-label="Tres categorías más usadas y todas las demás">${labels.map(c=>`<button type="button" data-v749="quick" data-value="${esc(c)}" aria-pressed="${s.preset===c}" title="${esc(c)}"><span class="v770-quick-emoji" aria-hidden="true">${catIcon(s.mode,c)}</span><span class="v770-quick-label">${esc(c.replace(' personales','').replace(' básicos',''))}</span></button>`).join('')}<button type="button" class="v770-quick-more" data-v749="category" aria-label="Más categorías"><span class="v770-quick-emoji" aria-hidden="true">${moreIcon}</span><span class="v770-quick-label">Más</span></button></div>`;
+ return `<div class="v749-quick v770-quick-four" role="group" aria-label="Tres categorías más usadas y todas las demás">${labels.map(c=>`<button type="button" data-v749="quick" data-value="${esc(c)}" aria-pressed="${s.preset===c}" title="${esc(c)}"><span class="v770-quick-emoji" aria-hidden="true">${catIcon(s.mode,c)}</span><span class="v770-quick-label">${esc(c.replace(' personales','').replace(' básicos',''))}</span>${chipSub(s,c)}</button>`).join('')}${(otra=>`<button type="button" class="v770-quick-more" data-v749="more" aria-label="${otra?esc(otra)+', elegir subcategoría':'Más categorías'}" aria-pressed="${!!otra}"><span class="v770-quick-emoji" aria-hidden="true">${otra?catIcon(s.mode,otra):moreIcon}</span><span class="v770-quick-label">${otra?esc(otra):'Más'}</span>${otra?chipSub(s,otra):''}</button>`)(s.preset&&!labels.includes(s.preset)&&realCategories(s.mode).includes(s.preset)?s.preset:'')}</div>`;
 };
 const transferCurrencies=s=>{
  const from=acc(s.v749Account)?.currency,to=acc(s.v749ToAccount)?.currency;
@@ -20065,16 +20070,17 @@ const freshEntry=()=>{renderEntry();const el=document.getElementById('v749Amount
 const changeMode=mode=>{const s=state();if(s.editId)return;s.mode=mode;s.v749Subcategory='';s.preset=mode==='transfer'?'':(mostUsedCategories(mode)[0]||'');if(mode==='transfer')s.transferKind='own';if(mode==='income')s.v749Source='account';renderEntry()};
 /* V956: elegir una categoría rápida solo marca la selección. Antes se redibujaba toda la pantalla
    (nueva capa + animación de entrada = «flashback» con la página de atrás a la vista). */
-const chooseCategory=(cat)=>{const s=state();s.preset=cat;s.v749Subcategory='';
- const chips=document.querySelectorAll('#modal-root .v749-layer[data-v749-stage="entry"] .v749-quick [data-v749="quick"]');
- if(!chips.length){freshEntry();return}
- chips.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===cat)));
- const more=document.querySelector('#modal-root .v749-layer[data-v749-stage="entry"] .v770-quick-more');if(more){const selected=![...chips].some(b=>b.dataset.value===cat);more.setAttribute('aria-pressed',String(selected));more.querySelector('.v770-quick-label').textContent=selected?cat:'Más';}
+const chooseCategory=(cat)=>{const s=state();if(s.preset===cat){if(subcategories(s.mode,cat).length)sheet('subcategory');return}
+ s.preset=cat;s.v749Subcategory='';
+ const box=document.querySelector('#modal-root .v749-layer[data-v749-stage="entry"] .v749-quick');if(!box){freshEntry();return}
+ const fresh=document.createElement('div');fresh.innerHTML=quick(s);const names=[...box.querySelectorAll('.v770-quick-label')].map(x=>x.textContent);
+ fresh.querySelectorAll('[data-v749="quick"]').forEach((b,k)=>{b.querySelector('.v770-quick-label').textContent=names[k]});
+ box.replaceChildren(...fresh.firstElementChild.children);box.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
  setError('');};
 const sheetContainer=()=>document.querySelector('#modal-root .v749-review-overlay .v749-sheet')||document.querySelector('#modal-root .v749-layer[data-v749-stage="entry"] .v749-sheet');
 const closeSheet=()=>{const host=sheetContainer();if(host){host.hidden=true;host.replaceChildren()}};
 function sheet(type){const s=state(),host=sheetContainer();if(!host)return;host.hidden=false;let title='',html='';if(type==='category'){title='Selecciona una categoría';html=`<input class="v749-sheet-search" id="v749CategorySearch" placeholder="Buscar categoría…" aria-label="Buscar categoría"><div class="v749-choice-grid" id="v749CategoryGrid">${realCategories(s.mode).map(cat=>`<button type="button" class="${s.preset===cat?'is-selected':''}" data-v749="pickCategory" data-value="${esc(cat)}"><span class="v749-choice-icon">${catIcon(s.mode,cat)}</span><span class="v749-choice-name">${esc(cat)}</span></button>`).join('')}</div>` }else if(type==='subcategory'){
- title='Selecciona una subcategoría';
+ title=s.preset||'Selecciona una subcategoría';
  html=`<input class="v749-sheet-search" id="v749SubcategorySearch" type="search" placeholder="Buscar subcategoría…" aria-label="Buscar subcategoría">
  <div class="v749-sublist v768-sublist" id="v749SubcategoryGrid"><button type="button" data-v749="pickSub" data-value="" class="${!s.v749Subcategory?'is-selected':''}"><span class="v768-subicon">${moreIcon}</span><span>Sin subcategoría</span></button>${subcategories(s.mode,s.preset).map(sub=>`<button type="button" data-v749="pickSub" data-value="${esc(sub)}" class="${sub===s.v749Subcategory?'is-selected':''}"><span class="v768-subicon">${catIcon(s.mode,s.preset,sub)}</span><span>${esc(sub)}</span></button>`).join('')}</div>`;
  }else if(['source','destination'].includes(type)){
@@ -20106,7 +20112,7 @@ function sheet(type){const s=state(),host=sheetContainer();if(!host)return;host.
  });
  return;
 }else return;
-host.innerHTML=`<div class="v749-sheet-inner" role="dialog" aria-modal="true" tabindex="-1" aria-label="${esc(title)}"><header class="v749-sheet-head"><h3>${esc(title)}</h3><button type="button" data-v749="sheetClose" aria-label="Cerrar selector">×</button></header>${html}</div>`;
+host.innerHTML=`<div class="v749-sheet-inner" role="dialog" aria-modal="true" tabindex="-1" aria-label="${type==='subcategory'?'Subcategorías de ':''}${esc(title)}"><header class="v749-sheet-head"><h3>${esc(title)}</h3>${type==='subcategory'?'<button type="button" class="v749-otra-cat" data-v749="category">Cambiar categoría</button>':''}<button type="button" data-v749="sheetClose" aria-label="Cerrar selector">×</button></header>${html}</div>`;
 // V952: en pantallas táctiles el foco automático en «Buscar» abría el teclado y tapaba la lista.
 // Solo se enfoca el buscador con teclado físico; en táctil se enfoca el diálogo (accesible, sin teclado).
 if(window.matchMedia?.('(hover:hover) and (pointer:fine)').matches)host.querySelector('input')?.focus({preventScroll:true});
@@ -20223,7 +20229,7 @@ document.addEventListener('click',e=>{
   refreshReview();
 },true);
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-v749]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const s=state(),act=b.dataset.v749;const v=b.dataset.value||'';
-if(act==='close'){closeModal();return}if(act==='mode'){changeMode(v);return}if(act==='quick'){chooseCategory(v);return}if(act==='category'||act==='subcategory'||act==='source'||act==='destination'){sheet(act);return}
+if(act==='close'){closeModal();return}if(act==='mode'){changeMode(v);return}if(act==='quick'){chooseCategory(v);return}if(act==='more'){sheet(b.getAttribute('aria-pressed')==='true'&&subcategories(s.mode,s.preset).length?'subcategory':'category');return}if(act==='category'||act==='subcategory'||act==='source'||act==='destination'){sheet(act);return}
 if(act==='sheetClose'){closeSheet();return}if(act==='pickCategory'){const fromReview=!!document.querySelector('#modal-root .v749-review-overlay .v749-sheet:not([hidden])');s.preset=v;s.v749Subcategory='';closeSheet();if(fromReview){refreshReview();return}sheet('subcategory');return}if(act==='pickSub'){const fromReview=!!document.querySelector('#modal-root .v749-review-overlay .v749-sheet:not([hidden])');s.v749Subcategory=v;closeSheet();if(fromReview)refreshReview();else renderEntry();return}
 if(act==='pickSource'){if(b.dataset.role==='destination'){s.v749ToAccount=v}else if(b.dataset.kind==='card'){s.v749Source='card';s.v749Card=v}else{s.v749Source='account';s.v749Account=v;s.v749ToAccount=s.v749ToAccount===v?db.accounts.find(a=>!a.archived&&a.id!==v)?.id||'':s.v749ToAccount}closeSheet();renderEntry();return}
 if(act==='speed'){s.v749Speed=v==='instant'?'instant':'normal';renderEntry();return}if(act==='currency'){s.v749Currency=s.v749Currency==='DOP'?'USD':'DOP';renderEntry();return}if(act==='transferKind'){s.transferKind=s.transferKind==='outgoing'?'own':'outgoing';renderEntry();return}
@@ -20731,6 +20737,7 @@ function open(name,all,selected,onConfirm,titleText='Seleccionar '+productLabels
   layer.classList.add('v-reconcile-account-picker');
   sheet.append(grip,header);
   if(options.reconciliation)sheet.append(tabs);
+  if(options.search)sheet.append(search);
   sheet.append(list);
   list.addEventListener('click',e=>{const row=e.target.closest('.v789-picker-row');if(row&&!row.disabled){dismiss();onConfirm(row.dataset.value)}});
  }else{sheet.append(grip,header,search);if(tabs.children.length>1)sheet.append(tabs);sheet.append(list,actions)}
@@ -20739,6 +20746,44 @@ function open(name,all,selected,onConfirm,titleText='Seleccionar '+productLabels
 })();
 
 /* END v827-universal-financial-picker */
+
+/* BEGIN menu-unico: las listas de los formularios se abren con la hoja de Vive, no con el menú del navegador.
+   El campo original sigue siendo el único dato: aquí solo cambia cómo se elige. */
+(()=>{
+ const root=document.getElementById('modal-root');if(!root)return;
+ const sirve=x=>x instanceof HTMLSelectElement&&!x.multiple&&!x.disabled&&!!x.form&&!x.matches('.v789-native-keep,.f834-accessible-native-select')&&x.getClientRects().length>0;
+ const nombre=x=>{const l=x.labels?.[0],t=x.getAttribute('aria-label')||[...(l?.childNodes||[])].filter(n=>n!==x&&!n.contains?.(x)).map(n=>n.textContent).join(' ');return t.replace(/\s+/g,' ').trim()||'Selecciona una opción'};
+ const tipo=f=>{const t=f.elements.type?.value;return f.id==='v40IncomeForm'||['income','bank_reward','card_reward'].includes(t)?'ingreso':'gasto'};
+ function dibujo(x,v){const f=x.form,cat=x.name==='category'?v:x.name==='subcategory'?f.elements.category?.value:'';
+  if(!v&&['category','subcategory'].includes(x.name))return '<span class="v918-cat-ico">–</span>';
+  return cat&&v?`<span class="v918-cat-ico">${icon(v255TaxonomyIconName(tipo(f),cat,x.name==='subcategory'?v:''))}</span>`:''}
+ function abrir(x){const ops=[...x.options].filter(o=>!o.hidden);if(!ops.length)return;
+  const items=ops.map(o=>({value:o.value,name:o.textContent.trim(),disabled:o.disabled||!!o.parentElement.disabled,detail:o.parentElement.tagName==='OPTGROUP'?o.parentElement.label:'',iconHtml:dibujo(x,o.value)}));
+  window.openItemPicker(nombre(x),items,v=>{if(!x.isConnected||x.value===v)return;x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}));x.dispatchEvent(new Event('change',{bubbles:true}))},x.value,{direct:true,search:items.length>8});
+  const hoja=root.querySelector('.v789-product-backdrop:last-of-type');hoja?.classList.add('v-menu');if(!items.some(i=>i.iconHtml))hoja?.classList.add('v-menu-solo-texto');
+  hoja?.querySelector('[aria-pressed="true"]')?.scrollIntoView({block:'nearest'});}
+ /* Con pointer-events:none el toque llega a la etiqueta: se busca el campo que está debajo. */
+ root.addEventListener('click',e=>{if(e.target.closest?.('button,a,input,textarea,dialog'))return;
+  const caja=e.target.closest?.('form');if(!caja)return;
+  const bajo=e.detail===0?null:[...caja.querySelectorAll('select')].find(x=>{if(!sirve(x))return false;const r=x.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
+  const x=bajo||(sirve(e.target.closest('label')?.control)?e.target.closest('label').control:sirve(e.target)?e.target:null);
+  if(!x)return;e.preventDefault();e.stopPropagation();abrir(x)},true);
+ root.addEventListener('keydown',e=>{if(!['Enter',' ','ArrowDown','ArrowUp'].includes(e.key)||!sirve(e.target))return;e.preventDefault();e.stopPropagation();abrir(e.target)},true);
+ /* En el formulario amplio, tocar la categoría ya elegida abre sus subcategorías, y «Otra categoría» abre la lista completa. */
+ window.addEventListener('click',e=>{const b=e.target.closest?.('#modal-root form.fastx-form :is([data-fast-category],[data-fast-other])');if(!b)return;const f=b.closest('form'),c=f.elements.category;if(!c)return;
+  const sub=()=>{const x=f.elements.subcategory;if(x&&x.options&&x.options.length>1)abrir(x)};
+  if(b.matches('[data-fast-category]')){if(b.dataset.fastCategory===c.value){e.preventDefault();e.stopImmediatePropagation();sub()}return}
+  e.preventDefault();e.stopImmediatePropagation();abrir(c)},true);
+ /* Al editar, el título y el botón lo dicen. */
+ const TITULO={'Pagar tarjeta':'Editar pago de tarjeta','Abonar a un préstamo':'Editar abono a préstamo','Devolución de compra':'Editar devolución'},BOTON=/^(?:✓ )?Confirmar devolución$/;
+ const titulos=()=>{const f=root.querySelector('#transactionForm[data-id]');if(!f||!f.dataset.id||+(f.dataset.vTitulos||0)>8)return;let n=0;
+  f.closest('.modal')?.querySelectorAll('h1,h2,h3').forEach(h=>{const t=TITULO[h.textContent.trim()];if(t){h.textContent=t;n++}});
+  f.closest('.modal')?.querySelectorAll('header p').forEach(x=>{if(/^(Registra un reintegro real|Recupera el dinero|Realiza el pago de tu tarjeta|Reduce tu deuda)/.test(x.textContent.trim())){x.textContent='Corrige lo que haga falta.';n++}});
+  f.querySelectorAll('[type=submit]').forEach(b=>{if(BOTON.test(b.textContent.trim())){b.textContent='✓ Guardar cambios';n++}});
+  if(n)f.dataset.vTitulos=+(f.dataset.vTitulos||0)+1};
+ let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{q=false;titulos()}))}).observe(root,{childList:true,subtree:true});
+})();
+/* END menu-unico */
 
 /* BEGIN financial-operation-layout */
 
@@ -21018,7 +21063,7 @@ async function v900SaveAdvance(form){
  if(!(gross>0))throw Error('El avance debe generar una deuda positiva.');
  const available=cardStatus(c,ccy).availableWithOverdraft+(old&&old.cardId===c.id&&old.currency===ccy?num(old.amount):0);
  if(gross>available+.01)throw Error('El avance más la comisión supera el crédito disponible de esta tarjeta. Disponible: '+money(available,ccy,2));
- const record={id:old?.id||uuid(),created:old?.created||new Date().toISOString(),...(old?{editedAt:new Date().toISOString()}:{}),type:'card_advance',cardId:c.id,toAccountId:a.id,accountId:'',date:v.date,currency:ccy,advanceNet,advanceFee,advanceFeePct:rate,amount:gross,category:'Deudas e intereses',subcategory:'Comisión de avance de efectivo',note:'Avance de efectivo · '+c.name,fxRateSnapshot:old?.fxRateSnapshot||num(db.settings.fx),reviewed:false};
+ const record={id:old?.id||uuid(),created:old?.created||new Date().toISOString(),...(old?{editedAt:new Date().toISOString()}:{}),type:'card_advance',cardId:c.id,toAccountId:a.id,accountId:'',date:v.date,currency:ccy,advanceNet,advanceFee,advanceFeePct:rate,amount:gross,category:'Deudas e impuestos',subcategory:'Comisión de avance de efectivo',note:'Avance de efectivo · '+c.name,fxRateSnapshot:old?.fxRateSnapshot||num(db.settings.fx),reviewed:false};
  const priorTx=db.transactions.slice(),priorRevisions=(db.txRevisions||[]).slice();
  const submit=form.querySelector('.v900-confirm'),error=form.querySelector('.v900-error');
  form.dataset.v911Saving='1';if(submit)submit.disabled=true;
@@ -21928,7 +21973,7 @@ function vIntelBuildSnapshot(date){
  snap.months=[];
  for(let i=6;i>=0;i--){const d=new Date(Y,M-1-i,1),y=d.getFullYear(),m=d.getMonth()+1,k=y+'-'+String(m).padStart(2,'0');
   let mt={};try{mt=monthlyTotals(y,m)||{}}catch(_){}
-  snap.months.push({ym:k,partial:i===0,income:num(mt.income),expense:num(mt.expense),interest:num(mt.interest),expenseBy:mt.expenseBy||{},incomeBy:mt.incomeBy||{},txCount:txs.reduce((n,x)=>n+(String(x.date||'').startsWith(k)?1:0),0)});}
+  snap.months.push({ym:k,partial:i===0,income:num(mt.income),expense:num(mt.expense),interest:num(mt.interest),expenseBy:mt.expenseBy||{},feesTaxes:Object.entries(mt.expenseSubBy||{}).reduce((a,[k,v])=>{const [category,subcategory]=k.split('||');return category==='Deudas e impuestos'&&!esCostoDeuda({category,subcategory})?a+num(v):a},0),incomeBy:mt.incomeBy||{},txCount:txs.reduce((n,x)=>n+(String(x.date||'').startsWith(k)?1:0),0)});}
  // Cuentas
  snap.accounts=(db.accounts||[]).filter(a=>!hidden(a)).map(a=>{const b=num(getAccountBalance(a));if(a.currency==='USD')snap.hasUsd=true;return {id:a.id,bank:bankOf(a),name:a.name||'Cuenta',ccy:a.currency||'DOP',kind:a.kind||'',balance:b,balanceDop:cvt(b,a.currency||'DOP')}});
  const liquid=snap.accounts.filter(a=>a.kind!=='savings'&&a.kind!=='credit').reduce((s,a)=>s+Math.max(0,a.balanceDop),0);
@@ -22005,7 +22050,7 @@ function vIntelBuildSnapshot(date){
   else if(x.type==='card_refund')snap.ledger.push({d:x.date,a:-a,k:'x',c:x.category||'',l:'devolución',p:'c'});
   else if(x.type==='income')snap.ledger.push({d:x.date,a,k:'i',c:x.category||'',l:String(x.note||'').slice(0,40),p:'a'});
   if(snap.ledger.length>=6000)break;}
- for(const d in extra)snap.ledger.push({d,a:extra[d],k:'x',c:'Deudas e intereses',l:'Intereses y cargos',p:'a'});
+ for(const d in extra)snap.ledger.push({d,a:extra[d],k:'x',c:'Deudas e impuestos',l:'Intereses y cargos',p:'a'});
  return snap;
 }
 function vIntelRun(){
@@ -22140,7 +22185,7 @@ function vIntelEnsure(){
   el.async=false; // Concurrent downloads, ordered execution for the existing dependencies.
   el.src='./src/intelligence/'+file;el.onload=resolve;el.onerror=reject;document.head.appendChild(el);
  });
- const files=['engine.js?v=25','stats.js?v=2','strategy.js?v=10','discovery.js?v=12','ui.js?v=47'];
+ const files=['engine.js?v=26','stats.js?v=2','strategy.js?v=10','discovery.js?v=12','ui.js?v=47'];
  vIntelLoading=Promise.all(files.map(load)).catch(()=>null);
  return vIntelLoading;
 }
@@ -22213,7 +22258,7 @@ window.v953BackToRegistrar=()=>{const group=v953Origin;if(!group)return false;
    if(el.type==='hidden'||el.type==='range'||el.dataset.v953Field||el.closest('.other-studio-amount'))return;const st=el.style;
    if(!(st.getPropertyValue('background')||st.getPropertyValue('background-color')||st.getPropertyValue('border')))return;
    el.dataset.v953Field='1';
-   st.setProperty('background','#fff','important');st.setProperty('border','1px solid #c3cddc','important');st.setProperty('border-radius','12px','important');
+   st.setProperty('background-color','#fff','important');st.setProperty('border','1px solid #c3cddc','important');st.setProperty('border-radius','12px','important');
    st.setProperty('color','#0f172a','important');st.setProperty('-webkit-text-fill-color','#0f172a','important');});
   // Pago de tarjeta: icono decorativo arriba a la derecha (tarjeta en el paso 1, comprobante en la confirmación).
   root.querySelectorAll('form.vop-cardpay .vop-pay-header').forEach(h=>{if(h.querySelector('.v953-pay-art'))return;const a=document.createElement('span');a.className='v953-pay-art';a.setAttribute('aria-hidden','true');
@@ -22491,7 +22536,7 @@ document.addEventListener('click',function(ev){
   btn.addEventListener('click',()=>{if(typeof closeModal==='function')closeModal();else root.innerHTML='';});modal.prepend(btn);
  };
  const watch=new MutationObserver(decorate);watch.observe(root,{childList:true,subtree:false});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&root.querySelector('[role="dialog"]')&&![...root.querySelectorAll('[role="combobox"][aria-expanded="true"],[aria-haspopup="listbox"][aria-expanded="true"]')].some(x=>x.getClientRects().length)){event.preventDefault();if(typeof closeModal==='function')closeModal();else root.innerHTML='';}},true);
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&root.querySelector('[role="dialog"]')&&!root.querySelector('dialog[open]')&&![...root.querySelectorAll('[role="combobox"][aria-expanded="true"],[aria-haspopup="listbox"][aria-expanded="true"]')].some(x=>x.getClientRects().length)){event.preventDefault();if(typeof closeModal==='function')closeModal();else root.innerHTML='';}},true);
  decorate();
 })();
 ;

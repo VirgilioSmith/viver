@@ -14,7 +14,7 @@ let n=0;const ok=(c,m)=>{assert.ok(c,m);n++};const eq=(a,b,m)=>{assert.strictEqu
   const T=window.__T,d=T.dbg(),td=T.fn.today(),ym=td.slice(0,7),bk=d.banks[0]?.id;
   d.accounts=[{id:'A',name:'A',bankId:bk,kind:'checking',currency:'DOP',opening:1000.10,opened:ym+'-01'},{id:'B',name:'B',bankId:bk,kind:'checking',currency:'USD',opening:50.05,opened:ym+'-01'}];
   d.cards=[];d.loans=[];d.certificates=[];d.personalLoans=[];d.recurring=[];d.budgets=[];d.settings.fx=60;
-  const tx=(id,type,o)=>({id,type,date:ym+'-02',created:ym+'-02T12:00:00Z',currency:'DOP',amount:0,category:'Otros gastos',...o});
+  const tx=(id,type,o)=>({id,type,date:ym+'-01',created:ym+'-01T12:00:00Z',currency:'DOP',amount:0,category:'Otros gastos',...o});
   d.transactions=[tx('t1','income',{accountId:'A',amount:2500.35,category:'Salario'}),tx('t2','expense',{accountId:'A',amount:1234.56}),
    tx('t3','expense',{accountId:'A',amount:0.07,paymentTax:0.01,paymentFee:0.02}),
    tx('t4','transfer',{accountId:'A',toAccountId:'B',amount:600,targetAmount:10,transferFee:1.5,fxRate:60,fxRateSnapshot:60}),

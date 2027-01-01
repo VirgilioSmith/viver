@@ -185,7 +185,7 @@
   return make(c,{rule:'fin.interest-cost',engine:'financial',priority:'attention',period:c.last.ym,title:`Pagaste ${fmt(c.last.interest)} en intereses y cargos`,explanation:`Equivale a ${fmtP(r,1)} de tus ingresos de ${monthName(c.last.ym)}. Reducir saldos con mayor tasa es la forma más directa de bajarlo.`,evidence:[['Intereses y cargos',fmt(c.last.interest),'movimientos'],['Ingresos',fmt(c.last.income)]],confidence:.85,action:go('Ver préstamos','loans'),modules:['loans','overview'],magnitude:c.last.interest,fingerprint:c.last.ym});
  });
  rule('fin.fees-taxes','financial',c=>{
-  if(!c.last||c.last.expense<=0)return null;const f=num(c.last.expenseBy['Impuestos y comisiones']);
+  if(!c.last||c.last.expense<=0)return null;const f=num(c.last.feesTaxes);
   const r=pct(f,c.last.expense);if(!(f>0)||r<2.5)return null;
   return make(c,{rule:'fin.fees-taxes',engine:'financial',priority:'info',period:c.last.ym,title:`Impuestos y comisiones sumaron ${fmt(f)}`,explanation:`Son ${fmtP(r,1)} de tus gastos de ${monthName(c.last.ym)}. Agrupar transferencias o usar pago presencial cuando convenga puede reducirlos.`,evidence:[['Impuestos y comisiones',fmt(f)],['Gastos',fmt(c.last.expense)]],confidence:.85,modules:['overview','register'],magnitude:f,fingerprint:c.last.ym,ttl:10});
  });

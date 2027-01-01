@@ -5,7 +5,9 @@ const fs=require('node:fs');
 const path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../../src/app.js'),'utf8');
 const code=source.slice(source.indexOf('function v1301WalletConsumption('),source.indexOf('function v1301WalletRanked('));
-const calculate=new Function('db','cards',`
+const ayuda=source.slice(source.indexOf('const SUB_IMPUESTO='),source.indexOf('function categoriaAlDia(')),clave=source.match(/^const v1292TaxKey=.*$/m)[0];
+const calculate=new Function('db','cards',`${clave}
+${ayuda}
  const today=()=> '2026-11-22',num=x=>Number(x)||0;
  const dateObj=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
  const dateStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -31,7 +33,7 @@ test('consumo neto: compras históricas, suscripciones, cuotas registradas, Appl
   tx('adjustment','adjustment','a','DOP',100),tx('advance','card_advance','a','DOP',100),
   tx('insurance','card_charge','a','DOP',100,'2026-11-01',{chargeKind:'insurance'}),
   tx('renewal','card_charge','a','DOP',100,'2026-11-01',{chargeKind:'renewal'}),
-  tx('fee-legacy','card_charge','a','DOP',100,'2026-11-01',{category:'Deudas e intereses',subcategory:'Comisión'}),
+  tx('fee-legacy','card_charge','a','DOP',100,'2026-11-01',{category:'Deudas e impuestos',subcategory:'Comisión'}),
   tx('future','card_charge','a','DOP',999,'2026-11-23')]};
  const before=JSON.stringify(db),result=calculate(db,cards),first=calculate(db,[a]),second=calculate(db,[b]);
  near(first.totals.DOP,125.1);near(first.totals.USD,10.11);

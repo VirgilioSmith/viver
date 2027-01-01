@@ -21,7 +21,7 @@ const SETUP=()=>{const db=window.__T.dbg();const x=window.__T.x;
  T({type:'card_payment',cardId:'C',accountId:'A',amount:5000,sourceAmount:5000});
  T({type:'transfer',accountId:'A',toAccountId:'B',amount:20000,targetAmount:20000});
  T({type:'adjustment',accountId:'A',amount:30000,category:'Préstamo recibido',note:'Desembolso préstamo L'});
- T({type:'loan_payment',loanId:'L',accountId:'A',amount:4000,sourceAmount:4000,principal:3000,interest:1000,insurance:0,fee:0,paymentKind:'regular',category:'Deudas e intereses'});
+ T({type:'loan_payment',loanId:'L',accountId:'A',amount:4000,sourceAmount:4000,principal:3000,interest:1000,insurance:0,fee:0,paymentKind:'regular',category:'Deudas e impuestos'});
  T({type:'card_refund',cardId:'C',amount:2000,category:'Alimentación'});
  x.v99Invalidate();};
 const READ=()=>{const x=window.__T.x,db=window.__T.dbg(),today=x.today();const mt=x.monthlyTotals(2026,12),w=x.v134WealthSnapshot(today),st=x.cardStatus(db.cards[0],'DOP'),ln=x.loanAccounting(db.loans[0]);

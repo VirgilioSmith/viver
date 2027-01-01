@@ -56,7 +56,7 @@ async function run(browser,{theme,palhex,width=1440,height=900,shot}){
  assert.equal(k[3],'25.2%',`[${tag}] peso sobre ingresos = 22,578 / (80,000 neto + 9,578 retenido) = 26.0%: ${k[3]}`);
  ok(/Gasto reconocido \/ ingreso reconocido/.test(await p.locator('.vexp-kpi-4').innerText()),'texto del KPI');
  const cat=n=>p.locator('.vexp-cat',{hasText:n}).first();
- for(const [c,amt] of [['Impuestos y comisiones',7268],['Mi salud',1677],['Otros gastos',633]]){
+ for(const [c,amt] of [['Deudas e impuestos',7268],['Mi salud',1677],['Otros gastos',633]]){
   const row=cat(c);ok(await row.count()===1,`categoría ${c} presente`);
   assert.equal(num(await row.locator('summary b').innerText()),amt,`[${tag}] ${c} = ${amt}`);
  }
