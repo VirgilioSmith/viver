@@ -229,7 +229,6 @@ test('prioridades: mes vacío → ceros, sin movimientos y ahorro sin configurar
 test('prioridades: solo el SFS de la nómina no cuenta como cuidarse', () => {
   const r = R.prioridadesVida({ ...PV, por: { 'Mi salud': 1677 }, nomina: { 'Mi salud': 1677 }, movimientos: [{ type: 'income', date: '2026-12-05', amount: 1 }] });
   assert.equal(r.filas[0].monto, 0);
-  assert.equal(r.bienestar, 0);
   assert.equal(r.sinMovimientos, false);
   assert.deepEqual(r.frases, [{ tipo: 'neutral' }]);
   /* Salud real + SFS: solo cuenta lo que registró */
@@ -248,7 +247,6 @@ test('prioridades: cada una suma solo lo suyo (regalos y donaciones, experiencia
   assert.equal(exp, 5000);
   assert.equal(inv, 2000);
   assert.equal(r.tecnologia, 800);
-  assert.equal(r.bienestar, 900 + 5000 + 2000);
 });
 test('prioridades: metas opcionales; «Ayudar al prójimo» nunca lleva meta', () => {
   const r = R.prioridadesVida({ ...PV, metas: { salud: 6500, experiencias: 0, invertir: -5, projimo: 3000 } });

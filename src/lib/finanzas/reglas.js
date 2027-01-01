@@ -281,7 +281,6 @@
       { id: 'experiencias', monto: experiencias, meta: meta('experiencias') },
       { id: 'invertir', monto: invertir, meta: meta('invertir') },
     ];
-    const bienestar = rnd(salud + projimo + experiencias + invertir);
     const sinMovimientos = !(movimientos || []).some((t) => t && !t.deleted && String(t.date || '').startsWith(mes)) && !Object.values(por).some((v) => num(v) !== 0);
     const frases = [];
     if (!sinMovimientos) {
@@ -289,7 +288,7 @@
       if (ahorro !== null && ahorro > 0 && ahorro > experiencias * 4) frases.push({ tipo: 'ahorroExperiencias', ahorro, experiencias });
       if (!frases.length) frases.push({ tipo: 'neutral' });
     }
-    return { filas, tecnologia, bienestar, ahorro, ahorroConfigurado: configurado, sinMovimientos, frases };
+    return { filas, tecnologia, ahorro, ahorroConfigurado: configurado, sinMovimientos, frases };
   };
 
   return {

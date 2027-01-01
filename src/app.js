@@ -14475,7 +14475,7 @@ const V105_WIDGETS=[
  {id:'spendingFingerprint',title:'Huella de gastos · 28 días',hint:'Calendario visual de importes registrados, sin contar pagos de tarjetas dos veces'},
  {id:'futureCalendar',title:'Calendario de presión financiera',hint:'Mapa de vencimientos diarios en los próximos 30 días'},
  {id:'priorities',title:'Las cuatro prioridades',hint:'Salud, prójimo, experiencias e inversión en ti: lo que registraste este mes'},
- {id:'lifeMirror',title:'Tu espejo financiero',hint:'Compara tu ahorro y tu consumo con tu bienestar'},
+ {id:'lifeMirror',title:'Tu espejo financiero',hint:'Compara tu ahorro y la tecnología con tus cuatro prioridades'},
 
 ];
 /* V316: cuatro gráficos financieros esenciales, compatibles con preferencias previas.
@@ -14630,14 +14630,14 @@ function v1500PrioritiesWidget(){
 function v1500MirrorSentence(f){
  if(f.tipo==='tecnologiaSalud')return `Has destinado <strong>${money(f.tecnologia)} a tecnología</strong> y ${money(f.salud)} a tu salud. ${f.ultimaSalud?`Tu último gasto en salud fue el ${prettyDate(f.ultimaSalud)}.`:'¿Cuándo fue la última vez que invertiste en cuidarte?'}`;
  if(f.tipo==='ahorroExperiencias')return `Ahorras <strong>${money(f.ahorro)}</strong> y destinas ${money(f.experiencias)} a experiencias. ¿Estás dejando todo lo que quieres vivir para después?`;
- return 'Por ahora tu ahorro, tu tecnología y tu bienestar van sin grandes desequilibrios. ¿Qué más te gustaría hacer por ti?';
+ return 'Por ahora tu ahorro, la tecnología y tus cuatro prioridades van sin grandes desequilibrios. ¿Qué más te gustaría hacer por ti?';
 }
 function v1500MirrorWidget(){
  const d=v1500LifeData();
  const insight=d.sinMovimientos
   ?`<p>Aún no hay movimientos en este mes. <button type="button" class="v1500-inline" data-act="navigate" data-id="register">Registra tus gastos</button> y verás aquí cómo se reparte tu dinero.</p>`
   :d.frases.map(f=>`<p>${v1500MirrorSentence(f)}</p>`).join('');
- const bars=[['Ahorro',d.ahorro],['Tecnología',d.tecnologia],['Tu bienestar',d.bienestar]];
+ const bars=[['Ahorro',d.ahorro],['Tecnología',d.tecnologia],...V1500_LIFE.map((x,i)=>[x.name,d.filas[i].monto])];
  const max=Math.max(1,...bars.map(([,v])=>Math.max(0,Number(v)||0)));
  const lines=bars.map(([name,v],i)=>{
   const pending=i===0&&v===null;

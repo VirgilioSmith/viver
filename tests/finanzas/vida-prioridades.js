@@ -64,7 +64,7 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
     ok(salud === 3500, tag + ' salud sin SFS, con US$ y reembolso: ' + salud);
     ok(projimo === 1699 && inv === 1500, tag + ' prójimo: regalos y donaciones; educación: ' + projimo + '/' + inv);
     ok(exp === 3000 + 250, tag + ' experiencias sin streaming: ' + exp);
-    ok(r.tecnologia === 9000 && r.bienestar === 3500 + 1699 + 3250 + 1500, tag + ' tecnología y bienestar');
+    ok(r.tecnologia === 9000, tag + ' tecnología');
     /* Ahorro: ah +10,000 − 2,500 (retiro a corriente) ; ah→ah2 no cuenta ; us 20 × 59 = 1,180 */
     ok(r.ahorro === 10000 - 2500 + 1180, tag + ' ahorro con retiro, sin traslado entre ahorros y con US$: ' + r.ahorro);
     ok(r.frases.length >= 1 && r.frases.length <= 2 && r.frases[0].tipo === 'tecnologiaSalud' && r.frases[0].ultimaSalud, tag + ' mensaje con la fecha real del último gasto en salud');
@@ -82,14 +82,14 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
         barras: [...pr.querySelectorAll('.v1500-row')].map(r => !!r.querySelector('.v1500-bar')),
         meta: [...pr.querySelectorAll('.v1500-amt small')].map(s => s.innerText),
         titulo: pr.querySelector('h2').innerText, compara: mi.querySelectorAll('.v1500-compare').length,
-        nombres: [...mi.querySelectorAll('.v1500-compare span')].map(s => s.innerText), nota: mi.querySelector('.v1500-note').innerText,
+        nombres: [...mi.querySelectorAll('.v1500-compare span')].map(s => s.innerText), montos: [...mi.querySelectorAll('.v1500-compare b')].slice(-4).map(b => +b.innerText.replace(/\D/g, '')), nota: mi.querySelector('.v1500-note').innerText,
         h: mi.querySelector('h2').innerText, frases: mi.querySelectorAll('.v1500-insight p').length,
         desborde: [pr, mi].some(e => e.scrollWidth > e.clientWidth + 1),
       };
     }, mob);
     ok(dom.filas === 4 && JSON.stringify(dom.barras) === '[true,false,true,false]', tag + ' barras solo con meta y nunca en «prójimo»: ' + JSON.stringify(dom.barras));
     ok(dom.meta.length === 2 && /^de RD\$6,500/.test(dom.meta[0]), tag + ' «de RD$X» solo con meta: ' + dom.meta);
-    ok(dom.compara === 3 && dom.nombres.join() === 'Ahorro,Tecnología,Tu bienestar' && dom.h === '¿Qué estás priorizando?' && dom.frases <= 2 && /no es un gasto/.test(dom.nota), tag + ' espejo: tres barras, título, ≤2 frases y nota');
+    ok(dom.nombres.join() === 'Ahorro,Tecnología,Mi salud,Ayudar al prójimo,Vivir la experiencia,Invertir en mí' && dom.montos.join() === [3500, 1699, 3250, 1500].join() && dom.h === '¿Qué estás priorizando?' && dom.frases <= 2 && /no es un gasto/.test(dom.nota), tag + ' espejo: ahorro, tecnología y las cuatro por su nombre, título, ≤2 frases y nota');
     ok(!dom.desborde, tag + ' sin desborde horizontal');
 
     /* Tocar una fila abre los movimientos del mes de esa prioridad */
