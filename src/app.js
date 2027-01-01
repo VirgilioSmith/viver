@@ -15233,7 +15233,7 @@ function vHorizonPage(){
   <div class="hz-cols">${h.months.map(column).join('')}</div>
   ${cardRows.length?`<details class="hz-earlier" data-hz-cards><summary>Todas las tarjetas · ${cardRows.length}</summary><table class="hz-grid"><thead><tr><th scope="col">Tarjeta</th><th scope="col">Próximo vencimiento pendiente</th><th scope="col">Pagos registrados pendientes</th></tr></thead><tbody>${cardRows.map(({c,amount,dates})=>`<tr data-hz-card="${sanitize(c.id)}"><th scope="row">${sanitize(c.name||'Tarjeta')}${c.archived?' · Archivada':''}</th><td>${dates.length?prettyDate(dates[0]):'Sin pagos'}</td><td class="hz-amt">${fmt(amount)}</td></tr>`).join('')}</tbody></table></details>`:''}
   <footer class="hz-foot"><div class="hz-legend"><span><b class="is-ok">0</b> Cubierto</span><span><b class="is-short">${n(missing)}</b> Dinero por conseguir</span></div>
-  <p class="hz-note">Cada importe corresponde a su vencimiento real y a los movimientos registrados. Liquidez asignable hoy ${vHzMoney(h.liquidity,h.ccy)} · cobros asignables contemplados ${vHzMoney(income,h.ccy)}${h.cash.count?` · compromisos en efectivo por ${vHzMoney(h.cash.cents,h.ccy)}`:""}${h.earlier.count?` · vencimientos anteriores pendientes por ${vHzMoney(h.earlier.cents,h.ccy)}`:""}.</p></footer>
+  <details class="hz-how"><summary>Cómo se calcula</summary><p class="hz-note">Cada importe corresponde a su vencimiento real y a los movimientos registrados. Liquidez asignable hoy ${vHzMoney(h.liquidity,h.ccy)} · cobros asignables contemplados ${vHzMoney(income,h.ccy)}${h.cash.count?` · compromisos en efectivo por ${vHzMoney(h.cash.cents,h.ccy)}`:""}${h.earlier.count?` · vencimientos anteriores pendientes por ${vHzMoney(h.earlier.cents,h.ccy)}`:""}.</p></details></footer>
  </div>`;
 }
 function vHzClose(){document.getElementById('hz-panel')?.remove();vHzLastFocus?.focus?.({preventScroll:true});vHzLastFocus=null}
@@ -21806,7 +21806,7 @@ const G=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
    return `<button type="button" class="vcat-row v920-row" data-v920-open="${esc(k)}|${esc(c)}" data-q="${esc(hay)}"${q&&!hay.includes(q)?' hidden':''}><span class="v1170-ic">${icon(v255TaxonomyIconName(k,c,''))}</span><span class="vcat-main"><strong>${esc(c)}</strong><small>${subs.length} ${subs.length===1?'subcategoría':'subcategorías'}</small></span>${v?`<span class="vcat-bar" aria-hidden="true"><i style="width:${v/total*100}%"></i></span><b class="v920-amt">${money(v)}</b><small class="vcat-pct">${(v/total*100).toFixed(1)}%</small>`:''}${chev}</button>`};
   const group=(title,items,cls)=>items.length?`<section class="vcat-group"><h2>${title}</h2><div class="${cls}">${items.map(row).join('')}</div></section>`:'';
   return {count:cats.length,nsub:cats.reduce((n,[,s])=>n+s.length,0),total,verb:k==='ingreso'?'Recibido':'Gastado',note:used.length?`En ${used.length} ${used.length===1?'categoría':'categorías'}`:'Aún sin movimientos',
-   html:cats.length?group('Con movimientos este mes',used,'vcat-used')+group(used.length?'Sin movimientos este mes':'Tus categorías',idle,'vcat-idle'):'<p class="v911-empty">No hay categorías. Crea la primera con el botón «Nueva categoría».</p>'};
+   html:cats.length?group('Con movimientos este mes',used,'vcat-used')+(used.length&&idle.length?`<section class="vcat-group"><details class="vcat-more"${q?' open':''}><summary><h2>Sin movimientos este mes · ${idle.length}</h2></summary><div class="vcat-idle">${idle.map(row).join('')}</div></details></section>`:group('Tus categorías',idle,'vcat-idle')):'<p class="v911-empty">No hay categorías. Crea la primera con el botón «Nueva categoría».</p>'};
  }
  function pagina(){
   const st=S(),k=st.kind,l=listado(k,st),kpi=(t,v,n)=>`<article class="v911-kpi"><header><h4>${t}</h4></header><b>${v}</b><small>${n}</small></article>`;
@@ -21863,7 +21863,7 @@ const G=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
   if(!(CATALOG[k]?.[c]||[]).includes(nombre)){let cu=db.customCategories.find(x=>x.kind===k&&x.name===c);if(!cu)db.customCategories.push(cu={kind:k,name:c,subcategories:[]});if(!cu.subcategories.includes(nombre))cu.subcategories.push(nombre)}
   refrescar(k,c);toast('Subcategoría añadida.');
  },true);
- document.addEventListener('input',e=>{if(e.target?.id!=='v920-search')return;S().q=e.target.value;const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#v920-list [data-q]').forEach(b=>{b.hidden=!!q&&!b.dataset.q.includes(q)})});
+ document.addEventListener('input',e=>{if(e.target?.id!=='v920-search')return;S().q=e.target.value;const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#v920-list [data-q]').forEach(b=>{b.hidden=!!q&&!b.dataset.q.includes(q)});document.querySelectorAll('#v920-list .vcat-more').forEach(d=>{d.open=!!q})});
  window.v920SaveEmoji=(kind,cat,sub,emoji)=>setEmoji(kind,cat,sub,emoji);
 })();
 

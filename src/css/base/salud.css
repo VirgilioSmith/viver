@@ -104,3 +104,16 @@ html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not
 @media(max-width:790px){
 html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vx-explore .vx2-grid .vx-sec{grid-column:1/-1;margin:14px 2px 0;font-size:20px;font-weight:700;letter-spacing:-.025em}
 }
+/* Categorías recogidas, Suscripciones en una sola lista y la nota de Horizonte bajo demanda. */
+@media(max-width:790px){
+html body #app#app#app#app#app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vcat-more>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;list-style:none;cursor:pointer}
+html body #app#app#app#app#app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vcat-more>summary::-webkit-details-marker{display:none}
+html body #app#app#app#app#app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vcat-more>summary::after{content:"";width:8px;height:8px;margin-right:8px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);opacity:.55}
+html body #app#app#app#app#app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vcat-more[open]>summary::after{transform:rotate(225deg)}
+html body #app#app#app#app#app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .vcat-more>summary h2{margin:0 4px!important;font-size:17px!important;font-weight:600!important}
+html body #app#app#app#app#app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page .hz-how>summary{min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:600;opacity:.75;cursor:pointer}
+html body #app#app#app#app#app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page #v911-list{display:block!important;border-radius:24px;padding:2px 14px!important;background:rgba(255,255,255,.84)!important}
+html body #app#app#app#app#app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page #v911-list>[data-v911-group]{margin:0!important;padding-left:0!important;padding-right:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #app#app#app#app#app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page #v911-list>[data-v911-group]+[data-v911-group]{border-top:1px solid rgba(125,125,150,.2)!important}
+html body:is(.theme-black,.theme-dark) #app#app#app#app#app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7) #page#page #v911-list{background:rgba(28,28,31,.86)!important}
+}
