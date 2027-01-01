@@ -1527,18 +1527,15 @@ function vHorizonteHome(liquid,commitments){
  let until='';
  if(d!==null&&!long){const x=dateObj(today());x.setDate(x.getDate()+d);until=x.toLocaleDateString('es-DO',d<60?{day:'numeric',month:'long'}:{month:'long',year:'numeric'})}
  const lit=d===null?0:Math.min(12,d/30.44);
- const ticks=Array.from({length:12},(_,i)=>`<i style="--f:${Math.max(0,Math.min(1,lit-i)).toFixed(2)}"></i>`).join('');
  const gained=h.daily>0?Math.round(Math.abs(h.net)/h.daily):0;
  const cost=h.next&&h.daily>0?Math.max(1,Math.round(fx(h.next.amount,h.next.currency)/h.daily)):0;
  return `<div class="vive-mobile-home vive-mobile-home-essential vhz">
   ${gastosSomaAviso()}${metasSomaAviso()}
   <header class="vhz-title"><h2>Tu horizonte</h2><button type="button" data-v273-open-personalization="1">Personalizar</button></header>
   <button type="button" class="vhz-sky" data-act="navigate" data-id="patrimony" aria-label="${d===null?'Horizonte sin datos suficientes':'Tu dinero alcanza para '+big+' '+unit}">
-   <span class="vhz-sun" aria-hidden="true"></span>
    <small>${d===null?'Tu horizonte':'Sin un peso más, vives'}</small>
-   <strong>${big}</strong><b>${d===null?'Registra tus gastos de un mes para calcularlo':unit}</b>
+   <span class="vhz-dial" style="--u:${(lit/12*100).toFixed(1)}"><span><strong>${big}</strong><b>${d===null?'Registra un mes de gastos':unit}</b></span></span>
    ${until?`<em>Hasta ${d<60?'el ':''}${sanitize(until)}</em>`:''}
-   <span class="vhz-months" aria-hidden="true">${ticks}</span>
    ${d===null?'':`<span class="vhz-base">${money(h.available)} disponibles · ${money(h.monthly)} al mes</span>`}
   </button>
   <button type="button" class="vhz-line" data-act="navigate" data-id="register"><span>Este mes</span><strong class="${h.net<0?'is-down':'is-up'}">${h.daily>0?(h.net<0?'−':'+')+vDias(gained):money(h.net)}</strong><small>${h.net<0?'Estás gastando más de lo que entra: '+money(-h.net):'Libertad que ganaste: '+money(h.net)+' sin gastar'}</small></button>
