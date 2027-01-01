@@ -94,3 +94,5 @@ html body.theme-black #app#app#app#app#app#app#app#app :is(.v1170-hero,.analytic
 
 /* Iconos dentro de botones: nunca se comprimen (el buscador de Wallet PC mostraba su lupa de 10×19 px) */
 html body #app#app#app#app button>svg,html body #app#app#app#app .btn>svg,html body #app#app#app#app summary>svg{flex:0 0 auto!important;min-width:0}
+/* La variación sobre la tarjeta azul: píldora clara con texto oscuro (antes blanco sobre blanco). */
+html body #app#app#app#app#app#app #page#page .analytic-hero .hero-explainer .v134-change:not(#vk-x){color:#2b2a6e!important;-webkit-text-fill-color:#2b2a6e!important;padding:1px 8px;border-radius:999px;margin-right:6px}

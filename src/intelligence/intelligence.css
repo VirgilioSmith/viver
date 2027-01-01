@@ -131,3 +131,7 @@ html body #app#app#app#app#app#app .vi-strip .vi-more{background:none!important;
 html body #app#app#app .main>.topbar:has(.vi-strip){height:auto!important;min-height:56px!important;align-items:flex-start!important}
 html body #app#app#app .main>.topbar:has(.vi-strip) .topbar-intro{display:block!important}
 
+/* Móvil: la frase se lee entera (hasta dos líneas) en lugar de cortarse con «…». */
+@media(max-width:790px){
+ html body #app#app#app#app#app#app#app .vi-strip .vi-copy strong{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal!important;overflow:hidden;line-height:1.3!important}
+}

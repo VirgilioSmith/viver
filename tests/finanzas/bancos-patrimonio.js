@@ -200,9 +200,8 @@ async function testBanks(browser,width,theme='light'){
     const limit=cards.reduce((s,c)=>s+c.limitDOP+c.limitUSD*rate,0);
     return {debt,percent:limit>0?Math.max(0,debt/limit*100):null};
    },bankId);
-   assert.equal(await root.locator('.vBanks-mobile-utilization strong').innerText(),expected.percent===null?'—':expected.percent.toFixed(1)+'%');
+   assert.equal(await root.locator('.vBanks-mobile-utilization').count(),0);
    assert.equal(await money(root.locator('.vBanks-mobile-tiles [data-id="cards"] strong')),Math.round(expected.debt));
-   if(expected.percent!==null)assert.ok(await root.locator('.vBanks-mobile-utilization .vBanksPc-meter').evaluate((el,percent)=>Math.abs(el.firstElementChild.getBoundingClientRect().width/el.getBoundingClientRect().width*100-Math.min(100,percent))<.6,expected.percent));
   };
   const checkAmounts=()=>root.evaluate(el=>[...el.querySelectorAll('.vBanks-mobile-hero :is(dd,strong,.vBanks-limit-split), .vBanks-mobile-tiles strong, .vBanks-mobile-return strong, .vBanks-return-percent')].every(x=>{
    const r=document.createRange();r.selectNodeContents(x);const a=x.getBoundingClientRect(),b=r.getBoundingClientRect();
@@ -362,7 +361,6 @@ async function testBanks(browser,width,theme='light'){
    if(evidence)await p.screenshot({path:path.join(evidence,`bancos-importes-${width}-${theme}.png`),fullPage:true,animations:'disabled'});
    await p.evaluate(()=>{const t=window.__T,db=t.dbg();db.cards.forEach(c=>{c.limitDOP=0;c.limitUSD=0});t.inv();t.go('banks');});
    await checkUsage(null);
-   assert.equal(await root.locator('.vBanks-mobile-utilization .vBanksPc-meter i').count(),0);
   }
   if(!mobile){
     await p.evaluate(()=>{

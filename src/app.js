@@ -2057,7 +2057,6 @@ function vBanksMobilePosition(f,prior){
  return `<section class="vBanks-mobile-hero" aria-label="Posición bancaria">
   <div class="vBanks-mobile-net"><div><small>Patrimonio neto</small><strong ${vBanksAmountSize(money(f.net))}>${money(f.net)}</strong>${change||'<small class="vBanks-change-empty">Sin comparación mensual disponible</small>'}</div><span class="vBanks-net-art" aria-hidden="true">${art}</span></div>
   <dl style="--ind-chars:${Math.max(...metrics.map(m=>money(m[1]).length))}">${metrics.map(([label,value,glyph],i)=>`<div><dt>${label}</dt><dd ${vBanksAmountSize(money(value))}>${money(value)}</dd><dd class="vBanks-icon-definition" aria-hidden="true"><span class="vBanks-ind-ico">${icon(glyph)}</span></dd>${i===3?`<dd class="vBanks-limit-definition"><small class="vBanks-limit-split">${money(f.limits[0])} · ${money(f.limits[1],'USD')}</small></dd>`:''}</div>`).join('')}</dl>
-  <div class="vBanks-mobile-utilization"><span>Utilización del crédito <strong>${vBanksFlags(f)}</strong></span>${f.usage===null?'<span class="vBanksPc-meter" aria-hidden="true"></span>':vBanksMeter(f.usage)}</div>
  </section>`;
 }
 function vBanksChange(now,previous,isDebt=false){
@@ -2207,7 +2206,6 @@ function vBanksProducts(groups,bankId,f,mobile){
  const tile=([key,label,glyph])=>{const debt=key==='cards'||key==='loans',total=debt?owedTotal:ownTotal,share=total>0?Math.max(0,values[key])/total*100:0;
   return `<button type="button" class="${debt?'is-debt':'is-asset'}" data-act="banksPcProducts" data-id="${key}" aria-pressed="${!!ui.vBanksMobileProducts&&current===key}">${icon(glyph)}<span>${label}</span><small aria-label="${groups[key].length} productos">${groups[key].length}</small><strong ${vBanksAmountSize(money(values[key],'DOP',0))}>${money(values[key],'DOP',0)}</strong><em>${groups[key].length===1?'1 producto':groups[key].length+' productos'} · ${share.toFixed(0)}% ${debt?'de la deuda':'de tus activos'}</em><i aria-hidden="true"><b style="width:${share.toFixed(1)}%"></b></i></button>`;};
  return `<section class="vBanks-mobile-products"><h2><button class="vBanksPc-benefits-link" type="button" data-act="banksMobileProducts" aria-expanded="${!!ui.vBanksMobileProducts}">${icon('layers')}Mis productos ${icon('arrow')}</button></h2>
-  <div class="vBanks-products-totals"><div class="is-asset"><span>Tienes</span><b>${money(ownTotal,'DOP',0)}</b></div><div class="is-debt"><span>Debes</span><b>${money(owedTotal,'DOP',0)}</b></div></div>
   <div class="vBanks-mobile-tiles">${V_BANKS_GROUPS.map(tile).join('')}</div></section>
   ${ui.vBanksMobileProducts&&current==='all'?lanes:''}`;
 }
@@ -22367,7 +22365,7 @@ let vIntelLoading=null,vIntelMountPending=false;
 function vIntelEnsure(){
  if(window.ViveIntelligence&&window.ViveIntelUI)return Promise.resolve();
  if(vIntelLoading)return vIntelLoading;
- const css=document.createElement('link');css.rel='stylesheet';css.href='./src/intelligence/intelligence.css?v=24';document.head.appendChild(css);
+ const css=document.createElement('link');css.rel='stylesheet';css.href='./src/intelligence/intelligence.css?v=25';document.head.appendChild(css);
  const load=file=>new Promise((resolve,reject)=>{
   const el=document.createElement('script');
   el.async=false; // Concurrent downloads, ordered execution for the existing dependencies.
