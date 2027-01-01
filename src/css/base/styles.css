@@ -42516,15 +42516,9 @@ html body #app#app :is(header>div>span,header>div>p,.v318-chart-note,.v266-overl
 @media(min-width:791px){[data-net-banner]{bottom:24px}}
 /* Puntos del wallet: el punto visible conserva 7 px también en Black (la caja de 24 px es solo el área táctil). */
 html body:is(.theme-black,.theme-dark) #app#app#app .v266-wallet .v266-dots.v68-wallet-dots button,html body:is(.theme-black,.theme-dark) #app#app#app .v266-wallet .v266-dots.v68-wallet-dots button.active{background-clip:content-box!important;-webkit-background-clip:content-box!important;border:0!important;box-shadow:none!important;outline-offset:-2px}
-/* Edición de un movimiento con la pantalla nueva: el tipo no se cambia (sin selector de tipo ni «Más operaciones»). */
-html body #modal-root#modal-root#modal-root .v749-layer[data-v749-edit="1"] :is(.v749-segment,.v749-impact){display:none!important}
-/* Edición: la × queda en la línea del título */
-html body #modal-root#modal-root .v749-layer[data-v749-edit="1"] .v749-screen{position:relative}
-html body #modal-root#modal-root .v749-layer[data-v749-edit="1"][data-v749-stage="entry"] .v749-head{position:absolute!important;top:max(12px,env(safe-area-inset-top,0px));right:16px;z-index:2;background:none!important}
-html body #modal-root#modal-root .v749-layer[data-v749-edit="1"][data-v749-stage="entry"] .v749-title{padding-top:12px!important}
-html body #modal-root#modal-root#modal-root .v749-layer[data-v749-edit="1"][data-v749-stage="entry"] .v749-scroll{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:12px!important}
-html body #modal-root#modal-root#modal-root .v749-layer[data-v749-edit="1"][data-v749-stage="entry"] .v749-scroll>*{flex:none!important}
-html body #modal-root#modal-root .v749-layer[data-v749-edit="1"][data-v749-stage="entry"] :is(.v749-title,.v749-subtitle){padding-right:58px!important}
+/* Editar usa la misma pantalla de registrar; solo el tipo queda fijo. */
+html body #modal-root#modal-root .v749-layer[data-v749-edit="1"] .v749-segment button:disabled{opacity:.38;cursor:default}
+html body #modal-root#modal-root .v749-layer .v749-edit-title{flex:1;margin:0;text-align:center;font-size:17px;font-weight:700;color:var(--v749-ink)}
 html body #modal-root#modal-root .v749-layer .v749-fieldline :is([data-v749="source"],[data-v749="destination"]){max-width:none!important}
 /* Selector universal: los productos que la operación no admite se muestran atenuados con su motivo. */
 html body :is(.v789-picker-row,.v787-product-row).is-unavailable{opacity:.55;filter:grayscale(.35);cursor:not-allowed}
@@ -46149,3 +46143,10 @@ html body .v708-detail.v708-detail .v708-detail-lines.v708-detail-lines>.v708-to
 .v708-detail-lines .v708-fecha{position:absolute;inset:0;width:100%;height:100%;min-width:0;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:16px;-webkit-appearance:none;appearance:none}
 .v708-detail-lines .v708-escribe{width:100%;min-width:min(240px,52vw);min-height:40px;padding:6px 10px;border:1px solid var(--vive-theme-color,#7565ee);border-radius:12px;background:var(--surface,transparent);color:inherit;font:inherit;font-size:16px;text-align:right}
 @media(hover:hover){.v708-detail-lines>.v708-toca:hover>svg{opacity:1}}
+html body #modal-root#modal-root .v917-date{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:48px;font-size:14px;font-weight:700;color:var(--v261-ink,#f1f1f1)}
+html body #modal-root#modal-root .v917-date input{width:auto;min-height:44px;border:0!important;background:none!important;box-shadow:none!important;color:inherit!important;font:inherit;font-weight:600;text-align:right}
+@media(max-width:790px){html body #modal-root#modal-root#modal-root#modal-root .v749-layer .v749-screen .v749-fieldline b{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important}}
+html body #modal-root#modal-root#modal-root .v917-kind-choices[hidden]{display:none!important}
+html body #modal-root#modal-root .v917-date span{white-space:nowrap;flex:1 1 auto}html body #modal-root#modal-root .v917-date input{flex:0 0 auto;width:150px!important;padding:0!important}
+html body #modal-root#modal-root#modal-root#modal-root .v749-layer .v749-screen .v749-fieldline :is(#v749Payee,#v749Date){border:0!important;background:none!important;box-shadow:none!important;min-width:0}
+@media(max-width:790px){html body #modal-root#modal-root#modal-root#modal-root .v749-layer .v749-screen .v749-fieldline:has(#v749Payee,#v749Date){display:flex!important;justify-content:space-between}html body #modal-root#modal-root#modal-root#modal-root .v749-layer .v749-screen .v749-fieldline:has(#v749Payee,#v749Date) b{flex:none!important;max-width:none!important;overflow:visible!important}}

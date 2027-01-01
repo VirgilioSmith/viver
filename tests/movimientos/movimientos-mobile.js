@@ -75,7 +75,7 @@ async function scenario(p,s,i,srv){
   }
   await p.locator('[data-v749=source]').click();await chooseProduct(p,'audit-receiver');
   await p.locator('#v749Amount').fill('2500,00');check('Importe nativo ingreso',await p.locator('#v749Amount').getAttribute('inputmode'),'decimal');
-  check('Tres accesos rápidos',await p.locator('[data-v749=quick]').count(),3);check('Campos redundantes eliminados',await p.locator('.v749-fieldline [data-v749=category],.v749-fieldline [data-v749=subcategory],#v749Date').count(),0);
+  check('Tres accesos rápidos',await p.locator('[data-v749=quick]').count(),3);check('Campos redundantes eliminados',await p.locator('.v749-fieldline [data-v749=category],.v749-fieldline [data-v749=subcategory]').count(),0);check('La fecha está a la vista',await p.locator('#v749Date').isVisible(),true);
   await shot(p,'01-nuevo-movimiento');const before=await state(p);await p.locator('[data-v749=continue]').click();await p.locator('[data-v749=confirm]').waitFor();check('Sin bloque duplicado de instrumentos',await p.locator('.v749-review-overlay .v1295-confirm-products').count(),0);await shot(p,'02-confirma-movimiento');await p.locator('[data-v749=confirm]').click();await until(async()=>!(await p.locator('[data-v749=confirm]').count()),'ingreso confirmado');await flush(p);check('Ingreso real guardado',cents((await state(p)).receiver-before.receiver),250000);
   await p.locator('#v156-feedback-layer').waitFor({state:'detached'});
   // Confirm expense and own-account transfer through the same actual native save path.

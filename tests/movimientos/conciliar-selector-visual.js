@@ -76,6 +76,7 @@ async function run() {
   console.log('5. Seleccionar tarjeta sin abrir el formulario antiguo');
   await cardRow.click();
   await picker.locator('.v789-picker-confirm').click();
+  await page.locator('dialog[open] [data-value=saldo]').click();
   assert.equal(await page.locator('#transactionForm').count(), 0);
   assert.equal(await accountForm.count(), 1);
   assert.match(await accountForm.locator('.v-reconcile-account').innerText(), /Visa de prueba/);

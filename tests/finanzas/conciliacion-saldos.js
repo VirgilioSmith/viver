@@ -87,6 +87,7 @@ async function confirm(p){
   check('Icono de Visa reutilizado',await cardChoice.locator('.v869-visa').count(),1);
   await cardChoice.click();
   await picker.locator('.v789-picker-confirm').click();
+  await p.locator('dialog[open] [data-value=saldo]').click();
   check('Tarjeta regresa al formulario automático',await form(p).count(),1);
   check('Tarjeta no abre formulario heredado',await p.locator('#transactionForm').count(),0);
   check('Tarjeta seleccionada',/Visa conciliación/.test(await form(p).locator('.v-reconcile-account').innerText()));
