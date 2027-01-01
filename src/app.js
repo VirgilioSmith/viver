@@ -1490,11 +1490,7 @@ function mobileHome(){
    return `<div class="vive-mobile-due-row v105-mobile-due"><span class="v360-due-symbol" aria-hidden="true">${icon(o.kind==='card'?'card':o.kind==='loan'?'receipt':o.kind==='personal'?'wallet':'cycle')}</span><div><strong title="${sanitize(o.name)}">${sanitize(o.name)}</strong><small>${overdue?'<span class="vive-mobile-late-label">Vencido</span> · ':''}${prettyDate(o.date)} · ${kindName}</small></div><b>${money(o.amount,o.currency)}</b><button type="button" class="v105-pay-mini" data-v105-pay-menu="1" data-kind="${o.kind}" data-ref="${sanitize(o.ref)}" data-ccy="${sanitize(o.ccy||o.currency||'DOP')}" data-due="${sanitize(o.date)}" data-amount="${Number(o.amount)||0}" aria-label="Opciones para pagar ${sanitize(o.name)}">Pagar</button></div>`;
  }).join('');
  if(db.settings.panorama==='horizonte')return vHorizonteHome(liquid,commitments);
- return `<div class="vive-mobile-home vive-mobile-home-essential" data-mobile-experience="${vis?'vision':'claridad'}">
-   <div class="vive-mobile-greeting v51-executive-greeting"><div class="v732-heading-line v1302-home-controls"><label class="v732-period"><span>${sanitize(dateObj((ui.month||today().slice(0,7))+'-01').toLocaleDateString('es-DO',{month:'long',year:'numeric'}))}</span><input id="monthFilter" type="month" value="${sanitize(ui.month||today().slice(0,7))}" aria-label="Período de análisis"></label></div></div>
-   ${gastosSomaAviso()}
-   ${metasSomaAviso()}
-   ${v242BalancePanel}
+ return vSaludHome(liquid,commitments,`${v242BalancePanel}
    ${v412PremiumMobileWidgets()}
    ${v105Config().visible.includes('applePayInbox')&&v5ApplePayPending().length?v7ApplePayMobileWidget():''}
    ${v105CapacityWidget(true)}
@@ -1505,7 +1501,58 @@ function mobileHome(){
    <section data-v105-widget="chart" class="v105-mobile-extra" aria-label="Gráfico de ingresos y egresos"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">EVOLUCIÓN</span><h2>Ingresos y egresos</h2></div></div>${mobileMiniTrend()}</section>
    <section data-v105-widget="people" class="v105-mobile-extra" aria-label="Compromisos entre personas"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">RELACIONES</span><h2>Entre personas</h2></div><button type="button" class="vive-mobile-view-all" data-act="navigate" data-id="personal">Ver relaciones ${icon('up')}</button></div><div class="v105-mobile-people"><span><small>Por cobrar</small><strong>${money(personalTotals().receivable)}</strong></span><span><small>Por devolver</small><strong>${money(personalTotals().payable)}</strong></span></div></section>
    ${v273OverviewExtraWidgets()}
-  </div>`;
+`);
+}
+/* Movimiento día a día del mes, con el mismo criterio que vMonthFlow. */
+function vhDaily(m,kind){
+ const out=Array(31).fill(0),add=(date,v)=>{const d=Number(String(date||'').slice(8,10));if(d>=1&&d<=31)out[d-1]+=v};
+ if(kind!=='expense')for(const x of vIncMonth(m).txs)add(x.t.date,x.a);
+ if(kind!=='income'){const sign=kind==='net'?-1:1,[y,mm]=m.split('-').map(Number);
+  for(const t of db.transactions||[]){if(!String(t.date||'').startsWith(m))continue;add(t.date,sign*Object.values(v102MonthlyTotalsRaw(y,mm,[t],false).expenseBy).reduce((a,v)=>a+num(v),0))}
+  for(const r of v45PayrollHistoricalRows())if(String(r.date||'').startsWith(m)&&r.kind!=='savings'&&r.kind!=='capital')add(r.date,sign*fx(r.amount,r.currency))}
+ let sum=0;return out.map(v=>sum=rnd(sum+v));
+}
+const VH_KINDS=[['expense','Gastos','down'],['income','Ingresos','up'],['net','Ahorro','wallet']];
+function vSaludHome(liquid,commitments,extra){
+ const kind=VH_KINDS.some(k=>k[0]===ui.vhKind)?ui.vhKind:'expense',label=VH_KINDS.find(k=>k[0]===kind)[1];
+ const now=today(),month=v99Period(ui.month),[y,mm]=month.split('-').map(Number),current=month===now.slice(0,7);
+ const length=new Date(y,mm,0).getDate(),day=current?Number(now.slice(8,10)):month<now.slice(0,7)?length:0;
+ const back=n=>{const d=new Date(y,mm-1-n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+ const line=vhDaily(month,kind),past=[1,2,3].map(n=>vhDaily(back(n),kind)).filter(a=>a.some(v=>v!==0));
+ const avg=past.length?Array.from({length},(_,i)=>past.reduce((a,x)=>a+x[i],0)/past.length):[];
+ const value=day?line[day-1]:0,usual=day&&past.length?avg[day-1]:null;
+ const all=[0,...line.slice(0,day),...avg],min=Math.min(...all),max=Math.max(...all,min+1);
+ const px=i=>(i/(length-1)*320).toFixed(1),py=v=>(112-(v-min)/(max-min)*100).toFixed(1);
+ const path=a=>a.map((v,i)=>(i?'L':'M')+px(i)+' '+py(v)).join(' ');
+ const noun=kind==='expense'?'gastos':kind==='income'?'ingresos':'ahorro';
+ const diff=usual===null?0:value-usual,same=usual!==null&&Math.abs(diff)<=Math.max(1,Math.abs(usual)*.05);
+ const story=usual===null?'Con un mes anterior registrado podrás compararte.':same?'Vas como de costumbre a esta fecha.':kind==='net'?(diff>0?'Llevas más ahorro que de costumbre a esta fecha.':'Llevas menos ahorro que de costumbre a esta fecha.'):`Llevas ${diff>0?'más':'menos'} ${noun} que de costumbre a esta fecha.`;
+ const dir=usual===null?null:same?0:diff>0?1:-1;
+ const headline=dir===null?'Tu mes en marcha':{expense:['Vas gastando menos','Tu gasto va a su ritmo','Estás gastando más'],income:['Ha entrado menos','Tus ingresos van como siempre','Ha entrado más dinero'],net:['Estás ahorrando menos','Tu ahorro va estable','Estás ahorrando más']}[kind][dir+1];
+ const pick=m=>{const f=vMonthFlow(m);return kind==='expense'?f.expense:kind==='income'?f.income:f.net};
+ const months=[6,5,4,3,2,1,0].map(n=>{const m=back(n),d=dateObj(m+'-01');return {m,v:num(pick(m)),l:d.toLocaleDateString('es-DO',{month:'short'}).replace('.','').slice(0,3),name:d.toLocaleDateString('es-DO',{month:'long'})}});
+ const top=Math.max(1,...months.map(x=>Math.abs(x.v)));
+ const flow=vMonthFlow(month),totals={expense:flow.expense,income:flow.income,net:flow.net};
+ const ring=id=>{const base=id==='expense'?flow.income:id==='income'?Math.max(...months.map(x=>num(vFlowIncomeMonth(x.m))),1):flow.income,v=id==='income'?flow.income:id==='expense'?flow.expense:Math.max(0,flow.net);return base>0?Math.max(0,Math.min(100,Math.round(v/base*100))):0};
+ const debt=totalCardDebt()+totalLoanDebt()+personalTotals().payable;
+ const h=vHorizonte(liquid,commitments),alcanza=h.days===null?'—':h.days>=3653?'+10 años':h.days<60?vDias(h.days):Math.floor(h.days/30.44)+' meses';
+ const stat=(page,t,v,foot)=>`<button type="button" class="vsa-stat" data-act="navigate" data-id="${page}"><span>${t} <i aria-hidden="true">›</i></span><strong>${v}</strong><small>${foot}</small></button>`;
+ return `<div class="vive-mobile-home vive-mobile-home-essential vsa">
+  <div class="vive-mobile-greeting v51-executive-greeting"><div class="v732-heading-line v1302-home-controls"><label class="v732-period"><span>${sanitize(dateObj(month+'-01').toLocaleDateString('es-DO',{month:'long',year:'numeric'}))}</span><input id="monthFilter" type="month" value="${sanitize(month)}" aria-label="Período de análisis"></label></div></div>
+  ${gastosSomaAviso()}${metasSomaAviso()}
+  <div class="vsa-chips" role="group" aria-label="Qué quieres ver">${VH_KINDS.map(([id,t,g])=>`<button type="button" data-vhk="${id}" aria-pressed="${id===kind}"><b class="vsa-ring" style="--p:${ring(id)}" aria-hidden="true">${icon(g)}</b><span><small>${t}</small><strong>${money(totals[id])}</strong></span></button>`).join('')}</div>
+  <header class="vsa-head"><h2>${headline}</h2><p>${story}</p></header>
+  <section class="vsa-day" aria-label="${label} frente a tu promedio">
+   <div class="vsa-pair"><div class="is-now"><small>${current?'Hasta hoy':'En el mes'}</small><strong>${day?money(value):'—'}</strong></div><div><small>Promedio a esta fecha</small><strong>${usual===null?'—':money(usual)}</strong></div></div>
+   <div class="vsa-chart"><svg viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">${avg.length?`<path class="vsa-avg" d="${path(avg)}"/>`:''}${day>1?`<path class="vsa-now" d="${path(line.slice(0,day))}"/>`:''}</svg>${day?`<i class="vsa-dot" style="left:${(day-1)/(length-1)*100}%;top:${py(value)/1.2}%"></i>`:''}</div>
+   <div class="vsa-axis" aria-hidden="true"><span>1</span><span>${Math.ceil(length/2)}</span><span>${length}</span></div>
+  </section>
+  <section class="vsa-story" aria-label="${label} por mes"><h2>Mes a mes</h2>
+   <div class="vsa-bars">${months.map(x=>`<span class="${x.m===month?'is-on':''}${x.v<0?' is-neg':''}" title="${sanitize(x.name)}: ${money(x.v)}" aria-label="${sanitize(x.name)}: ${money(x.v)}" role="img"><i style="height:${Math.max(4,Math.round(Math.abs(x.v)/top*100))}%"></i><small>${sanitize(x.l)}</small></span>`).join('')}</div>
+   <div class="vsa-stats">${stat('patrimony','Disponible',money(liquid),'En tus cuentas')}${stat('pressure','Compromisos',money(v99MonthCommitments().total),'Del mes')}${stat('pressure','Deudas',money(debt),'Total pendiente')}${stat('patrimony','Te alcanza',alcanza,h.days===null?'Falta historial':'Sin ingresos nuevos')}</div>
+  </section>
+  ${extra}
+ </div>`;
 }
 /* Panorama «Horizonte»: el dinero contado en tiempo. Solo lee cifras existentes. */
 function vHorizonte(liquid,commitments){
@@ -17864,12 +17911,13 @@ function vPzRow(id,on,i,n){
 function vPersonalizePage(){
  const cfg=v105Config(),vis=new Set(cfg.visible),ids=vPzIds(cfg),on=ids.filter(id=>vis.has(id)),off=ids.filter(id=>!vis.has(id));
  return `<div class="vpz" aria-label="Personalización de viver"><header class="vpz-head"><button type="button" class="vpz-back" data-v296-back="1">${icon('arrow')}<span>Inicio</span></button><h1>Personaliza tu Inicio</h1><p>Decide qué ves y en qué orden.</p></header>
- <section class="vpz-sec vpz-pan" aria-label="Tu panorama"><h2>Tu panorama</h2><div role="group">${[['completo','Completo','Todas tus secciones'],['horizonte','Horizonte','Tu dinero contado en tiempo']].map(([id,t,h])=>`<button type="button" data-vpan="${id}" aria-pressed="${(db.settings.panorama||'completo')===id}"><strong>${t}</strong><small>${h}</small></button>`).join('')}</div></section>
+ <section class="vpz-sec vpz-pan" aria-label="Tu panorama"><h2>Tu panorama</h2><div role="group">${[['completo','Completo','Gráficas y todas tus secciones'],['horizonte','Horizonte','Tu dinero contado en tiempo']].map(([id,t,h])=>`<button type="button" data-vpan="${id}" aria-pressed="${(db.settings.panorama||'completo')===id}"><strong>${t}</strong><small>${h}</small></button>`).join('')}</div></section>
  <div class="vpz-sum"><b>${on.length}<small> de ${ids.length}</small></b><span>secciones en tu Inicio</span><i class="vpz-map" aria-hidden="true">${ids.map((id,i)=>`<u class="${i<on.length?'is-on':''}"></u>`).join('')}</i></div>
  <section class="vpz-sec" aria-label="En tu Inicio"><h2>En tu Inicio</h2>${on.length?`<ul class="vpz-list" data-vpz-list="1">${on.map((id,i)=>vPzRow(id,true,i,on.length)).join('')}</ul>`:'<p class="vpz-empty">No hay secciones visibles. Activa alguna de abajo.</p>'}</section>
  ${off.length?`<section class="vpz-sec" aria-label="Ocultas"><h2>Ocultas</h2><ul class="vpz-list">${off.map(id=>vPzRow(id,false)).join('')}</ul></section>`:''}</div>`;
 }
 document.addEventListener('click',e=>{
+ const k=e.target.closest?.('[data-vhk]');if(k){ui.vhKind=k.dataset.vhk;render();document.querySelector(`[data-vhk="${ui.vhKind}"]`)?.focus({preventScroll:true});return}
  const b=e.target.closest?.('[data-vpan]');if(!b)return;
  const prior=db.settings.panorama;db.settings.panorama=b.dataset.vpan;
  if(persist()===false){db.settings.panorama=prior;toast('No se pudo guardar. Comprueba la conexión.')}

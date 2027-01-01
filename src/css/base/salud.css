@@ -1,0 +1,62 @@
+/* Línea «Salud», faceta Inicio: píldoras con anillo, titular y tarjetas claras. */
+@media(max-width:790px){
+html body #app#app#app#app .vsa{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+html body #app#app#app#app .vsa button{font:inherit;color:inherit;border:0;cursor:pointer;box-shadow:none;text-align:left}
+html body #app#app#app#app .vsa .vsa-chips{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:2px 4px}
+html body #app#app#app#app .vsa .vsa-chips button{flex:1 0 auto;display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 14px;border-radius:18px;background:rgba(127,119,190,.1);border:1.5px solid transparent}
+html body #app#app#app#app .vsa .vsa-chips button[aria-pressed="true"]{border-color:var(--c,var(--accent,#514caf));background:color-mix(in srgb,var(--c,var(--accent,#514caf)) 16%,transparent)}
+html body #app#app#app#app .vsa .vsa-chips svg{width:22px;height:22px;color:var(--c,var(--accent,#514caf))}
+html body #app#app#app#app .vsa .vsa-chips span{display:grid}
+html body #app#app#app#app .vsa .vsa-chips small{font-size:12px;opacity:.72}
+html body #app#app#app#app .vsa .vsa-chips strong{font-size:15px;white-space:nowrap}
+html body #app#app#app#app .vsa .vsa-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html body #app#app#app#app .vsa .vsa-pair small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+html body #app#app#app#app .vsa .vsa-pair strong{display:block;font-size:clamp(22px,7.4vw,32px);letter-spacing:-.04em;white-space:nowrap;opacity:.55}
+html body #app#app#app#app .vsa .vsa-pair .is-now :is(small,strong){color:var(--c,var(--accent,#514caf));opacity:1}
+html body #app#app#app#app .vsa .vsa-chart{position:relative;height:130px;margin-top:14px}
+html body #app#app#app#app .vsa .vsa-chart svg{width:100%;height:100%;overflow:visible}
+html body #app#app#app#app .vsa .vsa-chart path{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+html body #app#app#app#app .vsa .vsa-chart .vsa-avg{stroke:rgba(127,124,150,.38)}
+html body #app#app#app#app .vsa .vsa-chart .vsa-now{stroke:var(--c,var(--accent,#514caf))}
+html body #app#app#app#app .vsa .vsa-dot{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--c,var(--accent,#514caf));box-shadow:0 0 0 4px color-mix(in srgb,var(--c,var(--accent,#514caf)) 22%,transparent)}
+html body #app#app#app#app .vsa .vsa-axis{display:flex;justify-content:space-between;margin-top:8px;padding-top:6px;border-top:2px dotted rgba(127,124,150,.35);font-size:11px;opacity:.65}
+html body #app#app#app#app .vsa .vsa-story h2{margin:0;font-size:28px;letter-spacing:-.03em}
+html body #app#app#app#app .vsa .vsa-story p{margin:6px 0 18px;font-size:16px;line-height:1.4;opacity:.72}
+html body #app#app#app#app .vsa .vsa-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;height:150px}
+html body #app#app#app#app .vsa .vsa-bars span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}
+html body #app#app#app#app .vsa .vsa-bars i{width:100%;border-radius:9px;background:color-mix(in srgb,var(--c,var(--accent,#514caf)) 38%,transparent)}
+html body #app#app#app#app .vsa .vsa-bars .is-on i{background:var(--c,var(--accent,#514caf))}
+html body #app#app#app#app .vsa .vsa-bars .is-neg i{background:rgba(201,36,63,.55)}
+html body #app#app#app#app .vsa .vsa-bars small{font-size:11px;text-transform:capitalize;opacity:.65}
+html body #app#app#app#app .vsa .vsa-bars .is-on small{opacity:1;font-weight:700}
+html body #app#app#app#app .vsa .vsa-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:24px}
+html body #app#app#app#app .vsa .vsa-stat{display:grid;gap:2px;padding:0;background:none;min-width:0}
+html body #app#app#app#app .vsa .vsa-stat span{font-size:14px;font-weight:600;color:var(--c,var(--accent,#514caf))}
+html body #app#app#app#app .vsa .vsa-stat span i{font-style:normal;opacity:.6}
+html body #app#app#app#app .vsa .vsa-stat strong{font-size:21px;letter-spacing:-.02em;white-space:nowrap}
+html body #app#app#app#app .vsa .vsa-stat small{font-size:12px;opacity:.65}
+html body #app#app#app#app .vsa .vsa-all{min-height:48px;border-radius:16px;background:rgba(127,119,190,.12);text-align:center;font-size:14px;font-weight:600}
+html body:is(.theme-dark,.theme-black) #app#app#app#app .vsa :is(.vsa-pair .is-now *,.vsa-stat span,.vsa-chips svg){color:color-mix(in srgb,var(--c,var(--accent,#514caf)) 45%,#fff)}
+html body:is(.theme-dark,.theme-black) #app#app#app#app .vsa .vsa-chart .vsa-now{stroke:color-mix(in srgb,var(--c,var(--accent,#514caf)) 55%,#fff)}
+html body:is(.theme-dark,.theme-black) #app#app#app#app .vsa :is(.vsa-dot,.vsa-bars .is-on i){background:color-mix(in srgb,var(--c,var(--accent,#514caf)) 55%,#fff)}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) .vsa{--c:var(--accent,#514caf)}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) [data-v105-widget="commitments"]{--c:#c9560f}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) [data-v105-widget="payments"]{--c:#c9243f}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) [data-v105-widget="people"]{--c:#2f66cc}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) [data-v105-widget="chart"]{--c:#12835a}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) :is(.vsa>[data-v105-widget],.vsa>section:not([class*="vsa-"])){background:rgba(255,255,255,.84)!important;border:0!important;border-radius:24px!important;box-shadow:none!important;backdrop-filter:none!important}
+html body:is(.theme-dark,.theme-black) #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) :is(.vsa>[data-v105-widget],.vsa>section:not([class*="vsa-"])){background:rgba(28,28,31,.86)!important}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) :is(.vsa>[data-v105-widget],.vsa>section:not([class*="vsa-"])) .vive-mobile-eyebrow{color:var(--c)!important;-webkit-text-fill-color:var(--c)!important}
+html body:is(.theme-dark,.theme-black) #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) :is(.vsa>[data-v105-widget],.vsa>section:not([class*="vsa-"])) .vive-mobile-eyebrow{color:color-mix(in srgb,var(--c) 50%,#fff)!important;-webkit-text-fill-color:color-mix(in srgb,var(--c) 50%,#fff)!important}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) :is(.vsa>[data-v105-widget],.vsa>section:not([class*="vsa-"])) h2{font-size:22px!important;letter-spacing:-.03em!important}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) .vsa{gap:22px}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) .vsa .vsa-chips button{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 10px -6px rgba(40,35,90,.35);border-radius:20px;padding:10px 16px 10px 10px}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) .vsa .vsa-chips button[aria-pressed="true"]{background:#fff!important;border-color:#fff!important;box-shadow:0 8px 20px -10px rgba(40,35,90,.45)!important}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) .vsa .vsa-ring:not(#r1):not(#r2){display:grid!important;place-items:center!important;flex:none!important;width:40px!important;height:40px!important;border-radius:50%!important;background:radial-gradient(circle,#fff 58%,transparent 60%),conic-gradient(var(--c,var(--accent,#514caf)) calc(var(--p)*1%),rgba(127,124,150,.2) 0)!important}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) .vsa .vsa-ring svg{width:17px;height:17px}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) .vsa .vsa-head h2{margin:0;font-size:clamp(26px,8vw,32px);line-height:1.12;letter-spacing:-.03em}
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) .vsa .vsa-head p{margin:8px 0 0;font-size:17px;line-height:1.4;opacity:.62}
+html body:is(.theme-dark,.theme-black) #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) .vsa .vsa-chips button{background:rgba(44,44,48,.7);border-color:rgba(255,255,255,.08)}
+html body:is(.theme-dark,.theme-black) #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) .vsa .vsa-chips button[aria-pressed="true"]{background:#3a3a40!important;border-color:rgba(255,255,255,.18)!important}
+html body:is(.theme-dark,.theme-black) #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) .vsa .vsa-ring:not(#r1):not(#r2){background:radial-gradient(circle,#1c1c1f 58%,transparent 60%),conic-gradient(color-mix(in srgb,var(--accent,#514caf) 55%,#fff) calc(var(--p)*1%),rgba(255,255,255,.14) 0)!important}
+}
