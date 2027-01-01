@@ -3861,10 +3861,14 @@ function vMovMobile(tr,categories){
   list+=`<button type="button" class="vmov-row" data-act="v6WalletTransactionDetail" data-id="${sanitize(String(t.id))}"><span class="vmov-icon${good?' is-in':''}">${icon(movementRowGlyph(t))}</span><span class="vmov-copy"><strong>${sanitize(title)} ${v213ApplePayBadge(t)}</strong><small>${sanitize([category&&category!==title?category:TRANSL[t.type]||'',product].filter(Boolean).join(' · '))}</small></span><span class="vmov-side"><b class="${good?'positive':''}">${txDisplay(t)}</b>${v265BalanceHTML(t,'mobile')}</span></button>`+v143CostMobile(t);
  }
  return `<section class="ledger-world section vmov" id="ledger-world"><header class="vflow-title"><div class="vflow-title-t"><h1 data-vi-title>Movimientos</h1></div></header>
+ ${active||ui.search?'':vMovKpi()}
  <div class="vmov-search">${icon('search')}<input type="search" id="searchTx" aria-label="Buscar movimiento" placeholder="Comercio, categoría, concepto…" value="${sanitize(ui.search)}"></div>
  <details class="vmov-filters" ${ui.vmovFilters?'open':''}><summary>${icon('analytics')}<span>Filtros${active?` · ${active}`:''}</span><small>${tr.length} ${tr.length===1?'movimiento':'movimientos'}</small></summary><div class="vmov-grid">${filters}</div><div class="vmov-tools"><button type="button" data-act="ledgerClear" ${active||ui.search?'':'disabled'}>Limpiar</button><button type="button" data-act="csv" title="Exportar movimientos filtrados a CSV">${icon('download')} Exportar CSV</button></div></details>
  <div class="vmov-list">${list||'<div class="empty">No hay movimientos con estos filtros.</div>'}${tr.length>limit?`<button type="button" class="v51-ledger-more" data-act="v51LedgerMore">Ver más · ${tr.length-limit} restantes</button>`:''}</div>${v51RemovedMovementsPanel()}</section>`;
 }
+function vMovKpi(){const m=today().slice(0,7),name=new Date(m+'-15T12:00:00').toLocaleDateString('es-DO',{month:'long'});
+ const cell=(page,label,value)=>`<button type="button" data-act="navigate" data-id="${page}"><span>${label}</span><strong>${money(value)}</strong></button>`;
+ return `<div class="vmov-kpi" role="group" aria-label="Ingresos y gastos de ${name}">${cell('income','Ingresos de '+name,vFlowIncomeMonth(m))}${cell('expenses','Gastos de '+name,vExpMonth(m).total)}</div>`}
 document.addEventListener('toggle',e=>{if(e.target?.matches?.('.vmov-filters'))ui.vmovFilters=e.target.open},true);
 function transactions(embedded=false,resultsOnly=false){let tr=vLedgerVisibleTransactions();
 const v361Cats=[...new Set([...(db.transactions||[]).map(t=>t.category)].map(x=>String(x||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
