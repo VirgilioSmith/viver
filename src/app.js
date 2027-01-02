@@ -1489,7 +1489,7 @@ function mobileHome(){
    const kindName=o.kind==='card'?'Tarjeta':o.kind==='loan'?'Préstamo':o.kind==='personal'?'Entre personas':'Suscripción';
    return `<div class="vive-mobile-due-row v105-mobile-due"><span class="v360-due-symbol" aria-hidden="true">${icon(o.kind==='card'?'card':o.kind==='loan'?'receipt':o.kind==='personal'?'wallet':'cycle')}</span><div><strong title="${sanitize(o.name)}">${sanitize(o.name)}</strong><small>${overdue?'<span class="vive-mobile-late-label">Vencido</span> · ':''}${prettyDate(o.date)} · ${kindName}</small></div><b>${money(o.amount,o.currency)}</b><button type="button" class="v105-pay-mini" data-v105-pay-menu="1" data-kind="${o.kind}" data-ref="${sanitize(o.ref)}" data-ccy="${sanitize(o.ccy||o.currency||'DOP')}" data-due="${sanitize(o.date)}" data-amount="${Number(o.amount)||0}" aria-label="Opciones para pagar ${sanitize(o.name)}">Pagar</button></div>`;
  }).join('');
- if(db.settings.panorama==='horizonte')return vHorizonteHome(liquid,commitments,`<section class="vive-mobile-dues" aria-label="Próximos pagos"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">TU CALENDARIO</span><h2>Próximos pagos</h2></div><button type="button" class="vive-mobile-view-all" data-act="navigate" data-id="pressure">Ver todos ${icon('up')}</button></div>${paymentsHtml||'<p class="vive-mobile-empty-dues">No tienes pagos pendientes registrados.</p>'}</section>`);
+ if(db.settings.panorama==='horizonte')return vHorizonteHome(liquid,commitments);
  return `<div class="vive-mobile-home vive-mobile-home-essential vsa vsa-full" data-mobile-experience="${vis?'vision':'claridad'}">
    <div class="vive-mobile-greeting v51-executive-greeting"><div class="v732-heading-line v1302-home-controls"><label class="v732-period"><span>${sanitize(dateObj((ui.month||today().slice(0,7))+'-01').toLocaleDateString('es-DO',{month:'long',year:'numeric'}))}</span><input id="monthFilter" type="month" value="${sanitize(ui.month||today().slice(0,7))}" aria-label="Período de análisis"></label></div></div>
    ${gastosSomaAviso()}
@@ -1517,7 +1517,17 @@ function vhDaily(m,kind){
  let sum=0;return out.map(v=>sum=rnd(sum+v));
 }
 const VH_KINDS=[['expense','Gastos','down'],['income','Ingresos','up'],['net','Ahorro','wallet']];
-function vHorizonteHome(liquid,commitments,extra){
+/* Radar de 30 días de la vista Horizonte: mismos tramos que el Radar de vencimientos; tocar uno abre su desglose. */
+function vHorizonteRadar(){
+ const events=(v119Baseline(30).events||[]).filter(e=>e.type==='expense'&&e.amount>0);
+ const tramos=[[0,7,'0–7 días'],[8,15,'8–15 días'],[16,30,'16–30 días']].map(([a,b,label])=>{const from=v119DateAfter(a),end=v119DateAfter(b),arr=events.filter(e=>e.date>=from&&e.date<=end);return {label,total:arr.reduce((t,e)=>t+e.amount,0),count:arr.length}});
+ const total=tramos.reduce((a,t)=>a+t.total,0),max=Math.max(1,...tramos.map(t=>t.total));
+ return `<section class="vsa-story vsa-radar" aria-label="Radar de vencimientos de los próximos 30 días">
+   <div class="vsa-radar-cap"><span>Próximos 30 días</span><strong>${money(total)}</strong></div>
+   <div class="vsa-due" role="group" aria-label="Vencimientos por tramo">${tramos.map((d,i)=>`<div class="vsa-due-col${i===0?' is-urgent':''}" data-v1126-bucket="${i}" role="button" tabindex="0" aria-label="${d.label}: ${money(d.total)}, ${d.count} ${d.count===1?'cargo':'cargos'}. Ver desglose"><i style="height:${d.total>0?Math.max(6,Math.round(100*d.total/max)):3}%"></i><small>${d.label}</small><b>${money(d.total)}</b></div>`).join('')}</div>
+  </section>`;
+}
+function vHorizonteHome(liquid,commitments){
  const kind=VH_KINDS.some(k=>k[0]===ui.vhKind)?ui.vhKind:'expense',label=VH_KINDS.find(k=>k[0]===kind)[1];
  const now=today(),month=v99Period(ui.month),[y,mm]=month.split('-').map(Number),current=month===now.slice(0,7);
  const length=new Date(y,mm,0).getDate(),day=current?Number(now.slice(8,10)):month<now.slice(0,7)?length:0;
@@ -1535,7 +1545,6 @@ function vHorizonteHome(liquid,commitments,extra){
  const headline=dir===null?'Tu mes en marcha':{expense:['Vas gastando menos','Tu gasto va a su ritmo','Estás gastando más'],income:['Ha entrado menos','Tus ingresos van como siempre','Ha entrado más dinero'],net:['Estás ahorrando menos','Tu ahorro va estable','Estás ahorrando más']}[kind][dir+1];
  const pick=m=>{const f=vMonthFlow(m);return kind==='expense'?f.expense:kind==='income'?f.income:f.net};
  const months=[6,5,4,3,2,1,0].map(n=>{const m=back(n),d=dateObj(m+'-01');return {m,v:num(pick(m)),l:d.toLocaleDateString('es-DO',{month:'short'}).replace('.','').slice(0,3),name:d.toLocaleDateString('es-DO',{month:'long'})}});
- const top=Math.max(1,...months.map(x=>Math.abs(x.v)));
  const flow=vMonthFlow(month),totals={expense:flow.expense,income:flow.income,net:flow.net};
  const ring=id=>{const base=id==='expense'?flow.income:id==='income'?Math.max(...months.map(x=>num(vFlowIncomeMonth(x.m))),1):flow.income,v=id==='income'?flow.income:id==='expense'?flow.expense:Math.max(0,flow.net);return base>0?Math.max(0,Math.min(100,Math.round(v/base*100))):0};
  const debt=totalCardDebt()+totalLoanDebt()+personalTotals().payable;
@@ -1544,7 +1553,7 @@ function vHorizonteHome(liquid,commitments,extra){
  return `<div class="vive-mobile-home vive-mobile-home-essential vsa vsa-view">
   <div class="vive-mobile-greeting v51-executive-greeting"><div class="v732-heading-line v1302-home-controls"><label class="v732-period"><span>${sanitize(dateObj(month+'-01').toLocaleDateString('es-DO',{month:'long',year:'numeric'}))}</span><input id="monthFilter" type="month" value="${sanitize(month)}" aria-label="Período de análisis"></label></div></div>
   ${gastosSomaAviso()}${metasSomaAviso()}
-  <header class="vsa-title"><h2>Tu horizonte</h2><button type="button" data-v273-open-personalization="1">Personalizar</button></header>
+  <header class="v985-title"><h2>Tu horizonte</h2><button type="button" class="v273-personalize-link" data-v273-open-personalization="1" aria-label="Personalizar estilo y secciones del Resumen"><span class="v309-personalize-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="8" height="8" rx="2"/><rect x="13.5" y="2.5" width="8" height="5.5" rx="1.6"/><rect x="2.5" y="13.5" width="8" height="8" rx="2"/><rect x="13.5" y="10.5" width="8" height="11" rx="2"/></svg></span>Personalizar</button></header>
   <div class="vsa-chips" role="group" aria-label="Qué quieres ver">${VH_KINDS.map(([id,t,g])=>`<button type="button" data-vhk="${id}" aria-pressed="${id===kind}"><b class="vsa-ring" style="--p:${ring(id)}" aria-hidden="true">${icon(g)}</b><span><small>${t}</small><strong>${money(totals[id])}</strong></span></button>`).join('')}</div>
   <header class="vsa-head"><h2>${headline}</h2><p>${story}</p></header>
   <section class="vsa-day" aria-label="${label} frente a tu promedio">
@@ -1552,11 +1561,10 @@ function vHorizonteHome(liquid,commitments,extra){
    <div class="vsa-chart"><svg viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">${avg.length?`<path class="vsa-avg" d="${path(avg)}"/>`:''}${day>1?`<path class="vsa-now" d="${path(line.slice(0,day))}"/>`:''}</svg>${day?`<i class="vsa-dot" style="left:${(day-1)/(length-1)*100}%;top:${py(value)/1.2}%"></i>`:''}</div>
    <div class="vsa-axis" aria-hidden="true"><span>1</span><span>${Math.ceil(length/2)}</span><span>${length}</span></div>
   </section>
-  <section class="vsa-story" aria-label="${label} por mes"><h2>Mes a mes</h2>
-   <div class="vsa-bars">${months.map(x=>`<span class="${x.m===month?'is-on':''}${x.v<0?' is-neg':''}" title="${sanitize(x.name)}: ${money(x.v)}" aria-label="${sanitize(x.name)}: ${money(x.v)}" role="img"><i style="height:${Math.max(4,Math.round(Math.abs(x.v)/top*100))}%"></i><small>${sanitize(x.l)}</small></span>`).join('')}</div>
+  ${vHorizonteRadar()}
+  <section class="vsa-story" aria-label="Tus cifras clave">
    <div class="vsa-stats">${stat('patrimony','Disponible',money(liquid),'En tus cuentas')}${stat('pressure','Compromisos',money(v99MonthCommitments().total),'Del mes')}${stat('pressure','Deudas',money(debt),'Total pendiente')}${stat('patrimony','Te alcanza',alcanza,h.days===null?'Falta historial':'Sin ingresos nuevos')}</div>
   </section>
-  ${extra}
  </div>`;
 }
 /* Panorama «Horizonte»: el dinero contado en tiempo. Solo lee cifras existentes. */
