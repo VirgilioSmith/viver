@@ -5180,31 +5180,13 @@ function v187CompositionChart(items,total,variant){
 /* Tendencia de patrimonio: una sola línea con los últimos 12 cierres (termina en el mes elegido). Nada de futuros ni de dos años encimados. */
 /* Cifras de la tendencia, redondeadas: $1.7M, $838K. */
 const cifraRedonda=v=>{const a=Math.abs(v),sign=v<0?'−':'';return sign+(a>=999500?(Math.round(a/1e5)/10).toString()+'M':a>=1e3?Math.round(a/1e3)+'K':String(Math.round(a)))};
-function vPatTrend(){
- const data=v187HistoricRange('12').slice(-12).filter(x=>Number.isFinite(x.net));
- if(!data.length)return {data,html:'<p class="vpm-empty">Todavía no hay cierres para dibujar la línea.</p>'};
- const first=data[0],last=data.at(-1);
- const mes=p=>{const t=dateObj(p+'-01').toLocaleDateString('es-DO',{month:'short'}).replace('.','').slice(0,3);return t.charAt(0).toUpperCase()+t.slice(1)+' '+p.slice(2,4)};
- if(data.length<2)return {data,mes,html:'<p class="vpm-empty">Con otro mes cerrado verás cómo cambia.</p>'};
- const values=data.map(x=>x.net),low=Math.min(...values),span=Math.max(...values)-low||1;
- const px=i=>i/(data.length-1)*320,py=v=>108-(v-low)/span*96;
- const path=values.map((v,i)=>(i?'L':'M')+px(i).toFixed(1)+' '+py(v).toFixed(1)).join(' ');
- return {data,mes,html:`<div class="vpm-chart" role="img" aria-label="Patrimonio de ${mes(first.label)} a ${mes(last.label)}: de ${money(first.net)} a ${money(last.net)}"><svg viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true"><path class="vpm-area" d="${path}L320 120L0 120Z"/><path class="vpm-line" d="${path}"/></svg><i style="top:${(py(last.net)/1.2).toFixed(1)}%"></i></div>
-  <div class="vpm-ends"><span>${mes(first.label)}<b>$${cifraRedonda(first.net)}</b></span><span>${mes(last.label)}<b>$${cifraRedonda(last.net)}</b></span></div>`};
-}
-function vPatChange(t){
- if(t.data.length<2)return '';
- const d=t.data.at(-1).net-t.data[0].net;
- return Math.abs(d)<.5?`Igual que en ${t.mes(t.data[0].label)}`:`${d>0?'▲':'▼'} $${cifraRedonda(Math.abs(d))} ${d>0?'más':'menos'} que en ${t.mes(t.data[0].label)}`;
-}
 /* Radar de vencimientos del Inicio de PC: mismos tramos que el del móvil; tocar uno abre su desglose. */
 function vpcBottomRow(){
- const t=vPatTrend(),last=t.data.at(-1);
  const events=(v119Baseline(30).events||[]).filter(e=>e.type==='expense'&&e.amount>0);
  const tramos=[[0,7,'0–7 días'],[8,15,'8–15 días'],[16,30,'16–30 días']].map(([x,y,label])=>{const from=v119DateAfter(x),end=v119DateAfter(y),arr=events.filter(e=>e.date>=from&&e.date<=end);return {label,total:arr.reduce((n,e)=>n+e.amount,0),count:arr.length}});
  const total=tramos.reduce((n,d)=>n+d.total,0),max=Math.max(1,...tramos.map(d=>d.total));
  return `<div class="vpc-row">
-  <section class="ff-tile vpc-tile" aria-label="Tendencia de patrimonio"><div class="vpc-head"><h2>Tendencia de patrimonio</h2><span>${vPatChange(t)}</span></div>${last?`<strong class="vpc-big">$${cifraRedonda(last.net)}</strong>`:''}${t.html}</section>
+  <section class="ff-tile vpc-tile vpc-patrimonio" aria-label="Tendencia de patrimonio"><div class="vpc-head"><h2>Tendencia de patrimonio</h2></div>${vPatHistoria(400,140)}</section>
   ${v290BudgetWeb()}
   <section class="ff-tile vpc-tile" aria-label="Radar de vencimientos de los próximos 30 días"><div class="vpc-head"><h2>Radar de vencimientos</h2><button class="ff-black-btn" type="button" data-v1125-pay="1">Pagar ${icon('arrow')}</button></div><strong class="vpc-big">${money(total)}<small> en 30 días</small></strong>
    <div class="vpc-bars">${tramos.map((d,i)=>`<div class="vpc-bar${i===0?' is-urgent':''}" data-v1126-bucket="${i}" role="button" tabindex="0" aria-label="${d.label}: ${money(d.total)}. Ver desglose"><i style="height:${d.total>0?Math.max(6,Math.round(100*d.total/max)):3}%"></i><span>${d.label} · ${d.count} ${d.count===1?'cargo':'cargos'}<b>${money(d.total)}</b></span></div>`).join('')}</div></section>
@@ -18224,11 +18206,10 @@ function v294BankingWidgets(){
 /* V315 — Solo dos gráficos útiles en el Resumen móvil.
    Los cálculos toman saldos y límites reales, no importes de demostración.
    La serie patrimonial usa el mismo cierre histórico que la vista Patrimonio. */
-function v309ExtraCharts(){
+/* Gráfico de patrimonio (el mismo en teléfono y PC): últimos meses, una cifra de cada cuatro. */
+function vPatHistoria(W,H){
  const pctText=n=>n===null?'—':new Intl.NumberFormat('es-DO',{minimumFractionDigits:1,maximumFractionDigits:1}).format(n)+'%';
- const fill=n=>Math.max(0,Math.min(100,n||0));
  const displayMoney=n=>money(n,'DOP',0);
- // Enero a diciembre del año en curso; un mes sin histórico real queda sin punto.
  const now=today();const [y,m]=now.slice(0,7).split('-').map(Number);
  const labels=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
  // Los últimos 12 meses corridos hasta el mes elegido (no el año calendario), al estilo de un tablero: Nov, Dic, Ene…
@@ -18247,7 +18228,7 @@ function v309ExtraCharts(){
   const percentage=delta!==null&&Math.abs(prev.snapshot.net)>.005?delta/Math.abs(prev.snapshot.net)*100:null;
   const vals=observed.map(x=>x.snapshot.net);
   const low=Math.min(...vals),high=Math.max(...vals),spread=Math.max(1,high-low);
-  const W=360,H=180,pl=12,pr=12,pt=30,pb=32;
+  const pl=12,pr=12,pt=30,pb=32;
   const yMin=low,yMax=low+spread;
   const short=cifraRedonda;
   const X=i=>pl+i*(W-pl-pr)/(series.length-1),Y=v=>pt+(yMax-v)/(yMax-yMin)*(H-pt-pb);
@@ -18267,6 +18248,14 @@ function v309ExtraCharts(){
   historyHTML=`<div class="v315-wealth-summary"><div><small>PATRIMONIO NETO · ${vPeriodEyebrow(last.period)}</small><strong class="${last.snapshot.net<0?'v315-warn':''}">${last.snapshot.net<0?'−':''}$${cifraRedonda(Math.abs(last.snapshot.net))}</strong></div><span class="v315-wealth-delta ${dClass}">${delta===null?'Sin comparación':(delta>0?'+':delta<0?'−':'')+'$'+cifraRedonda(Math.abs(delta))}${percentage===null?'':' · '+(percentage>0?'+':'')+pctText(percentage)}</span></div>
   <div class="v315-wealth-chart" role="img" aria-label="Tendencia patrimonial de los últimos meses. Último patrimonio ${pesos(displayMoney(last.snapshot.net))}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><g class="v315-wealth-path">${path}</g><g class="v315-wealth-dots">${circles}</g>${xl}</svg></div>`;
  }
+ return historyHTML;
+}
+function v309ExtraCharts(){
+ const pctText=n=>n===null?'—':new Intl.NumberFormat('es-DO',{minimumFractionDigits:1,maximumFractionDigits:1}).format(n)+'%';
+ const fill=n=>Math.max(0,Math.min(100,n||0));
+ const displayMoney=n=>money(n,'DOP',0);
+ // Enero a diciembre del año en curso; un mes sin histórico real queda sin punto.
+ const historyHTML=vPatHistoria(360,180);
  const wealthSection=`<section class="v105-mobile-extra v273-overview-widget v309-graph-widget v315-chart-widget" data-v105-widget="patrimonyTrend" aria-label="Tendencia de patrimonio neto"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">PATRIMONIO · EVOLUCIÓN</span><h2>Tendencia de patrimonio</h2></div></div>${historyHTML}</section>`;
 
  /* V316 · Gráfico 04/04 — Pulso de ejecución presupuestaria.
