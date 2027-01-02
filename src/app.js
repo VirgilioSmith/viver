@@ -14635,7 +14635,6 @@ const V105_WIDGETS=[
  {id:'commitments',title:'Compromisos',hint:'Tarjetas, préstamos y obligaciones'},
  {id:'net',title:'Neto del mes',hint:'Ingresos menos egresos'},
  {id:'patrimonyTrend',title:'Tendencia de patrimonio',hint:'Evolución real de activos menos obligaciones por mes'},
- {id:'reminders',title:'Recordatorios',hint:'Citas de salud de soma y pagos, juntos'},
  {id:'budgetPulse',title:'Cumplimiento de presupuesto · Pulso',hint:'Utilización, ritmo mensual, disponible y categorías'},
  {id:'cashPressure',title:'Radar de vencimientos · 30 días',hint:'Distribución de compromisos futuros en tramos de 7, 15 y 30 días'},
  {id:'lifeMirror',title:'Tu espejo financiero',hint:'Ahorro, tecnología, salud, prójimo, experiencias e inversión en ti'},
@@ -14652,7 +14651,7 @@ const V317_FEATURE_GRAPHS=[...V316_ESSENTIAL_GRAPHS,...V317_NEW_GRAPHS,...V318_N
 const V332_PERSONALIZATION_AREAS=[
  {key:'position',title:'01 · TU POSICIÓN FINANCIERA',label:'Posición financiera',ids:['applePayInbox','simplification','premiumCredit','patrimonyTrend','capacity','net','accounts','banks','certificates']},
  {key:'budget',title:'02 · INGRESOS Y PRESUPUESTO',label:'Ingresos y presupuesto',ids:['budgetPulse','spendingFingerprint','chart','activity']},
- {key:'future',title:'03 · COMPROMISOS Y PROYECCIONES',label:'Compromisos y proyecciones',ids:['reminders','futureCalendar','cashPressure','futureFlow','futureBubbles','commitments','payments','loans']},
+ {key:'future',title:'03 · COMPROMISOS Y PROYECCIONES',label:'Compromisos y proyecciones',ids:['futureCalendar','cashPressure','futureFlow','futureBubbles','commitments','payments','loans']},
  {key:'other',title:'04 · RELACIONES Y OTROS MÓDULOS',label:'Relaciones',ids:['people']},
  {key:'life',title:'05 · TU VIDA',label:'Tu vida',ids:['priorities','lifeMirror']}
 ];
@@ -14669,7 +14668,7 @@ function v332PersonalizationGroups(cfg){
 }
 
 
-const V1123_TOP=['applePayInbox','patrimonyTrend','reminders','capacity','commitments'];
+const V1123_TOP=['applePayInbox','patrimonyTrend','capacity','commitments'];
 const V1123_ORDER=[...V1123_TOP,'priorities','lifeMirror','budgetPulse','cashPressure','futureCalendar','spendingFingerprint','net','futureFlow','futureBubbles'];
 function v316OrderDefaults(ids){const pri=V1123_ORDER.filter(id=>ids.includes(id));return [...pri,...ids.filter(id=>!pri.includes(id))]}
 function v316VisibleDefaults(ids){
@@ -14692,13 +14691,6 @@ function v105Config(){
    db.settings.v105OverviewWidgets={order:order.slice(),visible:visible.slice()};
    cfg.order=order;cfg.visible=visible;
   }
- }
- // Recordatorios: entra una sola vez, tras la tendencia y visible, sin mover lo demás.
- if(db.settings&&!db.settings.v1600Reminders){
-  db.settings.v1600Reminders=true;
-  const order=cfg.order.filter(id=>id!=='reminders');order.splice((order.indexOf('patrimonyTrend')+1)||order.length,0,'reminders');
-  cfg.order=order;cfg.visible=[...new Set([...cfg.visible,'reminders'])];
-  if(db.settings.v105OverviewWidgets)db.settings.v105OverviewWidgets={order:order.slice(),visible:cfg.visible.slice()};
  }
  // V1123: una sola vez, Apple Pay · Patrimonio · Capacidad · Compromisos primero y el resto en orden estratégico.
  if(db.settings&&!db.settings.v1123Order){
@@ -17092,28 +17084,42 @@ async function citasSomaLeer(){
  const uid=f33User?.id;if(!uid||!f33Api||(citasSoma.uid===uid&&Date.now()<citasSoma.hasta))return;
  if(citasSoma.uid!==uid)Object.assign(citasSoma,{uid,filas:[]});citasSoma.hasta=Date.now()+60000;
  try{
-  const r=await f33Api.from('soma_registros').select('id,datos').eq('user_id',uid).eq('tipo','events').eq('borrado',false);
+  const r=await f33Api.from('soma_registros').select('id,datos').eq('user_id',uid).eq('tipo','events').eq('borrado',false).eq('datos->>cat','health');
   if(r.error||citasSoma.uid!==uid)return;
   const antes=JSON.stringify(citasSoma.filas);
   citasSoma.filas=(r.data||[]).map(({id,datos:d})=>({id:String(id),nombre:String(d?.name||'').trim()||'Cita',fecha:String(d?.date||''),hora:String(d?.time||''),estado:String(d?.status||'')}))
    .filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.fecha)&&!['done','cancelled'].includes(x.estado)).sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora));
-  if(antes!==JSON.stringify(citasSoma.filas)&&ui.page==='overview'&&!document.querySelector('#modal-root')?.firstElementChild)render();
+  if(antes!==JSON.stringify(citasSoma.filas))saludAviso();
  }catch(err){console.warn('Citas de soma no disponibles:',err?.message||err)}
 }
 const diasHasta=f=>Math.round((Date.parse(f+'T00:00:00Z')-Date.parse(today()+'T00:00:00Z'))/864e5);
 const cuandoEs=d=>d<0?'Atrasada':d===0?'Hoy':d===1?'Mañana':'En '+d+' días';
-/* Salud (soma) y pagos (Vive) juntos, por fecha. */
-function recordatorios(){
- citasSomaLeer();
- const salud=(citasSoma.uid===f33User?.id?citasSoma.filas:[]).map(c=>({d:diasHasta(c.fecha),t:c.nombre,sub:'Salud'+(c.hora?' · '+c.hora:''),ico:'heart2',href:'https://virgiliosmith.github.io/soma/'}));
- const pagos=vnDueModel(today()).filter(e=>!e.inflow).map(e=>({d:e.days,t:e.o.name,sub:'Pago'+(e.o.amount>0?' · '+money(e.o.amount,e.o.currency,0):''),ico:'card'}));
- return [...salud,...pagos].filter(x=>x.d>=-30&&x.d<=30).sort((a,b)=>a.d-b.d);
+/* Recordatorio de salud: escondido. Salta algunos días, a una hora que cambia; hoy o mañana siempre sale. Solo salud, nunca pagos. */
+const SALUD_VISTO='vive-salud-visto';
+const azar=t=>{let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);return (h^(h>>>13))>>>0};
+function saludTocaAhora(citas,dia,hora,quien){
+ const cerca=citas.map(c=>({...c,d:diasHasta(c.fecha)})).filter(c=>c.d>=-60&&c.d<=60);if(!cerca.length)return null;
+ const urgente=cerca.find(c=>c.d===0||c.d===1);if(urgente)return urgente;
+ const n=azar(quien+dia);
+ if(n%3===0||hora<7+(n>>>4)%14)return null;
+ return cerca[(n>>>9)%cerca.length];
 }
-function tarjetaRecordatorios(){
- const l=recordatorios();
- const fila=x=>{const dentro=`<span class="v-rec-ico">${icon(x.ico)}</span><span class="v-rec-txt"><b>${sanitize(x.t)}</b><small>${sanitize(x.sub)}</small></span><em${x.d<0?' class="tarde"':''}>${cuandoEs(x.d)}</em>`;return x.href?`<a class="v-rec" href="${x.href}" target="_blank" rel="noopener">${dentro}</a>`:`<button type="button" class="v-rec" data-v1125-pay="1">${dentro}</button>`};
- return `<section class="v105-mobile-extra v273-overview-widget" data-v105-widget="reminders" aria-label="Recordatorios de salud y pagos"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">SALUD Y PAGOS</span><h2>Recordatorios</h2></div></div>${l.length?l.slice(0,5).map(fila).join(''):'<p class="v315-empty">Nada pendiente en los próximos 30 días.</p>'}</section>`;
+function saludAviso(){
+ const dia=today(),previo=document.getElementById('v-salud-aviso');
+ if(!f33User?.id||citasSoma.uid!==f33User.id){previo?.remove();return}
+ let visto='';try{visto=localStorage.getItem(SALUD_VISTO)||''}catch{}
+ const c=visto===dia?null:saludTocaAhora(citasSoma.filas,dia,new Date().getHours(),f33User.id);
+ if(!c){previo?.remove();return}
+ if(previo?.dataset.cita===c.id+c.fecha)return;previo?.remove();
+ const frases=['No lo dejes pasar','Tu salud primero','Tenlo presente','Un momento para ti'];
+ const cuando=c.d<0?'Quedó pendiente hace '+(-c.d)+(c.d===-1?' día':' días'):c.d===0?'Es hoy':c.d===1?'Es mañana':'Faltan '+c.d+' días';
+ const a=document.createElement('aside');a.id='v-salud-aviso';a.dataset.cita=c.id+c.fecha;a.setAttribute('role','status');
+ a.innerHTML=`<span class="v-rec-ico">${icon('heart2')}</span><span class="v-rec-txt"><small>${frases[azar(dia)%frases.length]}</small><b>${sanitize(c.nombre)}</b><small>${cuando}${c.hora?' · '+sanitize(c.hora):''}</small></span><span class="v-salud-acc"><a href="https://virgiliosmith.github.io/soma/" target="_blank" rel="noopener">Ver</a><button type="button">Listo</button></span>`;
+ a.querySelector('button').addEventListener('click',()=>{try{localStorage.setItem(SALUD_VISTO,dia)}catch{}a.remove()});
+ document.body.append(a);
 }
+setInterval(()=>{if(!document.hidden){citasSomaLeer();saludAviso()}},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){citasSomaLeer();saludAviso()}});
 async function gastosSomaLeer(){
  const uid=f33User?.id;if(!uid||!f33Api||(gastosSoma.uid===uid&&Date.now()<gastosSoma.hasta))return;
  if(gastosSoma.uid!==uid)Object.assign(gastosSoma,{uid,filas:[]});gastosSoma.hasta=Date.now()+60000;
@@ -17963,7 +17969,7 @@ function v443NavApply(raw){
 
 /* Personalización de Inicio: una sola lista en el orden real del Resumen; lo oculto va aparte.
    Guarda en db.settings.v105OverviewWidgets a través de v105Config/persist, sin estado paralelo. */
-const VPZ_ROWS={reminders:['calendar','Recordatorios','Salud y pagos juntos'],applePayInbox:['card','Apple Pay','Compras por clasificar'],patrimonyTrend:['landmark','Patrimonio','Tu avance mes a mes'],capacity:['shield','Endeudamiento','Cuánto puedes asumir'],commitments:['receipt','Compromisos','Tarjetas y préstamos'],priorities:['grid','Cuatro prioridades','Lo que más importa'],lifeMirror:['sparkles','Espejo financiero','Dinero y bienestar'],budgetPulse:['chart','Presupuesto','Tu ritmo del mes'],cashPressure:['clock','Vencimientos','Próximos 30 días'],futureCalendar:['calendar','Calendario','Días con más pagos'],spendingFingerprint:['analytics','Huella de gastos','Tus últimos 28 días'],net:['money','Neto del mes','Lo que te queda']};
+const VPZ_ROWS={applePayInbox:['card','Apple Pay','Compras por clasificar'],patrimonyTrend:['landmark','Patrimonio','Tu avance mes a mes'],capacity:['shield','Endeudamiento','Cuánto puedes asumir'],commitments:['receipt','Compromisos','Tarjetas y préstamos'],priorities:['grid','Cuatro prioridades','Lo que más importa'],lifeMirror:['sparkles','Espejo financiero','Dinero y bienestar'],budgetPulse:['chart','Presupuesto','Tu ritmo del mes'],cashPressure:['clock','Vencimientos','Próximos 30 días'],futureCalendar:['calendar','Calendario','Días con más pagos'],spendingFingerprint:['analytics','Huella de gastos','Tus últimos 28 días'],net:['money','Neto del mes','Lo que te queda']};
 function vPzSave(cfg){
  const prior=db.settings.v105OverviewWidgets;
  db.settings.v105OverviewWidgets={order:cfg.order.slice(),visible:cfg.visible.slice()};
@@ -18250,7 +18256,8 @@ function v309ExtraCharts(){
   <div class="v317-due-chart" role="group" aria-label="Vencimientos previstos por periodos: ${v317Buckets.map(d=>d.label+' '+displayMoney(d.total)).join(', ')}">${v317DueBars}</div>
   ${v317Upcoming?`<div class="v317-next-pays"><span class="v316-mini-eyebrow">PRÓXIMOS VENCIMIENTOS</span>${v317Upcoming}</div>`:'<p class="v315-empty">No se han registrado obligaciones futuras en este periodo.</p>'}
  </section>`;
- return wealthSection+tarjetaRecordatorios()+budgetSection+dueSection;
+ citasSomaLeer();
+ return wealthSection+budgetSection+dueSection;
 }
 
 /* V318 · El costo de mañana — 10 visualizaciones analíticas vinculadas al motor real.

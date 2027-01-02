@@ -46207,12 +46207,16 @@ html body #app#app#app .vpc-row .vpc-bars{min-height:64px}
 
 html body #app#app .v315-wealth-chart .v315-wealth-value{font-size:11.5px;font-weight:700;fill:#1c2a48;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 
-/* Recordatorios: salud y pagos en una sola lista. */
-html body #app#app .v-rec{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;border-top:1px solid rgba(40,50,90,.08);background:none;text-align:left;color:inherit;text-decoration:none;font:inherit}
-html body #app#app .v-rec-ico{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--vive-theme-color,#665fe7) 12%,#fff);color:var(--vive-theme-color,#665fe7)}
-html body #app#app .v-rec-ico svg{width:19px;height:19px}
-html body #app#app .v-rec-txt{flex:1;min-width:0;display:flex;flex-direction:column}
-html body #app#app .v-rec-txt b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html body #app#app .v-rec-txt small{font-size:12.5px;color:#5b6682}
-html body #app#app .v-rec em{font-style:normal;font-size:13px;font-weight:700;color:#3d4866;flex:none}
-html body #app#app .v-rec em.tarde{color:#b42348}
+/* Aviso de salud: flota sin mover nada de la pantalla. */
+#v-salud-aviso{position:fixed;z-index:900;top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;width:min(380px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:14px;border-radius:24px;background:#fff;color:#1c2a48;box-shadow:0 18px 44px rgba(30,30,80,.22);animation:vSalud .35s ease-out}
+@keyframes vSalud{from{transform:translateY(-14px);opacity:0}}
+@media(prefers-reduced-motion:reduce){#v-salud-aviso{animation:none}}
+#v-salud-aviso .v-rec-ico{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;background:#fdeaf0;color:#c0345a}
+#v-salud-aviso .v-rec-ico svg{width:21px;height:21px}
+#v-salud-aviso .v-rec-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+#v-salud-aviso .v-rec-txt b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v-salud-aviso .v-rec-txt small{font-size:12.5px;color:#5b6682}
+#v-salud-aviso .v-salud-acc{display:flex;flex-direction:column;gap:6px;flex:none}
+#v-salud-aviso .v-salud-acc>*{min-width:66px;min-height:32px;display:grid;place-items:center;border-radius:999px;border:0;font:600 13px/1 inherit;text-decoration:none;cursor:pointer}
+#v-salud-aviso .v-salud-acc a{background:var(--vive-theme-color,#665fe7);color:#fff}
+#v-salud-aviso .v-salud-acc button{background:#eef0f7;color:#3d4866}
