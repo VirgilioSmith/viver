@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict');
 const open=require('../harness.js');
 const {chromium,webkit}=require('playwright');
-const PAGES=['income','expenses','flow','patrimony','budget','categories'];
+const PAGES=['income','expenses','flow','budget','categories'];
 (async()=>{
  const engine=process.env.MES_BROWSER==='webkit'?webkit:chromium;
  const browser=await engine.launch();
@@ -36,7 +36,7 @@ const PAGES=['income','expenses','flow','patrimony','budget','categories'];
    }
    // Misma posición y tamaño en todas las pantallas (Presupuestos conserva su propio contenedor en móvil).
    const ref=pos.expenses;
-   for(const pg of ['income','flow','patrimony']){
+   for(const pg of ['income','flow']){
     assert.equal(pos[pg].x+pos[pg].w,ref.x+ref.w,`${W}px · ${pg}: borde derecho alineado con Egresos`);
     assert.equal(pos[pg].y,ref.y,`${W}px · ${pg}: misma altura que Egresos`);
     assert.equal(pos[pg].w,ref.w,`${W}px · ${pg}: mismo ancho que Egresos`);

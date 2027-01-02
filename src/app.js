@@ -1308,15 +1308,15 @@ function v985SimplificationWidget(asKpi){
  return `<section ${asKpi?'data-v1124-kpi="1"':'data-v105-widget="simplification"'} class="v985-matrix" aria-label="Tu panorama">
  <header class="v985-title"><h2>Tu panorama</h2><button type="button" class="v273-personalize-link" data-v273-open-personalization="1" aria-label="Personalizar estilo y secciones del Resumen"><span class="v309-personalize-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="8" height="8" rx="2"/><rect x="13.5" y="2.5" width="8" height="5.5" rx="1.6"/><rect x="2.5" y="13.5" width="8" height="8" rx="2"/><rect x="13.5" y="10.5" width="8" height="11" rx="2"/></svg></span>Personalizar</button></header>
  <div class="v985-grid">
-  <article class="v985-card v985-green" aria-labelledby="v985-understand">${head('understand','Entender','¿Dónde estoy?','data-act="navigate" data-id="patrimony"')}
+  <article class="v985-card v985-green" aria-labelledby="v985-understand">${head('understand','Entender','¿Dónde estoy?','data-act="v187WealthDetail" data-id="net"')}
    <div class="v985-body"><div class="v985-figure"><strong>${money(net)}</strong></div>${delta===null?'':`<span class="v985-delta ${delta<0?'down':'up'}">${delta>=0?'▲ ':'▼ '}${deltaTxt}</span>`}${spark}</div>
-   <div class="v985-list v985-list-pos">${row('layers','Activos',assets,'data-act="navigate" data-id="patrimony"')}${row('layers','Pasivos',debt,'data-act="navigate" data-id="patrimony"')}</div></article>
+   <div class="v985-list v985-list-pos">${row('layers','Activos',assets,'data-act="v187WealthDetail" data-id="assets"')}${row('layers','Pasivos',debt,'data-act="v187WealthDetail" data-id="liabilities"')}</div></article>
   <article class="v985-card v985-blue" aria-labelledby="v985-act">${head('act','Actuar','¿Qué hago hoy?','data-act="newTransaction"')}
    <div class="v985-list">${row('plusC','Ingresos',inc,'data-act="newTransaction" data-type="income"')}${row('minusC','Gastos',exp,'data-act="newTransaction" data-type="expense"')}${row('trend','Neto',netM,'data-act="navigate" data-id="analytics"')}${row('card','Pagos',rnd(paidM),'data-act="navigate" data-id="pressure"')}</div></article>
   <article class="v985-card v985-orange" aria-labelledby="v985-anticipate">${head('anticipate','Anticipar','¿Qué viene?','data-act="navigate" data-id="pressure"')}
    <div class="v985-body"><div class="v985-figure"><strong>${money(pending)}</strong></div><div class="v985-barwrap"><div class="v985-barhead"><span>Pagado</span><b>${dotted}%</b></div><div class="v985-bar" role="img" aria-label="Compromisos pagados ${dotted}%"><i style="width:${Math.max(0,Math.min(100,dotted))}%"></i></div></div></div>
    <div class="v985-list">${row('card','Tarjetas',sumKind('card'),'data-v1121-pay="card"')}${row('bank','Préstamos',sumKind('loan'),'data-v1121-pay="loan"')}${row('grid4','Suscripciones',sumKind('recurring'),'data-v1121-pay="recurring"')}${row('people','Personas',sumKind('personal'),'data-v1121-pay="personal"')}</div></article>
-  <article class="v985-card v985-purple" aria-labelledby="v985-decide">${head('decide','Decidir','¿Cuánto me queda?','data-act="navigate" data-id="projection"')}
+  <article class="v985-card v985-purple" aria-labelledby="v985-decide">${head('decide','Decidir','¿Cuánto me queda?','data-act="navigate" data-id="analytics"')}
    <div class="v985-body"><div class="v985-figure"><strong>${money(room)}</strong></div><div class="v985-duo"><div><small class="v985-cap">Endeudamiento</small>${ratio===null?'':`<span class="v985-delta up v985-soft">${ratio.toLocaleString('es-DO',{maximumFractionDigits:1})}% usado</span>`}</div></div></div>
    <div class="v985-minis v985-minis-3 v985-flat">${mini('target','Presupuesto',budgetTxt,'data-act="navigate" data-id="budget"')}${mini('pie','Análisis',null,'data-act="navigate" data-id="analytics"')}${mini('trend','Recuperación',null,'data-act="navigate" data-id="settings" data-v985-pane="security"')}</div></article>
  </div></section>`;
@@ -4507,7 +4507,6 @@ function overview(){
    <aside role="region" data-v105-widget="commitments" class="ff-activity ff-obligations" aria-label="Desglose de compromisos"><div class="ff-panel-top"><div><h2>Compromisos</h2><p>¿Cuánto tienes por pagar?</p></div><button class="ff-black-btn" data-act="navigate" data-id="pressure">Ver todo ${icon('arrow')}</button></div><div class="ff-obligation-total"><div class="v82-total-top"><small>COMPROMISOS DEL MES · RD$ EQUIVALENTE</small>${v82CapacityBadge(monthlyTotal)}</div><strong title="Compromisos del mes: ${money(monthlyTotal,'DOP',2)}">${money(monthlyTotal)}</strong>${monthCommit.overdue>0?`<span>+ ${money(monthCommit.overdue)} vencido anterior</span>`:''}</div><div class="ff-obligation-list">${dueRows}</div>${qPopover}</aside>
    <div class="v297-net-row" aria-label="Neto del mes y relaciones personales">
     <section data-v105-widget="net" class="ff-health-card ff-tile"><div class="ff-panel-top"><div><h2>Neto del mes</h2><p>Ingresos − egresos</p></div></div><div class="ff-health-number ff-net-hover" tabindex="0" data-chart-tip="${monthlyNetTip}" aria-label="Porcentaje neto mensual. Consulta la comparación con el año anterior">${ratioText}</div><div class="ff-health-caption">${ratio===null?'Sin ingresos registrados':'Del ingreso que queda después de gastos'}</div>${spark}<div class="ff-health-foot"><span>Resultado neto</span><strong tabindex="0" data-chart-tip="${monthlyNetTip}">${money(m.net)}</strong></div></section>
-   <section data-v105-widget="people" class="ff-personal ff-tile v1240-cal" aria-label="Calendario de vencimientos de los próximos 30 días"><div class="ff-panel-top"><div><h2>Próximos 30 días</h2><p>Calendario financiero</p></div><button class="ff-black-btn" data-act="navigate" data-id="pressure">Ver pagos ${icon('arrow')}</button></div>${v318Graph('futureCalendar')}</section>
    </div>
    <div class="v297-summary-trio" aria-label="Ingresos, egresos y cumplimiento de presupuesto">
      <section data-v105-widget="incomeExpense" class="ff-expense-card ff-tile v298-flow-dual" aria-label="Ingresos y egresos del período">
@@ -4515,9 +4514,8 @@ function overview(){
        <div class="ff-bar-chart" role="group" aria-label="Comparativa de ingresos y egresos de cinco meses">${bars}</div>
        <div class="ff-stat-footer"><button type="button" data-act="navigate" data-id="income" aria-label="Ver análisis de ingresos"><i class="ff-legend-blue"></i> Ingresos <b>${money(m.income)}</b></button><button type="button" data-act="navigate" data-id="expenses" aria-label="Ver análisis de egresos"><i class="ff-legend-white"></i> Egresos <b>${money(m.expense)}</b></button></div>
      </section>
-     ${v290BudgetWeb()}
    </div>
-   <section data-v105-widget="payments" class="ff-upcoming ff-tile"><div class="ff-panel-top"><div><h2>Próximos pagos</h2><p>Compromisos por atender</p></div><button class="ff-black-btn" data-act="navigate" data-id="pressure">Ver todo ${icon('arrow')}</button></div><div class="ff-payment-list">${obligationsHtml||'<div class="ff-empty-payment"><span>✓</span><strong>Todo al día</strong><small>No tienes obligaciones pendientes registradas.</small></div>'}</div></section>
+   ${vpcBottomRow()}
   </div>
  </div>`;
 }
@@ -4569,7 +4567,7 @@ function duplicateAlerts(){
  return `<aside class="v12-duplicate-warning panel" aria-label="Revisión de registros potencialmente repetidos"><span>${icon('receipt')}</span><div><strong>Revisa ${count} registros potencialmente repetidos</strong><p>Misma fecha, importe, producto y descripción. Pueden ser operaciones legítimas: revísalas antes de eliminar alguna.</p></div><button class="btn sm soft" data-act="movementTab" data-id="all">Abrir libro</button></aside>`;
 }
 function universeSwitch(active){
- const tabs=[['overview','Resumen','home'],['advanced','Analítica avanzada','analytics'],['patrimony','Patrimonio','wallet'],...(isMobileViewport()?[]:[['horizon','Horizonte financiero','calendar']]),['recurring','Suscripciones','cycle'],['personal','Entre personas','wallet']];
+ const tabs=[['overview','Resumen','home'],['advanced','Analítica avanzada','analytics'],...(isMobileViewport()?[]:[['horizon','Horizonte financiero','calendar']]),['recurring','Suscripciones','cycle'],['personal','Entre personas','wallet']];
  return `<div class="universe-switch-wrap"><div class="universe-switch" role="tablist" aria-label="Vistas del resumen">${tabs.map(([id,label,ic])=>`<button type="button" role="tab" aria-selected="${active===id}" class="${active===id?'active':''}" data-act="navigate" data-id="${id}">${icon(ic)}<span>${label}</span></button>`).join('')}</div></div>`;
 }
 
@@ -5160,48 +5158,35 @@ function v187CompositionChart(items,total,variant){
   return `<button type="button" class="v187-composition-item" data-act="v187WealthDetail" data-id="${sanitize(item.id)}" title="${sanitize(item.label)}: ${money(item.value,'DOP',2)}" aria-label="Ver composición de ${sanitize(item.label)}"><span class="v187-composition-top"><span class="v187-comp-label">${sanitize(item.label)}</span><b>${money(item.value)}</b></span><span class="v187-comp-track"><i style="width:${pct.toFixed(3)}%;--comp-color:${item.color}"></i></span><span class="v187-composition-foot"><span>${total>0?share.toFixed(1)+'%':'Sin participación'}</span><span aria-hidden="true">${icon('arrow')}</span></span></button>`;
  }).join('')}</div>`;
 }
-function vPatrimonyPositionHero(snapshot,previous,cut){
- const metrics=[['net','Posición neta',snapshot?.net],['assets','Activos',snapshot?.assets],['liabilities','Pasivos',snapshot?.liabilities]];
- const value=amount=>snapshot?money(amount,'DOP',2):'—';
- const change=snapshot&&previous?v134WealthChange(snapshot,previous):'';
- if(!isMobileViewport()){
-  const G=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const cell=(id,ic,label,amount,note)=>`<button type="button" class="v1170-kpi" data-act="v187WealthDetail" data-id="${id}" aria-label="Abrir desglose de ${label.toLowerCase()}"><span class="v1170-kic">${G(ic)}</span><div><small>${label}</small><b>${value(amount)}</b><em>${note}</em></div></button>`;
-  return `<div class="v1170 vpat-pc"><section class="v1170-hero" aria-label="Posición neta en Patrimonio"><div class="v1170-hero-main"><div class="v1170-hero-title"><span>PATRIMONIO · POSICIÓN NETA</span></div><strong class="v1170-big">${value(snapshot?.net)}</strong><div class="v1170-vs">${snapshot&&previous?vDeltaBadge('net',snapshot.net,previous.net):'<span class="vdelta-none">Sin mes anterior para comparar</span>'}</div><p>${snapshot?'Cifras al '+prettyDate(cut):'Período sin corte confirmado'}${snapshot?.estimatedLoan?' · Préstamo histórico parcialmente estimado':''} · RD$ equivalentes</p></div>
-  <div class="v1170-kpis">${cell('assets','<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/>','Activos',snapshot?.assets,'Lo que tienes y te deben')}${cell('liabilities','<path d="M5 20v-6M12 20V6M19 20v-10"/>','Pasivos',snapshot?.liabilities,'Tarjetas, préstamos y deudas')}</div></section></div>`;
- }
- return `<section class="analytic-hero vPatrimony-vision" aria-label="Posición neta en Patrimonio">
- <header class="analytic-hero-top"><div><h2>Tu posición neta</h2><p>Activos menos obligaciones registradas.</p></div></header>
- <div class="analytic-hero-strip">${metrics.map(([id,label,amount])=>`<button type="button" class="vPatrimony-position-part" data-act="v187WealthDetail" data-id="${id}" aria-label="Abrir desglose de ${label.toLowerCase()}"><small>${label}</small><strong>${value(amount)}</strong></button>`).join('')}</div>
- <small class="hero-explainer">${snapshot?'Cifras al '+prettyDate(cut):'Período sin corte confirmado'}${change?' · Frente al mes anterior: '+change:''}${snapshot?.estimatedLoan?' · Préstamo histórico parcialmente estimado':''} · RD$ equivalentes</small>
- </section>`;
+/* Tendencia de patrimonio: una sola línea con los últimos 12 cierres (termina en el mes elegido). Nada de futuros ni de dos años encimados. */
+function vPatTrend(){
+ const data=v187HistoricRange('12').slice(-12).filter(x=>Number.isFinite(x.net));
+ if(!data.length)return {data,html:'<p class="vpm-empty">Todavía no hay cierres para dibujar la línea.</p>'};
+ const first=data[0],last=data.at(-1);
+ const mes=p=>{const t=dateObj(p+'-01').toLocaleDateString('es-DO',{month:'short'}).replace('.','').slice(0,3);return t.charAt(0).toUpperCase()+t.slice(1)+' '+p.slice(2,4)};
+ if(data.length<2)return {data,mes,html:'<p class="vpm-empty">Con otro mes cerrado verás cómo cambia.</p>'};
+ const values=data.map(x=>x.net),low=Math.min(...values),span=Math.max(...values)-low||1;
+ const px=i=>i/(data.length-1)*320,py=v=>108-(v-low)/span*96;
+ const path=values.map((v,i)=>(i?'L':'M')+px(i).toFixed(1)+' '+py(v).toFixed(1)).join(' ');
+ return {data,mes,html:`<div class="vpm-chart" role="img" aria-label="Patrimonio de ${mes(first.label)} a ${mes(last.label)}: de ${money(first.net)} a ${money(last.net)}"><svg viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true"><path class="vpm-area" d="${path}L320 120L0 120Z"/><path class="vpm-line" d="${path}"/></svg><i style="top:${(py(last.net)/1.2).toFixed(1)}%"></i></div>
+  <div class="vpm-ends"><span>${mes(first.label)}<b>${money(first.net)}</b></span><span>${mes(last.label)}<b>${money(last.net)}</b></span></div>`};
 }
-function v134WealthWorld(){
- const m=v134WealthMonth(ui.month),s=m.snapshot,cut=m.cut,p=m.period;
- const pastEnd=new Date(Number(p.slice(0,4)),Number(p.slice(5,7))-1,0);
- const prevPeriod=`${pastEnd.getFullYear()}-${String(pastEnd.getMonth()+1).padStart(2,'0')}`;
- const previous=v134WealthMonth(prevPeriod).snapshot;
- const year=Number(p.slice(0,4));
- const val=x=>s?money(x,'DOP',2):'—';
- const assets=[{label:'Cuentas y efectivo',value:s?.liquid||0,id:'liquidity',color:'var(--pat-a1)'},
-  {label:'Certificados',value:s?.certificates||0,id:'certificates',color:'var(--pat-a2)'},
-  {label:'Por cobrar',value:s?.receivable||0,id:'receivable',color:'var(--pat-a3)'}];
- const debts=[{label:'Tarjetas',value:s?.cards||0,id:'cards',color:'var(--pat-d1)'},
-  {label:'Préstamos',value:s?.loans||0,id:'loans',color:'var(--pat-d2)'},
-  {label:'Entre personas',value:s?.payable||0,id:'payable',color:'var(--pat-d3)'}];
- const elapsed=year===nowYear()?nowMonth():year<nowYear()?12:0;
- return `<div class="v134-patrimony v142-wealth-complete v187-patrimony" id="v134Patrimony">
-  ${window.matchMedia&&window.matchMedia('(max-width:790px)').matches
-   ?`<header class="vwm-head"><h1>Patrimonio</h1>${v1170Date(p,today().slice(0,7))}</header>`
-   :`<header class="v134-top v187-wealth-top v1133-compact"><div class="v137-wealth-top-tools">${v1170Date(p,today().slice(0,7))}</div></header>`}
-  ${vPatrimonyPositionHero(s,previous,cut)}
-
-  <section class="v187-charts" aria-label="Tres gráficos del patrimonio">
-   <article class="v134-panel v187-chart-card v187-timeline"><header><div><span>01 / EVOLUCIÓN</span><h3>Tu patrimonio en el tiempo</h3><p>${v23PatrimonyByYear(year)?`${year} frente a ${year-1}`:`${year} frente al mes anterior`} · cierres registrados</p></div><button type="button" class="v187-history-launch" data-act="v187History">${icon('chart')} Histórico ${icon('arrow')}</button></header><div class="v187-mini-chart" data-vpat="${p}">${v134WealthHistory(p)}</div><p class="v187-graph-foot">Sin valores futuros simulados</p></article>
-   <article class="v134-panel v187-chart-card v187-assets"><header><div><span>02 / ACTIVOS</span><h3>De dónde viene</h3><p>Composición al cierre elegido</p></div></header><div class="v187-chart-total">${val(s?.assets)}</div>${v187CompositionChart(assets,s?.assets||0,'assets')}</article>
-   <article class="v134-panel v187-chart-card v187-liabilities"><header><div><span>03 / PASIVOS</span><h3>Dónde están las deudas</h3><p>Distribución de obligaciones</p></div></header><div class="v187-chart-total">${val(s?.liabilities)}</div>${v187CompositionChart(debts,s?.liabilities||0,'liabilities')}</article>
-  </section>
-  <p class="v134-disclaimer v187-footnote">Cierres basados en tus registros. Los préstamos históricos pueden incluir saldos reconstruidos. Los US$ se convierten con la tasa configurada hoy.</p>
+function vPatChange(t){
+ if(t.data.length<2)return '';
+ const d=t.data.at(-1).net-t.data[0].net;
+ return Math.abs(d)<.5?`Igual que en ${t.mes(t.data[0].label)}`:`${d>0?'▲':'▼'} ${money(Math.abs(d))} ${d>0?'más':'menos'} que en ${t.mes(t.data[0].label)}`;
+}
+/* Radar de vencimientos del Inicio de PC: mismos tramos que el del móvil; tocar uno abre su desglose. */
+function vpcBottomRow(){
+ const t=vPatTrend(),last=t.data.at(-1);
+ const events=(v119Baseline(30).events||[]).filter(e=>e.type==='expense'&&e.amount>0);
+ const tramos=[[0,7,'0–7 días'],[8,15,'8–15 días'],[16,30,'16–30 días']].map(([x,y,label])=>{const from=v119DateAfter(x),end=v119DateAfter(y),arr=events.filter(e=>e.date>=from&&e.date<=end);return {label,total:arr.reduce((n,e)=>n+e.amount,0),count:arr.length}});
+ const total=tramos.reduce((n,d)=>n+d.total,0),max=Math.max(1,...tramos.map(d=>d.total));
+ return `<div class="vpc-row">
+  <section class="ff-tile vpc-tile" aria-label="Tendencia de patrimonio"><div class="vpc-head"><h2>Tendencia de patrimonio</h2><span>${vPatChange(t)}</span></div>${last?`<strong class="vpc-big">${money(last.net)}</strong>`:''}${t.html}</section>
+  ${v290BudgetWeb()}
+  <section class="ff-tile vpc-tile" aria-label="Radar de vencimientos de los próximos 30 días"><div class="vpc-head"><h2>Radar de vencimientos</h2><button class="ff-black-btn" type="button" data-v1125-pay="1">Pagar ${icon('arrow')}</button></div><strong class="vpc-big">${money(total)}<small> en 30 días</small></strong>
+   <div class="vpc-bars">${tramos.map((d,i)=>`<div class="vpc-bar${i===0?' is-urgent':''}" data-v1126-bucket="${i}" role="button" tabindex="0" aria-label="${d.label}: ${money(d.total)}. Ver desglose"><i style="height:${d.total>0?Math.max(6,Math.round(100*d.total/max)):3}%"></i><span>${d.label} · ${d.count} ${d.count===1?'cargo':'cargos'}<b>${money(d.total)}</b></span></div>`).join('')}</div></section>
  </div>`;
 }
 function v187HistoricRange(range='60'){
@@ -5256,7 +5241,7 @@ function v187OpenWealthDetail(kind){
 
 
 const vwmHead=t=>window.matchMedia&&window.matchMedia('(max-width:790px)').matches?`<header class="vwm-head"><h1>${t}</h1></header>`:'';
-const pages={horizon:vHorizonPage,pressure:v360PressurePage,wallet:v68Wallet,projection:patrimonyWorld,patrimony:v134WealthWorld,register:moneyRegister,income:()=>'',expenses:()=>'',banks,overview,benefits,personal,payments,advanced,transactions,annual:advanced,analytics,settings};
+const pages={horizon:vHorizonPage,pressure:v360PressurePage,wallet:v68Wallet,projection:patrimonyWorld,register:moneyRegister,income:()=>'',expenses:()=>'',banks,overview,benefits,personal,payments,advanced,transactions,annual:advanced,analytics,settings};
 const formItem=(name,label,value='',type='text',attrs='')=>`<label><span class="filter-label">${label}</span><input class="field" type="${type}" name="${name}" value="${sanitize(value)}" ${attrs}/></label>`;
 const formSelect=(name,label,opts,val='',attrs='')=>`<label><span class="filter-label">${label}</span><select class="field" name="${name}" ${attrs}>${opts.map(o=>{let [v,l]=Array.isArray(o)?o:[o,o];return `<option value="${sanitize(v)}" ${String(v)===String(val)?'selected':''}>${sanitize(l)}</option>`}).join('')}</select></label>`;
 const para=(s)=>`<p class="form-note form-full">${s}</p>`;
@@ -7870,7 +7855,7 @@ function vRenderAppearance(){
 function render(){
  vPeriodoAvanza();
  vAmbientSide();
- if(['vision','payments'].includes(ui.page))ui.page='patrimony';
+ if(['vision','payments','patrimony'].includes(ui.page))ui.page='overview';
  if(ui.page==='mobilesearch'){ui.page='mobilehub';ui.exploreSearch=true} // ruta heredada de Buscar: ahora es el estado de búsqueda de Explorar
  if(ui.page==='mobilehub'&&!isMobileViewport())ui.page='overview'; // Explorar es el espacio móvil; en PC sus herramientas viven en la barra lateral
  v394TrackPage();
@@ -15850,7 +15835,7 @@ function v149CardLifecycle(c){
 }
 /* Spotlight — real local data, ranked and grouped. No network calls, no demo results. */
 const V149_NAV=[
- ['overview','Resumen','Posición financiera y compromisos','home'],['wallet','Wallet','Tarjetas visuales','card'],['banks','Instituciones','Bancos y entidades','building'],['accounts','Cuentas y efectivo','Balances por moneda','wallet'],['cards','Tarjetas','Crédito, cortes y beneficios','card'],['loans','Préstamos bancarios','Créditos y amortización','receipt'],['certificates','Certificados','Capital y vencimientos','building'],['income','Ingresos','Ingresos formales e informales','up'],['expenses','Egresos','Gastos y categorías','down'],['register','Movimientos','Libro de operaciones','cycle'],['pressure','Presión financiera','Vencimientos y obligaciones','calendar'],['recurring','Suscripciones y servicios','Gestión de pagos recurrentes','calendar'],['personal','Entre personas','Préstamos por cobrar y por pagar','wallet'],['budget','Presupuestos','Control y evolución','chart'],['advanced','Analítica avanzada','Análisis y comparaciones','analytics'],['patrimony','Patrimonio','Activos y pasivos','wallet'],['categories','Categorías','Ingresos y egresos','chart'],['settings','Ajustes','Configuración y privacidad','settings']
+ ['overview','Resumen','Posición financiera y compromisos','home'],['wallet','Wallet','Tarjetas visuales','card'],['banks','Instituciones','Bancos y entidades','building'],['accounts','Cuentas y efectivo','Balances por moneda','wallet'],['cards','Tarjetas','Crédito, cortes y beneficios','card'],['loans','Préstamos bancarios','Créditos y amortización','receipt'],['certificates','Certificados','Capital y vencimientos','building'],['income','Ingresos','Ingresos formales e informales','up'],['expenses','Egresos','Gastos y categorías','down'],['register','Movimientos','Libro de operaciones','cycle'],['pressure','Presión financiera','Vencimientos y obligaciones','calendar'],['recurring','Suscripciones y servicios','Gestión de pagos recurrentes','calendar'],['personal','Entre personas','Préstamos por cobrar y por pagar','wallet'],['budget','Presupuestos','Control y evolución','chart'],['advanced','Analítica avanzada','Análisis y comparaciones','analytics'],['categories','Categorías','Ingresos y egresos','chart'],['settings','Ajustes','Configuración y privacidad','settings']
 ];
 const V149_SEARCH_LABELS={section:'Navegación',bank:'Instituciones',account:'Cuentas',card:'Tarjetas',loan:'Préstamos',certificate:'Certificados',recurring:'Suscripciones y servicios',transaction:'Movimientos',contact:'Entre personas',budget:'Presupuestos',incomeSchedule:'Ingresos recurrentes',benefit:'Beneficios',statement:'Estados históricos',category:'Categorías'};
 function v71SearchEntries(){
@@ -16683,7 +16668,7 @@ document.addEventListener('focusout',e=>{
    sum('Activos registrados',balance()+certificates()+recv());sum('Deudas registradas',credit()+loans()+owed());sum('Posición neta',net());
    group('Cuentas y efectivo',accountRows());group('Capital invertido',certRows());group('Por cobrar a personas',personalRows('lent'));
    group('Deuda de tarjetas',cardRows());group('Préstamos bancarios',loanRows());group('Obligaciones personales',personalRows('borrowed'));
-   nav('Ver patrimonio','patrimony');
+   
   }else if(kind==='banks'){
    title='Instituciones y productos';hint='De cada banco a sus fondos, préstamos, tarjetas, certificados y posición neta.';
    sum('Instituciones',String(db.banks.length));sum('Fondos en cuentas',balance());sum('Deuda bancaria',credit()+loans());
@@ -18149,40 +18134,9 @@ function v309ExtraCharts(){
  const fill=n=>Math.max(0,Math.min(100,n||0));
  const displayMoney=n=>money(n,'DOP',0);
  // Enero a diciembre del año en curso; un mes sin histórico real queda sin punto.
- const now=today();const [y,m]=now.slice(0,7).split('-').map(Number);
- const labels=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
- const months=Array.from({length:12},(_,i)=>({p:y+'-'+String(i+1).padStart(2,'0'),label:labels[i]}));
- const series=months.map(x=>({label:x.label,period:x.p,snapshot:v134WealthMonth(x.p).snapshot}));
- const observed=series.filter(x=>x.snapshot&&Number.isFinite(x.snapshot.net));
- const last=observed.at(-1),prev=observed.length>1?observed.at(-2):null;
- let historyHTML='';
- if(!last){historyHTML='<p class="v315-empty">Todavía no hay cierres registrados suficientes para trazar el patrimonio.</p>'}
- else{
-  const delta=prev?last.snapshot.net-prev.snapshot.net:null;
-  const percentage=delta!==null&&Math.abs(prev.snapshot.net)>.005?delta/Math.abs(prev.snapshot.net)*100:null;
-  const vals=observed.map(x=>x.snapshot.net);
-  const low=Math.min(...vals),high=Math.max(...vals),spread=Math.max(1,high-low);
-  const W=360,H=176,pl=50,pr=12,pt=16,pb=26;
-  const rawStep=Math.max(1,high-low)/4,mag=Math.pow(10,Math.floor(Math.log10(rawStep))),step=([1,2,2.5,5,10].find(k=>k*mag>=rawStep)||10)*mag;
-  const yMin=Math.floor(low/step)*step,yMax=Math.max(yMin+step*2,Math.ceil(high/step)*step),ticks=[];
-  for(let v=yMin;v<=yMax+step*.01;v+=step)ticks.push(v);
-  const short=v=>{const a=Math.abs(v),sign=v<0?'−':'',f=(n,u)=>sign+(Math.round(n*10)/10).toString().replace(/\.0$/,'')+u;return a>=1e6?f(a/1e6,'M'):a>=1e3?f(a/1e3,'K'):sign+Math.round(a)};
-  const X=i=>pl+i*(W-pl-pr)/(series.length-1),Y=v=>pt+(yMax-v)/(yMax-yMin)*(H-pt-pb);
-  const coords=series.map((r,i)=>r.snapshot&&Number.isFinite(r.snapshot.net)?{x:X(i),y:Y(r.snapshot.net)}:null);
-  // No unir meses sin información; evita interpretar huecos como meses de cero.
-  const runs=[];let current=[];
-  for(const c of coords){if(c)current.push(c);else if(current.length){runs.push(current);current=[]}}
-  if(current.length)runs.push(current);
-  const smooth=run=>run.length<2?'':run.reduce((d,pt2,k)=>{if(!k)return 'M'+pt2.x.toFixed(1)+','+pt2.y.toFixed(1);const p0=run[k-2]||run[k-1],p1=run[k-1],p3=run[k+1]||pt2,c1x=p1.x+(pt2.x-p0.x)/6,c1y=p1.y+(pt2.y-p0.y)/6,c2x=pt2.x-(p3.x-p1.x)/6,c2y=pt2.y-(p3.y-p1.y)/6;return d+' C'+c1x.toFixed(1)+','+c1y.toFixed(1)+' '+c2x.toFixed(1)+','+c2y.toFixed(1)+' '+pt2.x.toFixed(1)+','+pt2.y.toFixed(1)},'');
-  const path=runs.map(run=>`<path d="${smooth(run)}"/>`).join('');
-  const circles=coords.map((p,i)=>p?`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4"><title>${series[i].period}: ${displayMoney(series[i].snapshot.net)}</title></circle>`:'').join('');
-  const grid=ticks.map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="v315-wealth-grid"/><text x="${pl-8}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" class="v315-wealth-ytick">${short(v)}</text>`).join('');
-  const xl=series.map((r,i)=>`<text x="${X(i).toFixed(1)}" y="${H-6}" text-anchor="middle" class="v315-wealth-xtick">${r.label}</text>`).join('');
-  const dClass=delta===null?'':delta>=0?'v315-positive':'v315-negative';
-  historyHTML=`<div class="v315-wealth-summary"><div><small>PATRIMONIO NETO · ${vPeriodEyebrow(last.period)}</small><strong class="${last.snapshot.net<0?'v315-warn':''}">${displayMoney(last.snapshot.net)}</strong></div><span class="v315-wealth-delta ${dClass}">${delta===null?'Sin comparación':(delta>0?'+':'')+displayMoney(delta)}${percentage===null?'':' · '+(percentage>0?'+':'')+pctText(percentage)}</span></div>
-  <div class="v315-wealth-chart" role="img" aria-label="Tendencia patrimonial de enero a diciembre. Último patrimonio ${displayMoney(last.snapshot.net)}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><text x="2" y="9" class="v315-wealth-ytick v315-wealth-unit">RD$</text>${grid}${xl}<g class="v315-wealth-path">${path}</g><g class="v315-wealth-dots">${circles}</g></svg></div>`;
- }
- const wealthSection=`<section class="v105-mobile-extra v273-overview-widget v309-graph-widget v315-chart-widget" data-v105-widget="patrimonyTrend" aria-label="Tendencia de patrimonio neto"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">PATRIMONIO · EVOLUCIÓN</span><h2>Tendencia de patrimonio</h2></div><button type="button" class="vive-mobile-view-all" data-act="navigate" data-id="patrimony" aria-label="Abrir detalle del patrimonio">Ver detalle ${icon('arrow')}</button></div>${historyHTML}</section>`;
+ const trend=vPatTrend(),tail=trend.data.at(-1);
+ const historyHTML=tail?`<div class="vpm-home"><strong>${money(tail.net)}</strong><span>${vPatChange(trend)}</span>${trend.html}</div>`:trend.html;
+ const wealthSection=`<section class="v105-mobile-extra v273-overview-widget v309-graph-widget v315-chart-widget" data-v105-widget="patrimonyTrend" aria-label="Tendencia de patrimonio neto"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">PATRIMONIO · EVOLUCIÓN</span><h2>Tendencia de patrimonio</h2></div></div>${historyHTML}</section>`;
 
  /* V316 · Gráfico 04/04 — Pulso de ejecución presupuestaria.
     A diferencia de una puntuación, más de 100% indica límite superado. */

@@ -392,15 +392,13 @@ async function testBanks(browser,width,theme='light'){
 async function testPatrimony(browser,width){
  const {ctx,p}=await open(browser,width,900);
  try {
-  await go(p,'vision');
-  assert.equal(await p.evaluate(()=>window.__T.ui().page),'patrimony');
-  await p.getByRole('region',{name:'Posición neta en Patrimonio'}).waitFor();
-  assert.equal(await p.getByRole('region',{name:'Créditos y patrimonio'}).count(),0,'Patrimonio ya no incluye «Exposición financiera».');
-  assert.equal(await p.locator('[data-act="navigate"][data-id="payments"]').count(),0);
-  await go(p,'payments');
-  assert.equal(await p.evaluate(()=>window.__T.ui().page),'patrimony');
-  const screenshots=process.env.BANKS_VISUAL_DIR||process.env.WALLET_VISUAL_DIR;
-  if(screenshots)await p.screenshot({path:path.join(screenshots,'patrimonio-'+width+'.png'),animations:'disabled'});
+  // La vista Patrimonio se eliminó: sus rutas antiguas llevan al Inicio.
+  for(const route of ['patrimony','vision','payments']){
+   await go(p,route);
+   assert.equal(await p.evaluate(()=>window.__T.ui().page),'overview');
+   assert.equal(await p.locator('#v134Patrimony').count(),0);
+  }
+  assert.equal(await p.locator('[data-act="navigate"][data-id="patrimony"]').count(),0,'Sin accesos a Patrimonio.');
  } finally { await ctx.close(); }
 }
 

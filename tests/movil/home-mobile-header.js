@@ -51,7 +51,10 @@ const engine=process.env.HOME_BROWSER==='webkit'?webkit:chromium;
      await p.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
     }
     if(width===390){
-     for(const [title,destination] of [['Entender','patrimony'],['Anticipar','pressure'],['Decidir','patrimony']]){
+     await matrix.getByRole('button',{name:'Abrir Entender',exact:true}).tap();
+     await p.locator('#modal-root [role=dialog], [role=dialog]:visible').first().waitFor({state:'visible'});
+     await p.evaluate(()=>{closeModal();window.__T.go('overview')});
+     for(const [title,destination] of [['Anticipar','pressure'],['Decidir','analytics']]){
       await matrix.getByRole('button',{name:`Abrir ${title}`,exact:true}).tap();
       await p.waitForFunction(page=>window.__T.ui().page===page,destination);
       await p.evaluate(()=>window.__T.go('overview'));
