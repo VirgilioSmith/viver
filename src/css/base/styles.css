@@ -46253,4 +46253,4 @@ html body #app#app .vpc-patrimonio .v315-wealth-xtick{font-size:11px;font-weight
 }
 
 /* Inicio móvil: el título respira sobre las tarjetas. */
-@media(max-width:790px){html body #app#app#app#app .vive-mobile-home .v985-matrix>header.v985-title:not(#b-x):not(#b-y){margin-bottom:14px!important}}
+@media(max-width:790px){html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2):not(#p3) .v985-matrix>.v985-grid{margin-top:14px!important}}
