@@ -51,9 +51,7 @@ const engine=process.env.HOME_BROWSER==='webkit'?webkit:chromium;
      await p.evaluate(()=>document.documentElement.style.removeProperty('font-size'));
     }
     if(width===390){
-     await matrix.getByRole('button',{name:'Abrir Entender',exact:true}).tap();
-     await p.locator('#modal-root [role=dialog], [role=dialog]:visible').first().waitFor({state:'visible'});
-     await p.evaluate(()=>{closeModal();window.__T.go('overview')});
+     assert.equal(await matrix.getByRole('button',{name:'Abrir Entender',exact:true}).count(),0,'Entender es un resumen: no abre vista de patrimonio');
      for(const [title,destination] of [['Anticipar','pressure'],['Decidir','analytics']]){
       await matrix.getByRole('button',{name:`Abrir ${title}`,exact:true}).tap();
       await p.waitForFunction(page=>window.__T.ui().page===page,destination);

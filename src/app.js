@@ -1303,15 +1303,15 @@ function v985Panorama(asKpi){
  const room=d&&d.balance!==null?d.balance:0;
  let budgetTxt=null;try{const bs=v290BudgetSnapshot(period);if(bs&&bs.allocated>0)budgetTxt=Math.round(bs.percent)+'% usado';}catch(e){}
  const mini=(ico,label,val,attrs,cls='')=>`<button type="button" class="v985-mini ${cls}" ${attrs} aria-label="${sanitize(label)}" title="${sanitize(label)}"><span class="v985-mini-ico">${v985Svg(V985_ICO[ico],22)}</span><strong>${sanitize(label)}</strong>${val===null?'':`<small>${typeof val==='string'?sanitize(val):money(val)}</small>`}</button>`;
- const head=(id,title,question,action)=>`<header class="v985-head"><h3 id="v985-${id}">${title}</h3><button type="button" class="v985-go" ${action} aria-label="Abrir ${title}">${v985Svg(V985_ICO.chev,16)}</button><p>${question}</p></header>`;
- const row=(ico,label,val,attrs)=>{const shortLabel=({Transferencias:"Transf.",Suscripciones:"Suscrip."})[label]||label;return `<button type="button" class="v985-row-item" ${attrs} title="${sanitize(label)}" aria-label="${sanitize(label+" "+money(val))}"><span class="v985-row-ico" aria-hidden="true">${v985Svg(V985_ICO[ico],20)}</span><span class="v985-row-lbl">${sanitize(shortLabel)}</span><strong>${money(val)}</strong></button>`;};
+ const head=(id,title,question,action)=>`<header class="v985-head"><h3 id="v985-${id}">${title}</h3>${action?`<button type="button" class="v985-go" ${action} aria-label="Abrir ${title}">${v985Svg(V985_ICO.chev,16)}</button>`:''}<p>${question}</p></header>`;
+ const row=(ico,label,val,attrs)=>{const shortLabel=({Transferencias:"Transf.",Suscripciones:"Suscrip."})[label]||label;const tag=attrs?'button':'div';return `<${tag} ${attrs?'type="button"':''} class="v985-row-item" ${attrs} title="${sanitize(label)}" aria-label="${sanitize(label+" "+money(val))}"><span class="v985-row-ico" aria-hidden="true">${v985Svg(V985_ICO[ico],20)}</span><span class="v985-row-lbl">${sanitize(shortLabel)}</span><strong>${money(val)}</strong></${tag}>`;};
  const dotted=Math.round(paidShare);
  return `<section ${asKpi?'data-v1124-kpi="1"':'data-v105-widget="simplification"'} class="v985-matrix" aria-label="Tu panorama">
  <header class="v985-title"><h2>Tu panorama</h2><button type="button" class="v273-personalize-link" data-v273-open-personalization="1" aria-label="Personalizar estilo y secciones del Resumen"><span class="v309-personalize-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="8" height="8" rx="2"/><rect x="13.5" y="2.5" width="8" height="5.5" rx="1.6"/><rect x="2.5" y="13.5" width="8" height="8" rx="2"/><rect x="13.5" y="10.5" width="8" height="11" rx="2"/></svg></span>Personalizar</button></header>
  <div class="v985-grid">
-  <article class="v985-card v985-green" aria-labelledby="v985-understand">${head('understand','Entender','¿Dónde estoy?','data-act="v187WealthDetail" data-id="net"')}
+  <article class="v985-card v985-green" aria-labelledby="v985-understand">${head('understand','Entender','¿Dónde estoy?','')}
    <div class="v985-body"><div class="v985-figure"><strong>${money(net)}</strong></div>${delta===null?'':`<span class="v985-delta ${delta<0?'down':'up'}">${delta>=0?'▲ ':'▼ '}${deltaTxt}</span>`}${spark}</div>
-   <div class="v985-list v985-list-pos">${row('layers','Activos',assets,'data-act="v187WealthDetail" data-id="assets"')}${row('layers','Pasivos',debt,'data-act="v187WealthDetail" data-id="liabilities"')}</div></article>
+   <div class="v985-list v985-list-pos">${row('layers','Activos',assets,'')}${row('layers','Pasivos',debt,'')}</div></article>
   <article class="v985-card v985-blue" aria-labelledby="v985-act">${head('act','Actuar','¿Qué hago hoy?','data-act="newTransaction"')}
    <div class="v985-list">${row('plusC','Ingresos',inc,'data-act="newTransaction" data-type="income"')}${row('minusC','Gastos',exp,'data-act="newTransaction" data-type="expense"')}${row('trend','Neto',netM,'data-act="navigate" data-id="analytics"')}${row('card','Pagos',rnd(paidM),'data-act="navigate" data-id="pressure"')}</div></article>
   <article class="v985-card v985-orange" aria-labelledby="v985-anticipate">${head('anticipate','Anticipar','¿Qué viene?','data-act="navigate" data-id="pressure"')}
@@ -5150,14 +5150,6 @@ function v134WealthHistory(period,dim){
  ],dim);
 }
 /* V187: Patrimonio — un solo KPI principal y tres gráficos simultáneos. */
-function v187CompositionChart(items,total,variant){
- const max=Math.max(1,...items.map(x=>Math.max(0,Number(x.value)||0)));
- return `<div class="v187-composition" role="group" aria-label="${variant==='assets'?'Distribución de activos':'Distribución de obligaciones'}">${items.map(item=>{
-  const pct=Math.max(0,Math.min(100,(Number(item.value)||0)/max*100));
-  const share=total>0?((Number(item.value)||0)/total*100):0;
-  return `<button type="button" class="v187-composition-item" data-act="v187WealthDetail" data-id="${sanitize(item.id)}" title="${sanitize(item.label)}: ${money(item.value,'DOP',2)}" aria-label="Ver composición de ${sanitize(item.label)}"><span class="v187-composition-top"><span class="v187-comp-label">${sanitize(item.label)}</span><b>${money(item.value)}</b></span><span class="v187-comp-track"><i style="width:${pct.toFixed(3)}%;--comp-color:${item.color}"></i></span><span class="v187-composition-foot"><span>${total>0?share.toFixed(1)+'%':'Sin participación'}</span><span aria-hidden="true">${icon('arrow')}</span></span></button>`;
- }).join('')}</div>`;
-}
 /* Tendencia de patrimonio: una sola línea con los últimos 12 cierres (termina en el mes elegido). Nada de futuros ni de dos años encimados. */
 /* Cifras de la tendencia, redondeadas: $1.7M, $838K. */
 const cifraRedonda=v=>{const a=Math.abs(v),sign=v<0?'−':'';return sign+(a>=999500?(Math.round(a/1e5)/10).toString()+'M':a>=1e3?Math.round(a/1e3)+'K':String(Math.round(a)))};
@@ -5202,24 +5194,6 @@ function v187OpenHistory(range='60'){
  const data=v187HistoricRange(range),first=data[0]?.label||'—',last=data.at(-1)?.label||'—';
  const buttons=[['24','2 años'],['60','5 años'],['120','10 años'],['all','Todo el historial']].map(([id,label])=>`<button type="button" class="${id===range?'selected':''}" data-act="v187HistoryRange" data-id="${id}" aria-pressed="${id===range}">${label}</button>`).join('');
  document.getElementById('modal-root').innerHTML=`<div class="v187-modal-overlay"><section class="v187-history-dialog" role="dialog" aria-modal="true" aria-labelledby="v187HistoryTitle"><header><div><span>HISTÓRICO PATRIMONIAL</span><h2 id="v187HistoryTitle">Evolución registrada</h2><p>${first} → ${last} · ${data.filter(x=>x.net!==null).length} cierres con información</p></div><button type="button" data-act="closeModal" aria-label="Cerrar histórico" class="v187-modal-close">×</button></header><div class="v187-range-controls">${buttons}</div>${v187HistorySvg(data)}<p class="v187-history-caveat">Los meses sin información no se sustituyen por cero. Las cifras históricas son reconstrucciones de tus productos registrados con las tasas de cambio actuales.</p></section></div>`;
- document.querySelector('.v187-modal-close')?.focus({preventScroll:true});
-}
-function v187WealthRows(cut,kind){
- const items=[];const push=(name,route,amount,currency='DOP',detail='')=>items.push({name,route,amount:fx(amount,currency),original:money(amount,currency,2),detail});
- if(kind==='net'||kind==='assets'||kind==='liquidity')db.accounts.forEach(a=>{if(a.opened&&a.opened>cut)return;push(a.name,'accounts',getAccountBalance(a,cut),a.currency,'Cuenta / efectivo')});
- if(kind==='net'||kind==='assets'||kind==='certificates')db.certificates.forEach(c=>{if(c.startDate&&c.startDate>cut)return;const initial=c.capitalMode==='pending'?db.transactions.filter(t=>t.certificateId===c.id&&t.type==='certificate_funding'&&t.date<=cut).reduce((n,t)=>n+num(t.amount),0):num(c.principal);const redeemed=db.transactions.filter(t=>t.certificateId===c.id&&t.type==='certificate_redemption'&&t.date<=cut).reduce((n,t)=>n+num(t.amount),0);push(c.name,'certificates',Math.max(0,initial-redeemed),c.currency,'Certificado')});
- if(kind==='net'||kind==='liabilities'||kind==='cards')db.cards.forEach(c=>{if(c.opened&&c.opened>cut)return;const rd=v12CardHistorical(c,'DOP',cut),us=v12CardHistorical(c,'USD',cut);push(c.name,'cards',fx(rd,'DOP')+fx(us,'USD'),'DOP',`Deuda RD$ ${money(rd,'DOP',2)} / US$ ${money(us,'USD',2)}`)});
- if(kind==='net'||kind==='liabilities'||kind==='loans')db.loans.forEach(l=>{const v=v134WealthLoanAsOf(l,cut);if(v.balance>.005)push(l.name,'loans',v.balance,l.currency,v.estimated?'Saldo reconstruido':'Capital pendiente')});
- if(['net','assets','liabilities','receivable','payable'].includes(kind))db.personalLoans.forEach(l=>{if(l.date&&l.date>cut)return;const settled=db.transactions.filter(t=>t.type==='personal_settlement'&&t.personalLoanId===l.id&&t.date<=cut).reduce((n,t)=>n+Math.max(0,num(t.principal)),0);const forgiven=l.forgiveness?.date&&l.forgiveness.date<=cut?num(l.forgiveness.amount):0;const remaining=Math.max(0,num(l.principal)-settled-forgiven);if(l.direction==='lent'&&['net','assets','receivable'].includes(kind)||l.direction==='borrowed'&&['net','liabilities','payable'].includes(kind))push(l.person||'Relación personal','personal',remaining,l.currency,l.direction==='lent'?'Por cobrar':'Por pagar')});
- return items.filter(x=>Math.abs(x.amount)>.005).sort((a,b)=>Math.abs(b.amount)-Math.abs(a.amount));
-}
-function v187OpenWealthDetail(kind){
- const selected=v134WealthMonth(ui.month),snap=selected.snapshot,cut=selected.cut;
- const title=({net:'Patrimonio neto',assets:'Composición de activos',liabilities:'Composición de pasivos',liquidity:'Cuentas y efectivo',certificates:'Certificados financieros',receivable:'Préstamos por cobrar',cards:'Deuda de tarjetas',loans:'Préstamos bancarios',payable:'Deudas entre personas'})[kind]||'Patrimonio';
- if(!snap||!cut)return toast('Este período todavía no tiene datos patrimoniales registrados.');
- const main=({net:snap.net,assets:snap.assets,liabilities:snap.liabilities,liquidity:snap.liquid,certificates:snap.certificates,receivable:snap.receivable,cards:snap.cards,loans:snap.loans,payable:snap.payable})[kind];
- const rows=v187WealthRows(cut,kind),body=rows.map(x=>`<button type="button" class="v187-detail-line" data-act="v187WealthGo" data-id="${sanitize(x.route)}"><span><strong>${sanitize(x.name)}</strong><small>${sanitize(x.detail)}${x.original?` · ${sanitize(x.original)}`:''}</small></span><b>${money(x.amount,'DOP',2)}</b>${icon('arrow')}</button>`).join('');
- document.getElementById('modal-root').innerHTML=`<div class="v187-modal-overlay"><section class="v187-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="v187DetailTitle"><header><div><span>DESGLOSE PATRIMONIAL · ${sanitize(cut)}</span><h2 id="v187DetailTitle">${sanitize(title)}</h2><p>Saldo reconstruido al ${prettyDate(cut)}, expresado en RD$ equivalentes.</p></div><button type="button" data-act="closeModal" aria-label="Cerrar detalle" class="v187-modal-close">×</button></header><div class="v187-detail-big">${money(main,'DOP',2)}</div><div class="v187-detail-list">${body||'<p class="v187-detail-empty">No hay productos registrados en este desglose para el corte elegido.</p>'}</div><p class="v187-history-caveat">Abre un producto para ver su módulo actual. Los valores aquí reflejan el corte elegido; los del módulo pueden corresponder a otro período.</p></section></div>`;
  document.querySelector('.v187-modal-close')?.focus({preventScroll:true});
 }
 
@@ -16783,10 +16757,8 @@ document.addEventListener('focusout',e=>{
 (function(){
  const prev=onAction;
  onAction=function(action,el){
-  if(action==='v187WealthDetail'){v187OpenWealthDetail(el?.dataset.id||'net');return;}
   if(action==='v187History'){v187OpenHistory('60');return;}
   if(action==='v187HistoryRange'){v187OpenHistory(el?.dataset.id||'60');return;}
-  if(action==='v187WealthGo'){const id=el?.dataset.id||'patrimony';closeModal();return prev('navigate',{dataset:{id}})}
   return prev(action,el);
  };
  document.addEventListener('keydown',e=>{
