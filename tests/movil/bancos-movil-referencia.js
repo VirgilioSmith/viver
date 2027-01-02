@@ -14,7 +14,7 @@ async function run(b,w,theme,acc,shot){
  const g=await p.evaluate(()=>{const R=s=>document.querySelector(s)?.getBoundingClientRect();const root=document.querySelector('.vBanks-mobile');const order=['.vBanks-mobile-head','.vBanks-mobile-selector','.vBanks-mobile-hero','.vBanks-mobile-products','.vBanks-mobile-return'].map(s=>R(s)?.top);
   const hero=R('.vBanks-mobile-hero'),prod=R('.vBanks-mobile-products'),ret=R('.vBanks-mobile-return');const vw=innerWidth;
   return {order,ml:hero.left,mr:vw-hero.right,pl:prod.left,pr:vw-prod.right,rl:ret.left,rr:vw-ret.right,ind:document.querySelectorAll('.vBanks-mobile-hero dl>div').length,tiles:document.querySelectorAll('.vBanks-mobile-tiles>button').length,counts:[...document.querySelectorAll('.vBanks-mobile-tiles>button>small')].length,
-   art:!!document.querySelector('.vBanks-mobile-hero .vBanks-net-art svg'),artInside:(()=>{const a=document.querySelector('.vBanks-net-art').getBoundingClientRect(),h=hero;return a.right>h.right-1||true})(),
+   art:!!document.querySelector('.vBanks-net-art'),
    ovX:document.documentElement.scrollWidth-vw,rootOv:root.scrollWidth-root.clientWidth,
    clipped:[...document.querySelectorAll('.vBanks-mobile :is(dd,strong,small,.vBanksPc-change)')].filter(e=>e.children.length===0&&!e.closest('.vi-strip')&&e.scrollWidth>e.clientWidth+2).map(e=>e.textContent.slice(0,16)),
    tilesList:(()=>{const t=[...document.querySelectorAll('.vBanks-mobile-tiles>button')].map(e=>e.getBoundingClientRect());return t.length===4&&Math.abs(t[0].top-t[1].top)<2&&Math.abs(t[2].top-t[3].top)<2&&t[2].top>=t[0].bottom-1&&t.every(r=>Math.abs(r.width-t[0].width)<2)})(),
@@ -23,7 +23,7 @@ async function run(b,w,theme,acc,shot){
    weights:[...new Set([...document.querySelectorAll('.vBanks-mobile *')].filter(e=>[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).map(e=>getComputedStyle(e).fontWeight))],
    minFont:Math.min(...[...document.querySelectorAll('.vBanks-mobile *')].filter(e=>[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&e.getBoundingClientRect().width>0).map(e=>parseFloat(getComputedStyle(e).fontSize)))}});
  ok(g.order.every((v,i)=>i===0||v>g.order[i-1]),'orden: encabezado, selector, patrimonio, productos, beneficios '+g.order);
- ok(g.ind===4&&g.indGrid,'cuatro indicadores 2×2 integrados');ok(g.tiles===4&&g.tilesList&&g.counts===4,'Mis productos en cuadrícula 2×2 con contador');ok(g.art,'ilustración arquitectónica en el KPI');
+ ok(g.ind===4&&g.indGrid,'cuatro indicadores 2×2 integrados');ok(g.tiles===4&&g.tilesList&&g.counts===4,'Mis productos en cuadrícula 2×2 con contador');ok(!g.art,'el KPI grande va sin dibujo de banco');
  ok(Math.abs(g.ml-g.pl)<1.5&&Math.abs(g.pl-g.rl)<1.5&&Math.abs(g.mr-g.pr)<1.5&&Math.abs(g.pr-g.rr)<1.5,`márgenes laterales uniformes ${g.ml}/${g.pl}/${g.rl}`);
  ok(g.ovX<=1&&g.rootOv<=1,'sin scroll horizontal');ok(g.clipped.length===0,'sin importes cortados '+g.clipped);ok(g.weights.every(x=>['400','500','600','700'].includes(x)),'pesos '+g.weights);ok(g.minFont>=11,'texto mínimo '+g.minFont);ok(g.split.length===0,'importes en una sola línea '+g.split);
  // dock: una sola barra y Bancos activo

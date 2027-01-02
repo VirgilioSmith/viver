@@ -34,7 +34,7 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
     await preparar(p, { txs: [] });
     const vacio = await p.evaluate((m) => { const r = window.__T.fn.v1500LifeData(m); window.__T.go('overview'); return { r, texto: [...document.querySelectorAll('[data-v105-widget=lifeMirror]')].map(e => e.innerText).join('|') }; }, m);
     ok(vacio.r.sinMovimientos && vacio.r.ahorro === null && vacio.r.filas.every(f => f.monto === 0), tag + ' mes vacío: ceros y sin ahorro configurado');
-    if (mob) ok(/Cuando anotes un gasto o un ahorro/.test(vacio.texto), tag + ' sin nada anotado, el espejo lo dice en una línea');
+    if (mob) ok(/Aún no has anotado gastos este mes/.test(vacio.texto), tag + ' sin nada anotado, el espejo lo dice en una línea');
 
     /* 2-5 · SFS de nómina, US$, reembolso y retiro de ahorro con movimientos reales */
     await preparar(p, {

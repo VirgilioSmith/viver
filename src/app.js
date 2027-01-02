@@ -2145,7 +2145,7 @@ function vBanksMobilePosition(f,prior){
  const change=vBanksChange(f.net,prior.net);
  const art='<svg viewBox="0 0 260 190" focusable="false"><defs><linearGradient id="vbTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset="1" stop-color="currentColor" stop-opacity=".34"/></linearGradient><linearGradient id="vbIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient><linearGradient id="vbCol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset=".45" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient><linearGradient id="vbSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".42"/><stop offset="1" stop-color="currentColor" stop-opacity=".16"/></linearGradient></defs><path d="M14 66 140 12l126 40-8 14z" fill="url(#vbTop)"/><path d="M46 62 140 26l92 28z" fill="url(#vbIn)"/><path d="M8 66h250v16H8z" fill="url(#vbTop)"/><path d="M8 82h250v6H8z" fill="url(#vbSide)"/><g fill="url(#vbCol)"><rect x="26" y="92" width="34" height="76" rx="9"/><rect x="82" y="92" width="34" height="76" rx="9"/><rect x="138" y="92" width="34" height="76" rx="9"/><rect x="194" y="92" width="34" height="76" rx="9"/></g><g fill="url(#vbTop)"><rect x="20" y="88" width="46" height="9" rx="3"/><rect x="76" y="88" width="46" height="9" rx="3"/><rect x="132" y="88" width="46" height="9" rx="3"/><rect x="188" y="88" width="46" height="9" rx="3"/><rect x="12" y="166" width="236" height="10" rx="3"/><rect x="2" y="176" width="256" height="12" rx="3"/></g></svg>';
  return `<section class="vBanks-mobile-hero" aria-label="Posición bancaria">
-  <div class="vBanks-mobile-net"><div><small>Patrimonio neto</small><strong ${vBanksAmountSize(money(f.net))}>${money(f.net)}</strong>${change||'<small class="vBanks-change-empty">Sin comparación mensual disponible</small>'}</div><span class="vBanks-net-art" aria-hidden="true">${art}</span></div>
+  <div class="vBanks-mobile-net"><div><small>Patrimonio neto</small><strong ${vBanksAmountSize(money(f.net))}>${money(f.net)}</strong>${change||'<small class="vBanks-change-empty">Sin comparación mensual disponible</small>'}</div></div>
   <dl style="--ind-chars:${Math.max(...metrics.map(m=>money(m[1]).length))}">${metrics.map(([label,value,glyph],i)=>`<div><dt>${label}</dt><dd ${vBanksAmountSize(money(value))}>${money(value)}</dd><dd class="vBanks-icon-definition" aria-hidden="true"><span class="vBanks-ind-ico">${icon(glyph)}</span></dd>${i===3?`<dd class="vBanks-limit-definition"><small class="vBanks-limit-split">${money(f.limits[0])} · ${money(f.limits[1],'USD')}</small></dd>`:''}</div>`).join('')}</dl>
  </section>`;
 }
@@ -14819,23 +14819,19 @@ function v1500Story(d,month=ui.month){
 }
 const v1500Filas=d=>[['Ahorro',d.ahorro,'ahorro'],['Tecnología',d.tecnologia,'tecnologia'],...V1500_LIFE.map((x,i)=>[x.name,d.filas[i].monto,x.id])];
 function v1500MirrorWidget(){
- // Con el mes todavía en cero (recién empezado) se usa el último mes que tenga algo, y se dice cuál es.
- const actual=v99Period(ui.month);let mes=actual,d=v1500LifeData(mes);
- for(let k=1;k<=6&&!v1500Filas(d).some(([,v])=>Number(v)>0);k++){const [y,m]=actual.split('-').map(Number),f=new Date(y,m-1-k,1),otro=f.getFullYear()+'-'+String(f.getMonth()+1).padStart(2,'0'),x=v1500LifeData(otro);if(v1500Filas(x).some(([,v])=>Number(v)>0)){mes=otro;d=x}}
- const nombreMes=dateObj(mes+'-01').toLocaleDateString('es-DO',{month:'long'}).toUpperCase();
+ const mes=v99Period(ui.month),d=v1500LifeData(mes),nombreMes=dateObj(mes+'-01').toLocaleDateString('es-DO',{month:'long'}).toUpperCase();
  const bars=v1500Filas(d);
  const max=Math.max(1,...bars.map(([,v])=>Math.max(0,Number(v)||0)));
  // Solo salen las filas con monto; si todo está en cero, la tarjeta se quita.
  const conMonto=bars.map((b,i)=>[...b,i]).filter(([,v])=>Number(v)>0);
- if(!conMonto.length)return `<section data-v105-widget="lifeMirror" class="v1500-card v1500-mirror v105-mobile-extra v273-overview-widget" aria-label="Tu espejo financiero"><header class="v1500-head"><div><small class="v1500-eyebrow">TU ESPEJO FINANCIERO</small><h2>¿Qué estás priorizando?</h2></div><button type="button" class="v1500-link" data-v1500-edit>Editar ↗</button></header><div class="v1500-insight"><p>Cuando anotes un gasto o un ahorro, aquí verás qué estás priorizando.</p></div></section>`;
- const detalle=v1500Story(d,mes).map(t=>`<p>${t}</p>`).join('');
+ const detalle=(d.sinMovimientos?['Aún no has anotado gastos este mes. En cuanto anotes, aquí verás qué estás priorizando.']:v1500Story(d,mes)).map(t=>`<p>${t}</p>`).join('');
  const lines=conMonto.map(([name,v,id,i])=>{
   const abre=i>1?` data-v1500-open="${id}" role="button" tabindex="0" title="Ver los movimientos"`:'';
   const width=Math.max(0,Number(v)||0)/max*100;
   return `<div class="v1500-compare"${abre}><span><em class="v1500-mini">${v1500Svg(id)}</em>${name}</span><div class="v1500-track" role="img" aria-label="${name}"><i style="width:${width.toFixed(1)}%"></i></div><b>${money(v)}</b></div>`;
  }).join('');
  return `<section data-v105-widget="lifeMirror" class="v1500-card v1500-mirror v105-mobile-extra v273-overview-widget" aria-label="Tu espejo financiero">
-  <header class="v1500-head"><div><small class="v1500-eyebrow">TU ESPEJO FINANCIERO${mes===actual?'':' · '+nombreMes}</small><h2>¿Qué estás priorizando?</h2></div><button type="button" class="v1500-link" data-v1500-edit>Editar ↗</button></header>
+  <header class="v1500-head"><div><small class="v1500-eyebrow">TU ESPEJO FINANCIERO · ${nombreMes}</small><h2>¿Qué estás priorizando?</h2></div><button type="button" class="v1500-link" data-v1500-edit>Editar ↗</button></header>
   <div class="v1500-insight">${detalle}</div>
   <div class="v1500-compares">${lines}</div>
   ${conMonto.some(x=>x[2]==='ahorro')?'<p class="v1500-note">El ahorro se compara por separado: no es un gasto.</p>':''}
