@@ -131,10 +131,8 @@ html body #app#app#app#app#app#app .vi-strip .vi-more{background:none!important;
 html body #app#app#app .main>.topbar:has(.vi-strip){height:auto!important;min-height:56px!important;align-items:flex-start!important}
 html body #app#app#app .main>.topbar:has(.vi-strip) .topbar-intro{display:block!important}
 
-/* Móvil: una sola línea. La letra se ajusta y, si aun así no cabe, el texto se desliza para leerse entero. */
+/* Móvil: una sola línea; lo que no cabe termina en «…». */
 @media(max-width:790px){
- html body #app#app#app#app#app#app#app .vi-strip .vi-copy strong{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:clip;line-height:22px!important}
+ html body #app#app#app#app#app#app#app .vi-strip .vi-copy strong{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis!important;font-size:13.5px!important;line-height:22px!important}
  html body #app#app#app#app#app#app#app .vi-strip .vi-more{display:none!important}
- html body #app#app#app#app#app#app#app .vive-mobile-home>.vi-strip:not(#b-x){flex:0 0 100%!important;width:100%!important;max-width:100%!important}
- html body #app#app#app#app#app#app#app .vive-mobile-home>.vive-mobile-greeting:not(#b-x){margin-left:auto!important}
 }

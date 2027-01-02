@@ -50,23 +50,9 @@
   el.innerHTML=`<span class="vi-mark">${spark}</span><span class="vi-copy"><strong></strong></span>${extra>0?`<span class="vi-more" aria-hidden="true">+${extra}</span>`:''}<span class="vi-chev" aria-hidden="true">${CHEV}</span>`;
   el.__extra=extra;show(el,0,false);return el;
  }
- /* Una sola línea: primero se reduce la letra (hasta 12.5px) y, si todavía no cabe, se desliza. Nunca se corta. */
- function fit(s){
-  if(!s||!s.isConnected||window.matchMedia('(min-width:791px)').matches)return;
-  s.getAnimations?.().forEach(a=>{if(a.id==='vi-fit')a.cancel()});s.style.removeProperty('font-size');
-  if(!s.clientWidth)return;
-  let size=parseFloat(getComputedStyle(s).fontSize);
-  while(s.scrollWidth>s.clientWidth+1&&size>12.5){size-=.5;s.style.setProperty('font-size',size+'px','important')}
-  const over=s.scrollWidth-s.clientWidth;
-  if(over>1&&s.animate&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
-   const a=s.animate([{textIndent:'0px',offset:0},{textIndent:'0px',offset:.25},{textIndent:-over+'px',offset:.75},{textIndent:-over+'px',offset:1}],{duration:7500,iterations:Infinity});a.id='vi-fit';
-  }
- }
- const fitSoon=el=>requestAnimationFrame(()=>requestAnimationFrame(()=>fit(el.querySelector('strong'))));
- window.addEventListener('resize',()=>document.querySelectorAll('.vi-strip').forEach(fitSoon));
  function show(el,i,swap){
   const it=el.__items[i],s=el.querySelector('strong');if(!it||!s)return;
-  const apply=()=>{s.textContent=it.title;el.className='vi-strip vi-p-'+it.priority;el.title=it.title;el.setAttribute('aria-label','Vive Contextual: '+it.title+(el.__extra>0?'. '+el.__extra+(el.__extra===1?' hallazgo más.':' hallazgos más.'):''));el.__i=i;fitSoon(el)};
+  const apply=()=>{s.textContent=it.title;el.className='vi-strip vi-p-'+it.priority;el.title=it.title;el.setAttribute('aria-label','Vive Contextual: '+it.title+(el.__extra>0?'. '+el.__extra+(el.__extra===1?' hallazgo más.':' hallazgos más.'):''));el.__i=i};
   if(!swap){apply();return}
   s.classList.add('is-swap');setTimeout(()=>{if(!el.isConnected)return;apply();s.classList.remove('is-swap')},240);
  }
