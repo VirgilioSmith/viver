@@ -36,7 +36,7 @@ const engine=process.env.HOME_BROWSER==='webkit'?webkit:chromium;
     assert.equal(await p.locator('.vive-mobile-greeting p').count(),0);
     const [a,b,c]=await Promise.all([personalize.boundingBox(),period.boundingBox(),matrix.boundingBox()]);
     assert.ok(a.y>=c.y&&a.y+a.height<=c.y+c.height,'Personalizar va en el encabezado «Tu panorama», dentro de la matriz');
-    assert.ok(c.y>=b.y+b.height-1&&c.y-b.y-b.height<110,'Matriz debajo de los controles (con la línea de Vive Intelligence entre ambos)');
+    assert.ok(c.y>=b.y+b.height-1&&c.y-b.y-b.height<110,'Matriz debajo de los controles (con la línea de Vive Contextual entre ambos)');
     assert.equal(await p.locator('.vive-mobile-home .vive-mobile-quick-actions').count(),0,'Acciones eliminadas del DOM');
     const trend=p.locator('.vive-mobile-home [data-v105-widget="patrimonyTrend"]');
     await trend.waitFor({state:'visible'});

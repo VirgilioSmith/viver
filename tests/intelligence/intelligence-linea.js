@@ -37,13 +37,13 @@ let ok=0;const t=(c,m)=>{assert.ok(c,m);ok++;console.log('✓',m)};
     assert.ok(m.moreBeforeChev&&m.textBeforeMore,tag+': orden texto · contador · chevron');
    }
    assert.ok(!m.subVisible,tag+': subtítulo descriptivo retirado');
-   assert.ok(/^viver Intelligence: /.test(m.label),tag+': etiqueta accesible (marca viver)');
+   assert.ok(/^Vive Contextual: /.test(m.label),tag+': etiqueta accesible (marca Vive)');
   }
   t(withLine>=12,`[${w}px ${theme}] la línea aparece en ${withLine} páginas (≥12)`);
   /* Toda la línea abre la hoja con la experiencia actual */
   await p.evaluate(g=>window.__T.go(g),'overview');await p.waitForTimeout(1200);
   await p.click('.vi-strip');await p.waitForTimeout(500);
-  t(await p.locator('.vi-sheet').count()===1,`[${w}px ${theme}] pulsar la línea abre Vive Intelligence`);
+  t(await p.locator('.vi-sheet').count()===1,`[${w}px ${theme}] pulsar la línea abre Vive Contextual`);
   await p.keyboard.press('Escape');await p.evaluate(()=>document.querySelector('.vi-layer [data-vi=close]')?.click());await p.waitForTimeout(400);
   /* El contador es real: distintos hallazgos disponibles − 1 */
   const cnt=await p.evaluate(()=>({n:Number(document.querySelector('.vi-more')?.textContent.replace('+','')||0)}));

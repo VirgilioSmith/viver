@@ -46280,3 +46280,9 @@ html body #app#app .v-pres-asignar{align-self:flex-start;margin-top:14px;padding
 html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2):not(#p3) .vive-mobile-home .v105-capacity-rest{padding-left:10px!important;padding-right:10px!important}
 html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2):not(#p3) .vive-mobile-home .v105-capacity-rest strong.vx-money{font-size:clamp(16px,4.6vw,21px)!important;letter-spacing:-.02em!important}
 }
+
+/* La marca va sola, sin píldora. */
+@media(max-width:790px){
+html body #app#app#app#app .vive-mobile-brand:not(#b-x):not(#b-y){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #app#app#app#app .vive-mobile-brand::before,html body #app#app#app#app .vive-mobile-brand::after{display:none!important}
+}

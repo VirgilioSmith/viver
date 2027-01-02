@@ -12,7 +12,7 @@ const api=require('../../src/intelligence/engine.js');
  assert.match(ask('¿Qué recomiendas sobre tarjetas?',r).detail,/Hallazgo real/);
  assert.equal(ask('¿Qué recomiendas sobre préstamos?',r).title,'Sin hallazgos suficientes');
  assert.match(ask('¿Cuál es mi patrimonio?',r).detail,/−RD\$50\.00/);
- assert.equal(ask('¿Cuánto gasté?',null).title,'Intelligence no está disponible');
+ assert.equal(ask('¿Cuánto gasté?',null).title,'Vive Contextual no está disponible');
  assert.equal(ask('¿Cuánto debo en mi tarjeta?',r).title,'Consulta más específica');
  assert.equal(ask('¿Cuánto gasté ayer?',r).title,'Precisa el período');
  assert.equal(ask('¿Cuánto gasté en USD?',r).title,'Consulta por moneda');

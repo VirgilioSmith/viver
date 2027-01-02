@@ -37,7 +37,7 @@ process.env.EXTRA_T='monthly:(year,month)=>monthlyTotals(year,month),monthlyRaw:
   await annualStrip.waitFor({state:'visible'});
   assert.match(await annualStrip.innerText(),/mayor gasto registrado en/);
   await annualStrip.click();
-  await p.getByRole('dialog',{name:'viver Intelligence'}).getByText('Concentración',{exact:true}).waitFor();
+  await p.getByRole('dialog',{name:'Vive Contextual'}).getByText('Concentración',{exact:true}).waitFor();
   await p.keyboard.press('Escape');
   await p.evaluate(()=>{const t=window.__T;t.ui().year=1990;t.go('advanced')});
   assert.equal(await annualStrip.count(),0);

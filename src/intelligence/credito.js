@@ -267,7 +267,7 @@
  }
 
  const fmt=(v,k)=>SYM[k]+Math.round(num(v)).toLocaleString('es-DO'),pct=v=>(v>0?'+':'')+(Math.round(v*10)/10).toLocaleString('es-DO')+' %';
- /* viver Intelligence · conclusiones, cada una con su nivel de evidencia */
+ /* Vive Contextual · conclusiones, cada una con su nivel de evidencia */
  function insights(M){
   const out=[];let curK=null;const add=x=>out.push({cur:curK,...x});
   for(const k of CUR){curK=k;

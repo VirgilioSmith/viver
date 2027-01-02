@@ -1,5 +1,5 @@
 'use strict';
-/* Buscador global unificado (PC Ctrl/Cmd+K y móvil) con viver Intelligence: encabezado PC limpio, estado sin escribir con situación real,
+/* Buscador global unificado (PC Ctrl/Cmd+K y móvil) con Vive Contextual: encabezado PC limpio, estado sin escribir con situación real,
    sugerencias dinámicas con datos reales, tolerancia a errores, conversación con contexto, paridad PC/móvil y cancelación de respuestas obsoletas. */
 const assert=require('node:assert/strict');const {chromium,webkit}=require('playwright');const open=require('../harness.js');
 const CLOCK=async c=>{await c.clock.install({time:new Date('2026-12-02T10:00:00-04:00')})};

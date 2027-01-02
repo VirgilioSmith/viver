@@ -1,5 +1,5 @@
 'use strict';
-/* viver Intelligence con datos incompletos o extremos (213 variantes de la instantánea): sin excepciones, sin «undefined/NaN» en el texto,
+/* Vive Contextual con datos incompletos o extremos (213 variantes de la instantánea): sin excepciones, sin «undefined/NaN» en el texto,
    sin hallazgos duplicados ni contradictorios. Uso: node tests/intelligence/intelligence-datos-incompletos.js (INTEL_BROWSER=webkit para Safari) */
 const {chromium:_c,webkit:_w}=require('playwright');const chromium=process.env.INTEL_BROWSER==='webkit'?_w:_c;const open=require('../harness.js');
 process.env.EXTRA_T="snap:()=>JSON.parse(JSON.stringify(vIntelSnapshot()))";

@@ -843,7 +843,7 @@ function nav(){
    <div class="rail-bottom">
      <div class="rail-hairline"></div>
      ${isMobileViewport()?'':`<button type="button" class="rail-action utility rail-sync" data-v402-sync="1" data-status="${v402Mode}" title="Actualizar desde Supabase" aria-label="Actualizar desde Supabase"><span class="rail-symbol">${V402_ICON}<i aria-hidden="true"></i></span><span class="rail-tooltip" role="presentation"><strong>Sincronización</strong><small>Estado y actualización desde Supabase</small></span></button>`}
-     <button type="button" class="rail-action utility rail-bell" data-vn-open aria-haspopup="dialog" title="Notificaciones" aria-label="Notificaciones"><span class="rail-symbol">${V36_BELL_SVG}${v36Badge(vnUnread())}</span><span class="rail-tooltip"><strong>Notificaciones</strong><small>Alertas, Wrapped e Intelligence</small></span></button>
+     <button type="button" class="rail-action utility rail-bell" data-vn-open aria-haspopup="dialog" title="Notificaciones" aria-label="Notificaciones"><span class="rail-symbol">${V36_BELL_SVG}${v36Badge(vnUnread())}</span><span class="rail-tooltip"><strong>Notificaciones</strong><small>Alertas, Wrapped y Vive Contextual</small></span></button>
 
      <button type="button" class="rail-action utility ${ui.page==='settings'?'active':''}" data-act="navigate" data-id="settings" title="Configuración" aria-label="Configuración"><span class="rail-symbol">${v153RailIcon('settings')}</span><span class="rail-tooltip"><strong>Configuración</strong><small>Tasa, cargos, tema y menú</small></span></button>
    </div>
@@ -883,7 +883,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest?.('.v988-notice[data-act],[data-v988-pay]');if(!b)return;
  if(b.matches('[data-v988-pay]')){document.getElementById('v216-layer')?.remove();document.body.classList.remove('v216-modal-open');}
 });
-/* Centro de notificaciones · un solo modelo (avisos financieros, Wrapped e Intelligence) con lectura persistida en db.settings.notifRead
+/* Centro de notificaciones · un solo modelo (avisos financieros, Wrapped y Vive Contextual) con lectura persistida en db.settings.notifRead
    (se sincroniza con el resto de la configuración). Leer no elimina: el historial se conserva y cada aviso se puede volver a marcar como no leído. */
 let vnTab='all'; // «all» = lista única; «wrapped» = estrenos y archivo
 function vnReadState(){const s=db.settings=db.settings||{};if(!s.notifRead||typeof s.notifRead!=='object'||Array.isArray(s.notifRead))s.notifRead={};return s.notifRead}
@@ -1175,28 +1175,9 @@ function vDockCenter(){
  }
  return `<button type="button" class="vive-mobile-dock-center vdc-${m.tone}" data-vdc-checklist="1" aria-haspopup="dialog" aria-label="${sanitize(accessibleTitle+'. '+(privacyMode?'':m.text||''))}"><span class="vdc-ico">${icon(m.icon)}</span><span class="vdc-text"><strong>${sanitize(title)}</strong><small>Tu agenda financiera</small></span><span class="vdc-chev">${icon('arrow')}</span></button>`;
 }
-/* Explorar · el campo sugiere qué buscar con tus datos reales (1–2 palabras, sin cortes):
-   próximos vencimientos, la categoría de mayor gasto del mes y tu banco principal. Rota solo en Explorar, con el campo vacío y la app visible. */
-function vxExploreHints(){return v99Memo('xhints:'+today(),()=>{
- const out=[],add=raw=>{let w=String(raw||'').replace(/\s·\s.*$/,'').trim().split(/\s+/).filter(Boolean);if(!w.length)return;let t=w.slice(0,2).join(' ');if(t.length>14)t=w[0];if(t.length>14||out.some(x=>x.toLowerCase()===t.toLowerCase()))return;out.push(t)};
- try{const up=upcoming().filter(x=>x.date>=today()).sort((a,b)=>a.date.localeCompare(b.date));for(const k of ['card','loan','recurring']){const x=up.find(y=>y.kind===k);if(x)add(x.name)}}catch(_){}
- try{const d=new Date(today()+'T00:00:00'),t=monthlyTotals(d.getFullYear(),d.getMonth()+1),top=Object.entries(t.expenseBy||{}).sort((a,b)=>b[1]-a[1])[0];if(top&&top[1]>0)add(top[0])}catch(_){}
- try{const n=b=>['accounts','cards','loans','certificates'].reduce((s,k)=>s+(db[k]||[]).filter(x=>x.bankId===b.id&&!x.archived).length,0);const b=(db.banks||[]).filter(x=>!x.archived).sort((a,b)=>n(b)-n(a))[0];if(b&&n(b))add(b.name)}catch(_){}
- return out.length?out:['Explora'];
-})}
-let vxHintTimer=0,vxHintIndex=0;
-const vxHintText=h=>h==='Explora'?'Busca en tus finanzas':'Busca '+h;
-function vxHintTick(){
- const el=document.getElementById('v154-mobile-search-input');
- if(!el||ui.page!=='mobilehub'){clearInterval(vxHintTimer);vxHintTimer=0;return}
- if(document.hidden||el.value||document.activeElement===el)return;
- const h=vxExploreHints();if(h.length<2)return;vxHintIndex=(vxHintIndex+1)%h.length;el.placeholder=vxHintText(h[vxHintIndex]);
-}
 /* Explorar · campo de búsqueda bajo el título; al enfocarlo el encabezado se recoge y aparece «Cancelar». */
 function vxSearchField(){
- const hints=vxExploreHints(),hint=hints[vxHintIndex%hints.length];
- if(!vxHintTimer&&hints.length>1)vxHintTimer=setInterval(vxHintTick,4000);
- return `<div class="vx-search"><label class="vx-field">${icon('search')}<input type="search" id="v154-mobile-search-input" placeholder="${sanitize(vxHintText(hint))}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Explora tus finanzas" aria-controls="v154-mobile-search-results" value="${sanitize(ui.v154MobileSearchQuery||'')}"><button type="button" class="vx-send" data-vx-submit="1" aria-label="Buscar o preguntar a viver Intelligence">${icon('arrow')}</button></label><button type="button" class="vx-cancel" data-vx-cancel="1">Cancelar</button></div>`;
+ return `<div class="vx-search"><label class="vx-field">${icon('search')}<input type="search" id="v154-mobile-search-input" placeholder="Buscar" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Explora tus finanzas" aria-controls="v154-mobile-search-results" value="${sanitize(ui.v154MobileSearchQuery||'')}"><button type="button" class="vx-send" data-vx-submit="1" aria-label="Buscar o preguntar a Vive Contextual">${icon('arrow')}</button></label><button type="button" class="vx-cancel" data-vx-cancel="1">Cancelar</button></div>`;
 }
 function mobileBottomNavigation(){
  if((window.scrollY||0)<24)vDockCompact=false;
@@ -1991,7 +1972,7 @@ function main(){
  const heads={horizon:['Horizonte financiero','Cortes, capacidad de pago y faltante'],credit:['Evolución de créditos','Cómo has construido tu capacidad crediticia'],flow:['Neto','Ingresos, egresos y resultado neto'],pressure:['Presión financiera','El mismo calendario de Inicio, ampliado'],wallet:['Wallet','Tus tarjetas, sin distracciones'],mobilehub:['Explorar','Tus módulos financieros'],projection:['Proyección','Escenarios orientativos del patrimonio'],patrimony:['Patrimonio','Activos, obligaciones y posición neta'],register:['Movimientos','Registro, historial y conciliación de operaciones'],income:['Ingresos','Trabajo, emprendimiento, joseo y beneficios'],expenses:['Egresos','Categorías, Pareto, tendencias y gastos reales'],personal:['Entre personas','Préstamos y devoluciones de capital'],benefits:['Beneficios y cashback','Beneficios realmente registrados por tarjeta'],certificates:['Certificados','Capital, vencimientos y rendimientos'],advanced:['Analítica avanzada','Matriz anual, categorías y análisis'],banks:['Instituciones','Productos y balances por entidad'],categories:['Categorías','Organización de tus registros'],overview:['Resumen','Tu vida financiera, en claro'],accounts:['Cuentas bancarias','Saldo y disponibilidad'],cards:['Tarjetas','Crédito, cortes y beneficios registrados'],loans:['Préstamos bancarios','Contratos, pagos y amortizaciones'],transactions:['Actividad','Libro de operaciones'],recurring:['Suscripciones','Servicios y pagos recurrentes'],budget:['Presupuestos','Control de cumplimiento'],annual:['Resumen anual','Ingresos, egresos, neto y saldo'],kpis:['Indicadores avanzados','Métricas detalladas'],analytics:['Resumen detallado','Visión financiera completa'],settings:['Configuración','Privacidad y reglas'],personalize:['Personalización','Tu Resumen y Liquid Glass móvil']};
  let h=heads[ui.page]||heads.overview;
  // V363: marca unificada en la segunda línea del encabezado de cada sección.
- h=desktopBanks?['Bancos','']:[h[0],'viver'];   /* PC: el título es solo el nombre de la sección; debajo va la línea de viver Intelligence */
+ h=desktopBanks?['Bancos','']:[h[0],'viver'];   /* PC: el título es solo el nombre de la sección; debajo va la línea de Vive Contextual */
  return `${mobile?mobileHeader():''}<div class="shell">${mobile?'':nav()}<main class="main world-${ui.page}${desktopBanks?' vBanksPc-world':bankView?' vBanksMobile-world':''}">
   ${mobile?'':`<header class="topbar"><div class="topbar-intro"><h1 class="top-title" ${db.settings.theme!=='light'?'style="color:#f5f7ff!important"':''}>${h[0]}</h1>${ui.page==='advanced'||h[1]==='viver'?'':'<p class="top-sub">'+h[1]+'</p>'}</div>${v164HeaderDock()}<div class="top-actions v146-header-actions"><div class="vhd-period" data-vhd-period></div>${window.VIVE_ENABLED===false?'':`<button type="button" class="v934-web-vive" data-vive-open="web" aria-label="Abrir viver" title="viver"><span class="v934-vive-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg></span></button>`}<button class="btn ff-header-new" data-act="newTransaction">${icon('plus')} Registrar</button></div></header>`}
 
@@ -11248,7 +11229,7 @@ function vCrInsights(M){
  if(!list.length)return '';
  const row=i=>{const [kind,glyph]=vCrKind[i.kind]||['Análisis','sparkles'];
   return `<details class="vcr-str-item vcr-in-item is-${i.evidence}"><summary>${i.bankId?bankLogoMark(vCrBank(M,i.bankId),'vcr-logo'):`<span class="vcr-ico" aria-hidden="true">${icon(glyph)}</span>`}<span class="vcr-str-id"><small>${kind} · evidencia ${i.evidence}</small><strong>${sanitize(i.title)}</strong></span><i class="vcr-str-chev" aria-hidden="true">${icon('arrow')}</i></summary><div class="vcr-str-body"><p>${sanitize(i.body)}</p></div></details>`};
- return `<section class="vcr-panel vcr-intel" aria-label="viver Intelligence"><header><div><h2>${icon('sparkles')}<span>viver Intelligence</span></h2><p>${list.length} ${list.length===1?'conclusión':'conclusiones'} sobre tus límites e historial</p></div></header><div class="vcr-str-list">${list.map(row).join('')}</div></section>`;
+ return `<section class="vcr-panel vcr-intel" aria-label="Vive Contextual"><header><div><h2>${icon('sparkles')}<span>Vive Contextual</span></h2><p>${list.length} ${list.length===1?'conclusión':'conclusiones'} sobre tus límites e historial</p></div></header><div class="vcr-str-list">${list.map(row).join('')}</div></section>`;
 }
 function vCrStrategist(M,k){
  const list=M.strategies(k);
@@ -16074,7 +16055,7 @@ function v71SearchClose(restoreFocus=true){vSearchIntelCancel('desktop');cancelA
   if(unc>0)items.push({ic:'files',t:unc+(unc===1?' movimiento sin clasificar':' movimientos sin clasificar'),hint:'Clasifícalos para análisis más precisos',go:'register'});
   const ser=(s.position?.series||[]).filter(x=>Number.isFinite(x.net));
   if(ser.length>=2){const a=ser[ser.length-2].net,b=ser[ser.length-1].net;if(a!==0&&Math.abs(b-a)/Math.abs(a)>=.02)items.push({ic:'chart',t:'Tu patrimonio '+(b>a?'subió ':'bajó ')+vsM(Math.abs(b-a)),hint:'Frente al cierre anterior',q:'¿Cómo evolucionará mi patrimonio?'})}
-  try{if(window.ViveIntelligence){const f=(vIntelRun().findings||[]).find(x=>x.priority==='opportunity');if(f)items.push({ic:'sparkles',t:f.title,hint:'Oportunidad de viver Intelligence',q:'Analiza '+f.title})}}catch(_){}
+  try{if(window.ViveIntelligence){const f=(vIntelRun().findings||[]).find(x=>x.priority==='opportunity');if(f)items.push({ic:'sparkles',t:f.title,hint:'Oportunidad de Vive Contextual',q:'Analiza '+f.title})}}catch(_){}
   return items.slice(0,5);
  }
  function vsItem(it,mode){
@@ -16091,11 +16072,11 @@ function v71SearchClose(restoreFocus=true){vSearchIntelCancel('desktop');cancelA
   }
   if(intent.kind==='records'){
    let sug=[];try{sug=vsSuggest(q,mode).slice(0,5)}catch(_){}
-   return vsGroup('viver Intelligence',sug,mode,cont);
+   return vsGroup('Vive Contextual',sug,mode,cont);
   }
   const operation=intent.kind==='operation';
   let more=[];if(!operation){try{more=vsSuggest(q,mode).filter(x=>x.q!==q).slice(0,3)}catch(_){}}
-  return '<div class="v154-result-group vSearch-intelligence" data-intel-search><button type="button" class="'+(mode==='mobile'?'v154-result-item':'v71-search-result')+'" data-intel-query="'+mode+'"><span class="v154-result-text"><strong>'+(operation?'Preparar '+vSearchOperations[intent.type]:'Consultar con Intelligence')+'</strong><small>'+(operation?'Abrirá el formulario para revisarlo y confirmarlo':sanitize(intent.label||'Consultar indicador')+(intent.follow?' · continúa tu conversación':'')+' · con tus datos reales')+'</small></span></button>'+cont+'</div>'+vsGroup('Sugerencias',more,mode);
+  return '<div class="v154-result-group vSearch-intelligence" data-intel-search><button type="button" class="'+(mode==='mobile'?'v154-result-item':'v71-search-result')+'" data-intel-query="'+mode+'"><span class="v154-result-text"><strong>'+(operation?'Preparar '+vSearchOperations[intent.type]:'Consultar con Vive Contextual')+'</strong><small>'+(operation?'Abrirá el formulario para revisarlo y confirmarlo':sanitize(intent.label||'Consultar indicador')+(intent.follow?' · continúa tu conversación':'')+' · con tus datos reales')+'</small></span></button>'+cont+'</div>'+vsGroup('Sugerencias',more,mode);
  }
  function vSearchIntelCancel(mode){
   const session=vSearchIntelSessions[mode];
@@ -16137,7 +16118,7 @@ function v71SearchClose(restoreFocus=true){vSearchIntelCancel('desktop');cancelA
   const current=()=>session.turn===turn&&(f33User?.id||null)===uid&&input.isConnected&&panel.isConnected&&input.value.trim()===q;
   if(intent.kind==='operation'){vSearchConfirmOperation(panel,mode,intent.type,current);return;}
   if(panel.dataset.answer===q&&panel.dataset.rev===String(window.__viveIntelRev||0))return;
-  panel.setAttribute('aria-live','polite');panel.textContent='Consultando Intelligence…';
+  panel.setAttribute('aria-live','polite');panel.textContent='Consultando Vive Contextual…';
   try{
    await vIntelEnsure();if(!current())return;
    const engine=window.ViveIntelligence;if(!engine?.query)throw Error('Motor no disponible');
@@ -16149,7 +16130,7 @@ function v71SearchClose(restoreFocus=true){vSearchIntelCancel('desktop');cancelA
    const p=document.createElement('p');p.textContent=res.detail;panel.append(p);
    for(const a of res.actions||[]){const b=document.createElement('button');b.type='button';b.className=mobile?'v154-result-item':'v71-search-result';b.textContent=a.label||'Ver origen';b.addEventListener('click',()=>{const kind={cards:'card',accounts:'account',loans:'loan',recurring:'recurring'}[a.kind];v71SearchPick({kind:kind&&a.id?kind:'section',page:kind&&a.id?a.kind:a.target,id:a.id||a.target,title:a.label||a.target})});panel.append(b)}
    if(session.context)panel.insertAdjacentHTML('beforeend','<button type="button" class="vs-reset" data-intel-reset="'+mode+'" aria-label="Empezar una consulta nueva">Continuando la conversación · nueva consulta ✕</button>');
-  }catch(_){if(current())panel.textContent='No se pudo consultar Intelligence. Tus resultados de búsqueda siguen disponibles.'}
+  }catch(_){if(current())panel.textContent='No se pudo consultar Vive Contextual. Tus resultados de búsqueda siguen disponibles.'}
  }
  document.addEventListener('click',e=>{
   const button=e.target.closest?.('[data-intel-query],[data-intel-suggestion]');if(!button)return;
@@ -19457,8 +19438,6 @@ const quickOriginChoiceKey=(id,currency)=>id+':'+currency;
       card('horizon','Horizonte',!hz?'Configura la tasa':missing>0?'Faltan '+money(missing/100,hz.ccy,0):money(due.reduce((n,x)=>n+x.cents,0)/100,hz.ccy,0),ART.horizon),
       card('wrapped','Wrapped '+year,'Tu historia',''),
     ];
-    const section=name=>`<h2 class="vx-sec">${name}</h2>`;
-    cards.splice(8,0,section('Mira más lejos'));cards.splice(4,0,section('Tu día a día'));cards.unshift(section('Tu mes'));
     v154PrepareMobileIndex();
     return `<div class="v154-search-hub v711-search-shell v721-search-shell v410-explore v431-explore vx-explore${ui.exploreSearch?' is-searching':''}" aria-label="Explorar módulos financieros">
   <div class="v154-search-heading v711-search-heading vx-head"><h1>Explorar</h1><label class="vxm-period v990-month"><span>${esc(monthText())}</span><input id="monthFilter" type="month" value="${esc(monthKey())}" aria-label="Período de análisis"></label></div>
@@ -22557,13 +22536,13 @@ let vIntelLoading=null,vIntelMountPending=false;
 function vIntelEnsure(){
  if(window.ViveIntelligence&&window.ViveIntelUI)return Promise.resolve();
  if(vIntelLoading)return vIntelLoading;
- const css=document.createElement('link');css.rel='stylesheet';css.href='./src/intelligence/intelligence.css?v=25';document.head.appendChild(css);
+ const css=document.createElement('link');css.rel='stylesheet';css.href='./src/intelligence/intelligence.css?v=26';document.head.appendChild(css);
  const load=file=>new Promise((resolve,reject)=>{
   const el=document.createElement('script');
   el.async=false; // Concurrent downloads, ordered execution for the existing dependencies.
   el.src='./src/intelligence/'+file;el.onload=resolve;el.onerror=reject;document.head.appendChild(el);
  });
- const files=['engine.js?v=26','stats.js?v=2','strategy.js?v=10','discovery.js?v=12','ui.js?v=48'];
+ const files=['engine.js?v=27','stats.js?v=2','strategy.js?v=10','discovery.js?v=12','ui.js?v=49'];
  vIntelLoading=Promise.all(files.map(load)).catch(()=>null);
  return vIntelLoading;
 }

@@ -95,7 +95,7 @@
  /* ----- CONTEXT (4) ----- */
  rule('ctx.empty','context',c=>{
   if(c.q.hasAny)return null;
-  return make(c,{rule:'ctx.empty',engine:'context',priority:'info',title:'Aún no hay movimientos para analizar',explanation:'Cuando registres tus primeros ingresos y gastos, viver Intelligence empezará a relacionarlos con tus cuentas, tarjetas y compromisos. No se estima nada sin datos.',confidence:1,action:go('Registrar un movimiento','register'),modules:['overview','register'],ttl:14});
+  return make(c,{rule:'ctx.empty',engine:'context',priority:'info',title:'Aún no hay movimientos para analizar',explanation:'Cuando registres tus primeros ingresos y gastos, Vive Contextual empezará a relacionarlos con tus cuentas, tarjetas y compromisos. No se estima nada sin datos.',confidence:1,action:go('Registrar un movimiento','register'),modules:['overview','register'],ttl:14});
  });
  rule('ctx.thin-history','context',c=>{
   if(!c.q.hasAny||c.q.months>=2)return null;
@@ -651,7 +651,7 @@
   const q=searchNorm(text),s=result?.snapshot;
   const answer=(title,detail,actions=[],context=null)=>({title,detail,actions,context});
   const action=(label,target,id,kind)=>({label,target,id,kind});
-  if(!s)return answer('Intelligence no está disponible','No se pudo consultar el análisis local. Intenta nuevamente.');
+  if(!s)return answer('Vive Contextual no está disponible','No se pudo consultar el análisis local. Intenta nuevamente.');
   if(!q)return answer('¿Qué quieres consultar?','Escribe una pregunta sobre tus finanzas.');
   const contains=(pattern)=>pattern.test(q);
   if(contains(/\b(?:usd|dop|dolares?|pesos?)\b|(?:rd|us)\$/))return answer('Consulta por moneda','Este análisis utiliza los importes consolidados de Intelligence. Para consultar una moneda individual, abre el registro o el producto correspondiente.');
@@ -741,9 +741,9 @@
    if(specific&&!names.length)return answer('Identifica el producto','Escribe el nombre exacto de la tarjeta, cuenta, préstamo o servicio para delimitar el análisis.');
    const all=(result.all||result.findings||[]).filter(f=>f.kind!=='projection'||!contains(/\b(real|actual)\b/));
    const found=all.filter(f=>!String(f.rule||'').startsWith('ctx.')&&(!explicitPeriod||f.period===requested)&&(!scope.length||scope.some(m=>(f.modules||[]).includes(m)))&&(!names.length||names.some(e=>f.entity?.kind===e.entityKind&&String(f.entity?.id)===String(e.entityId))));
-   if(!found.length)return answer('Sin hallazgos suficientes','Intelligence no dispone de una conclusión fundamentada para esta consulta. Revisa los registros o precisa el producto.');
+   if(!found.length)return answer('Sin hallazgos suficientes','Vive Contextual no dispone de una conclusión fundamentada para esta consulta. Revisa los registros o precisa el producto.');
    const chosen=found;
-   return answer('Análisis de Intelligence',chosen.map(f=>[f.title,f.explanation,...(f.evidence||[]).map(e=>e.label+': '+e.value+' ('+e.source+')'),'Período: '+f.period+' · '+(KIND[f.kind]||'Observado')+' · confianza '+Narrative.confidenceLabel(f.confidence)].join('\n')).join('\n\n'),chosen.filter(f=>f.action?.target).map(f=>action(f.action.label,f.action.target,f.entity?.id,f.entity?.kind)),ctx);
+   return answer('Análisis de Vive Contextual',chosen.map(f=>[f.title,f.explanation,...(f.evidence||[]).map(e=>e.label+': '+e.value+' ('+e.source+')'),'Período: '+f.period+' · '+(KIND[f.kind]||'Observado')+' · confianza '+Narrative.confidenceLabel(f.confidence)].join('\n')).join('\n\n'),chosen.filter(f=>f.action?.target).map(f=>action(f.action.label,f.action.target,f.entity?.id,f.entity?.kind)),ctx);
   }
   if(!metric||metricHits.length>1)return answer('Precisa tu consulta','Puedo consultar gastos, ingresos, resultado neto, liquidez, patrimonio, deuda o hallazgos de Intelligence. Indica una métrica y, si aplica, un período.');
   if(!result.meta?.quality?.hasFx&&s.hasUsd&&!s.fx)return answer('Falta una tasa de cambio','No es seguro consolidar pesos y dólares sin una tasa de cambio válida.');
@@ -753,7 +753,7 @@
    if(specific||scope.length||compare||explicitPeriod)return answer('Consulta más específica','El snapshot contiene la posición consolidada actual; no utilizaré esa cifra como saldo de un producto ni como posición histórica. Consulta el producto o período en su vista de origen.');
    const val=s.position?.[key==='netWorth'?'net':key];
    if(!Number.isFinite(val)||!(s.accounts?.length||s.loans?.length||s.cards?.length||s.txCount))return answer('Información insuficiente','No hay posición financiera disponible para esta consulta.');
-   return answer(label,money(val)+' · al '+s.today+' · equivalente en RD$ según Intelligence.',[action('Ver origen',target)],ctx);
+   return answer(label,money(val)+' · al '+s.today+' · equivalente en RD$ según Vive Contextual.',[action('Ver origen',target)],ctx);
   }
   if(specific||scope.some(m=>!['income','register'].includes(m)))return answer('Consulta por producto','La cifra mensual consolidada no representa un producto individual. Abre el producto para consultar sus registros.');
   const keys=months.flatMap(m=>Object.keys((key==='income'?m.incomeBy:m.expenseBy)||{}));
