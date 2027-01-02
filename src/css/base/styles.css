@@ -46150,3 +46150,9 @@ html body #modal-root#modal-root#modal-root .v917-kind-choices[hidden]{display:n
 html body #modal-root#modal-root .v917-date span{white-space:nowrap;flex:1 1 auto}html body #modal-root#modal-root .v917-date input{flex:0 0 auto;width:150px!important;padding:0!important}
 html body #modal-root#modal-root#modal-root#modal-root .v749-layer .v749-screen .v749-fieldline :is(#v749Payee,#v749Date){border:0!important;background:none!important;box-shadow:none!important;min-width:0}
 @media(max-width:790px){html body #modal-root#modal-root#modal-root#modal-root .v749-layer .v749-screen .v749-fieldline:has(#v749Payee,#v749Date){display:flex!important;justify-content:space-between}html body #modal-root#modal-root#modal-root#modal-root .v749-layer .v749-screen .v749-fieldline:has(#v749Payee,#v749Date) b{flex:none!important;max-width:none!important;overflow:visible!important}}
+
+/* Espejo financiero: cada línea lleva su icono. */
+html body #app#app .v1500-compare>span{display:flex;align-items:center;gap:9px}
+html body #app#app .v1500-mini{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--vive-theme-color) 14%,transparent);color:var(--f360-accent-readable,var(--vive-theme-color))}
+html body #app#app .v1500-mini svg{width:17px;height:17px}
+html body #app#app .v1500-compare[data-v1500-open]{cursor:pointer}

@@ -49,10 +49,10 @@ process.env.EXTRA_T='F:{budgetForm,v40BenefitForm,v144CashbackForm,v144CostForm,
  const av=await p.evaluate(()=>{const f=document.querySelector('#v900AdvanceForm'),m=f.closest('.modal').getBoundingClientRect(),h=[...f.querySelectorAll('.v900-campos input,.v900-campos select')].map(e=>e.getBoundingClientRect());f.elements.advanceNet.value='1000';f.elements.advanceFeePct.value='6.5';f.querySelector('.v900-confirm').click();return [m.left,Math.round(m.width)===innerWidth,Math.round(m.bottom)<=innerHeight,h.every(r=>r.height>=44&&r.right<=innerWidth)]});await p.waitForTimeout(500);
  assert.deepEqual(av,[0,true,true,true],motor+' '+w+' avance');
  assert.deepEqual(await db(()=>{const t=window.__T.dbg().transactions.filter(t=>t.type==='card_advance').pop();return [t.advanceNet,t.advanceFee,t.amount]}),[1000,65,1065]);
- /* Prioridades: guarda la meta; Bancos: el embudo muestra los filtros de una vez */
+ /* Tu espejo: guarda la cuenta de ahorro; Bancos: el embudo muestra los filtros de una vez */
  const tocar=async(pg,q)=>{await p.evaluate(pg=>{document.getElementById('modal-root').innerHTML='';window.__T.go(pg)},pg);await p.waitForTimeout(250);await p.evaluate(q=>document.querySelector(q).click(),q);await p.waitForTimeout(400)};
- await tocar('overview','[data-v1500-edit]');await p.evaluate(()=>{document.querySelector('.v1500-field input').value='5000';document.querySelector('[data-v1500-save]').click()});await p.waitForTimeout(300);
- assert.equal(await db(()=>window.__T.dbg().settings.lifeGoals?.salud),5000);
+ await tocar('overview','[data-v1500-edit]');await p.evaluate(()=>{document.querySelector('[data-v1500-account]').checked=true;document.querySelector('[data-v1500-save]').click()});await p.waitForTimeout(300);
+ assert.equal(await db(()=>window.__T.dbg().settings.lifeSavingsAccounts?.length),1);
  await tocar('banks','.vBanks-filter-btn');assert.equal(await p.evaluate(()=>!!document.querySelector('[data-v42-filter]')?.getClientRects().length),true,'filtros de Bancos');
  assert.deepEqual(errores,[]);await b.close();console.log('✓',motor,w,tema);
 }console.log('OK: formularios en lista del móvil, medidas y guardado')})().catch(e=>{console.error(e.message||e);process.exit(1)});

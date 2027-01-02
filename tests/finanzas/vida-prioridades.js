@@ -71,26 +71,32 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
     ok(r.frases[0].ultimaSalud === m + '-18', tag + ' la fecha es la del último gasto de salud real (no la del reembolso)');
 
     if (mob) {
-    /* Render: ambos widgets, cuatro filas, sin barra en «prójimo», meta con barra, tres barras */
-    await p.evaluate(() => { const d = window.__T.dbg(); d.settings.lifeGoals = { salud: 6500, experiencias: 5000 }; window.__T.inv(); window.__T.go('overview'); });
+    /* Render: solo el espejo, seis líneas con su icono; las cuatro prioridades abren sus movimientos */
+    await p.evaluate(() => { window.__T.inv(); window.__T.go('overview'); });
     await p.waitForTimeout(500);
-    const dom = await p.evaluate((mob) => {
-      const vis = (s) => [...document.querySelectorAll(s)].find(e => e.offsetParent !== null);
-      const pr = vis('[data-v105-widget=priorities]'), mi = vis('[data-v105-widget=lifeMirror]');
+    const dom = await p.evaluate(() => {
+      const mi = [...document.querySelectorAll('[data-v105-widget=lifeMirror]')].find(e => e.offsetParent !== null);
       return {
-        filas: pr.querySelectorAll('.v1500-row').length,
-        barras: [...pr.querySelectorAll('.v1500-row')].map(r => !!r.querySelector('.v1500-bar')),
-        meta: [...pr.querySelectorAll('.v1500-amt small')].map(s => s.innerText),
-        titulo: pr.querySelector('h2').innerText, compara: mi.querySelectorAll('.v1500-compare').length,
+        fuera: document.querySelectorAll('[data-v105-widget=priorities],[data-v105-widget=spendingFingerprint],[data-v105-widget=futureCalendar],.vh-cal').length,
+        compara: mi.querySelectorAll('.v1500-compare').length, iconos: mi.querySelectorAll('.v1500-mini svg').length, abren: mi.querySelectorAll('.v1500-compare[data-v1500-open]').length,
         nombres: [...mi.querySelectorAll('.v1500-compare span')].map(s => s.innerText), montos: [...mi.querySelectorAll('.v1500-compare b')].slice(-4).map(b => +b.innerText.replace(/\D/g, '')), nota: mi.querySelector('.v1500-note').innerText,
-        h: mi.querySelector('h2').innerText, frases: mi.querySelectorAll('.v1500-insight p').length,
-        desborde: [pr, mi].some(e => e.scrollWidth > e.clientWidth + 1),
+        h: mi.querySelector('h2').innerText, frases: mi.querySelectorAll('.v1500-insight p').length, desborde: mi.scrollWidth > mi.clientWidth + 1,
       };
-    }, mob);
-    ok(dom.filas === 4 && JSON.stringify(dom.barras) === '[true,false,true,false]', tag + ' barras solo con meta y nunca en «prójimo»: ' + JSON.stringify(dom.barras));
-    ok(dom.meta.length === 2 && /^de RD\$6,500/.test(dom.meta[0]), tag + ' «de RD$X» solo con meta: ' + dom.meta);
+    });
+    ok(dom.fuera === 0, tag + ' sin prioridades, huella ni calendario diario');
+    ok(dom.compara === 6 && dom.iconos === 6 && dom.abren === 4, tag + ' seis líneas con icono y cuatro que abren movimientos');
     ok(dom.nombres.join() === 'Ahorro,Tecnología,Mi salud,Ayudar al prójimo,Vivir la experiencia,Invertir en mí' && dom.montos.join() === [3500, 1699, 3250, 1500].join() && dom.h === '¿Qué estás priorizando?' && dom.frases <= 2 && /no es un gasto/.test(dom.nota), tag + ' espejo: ahorro, tecnología y las cuatro por su nombre, título, ≤2 frases y nota');
     ok(!dom.desborde, tag + ' sin desborde horizontal');
+
+    /* El texto del espejo sale de lo registrado: sitios repetidos, Uber frente a experiencias, sin plantilla fija */
+    const relato = await p.evaluate(() => {
+      const d = window.__T.dbg(), hoy = window.__T.fn.today(), guardado = d.transactions.slice(), base = d.transactions.find(t => t.type === 'expense');
+      for (let i = 0; i < 4; i++) d.transactions.push({ ...base, id: 'uber' + i, date: hoy.slice(0, 7) + '-01', category: 'Transporte', subcategory: '', note: 'Uber', amount: 900, currency: 'DOP' });
+      d.transactions = d.transactions.filter(t => t.category !== 'Vivir la experiencia'); window.__T.inv(); window.__T.go('overview');
+      const texto = [...document.querySelectorAll('.v1500-insight')].map(e => e.innerText).join(' ');
+      d.transactions = guardado; window.__T.inv(); window.__T.go('overview'); return texto;
+    });
+    ok(/Uber/.test(relato) && /3,600/.test(relato), tag + ' el texto nombra Uber y cuánto va: ' + relato);
 
     /* Tocar una fila abre los movimientos del mes de esa prioridad */
     await p.evaluate(() => { const e = [...document.querySelectorAll('[data-v1500-open=experiencias]')].find(x => x.offsetParent !== null); e.click(); });
@@ -101,14 +107,13 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
     await p.evaluate(() => document.querySelector('.v1500-filter [data-v708=life-clear]').click()); await p.waitForTimeout(300);
     ok(await p.evaluate(() => !document.querySelector('.v1500-filter')), tag + ' «Quitar filtro» lo retira');
 
-    /* «Editar» abre metas y cuentas de ahorro, y guarda en db.settings */
-    await p.evaluate(() => window.__T.go('overview')); await p.waitForTimeout(400);
+    /* «Editar» abre las cuentas de ahorro, guarda en db.settings y no toca las metas guardadas */
+    await p.evaluate(() => { window.__T.dbg().settings.lifeGoals = { salud: 6500 }; window.__T.go('overview'); }); await p.waitForTimeout(400);
     await p.evaluate(() => [...document.querySelectorAll('[data-v1500-edit]')].find(x => x.offsetParent !== null).click()); await p.waitForTimeout(300);
-    await p.fill('[data-v1500-goal=invertir]', '2,000'); await p.fill('[data-v1500-goal=salud]', '');
     await p.evaluate(() => { for (const c of document.querySelectorAll('[data-v1500-account]')) c.checked = c.dataset.v1500Account === 'ah'; document.querySelector('[data-v1500-save]').click(); });
     await p.waitForTimeout(400);
     const st = await p.evaluate(() => ({ g: window.__T.dbg().settings.lifeGoals, a: window.__T.dbg().settings.lifeSavingsAccounts }));
-    ok(JSON.stringify(st.g) === '{"experiencias":5000,"invertir":2000}' && JSON.stringify(st.a) === '["ah"]', tag + ' el editor guarda metas y cuentas en settings: ' + JSON.stringify(st));
+    ok(JSON.stringify(st.g) === '{"salud":6500}' && JSON.stringify(st.a) === '["ah"]', tag + ' el editor guarda las cuentas y conserva las metas: ' + JSON.stringify(st));
 
     } else {
       await p.evaluate(() => window.__T.go('overview')); await p.waitForTimeout(500);
@@ -123,26 +128,27 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
       const cfg = window.__T.fn.v105Config();
       return { old, order: cfg.order, visible: cfg.visible, flag: s.v1500Life, guardado: s.v105OverviewWidgets };
     });
-    const sinNuevos = mig.order.filter(x => !['priorities', 'lifeMirror'].includes(x));
-    ok(mig.order.indexOf('priorities') === mig.order.indexOf('commitments') + 1 && mig.order.indexOf('lifeMirror') === mig.order.indexOf('priorities') + 1, tag + ' migración: priorities y lifeMirror justo después de commitments');
-    ok(JSON.stringify(sinNuevos.filter(x => mig.old.includes(x))) === JSON.stringify(mig.old), tag + ' migración: el resto conserva su orden');
-    ok(mig.visible.includes('priorities') && mig.visible.includes('lifeMirror') && !mig.visible.includes('cashPressure') && mig.flag === true, tag + ' migración: activos, y lo que estaba oculto sigue oculto');
-    ok(mig.guardado.order.includes('priorities'), tag + ' migración: queda guardada en la configuración');
+    const sinNuevos = mig.order.filter(x => x !== 'lifeMirror');
+    ok(mig.order.indexOf('lifeMirror') === mig.order.indexOf('commitments') + 1 && !mig.order.includes('priorities'), tag + ' migración: lifeMirror justo después de commitments');
+    const vigentes = mig.old.filter(x => !['spendingFingerprint', 'futureCalendar'].includes(x));
+    ok(JSON.stringify(sinNuevos.filter(x => mig.old.includes(x))) === JSON.stringify(vigentes), tag + ' migración: el resto conserva su orden');
+    ok(mig.visible.includes('lifeMirror') && !mig.visible.includes('cashPressure') && mig.flag === true, tag + ' migración: activo, y lo que estaba oculto sigue oculto');
+    ok(mig.guardado.order.includes('lifeMirror'), tag + ' migración: queda guardada en la configuración');
 
     /* 7 · widget oculto sigue oculto aunque la configuración se vuelva a leer */
     const oculto = await p.evaluate(() => {
       const d = window.__T.dbg(), s = d.settings, c = window.__T.fn.v105Config();
-      s.v105OverviewWidgets = { order: c.order.slice(), visible: c.visible.filter(x => x !== 'priorities') };
+      s.v105OverviewWidgets = { order: c.order.slice(), visible: c.visible.filter(x => x !== 'lifeMirror') };
       window.__T.inv(); window.__T.go('overview');
       const a = window.__T.fn.v105Config(), b = window.__T.fn.v105Config();
-      return { a: a.visible.includes('priorities'), b: b.visible.includes('priorities'), espejo: a.visible.includes('lifeMirror'), ocultoEnPantalla: window.matchMedia('(max-width:790px)').matches ? [...document.querySelectorAll('[data-v105-widget=priorities]')].every(e => e.hidden) : null };
+      return { a: a.visible.includes('lifeMirror'), b: b.visible.includes('lifeMirror'), resto: a.visible.includes('commitments'), ocultoEnPantalla: window.matchMedia('(max-width:790px)').matches ? [...document.querySelectorAll('[data-v105-widget=lifeMirror]')].every(e => e.hidden) : null };
     });
-    ok(!oculto.a && !oculto.b && oculto.espejo, tag + ' un widget oculto no se vuelve a encender');
+    ok(!oculto.a && !oculto.b && oculto.resto, tag + ' un widget oculto no se vuelve a encender');
     if (mob) ok(oculto.ocultoEnPantalla === true, tag + ' y no se ve en el Inicio móvil');
 
-    /* 8 · configuración nueva (sin guardar): ambos visibles y justo tras «commitments» */
-    const nueva = await p.evaluate(() => { const s = window.__T.dbg().settings; delete s.v105OverviewWidgets; delete s.v1500Life; delete s.v1123Order; const c = window.__T.fn.v105Config(); return { i: c.order.indexOf('commitments'), p: c.order.indexOf('priorities'), l: c.order.indexOf('lifeMirror'), v: c.visible.includes('priorities') && c.visible.includes('lifeMirror') }; });
-    ok(nueva.p === nueva.i + 1 && nueva.l === nueva.i + 2 && nueva.v, tag + ' instalación nueva: orden y visibilidad predeterminados');
+    /* 8 · configuración nueva (sin guardar): visible y justo tras «commitments» */
+    const nueva = await p.evaluate(() => { const s = window.__T.dbg().settings; delete s.v105OverviewWidgets; delete s.v1500Life; delete s.v1123Order; const c = window.__T.fn.v105Config(); return { i: c.order.indexOf('commitments'), l: c.order.indexOf('lifeMirror'), v: c.visible.includes('lifeMirror') }; });
+    ok(nueva.l === nueva.i + 1 && nueva.v, tag + ' instalación nueva: orden y visibilidad predeterminados');
 
     ok(errs.length === 0, tag + ' sin errores de página: ' + errs.join('|'));
     await ctx.close();

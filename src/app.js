@@ -1500,7 +1500,7 @@ ${v242BalancePanel}
    ${v105CapacityWidget(true)}
    <!-- V319: tarjeta resumen redundante eliminada; presupuesto sigue en su módulo. -->
    <section data-v105-widget="commitments" class="vive-mobile-commitments vcm" aria-label="Desglose de compromisos"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">TUS OBLIGACIONES</span><h2>Compromisos</h2></div><button type="button" class="vive-mobile-view-all" data-act="navigate" data-id="pressure">Ver todos ${icon('up')}</button></div><div class="vive-mobile-commitment-value" title="Compromisos del mes: ${money(monthlyBurden,'DOP',2)}">${money(monthlyBurden)}</div><small class="vive-mobile-commitment-sub">Vence en ${vPeriodEyebrow(ui.month)}${monthCommit.overdue>0?' · + '+money(monthCommit.overdue)+' vencido':''}</small><div class="vive-mobile-commitment-foot"><span class="v82-late-pill${late.length?' has-late':''}">${late.length?late.length+' pago'+(late.length===1?'':'s')+' vencido'+(late.length===1?'':'s'):'Sin pagos vencidos'}</span></div><div class="v36-commitment-list" aria-label="Pagos desglosados por tipo">${commitmentBreakdown}</div></section>
-   ${v1500PrioritiesWidget()}${v1500MirrorWidget()}
+   ${v1500MirrorWidget()}
    <section data-v105-widget="payments" class="vive-mobile-dues" aria-label="Próximos pagos"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">TU CALENDARIO</span><h2>Próximos pagos</h2></div><button type="button" class="vive-mobile-view-all" data-act="navigate" data-id="pressure">Ver todos ${icon('up')}</button></div>${paymentsHtml||'<p class="vive-mobile-empty-dues">No tienes pagos pendientes registrados.</p>'}</section>
    <section data-v105-widget="chart" class="v105-mobile-extra" aria-label="Gráfico de ingresos y egresos"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">EVOLUCIÓN</span><h2>Ingresos y egresos</h2></div></div>${mobileMiniTrend()}</section>
    <section data-v105-widget="people" class="v105-mobile-extra" aria-label="Compromisos entre personas"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">RELACIONES</span><h2>Entre personas</h2></div><button type="button" class="vive-mobile-view-all" data-act="navigate" data-id="personal">Ver relaciones ${icon('up')}</button></div><div class="v105-mobile-people"><span><small>Por cobrar</small><strong>${money(personalTotals().receivable)}</strong></span><span><small>Por devolver</small><strong>${money(personalTotals().payable)}</strong></span></div></section>
@@ -14649,16 +14649,13 @@ const V105_WIDGETS=[
  {id:'patrimonyTrend',title:'Tendencia de patrimonio',hint:'Evolución real de activos menos obligaciones por mes'},
  {id:'budgetPulse',title:'Cumplimiento de presupuesto · Pulso',hint:'Utilización, ritmo mensual, disponible y categorías'},
  {id:'cashPressure',title:'Radar de vencimientos · 30 días',hint:'Distribución de compromisos futuros en tramos de 7, 15 y 30 días'},
- {id:'spendingFingerprint',title:'Huella de gastos · 28 días',hint:'Calendario visual de importes registrados, sin contar pagos de tarjetas dos veces'},
- {id:'futureCalendar',title:'Calendario de presión financiera',hint:'Mapa de vencimientos diarios en los próximos 30 días'},
- {id:'priorities',title:'Las cuatro prioridades',hint:'Salud, prójimo, experiencias e inversión en ti: lo que registraste este mes'},
- {id:'lifeMirror',title:'Tu espejo financiero',hint:'Compara tu ahorro y la tecnología con tus cuatro prioridades'},
+ {id:'lifeMirror',title:'Tu espejo financiero',hint:'Ahorro, tecnología, salud, prójimo, experiencias e inversión en ti'},
 
 ];
 /* V316: cuatro gráficos financieros esenciales, compatibles con preferencias previas.
    Otros widgets funcionales siguen disponibles desde el editor. */
 const V316_ESSENTIAL_GRAPHS=['patrimonyTrend','budgetPulse'];
-const V317_NEW_GRAPHS=['cashPressure','spendingFingerprint'];
+const V317_NEW_GRAPHS=['cashPressure'];
 const V318_NEW_GRAPHS=['futureCalendar','futureFlow','futureBubbles'];
 const V317_FEATURE_GRAPHS=[...V316_ESSENTIAL_GRAPHS,...V317_NEW_GRAPHS,...V318_NEW_GRAPHS];
 /* V332 · Una sola organización para Personalización móvil y Mis indicadores web.
@@ -14700,7 +14697,7 @@ function v105Config(){
  if(db.settings&&!db.settings.v1500Life){
   db.settings.v1500Life=true;
   if(db.settings.v105OverviewWidgets&&Array.isArray(db.settings.v105OverviewWidgets.order)){
-   const NEW=['priorities','lifeMirror'],order=cfg.order.filter(id=>!NEW.includes(id)),at=order.indexOf('commitments');
+   const NEW=['lifeMirror'],order=cfg.order.filter(id=>!NEW.includes(id)),at=order.indexOf('commitments');
    order.splice(at>=0?at+1:order.length,0,...NEW);
    const visible=[...new Set([...cfg.visible,...NEW])];
    db.settings.v105OverviewWidgets={order:order.slice(),visible:visible.slice()};
@@ -14762,8 +14759,10 @@ function v105CapacityWidget(isMobile=false){
 /* V1500 · «Las cuatro prioridades» y «Tu espejo financiero» (Inicio móvil). Todo sale de lo ya registrado en el mes; el cálculo es la función pura
    FinanzasReglas.prioridadesVida (src/lib/finanzas/reglas.js). Metas y cuentas de ahorro viven en db.settings (lifeGoals, lifeSavingsAccounts). */
 const V1500_SVG={
+ ahorro:'<path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/><circle cx="16" cy="13.5" r="1.2"/>',
+ tecnologia:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
  salud:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M7 12h3l1.5-3 2 5 1.5-2h2"/>',
- projimo:'<path d="M12 19s-6-3.6-6-8.2A3.6 3.6 0 0 1 12 8a3.6 3.6 0 0 1 6 2.8C18 15.4 12 19 12 19z"/><path d="M9 12.4l3 2 3-2"/>',
+ projimo:'<path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/>',
  experiencias:'<circle cx="12" cy="12" r="3.6"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.5 1.5M16.5 16.5 18 18M18 6l-1.5 1.5M7.5 16.5 6 18"/>',
  invertir:'<path d="M12 20v-8"/><path d="M12 12c0-3-2-5-6-5 0 3 2 5 6 5z"/><path d="M12 14c0-2.6 1.8-4.5 5-4.5 0 2.6-1.8 4.5-5 4.5z"/>'
 };
@@ -14790,63 +14789,92 @@ function v1500LifeData(month=ui.month){
 }
 function v1500MonthLabel(){const t=dateObj(v99Period(ui.month)+'-01').toLocaleDateString('es-DO',{month:'long',year:'numeric'});return t.charAt(0).toUpperCase()+t.slice(1)}
 function v1500Svg(id){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${V1500_SVG[id]}</svg>`}
-function v1500PrioritiesWidget(){
- const d=v1500LifeData(),label=v1500MonthLabel();
- const rows=V1500_LIFE.map((x,i)=>{
-  const f=d.filas[i],goal=f.meta!==null,pct=goal?Math.min(100,f.monto/f.meta*100):0;
-  return `<button type="button" class="v1500-row" data-v1500-open="${x.id}" aria-label="Ver los movimientos de ${x.name} en ${sanitize(label)}">
-   <span class="v1500-ico">${v1500Svg(x.id)}</span>
-   <span class="v1500-copy"><b>${x.name}</b><small>${x.hint}</small>${goal?`<span class="v1500-bar" role="img" aria-label="${Math.round(pct)}% de la meta"><i style="width:${pct.toFixed(1)}%"></i></span>`:''}</span>
-   <span class="v1500-amt"><b>${money(f.monto)}</b>${goal?`<small>de ${money(f.meta)}</small>`:''}</span>
-  </button>`}).join('');
- return `<section data-v105-widget="priorities" class="v1500-card v1500-priorities v105-mobile-extra v273-overview-widget" aria-label="Las cuatro prioridades">
-  <header class="v1500-head"><div><small class="v1500-eyebrow">TUS PRIORIDADES</small><h2>Las cuatro prioridades</h2><p>${sanitize(label)}</p></div><button type="button" class="v1500-link" data-v1500-edit>Editar ↗</button></header>
-  <div class="v1500-list">${rows}</div>
- </section>`;
+/* Lo que dice el espejo: no es una plantilla fija. Mira en qué sitios y categorías se fue el dinero, cuántas veces, cómo va
+   contra el mes anterior a día comparable y qué prioridad quedó sin nada. Todo se calcula en el teléfono; la redacción rota cada día. */
+const V1500_FIJAS=new Set(['Hogar','Servicios básicos','Seguros','Deudas e impuestos','Negocio']);
+const V1500_VIAJES=/\b(uber(?!\s*eats)|didi|indrive|cabify|taxi)\b/i;
+function v1500Gastos(desde,hasta){
+ return (db.transactions||[]).filter(t=>t&&!t.deleted&&['expense','card_charge','card_refund'].includes(t.type)&&t.date>=desde&&t.date<=hasta).map(t=>{
+  const monto=num(t.amount)*(t.currency==='USD'?num(t.fxRateSnapshot||db.settings.fx):1)*(t.type==='card_refund'?-1:1);
+  const libre=String(t.merchant||t.payee||t.description||t.note||'').trim();
+  const sitio=libre&&libre.length<=28?libre:String(t.subcategory||'').trim();
+  return {monto,categoria:t.category||'Otros gastos',sitio,texto:libre+' '+(t.subcategory||'')};
+ });
 }
-function v1500MirrorSentence(f){
- if(f.tipo==='tecnologiaSalud')return `Has destinado <strong>${money(f.tecnologia)} a tecnología</strong> y ${money(f.salud)} a tu salud. ${f.ultimaSalud?`Tu último gasto en salud fue el ${prettyDate(f.ultimaSalud)}.`:'¿Cuándo fue la última vez que invertiste en cuidarte?'}`;
- if(f.tipo==='ahorroExperiencias')return `Ahorras <strong>${money(f.ahorro)}</strong> y destinas ${money(f.experiencias)} a experiencias. ¿Estás dejando todo lo que quieres vivir para después?`;
- return 'Por ahora tu ahorro, la tecnología y tus cuatro prioridades van sin grandes desequilibrios. ¿Qué más te gustaría hacer por ti?';
+function v1500Story(d,month=ui.month){
+ const m=v99Period(month),[y,mm]=m.split('-').map(Number),now=today(),actual=m===now.slice(0,7);
+ const dias=new Date(y,mm,0).getDate(),dia=actual?Number(now.slice(8,10)):dias;
+ const iso=x=>x.toISOString().slice(0,10),fecha=(a,b,c)=>iso(new Date(Date.UTC(a,b,c)));
+ const gastos=v1500Gastos(m+'-01',fecha(y,mm-1,dia));
+ /* Mes anterior a día comparable: 28 días atrás mientras cabe en ese mes; si no, día calendario. */
+ const antes=dia<=28?v1500Gastos(fecha(y,mm-1,1-28),fecha(y,mm-1,dia-28)):v1500Gastos(fecha(y,mm-2,1),fecha(y,mm-2,Math.min(dia,new Date(y,mm-1,0).getDate())));
+ const suma=(lista,clave)=>{const r=new Map();for(const g of lista){const k=clave(g);if(!k)continue;const x=r.get(k.toLowerCase())||{nombre:k,monto:0,veces:0,categoria:g.categoria};x.monto+=g.monto;x.veces+=g.monto>0?1:0;r.set(k.toLowerCase(),x)}return [...r.values()].filter(x=>x.monto>0).sort((a,b)=>b.monto-a.monto)};
+ const libres=gastos.filter(g=>!V1500_FIJAS.has(g.categoria));
+ const cats=suma(libres,g=>g.categoria),previas=new Map(suma(antes,g=>g.categoria).map(x=>[x.nombre,x.monto]));
+ const sitios=suma(libres,g=>g.sitio&&g.sitio!==g.categoria?g.sitio:'');
+ const [salud,projimo,experiencias,invertir]=d.filas.map(f=>f.monto);
+ const turno=Number(now.replace(/-/g,''));
+ const elige=(k,opciones)=>opciones[(turno+k)%opciones.length];
+ const fuerte=x=>`<strong>${x}</strong>`,veces=n=>n===1?'1 vez':n+' veces';
+ const frases=[];
+ const viajes=libres.filter(g=>V1500_VIAJES.test(g.texto));
+ if(viajes.length>=3){
+  const total=viajes.reduce((a,g)=>a+g.monto,0),app=/uber/i.test(viajes.map(g=>g.texto).join(' '))?'Uber':'transporte por aplicación';
+  frases.push(experiencias<total
+   ?elige(0,[`Ojo con ${app}: ${fuerte(veces(viajes.length)+', '+money(total))}. Te estás moviendo mucho, pero a vivir la experiencia solo le tocaron ${money(experiencias)}.`,`${fuerte(money(total)+' en '+app)} este mes. ¿Y el viaje que sí es para ti? En experiencias van ${money(experiencias)}.`])
+   :`Llevas ${fuerte(money(total)+' en '+app)} (${veces(viajes.length)}). Vale la pena mirar cuáles podías evitar.`);
+ }
+ const sitio=sitios.find(x=>x.veces>=2&&!V1500_VIAJES.test(x.nombre));
+ if(sitio)frases.push(elige(1,[`Se te repite ${fuerte(sanitize(sitio.nombre))}: ${veces(sitio.veces)} y ${money(sitio.monto)} en lo que va del mes.`,`${fuerte(sanitize(sitio.nombre))} ya suma ${money(sitio.monto)} en ${veces(sitio.veces)}. ¿Era lo que querías?`,`Donde más vuelves es ${fuerte(sanitize(sitio.nombre))}: ${money(sitio.monto)}, ${veces(sitio.veces)}.`]));
+ const sube=cats.map(x=>({...x,antes:previas.get(x.nombre)||0})).filter(x=>x.antes>0&&x.monto>x.antes*1.15).sort((a,b)=>(b.monto-b.antes)-(a.monto-a.antes))[0];
+ if(sube){const pct=Math.round((sube.monto/sube.antes-1)*100),detalle=suma(libres.filter(g=>g.categoria===sube.nombre),g=>g.sitio&&g.sitio!==sube.nombre?g.sitio:'')[0];
+  frases.push(`${fuerte(sanitize(sube.nombre))} va ${pct>300?'muy':pct+'%'} por encima de como ibas el mes pasado${detalle?`; lo que más pesa es ${sanitize(detalle.nombre)}`:''}.`);}
+ const vacias=[[salud,'tu salud'],[experiencias,'vivir algo'],[invertir,'ti'],[projimo,'el prójimo']].filter(([v])=>v<=0).map(([,n])=>n);
+ const mayor=cats.find(x=>!['Mi salud','Ayudar al prójimo','Vivir la experiencia','Invertir en mí'].includes(x.nombre));
+ if(mayor&&vacias.length){const lista=vacias.slice(0,2).join(' ni para ');
+  frases.push(elige(2,[`${fuerte(sanitize(mayor.nombre))} se llevó ${money(mayor.monto)} y todavía no hay nada para ${lista}.`,`Hasta ahora manda ${fuerte(sanitize(mayor.nombre))} (${money(mayor.monto)}). Para ${lista}, nada aún.`,`¿Y para ${lista}? ${fuerte(sanitize(mayor.nombre))} ya va por ${money(mayor.monto)}.`]));}
+ const dado=[[experiencias,'vivir la experiencia'],[salud,'tu salud'],[invertir,'invertir en ti'],[projimo,'ayudar al prójimo']].filter(([v])=>v>0).sort((a,b)=>b[0]-a[0])[0];
+ if(dado)frases.push(elige(3,[`Bien ahí: ${fuerte(money(dado[0]))} para ${dado[1]}. Eso también es vivir.`,`Este mes le diste ${fuerte(money(dado[0]))} a ${dado[1]}. Que no sea el último.`]));
+ if(d.ahorro>0&&d.ahorro>experiencias*4)frases.push(`Estás guardando ${fuerte(money(d.ahorro))}. Date también un gusto: en experiencias van ${money(experiencias)}.`);
+ if(!frases.length)frases.push(elige(4,['Vas parejo: nada se está disparando. ¿Qué quieres vivir con lo que te queda?','Mes tranquilo hasta ahora. Buen momento para darte algo a ti.']));
+ return frases.slice(0,2);
 }
 function v1500MirrorWidget(){
  const d=v1500LifeData();
  const insight=d.sinMovimientos
   ?`<p>Aún no hay movimientos en este mes. <button type="button" class="v1500-inline" data-act="navigate" data-id="register">Registra tus gastos</button> y verás aquí cómo se reparte tu dinero.</p>`
-  :d.frases.map(f=>`<p>${v1500MirrorSentence(f)}</p>`).join('');
- const bars=[['Ahorro',d.ahorro],['Tecnología',d.tecnologia],...V1500_LIFE.map((x,i)=>[x.name,d.filas[i].monto])];
+  :v1500Story(d).map(t=>`<p>${t}</p>`).join('');
+ const bars=[['Ahorro',d.ahorro,'ahorro'],['Tecnología',d.tecnologia,'tecnologia'],...V1500_LIFE.map((x,i)=>[x.name,d.filas[i].monto,x.id])];
  const max=Math.max(1,...bars.map(([,v])=>Math.max(0,Number(v)||0)));
- const lines=bars.map(([name,v],i)=>{
+ const lines=bars.map(([name,v,id],i)=>{
+  const abre=i>1?` data-v1500-open="${id}" role="button" tabindex="0" title="Ver los movimientos"`:'';
   const pending=i===0&&v===null;
   const width=pending?0:Math.max(0,Number(v)||0)/max*100;
-  return `<div class="v1500-compare"><span>${name}</span>${pending?'':`<div class="v1500-track" role="img" aria-label="${name}"><i style="width:${width.toFixed(1)}%"></i></div>`}${pending?'<button type="button" class="v1500-inline" data-v1500-edit>Elige tu cuenta de ahorro</button>':`<b>${money(v)}</b>`}</div>`;
+  return `<div class="v1500-compare"${abre}><span><em class="v1500-mini">${v1500Svg(id)}</em>${name}</span>${pending?'':`<div class="v1500-track" role="img" aria-label="${name}"><i style="width:${width.toFixed(1)}%"></i></div>`}${pending?'<button type="button" class="v1500-inline" data-v1500-edit>Elige tu cuenta de ahorro</button>':`<b>${money(v)}</b>`}</div>`;
  }).join('');
  return `<section data-v105-widget="lifeMirror" class="v1500-card v1500-mirror v105-mobile-extra v273-overview-widget" aria-label="Tu espejo financiero">
-  <header class="v1500-head"><div><small class="v1500-eyebrow">TU ESPEJO FINANCIERO</small><h2>¿Qué estás priorizando?</h2></div></header>
+  <header class="v1500-head"><div><small class="v1500-eyebrow">TU ESPEJO FINANCIERO</small><h2>¿Qué estás priorizando?</h2></div><button type="button" class="v1500-link" data-v1500-edit>Editar ↗</button></header>
   <div class="v1500-insight">${insight}</div>
   <div class="v1500-compares">${lines}</div>
   <p class="v1500-note">El ahorro se compara por separado: no es un gasto.</p>
  </section>`;
 }
 function v1500Editor(){
- const goals=db.settings.lifeGoals||{},chosen=new Set(db.settings.lifeSavingsAccounts||[]);
- const goal=(k,name)=>`<label class="v1500-field"><span>${name}</span><input class="field" inputmode="decimal" data-v1500-goal="${k}" placeholder="Sin meta" value="${num(goals[k])>0?num(goals[k]):''}"/></label>`;
+ const chosen=new Set(db.settings.lifeSavingsAccounts||[]);
  const accounts=(db.accounts||[]).filter(a=>!a.archived&&!a.hidden);
  const list=accounts.length?accounts.map(a=>`<label class="v1500-check"><input type="checkbox" data-v1500-account="${sanitize(a.id)}" ${chosen.has(a.id)?'checked':''}/><span><b>${sanitize(a.name||'Cuenta')}</b><small>${sanitize(a.currency||'DOP')}${a.bankId?' · '+sanitize(db.banks.find(b=>b.id===a.bankId)?.name||''):''}</small></span></label>`).join(''):'<p class="v1500-empty">Aún no tienes cuentas registradas.</p>';
- document.getElementById('modal-root').innerHTML=`<div class="modal-layer" data-backdrop="true"><section class="modal v105-config-modal v1500-modal" role="dialog" aria-modal="true" aria-label="Prioridades: metas y ahorro"><div class="modal-head"><div><h2>Tus prioridades</h2><p>Metas mensuales opcionales en RD$ y las cuentas donde guardas tu ahorro.</p></div><button type="button" class="close" data-act="closeModal" aria-label="Cerrar">×</button></div>
-  <div class="v1500-form"><h3>Meta mensual</h3>${goal('salud','Mi salud')}${goal('experiencias','Vivir la experiencia')}${goal('invertir','Invertir en mí')}<small class="v1500-hint">«Ayudar al prójimo» no lleva meta. Déjalo vacío para no usar meta.</small>
-  <h3>Cuentas de ahorro</h3><small class="v1500-hint">Elige solo donde de verdad guardas tu ahorro: una cuenta donde cae tu nómina no es ahorro. También cuentan tus certificados.</small><div class="v1500-checks">${list}</div></div>
+ document.getElementById('modal-root').innerHTML=`<div class="modal-layer" data-backdrop="true"><section class="modal v105-config-modal v1500-modal" role="dialog" aria-modal="true" aria-label="Cuentas de ahorro"><div class="modal-head"><div><h2>Tu ahorro</h2><p>Las cuentas donde guardas tu ahorro.</p></div><button type="button" class="close" data-act="closeModal" aria-label="Cerrar">×</button></div>
+  <div class="v1500-form"><h3>Cuentas de ahorro</h3><small class="v1500-hint">Elige solo donde de verdad guardas tu ahorro: una cuenta donde cae tu nómina no es ahorro. También cuentan tus certificados.</small><div class="v1500-checks">${list}</div></div>
   <div class="v105-config-actions"><span></span><span><button type="button" class="btn soft" data-act="closeModal">Cancelar</button><button type="button" class="btn" data-v1500-save>Guardar</button></span></div></section></div>`;
 }
+document.addEventListener('keydown',ev=>{const f=ev.target.closest?.('.v1500-compare[data-v1500-open]');if(f&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();f.click()}});
 document.addEventListener('click',ev=>{
  const edit=ev.target.closest?.('[data-v1500-edit]');
  if(edit){ev.preventDefault();ev.stopPropagation();v1500Editor();return}
  const save=ev.target.closest?.('[data-v1500-save]');
  if(save){
   ev.preventDefault();ev.stopPropagation();
-  const root=document.getElementById('modal-root'),goals={};
-  for(const input of root.querySelectorAll('[data-v1500-goal]')){const v=Number(String(input.value).replace(/[^\d.]/g,''));if(Number.isFinite(v)&&v>0)goals[input.dataset.v1500Goal]=rnd(v)}
-  db.settings.lifeGoals=goals;
+  const root=document.getElementById('modal-root');
   db.settings.lifeSavingsAccounts=[...root.querySelectorAll('[data-v1500-account]:checked')].map(x=>x.dataset.v1500Account);
   persist();closeModal();render();return;
  }
@@ -18193,36 +18221,8 @@ function v309ExtraCharts(){
   <div class="v317-due-overview"><span>COMPROMETIDO PRÓXIMOS 30 DÍAS</span><strong>${displayMoney(v317DueTotal)}</strong><small>Incluye únicamente cargos calendarizados y pendientes conocidos.</small></div>
   <div class="v317-due-chart" role="group" aria-label="Vencimientos previstos por periodos: ${v317Buckets.map(d=>d.label+' '+displayMoney(d.total)).join(', ')}">${v317DueBars}</div>
   ${v317Upcoming?`<div class="v317-next-pays"><span class="v316-mini-eyebrow">PRÓXIMOS VENCIMIENTOS</span>${v317Upcoming}</div>`:'<p class="v315-empty">No se han registrado obligaciones futuras en este periodo.</p>'}
-  ${v318RadarCalendar()}
  </section>`;
- const v317Today=today();
- const v317Start=v119DateAfter(-27);
- const v317DayTotals=new Map();
- for(const t of db.transactions||[]){
-  if(!t||!t.date||t.date<v317Start||t.date>v317Today||!['expense','card_charge','card_refund'].includes(t.type))continue;
-  const base=num(t.amount)*(t.currency==='USD'?num(t.fxRateSnapshot||db.settings.fx):1);
-  if(!Number.isFinite(base)||base<=0)continue;
-  v317DayTotals.set(t.date,(v317DayTotals.get(t.date)||0)+(t.type==='card_refund'?-base:base));
- }
- const v317Days=Array.from({length:28},(_,i)=>v119DateAfter(i-27)).map(date=>({date,amount:Math.max(0,v317DayTotals.get(date)||0)}));
- const v317Spent=v317Days.reduce((a,d)=>a+d.amount,0);
- const v317MaxDay=Math.max(1,...v317Days.map(d=>d.amount));
- const v317ActiveDays=v317Days.filter(d=>d.amount>.005).length;
- const v317Peak=v317Days.reduce((best,d)=>d.amount>best.amount?d:best,v317Days[0]);
- const v317Cells=v317Days.map(d=>{
-  const n=d.amount/v317MaxDay;
-  const level=d.amount<.005?0:n<=.25?1:n<=.50?2:n<=.75?3:4;
-  return `<button type="button" class="v317-heat-cell heat-${level}" data-v705-spend-day="${d.date}" ${v318Tip(prettyDate(d.date),'Gasto neto: '+money(d.amount,'DOP',2),'Tocar para ver cada movimiento')} aria-label="Ver movimientos del ${sanitize(prettyDate(d.date))}; gasto neto ${money(d.amount,'DOP',2)}"><span>${Number(d.date.slice(-2))}</span></button>`;
- }).join('');
- const fingerprintSection=`<section class="v105-mobile-extra v273-overview-widget v315-chart-widget v317-chart-widget" data-v105-widget="spendingFingerprint" aria-label="Huella del gasto registrado durante veintiocho días">
-  <div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">PANORAMA · PATRÓN · 28 DÍAS</span><h2>Huella de tus gastos</h2></div><button type="button" class="vive-mobile-view-all" data-act="navigate" data-id="register" aria-label="Ver movimientos">Movimientos ${icon('arrow')}</button></div>
-  <div class="v317-heat-summary"><div><small>TOTAL · 28 DÍAS</small><strong>${displayMoney(v317Spent)}</strong></div><div><small>DÍAS CON GASTOS</small><strong>${v317ActiveDays} / 28</strong></div></div>
-  <div class="v317-heat-label"><span>${sanitize(prettyDate(v317Start))}</span><span>${sanitize(prettyDate(v317Today))}</span></div>
-  <div class="v317-heat-grid" aria-label="Gastos diarios. Toca un día para ver los movimientos">${v317Cells}</div>
-  <div class="v317-heat-foot"><span>Sin gasto registrado</span><div class="v317-heat-legend"><i class="heat-0"></i><i class="heat-1"></i><i class="heat-2"></i><i class="heat-3"></i><i class="heat-4"></i></div><span>Mayor gasto</span></div>
-  ${v317ActiveDays?`<div class="v317-peak"><span>Día de mayor consumo · ${sanitize(prettyDate(v317Peak.date))}</span><strong>${displayMoney(v317Peak.amount)}</strong></div>`:''}
- </section>`;
- return wealthSection+budgetSection+dueSection+fingerprintSection;
+ return wealthSection+budgetSection+dueSection;
 }
 
 /* V318 · El costo de mañana — 10 visualizaciones analíticas vinculadas al motor real.
@@ -18230,7 +18230,6 @@ function v309ExtraCharts(){
    La cartera contractual se proyecta únicamente donde existe amortización verificable. */
 const V318_GRAPH_META=[
  ['futureCostKpi','Costo del mañana','Compromisos del próximo mes, presión y carga futura','decisions'],
- ['futureCalendar','Calendario de presión financiera','Mapa de vencimientos diarios en los próximos 30 días','decisions'],
  ['futureFlow','El río de tu dinero','Origen, obligaciones y saldo previsto en 30 días','activity'],
  ['futureBubbles','Matriz de importes y urgencia','Relación entre importe y días hasta vencer','decisions'],
 ];
@@ -18435,16 +18434,9 @@ const V328_CHART_KICKERS={
  cashPressure:'PRÓXIMOS PAGOS',
  spendingFingerprint:'HÁBITOS DE CONSUMO'
 };
-/* Radar y Calendario muestran el mismo total de 30 días: si ambos están activos, el calendario vive dentro del Radar. */
-function v318RadarCalendar(){
- const visible=new Set(v105Config().visible);
- if(!visible.has('futureCalendar')||!visible.has('cashPressure'))return '';
- const {active,total,max,cells}=v318CalendarDays(v318Context());
- return `<details class="vh-cal"><summary><span>Calendario diario</span><small>${active.length} de 30 días con vencimientos</small></summary><div class="v322-cal-grid">${cells}</div>${v705ScaleLegend(total>0?max:0)}</details>`;
-}
 function v318MobileCharts(){
  const visible=new Set(v105Config().visible);
- return V318_GRAPH_META.filter(([id])=>visible.has(id)&&!(id==='futureCalendar'&&visible.has('cashPressure'))).map(([id,title,hint])=>`<section class="v105-mobile-extra v273-overview-widget v318-mobile-card ${id==='futureCostKpi'?'v324-cost-card':''}" data-v105-widget="${id}" aria-label="${sanitize(title)}">${id==='futureCostKpi'?'':`<header class="v318-mobile-head"><span class="v328-chart-kicker">${sanitize(V328_CHART_KICKERS[id]||'ANÁLISIS FINANCIERO')}</span><h2>${sanitize(title)}</h2><small>${sanitize(hint)}</small></header>`}${v318Graph(id)}</section>`).join('');
+ return V318_GRAPH_META.filter(([id])=>visible.has(id)).map(([id,title,hint])=>`<section class="v105-mobile-extra v273-overview-widget v318-mobile-card ${id==='futureCostKpi'?'v324-cost-card':''}" data-v105-widget="${id}" aria-label="${sanitize(title)}">${id==='futureCostKpi'?'':`<header class="v318-mobile-head"><span class="v328-chart-kicker">${sanitize(V328_CHART_KICKERS[id]||'ANÁLISIS FINANCIERO')}</span><h2>${sanitize(title)}</h2><small>${sanitize(hint)}</small></header>`}${v318Graph(id)}</section>`).join('');
 }
 
 
