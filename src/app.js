@@ -18134,8 +18134,39 @@ function v309ExtraCharts(){
  const fill=n=>Math.max(0,Math.min(100,n||0));
  const displayMoney=n=>money(n,'DOP',0);
  // Enero a diciembre del año en curso; un mes sin histórico real queda sin punto.
- const trend=vPatTrend(),tail=trend.data.at(-1);
- const historyHTML=tail?`<div class="vpm-home"><strong>${money(tail.net)}</strong><span>${vPatChange(trend)}</span>${trend.html}</div>`:trend.html;
+ const now=today();const [y,m]=now.slice(0,7).split('-').map(Number);
+ const labels=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+ const months=Array.from({length:12},(_,i)=>({p:y+'-'+String(i+1).padStart(2,'0'),label:labels[i]}));
+ const series=months.map(x=>({label:x.label,period:x.p,snapshot:v134WealthMonth(x.p).snapshot}));
+ const observed=series.filter(x=>x.snapshot&&Number.isFinite(x.snapshot.net));
+ const last=observed.at(-1),prev=observed.length>1?observed.at(-2):null;
+ let historyHTML='';
+ if(!last){historyHTML='<p class="v315-empty">Todavía no hay cierres registrados suficientes para trazar el patrimonio.</p>'}
+ else{
+  const delta=prev?last.snapshot.net-prev.snapshot.net:null;
+  const percentage=delta!==null&&Math.abs(prev.snapshot.net)>.005?delta/Math.abs(prev.snapshot.net)*100:null;
+  const vals=observed.map(x=>x.snapshot.net);
+  const low=Math.min(...vals),high=Math.max(...vals),spread=Math.max(1,high-low);
+  const W=360,H=176,pl=50,pr=12,pt=16,pb=26;
+  const rawStep=Math.max(1,high-low)/4,mag=Math.pow(10,Math.floor(Math.log10(rawStep))),step=([1,2,2.5,5,10].find(k=>k*mag>=rawStep)||10)*mag;
+  const yMin=Math.floor(low/step)*step,yMax=Math.max(yMin+step*2,Math.ceil(high/step)*step),ticks=[];
+  for(let v=yMin;v<=yMax+step*.01;v+=step)ticks.push(v);
+  const short=v=>{const a=Math.abs(v),sign=v<0?'−':'',f=(n,u)=>sign+(Math.round(n*10)/10).toString().replace(/\.0$/,'')+u;return a>=1e6?f(a/1e6,'M'):a>=1e3?f(a/1e3,'K'):sign+Math.round(a)};
+  const X=i=>pl+i*(W-pl-pr)/(series.length-1),Y=v=>pt+(yMax-v)/(yMax-yMin)*(H-pt-pb);
+  const coords=series.map((r,i)=>r.snapshot&&Number.isFinite(r.snapshot.net)?{x:X(i),y:Y(r.snapshot.net)}:null);
+  // No unir meses sin información; evita interpretar huecos como meses de cero.
+  const runs=[];let current=[];
+  for(const c of coords){if(c)current.push(c);else if(current.length){runs.push(current);current=[]}}
+  if(current.length)runs.push(current);
+  const smooth=run=>run.length<2?'':run.reduce((d,pt2,k)=>{if(!k)return 'M'+pt2.x.toFixed(1)+','+pt2.y.toFixed(1);const p0=run[k-2]||run[k-1],p1=run[k-1],p3=run[k+1]||pt2,c1x=p1.x+(pt2.x-p0.x)/6,c1y=p1.y+(pt2.y-p0.y)/6,c2x=pt2.x-(p3.x-p1.x)/6,c2y=pt2.y-(p3.y-p1.y)/6;return d+' C'+c1x.toFixed(1)+','+c1y.toFixed(1)+' '+c2x.toFixed(1)+','+c2y.toFixed(1)+' '+pt2.x.toFixed(1)+','+pt2.y.toFixed(1)},'');
+  const path=runs.map(run=>`<path d="${smooth(run)}"/>`).join('');
+  const circles=coords.map((p,i)=>p?`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4"><title>${series[i].period}: ${displayMoney(series[i].snapshot.net)}</title></circle>`:'').join('');
+  const grid=ticks.map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="v315-wealth-grid"/><text x="${pl-8}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" class="v315-wealth-ytick">${short(v)}</text>`).join('');
+  const xl=series.map((r,i)=>`<text x="${X(i).toFixed(1)}" y="${H-6}" text-anchor="middle" class="v315-wealth-xtick">${r.label}</text>`).join('');
+  const dClass=delta===null?'':delta>=0?'v315-positive':'v315-negative';
+  historyHTML=`<div class="v315-wealth-summary"><div><small>PATRIMONIO NETO · ${vPeriodEyebrow(last.period)}</small><strong class="${last.snapshot.net<0?'v315-warn':''}">${displayMoney(last.snapshot.net)}</strong></div><span class="v315-wealth-delta ${dClass}">${delta===null?'Sin comparación':(delta>0?'+':'')+displayMoney(delta)}${percentage===null?'':' · '+(percentage>0?'+':'')+pctText(percentage)}</span></div>
+  <div class="v315-wealth-chart" role="img" aria-label="Tendencia patrimonial de enero a diciembre. Último patrimonio ${displayMoney(last.snapshot.net)}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><text x="2" y="9" class="v315-wealth-ytick v315-wealth-unit">RD$</text>${grid}${xl}<g class="v315-wealth-path">${path}</g><g class="v315-wealth-dots">${circles}</g></svg></div>`;
+ }
  const wealthSection=`<section class="v105-mobile-extra v273-overview-widget v309-graph-widget v315-chart-widget" data-v105-widget="patrimonyTrend" aria-label="Tendencia de patrimonio neto"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">PATRIMONIO · EVOLUCIÓN</span><h2>Tendencia de patrimonio</h2></div></div>${historyHTML}</section>`;
 
  /* V316 · Gráfico 04/04 — Pulso de ejecución presupuestaria.
