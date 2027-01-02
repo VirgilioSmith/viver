@@ -1,4 +1,4 @@
-/* Filas «Libros», «Cursos» y «Certificados» del balance anual: las registra mentis y Vive solo las cuenta. Datos simulados.
+/* Fila «Conocimiento» del balance anual, que suma libros, cursos y certificados: las registra mentis y Vive solo las cuenta. Datos simulados.
    Uso: node tests/finanzas/conocimiento-mentis.js  ·  ARRANQUE_BROWSER=webkit node tests/finanzas/conocimiento-mentis.js */
 process.env.FREEZE=process.env.FREEZE||'2026-12-20T12:00:00';
 process.env.EXTRA_T=`ir:y=>{ui.page='advanced';ui.year=y;render()},caduca:()=>{saberMentis.hasta=0},conMentis:d=>{f33User={id:'u1'};f33Api={rpc:async(n,a)=>d.falla?{data:null,error:{message:'x'}}:{data:n==='mentis_resumen'&&a.p_anio===2026?d.filas:[],error:null},from:()=>{const q={select:()=>q,eq:()=>q,gte:()=>q,lte:()=>q,then:(a,b)=>Promise.resolve({data:[],error:null}).then(a,b)};return q}}}`;
@@ -14,8 +14,8 @@ const pw=require('playwright');const open=require('../harness');
   const ir=async(d,y=2026)=>{await p.evaluate(([d,y])=>{window.__T.conMentis(d);window.__T.caduca();window.__T.ir(y)},[d,y]);await p.waitForTimeout(400)};
   await ir({filas:[]});const antes=await dinero();check((await leer()).length===0,w+': sin nada no hay filas');
   await ir({filas});let f=await leer();
-  check(f.map(r=>r[0]).join()==='Libros,Cursos',w+': solo los tipos con algo '+f.map(r=>r[0]));
-  check(f[0]?.[3]==='2'&&f[0][12]==='1'&&f[0][1]==='—'&&f[0][13]==='3'&&f[0][14]==='0.3',w+': libros por mes, total y promedio '+f[0]);
+  check(f.length===1&&f[0][0]==='Conocimiento',w+': una sola fila '+f.map(r=>r[0]));
+  check(f[0]?.[3]==='2'&&f[0][12]==='2'&&f[0][13]==='4'&&f[0][14]==='0.3',w+': suma de todo '+f[0]);
   check(!/\$/.test(f.flat().join('')),w+': sin signo de dinero');check(await dinero()===antes&&antes.length>50,w+': las cifras de dinero no cambian');
   if(process.env.SHOT)await (await p.$('.compact-balance')).screenshot({path:process.env.SHOT+w+'.png'});
   await ir({filas},2025);check((await leer()).length===0,w+': otro año sin filas');
