@@ -64,7 +64,7 @@ if (require.main === module) (async () => {
     const { p: q, errs: e2 } = await sesion(b, 390, 844, env);
     const st = await q.evaluate(() => { const bg = getComputedStyle(document.querySelector('#page')).backgroundColor; const on = getComputedStyle(document.querySelector('.v911-seg .is-on')).backgroundColor; return { bg, on, body: getComputedStyle(document.body).backgroundColor } });
     if (label === 'Claro') check('V1', 'Modo Claro: conserva el reflejo de fondo del acento (la página no fuerza blanco)', st.bg === 'rgba(0, 0, 0, 0)', JSON.stringify(st));
-    if (label === 'Black') check('V2', 'Modo Black: fondo negro auténtico #000000', (st.bg === 'rgb(0, 0, 0)' || st.bg === 'rgba(0, 0, 0, 0)') && st.body === 'rgb(0, 0, 0)', JSON.stringify(st));
+    if (label === 'Black') check('V2', 'Sin modo negro: aunque haya quedado guardado, la app se ve clara', st.body !== 'rgb(0, 0, 0)', JSON.stringify(st));
     if (label === 'acento rojo') check('V3', 'El acento dinámico se aplica (no hay color fijo): la pestaña activa toma el acento elegido', (c => c[0] > c[1] + 80 && c[0] > c[2] + 60)((st.on.match(/\d+/g) || []).map(Number)), st.on);
     check('V4-' + label, `Sin errores de página en ${label}`, e2.length === 0, e2.join('|'));
     await q.context().close();

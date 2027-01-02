@@ -84,6 +84,7 @@
   const h=h1s.find(vis)||(h1s.length?null:[...document.querySelectorAll('#page h2')].find(vis));
   if(h){let anchor=h;
    for(let n=0;n<4&&!anchor.matches('.v911-top');n++){const p=anchor.parentElement;if(!p||p===page||p===main||p.id==='app'||p.querySelectorAll('*').length>45)break;anchor=p}
+   const titulo=h.closest('.v911-head');if(titulo)anchor=titulo;
    hideSubs(anchor);anchor.after(el);return true}
   if(!allowFallback)return false;   /* sin encabezado todavía (la página lo pinta de forma diferida): nunca se coloca ANTES del título; se reintenta */
   el.dataset.viFb='1';

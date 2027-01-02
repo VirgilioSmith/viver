@@ -46292,3 +46292,13 @@ html body #app#app .v1500-detalle>summary{cursor:pointer;list-style:none;display
 html body #app#app .v1500-detalle>summary::-webkit-details-marker{display:none}
 html body #app#app .v1500-detalle>summary::after{content:'›';transition:transform .2s}
 html body #app#app .v1500-detalle[open]>summary::after{transform:rotate(90deg)}
+
+/* Gráfica de ingresos y egresos con un solo mes: los dos puntos y sus cifras a la vista. */
+html body #app#app .trend-svg.is-solo :is(.trend-income-point,.trend-expense-point){opacity:1!important;r:6px}
+html body #app#app .trend-svg .trend-solo{font-size:13px;font-weight:700}
+html body #app#app .trend-svg .trend-solo.in{fill:var(--vx-trend-in)}
+html body #app#app .trend-svg .trend-solo.out{fill:var(--vx-trend-out)}
+/* Categorías: «Sin movimientos» con su flecha a la derecha, sin el triángulo suelto. */
+html body #app#app .vcat-more>summary{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer}
+html body #app#app .vcat-more>summary::-webkit-details-marker{display:none}
+html body #app#app .vcat-more>summary::marker{content:''}
