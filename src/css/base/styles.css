@@ -46238,3 +46238,17 @@ html body #app#app .v-salud-botones{display:flex;gap:10px;margin-top:16px}
 html body #app#app .v-salud-botones>*{flex:1;min-height:44px;display:grid;place-items:center;border:0;border-radius:999px;font:600 14px/1 inherit;text-decoration:none;cursor:pointer}
 html body #app#app .v-salud-botones a{background:var(--vive-theme-color,#665fe7);color:#fff}
 html body #app#app .v-salud-botones button{background:#eef0f7;color:#3d4866}
+
+/* Tendencia: las letras de la gráfica van con el color de acento. */
+html body #app#app .v315-wealth-chart .v315-wealth-value,html body #app#app .v315-wealth-chart .v315-wealth-xtick{fill:var(--vive-theme-color,#665fe7)}
+html body #app#app .v315-wealth-summary strong,html body #app#app [data-v105-widget=patrimonyTrend] .v315-wealth-summary strong,html body #app#app .vpc-tile .vpm-ends b,html body #app#app .vpc-tile:first-child .vpc-big{color:var(--vive-theme-color,#665fe7)!important}
+/* Widget de Salud. */
+html body #app#app .v-rec{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border-top:1px solid rgba(40,50,90,.08);color:inherit;text-decoration:none}
+html body #app#app .v-rec .v-rec-ico{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:#fdeaf0;color:#c0345a}
+html body #app#app .v-rec .v-rec-ico svg{width:19px;height:19px}
+html body #app#app .v-rec .v-rec-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+html body #app#app .v-rec .v-rec-txt b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app#app .v-rec .v-rec-txt small{font-size:12.5px;color:#5b6682}
+html body #app#app .v-rec em{font-style:normal;font-size:13px;font-weight:700;color:#3d4866;flex:none}
+html body #app#app .v-rec em.tarde{color:#b42348}
+html body #app#app#app [data-v105-widget=patrimonyTrend] .v315-wealth-summary strong:not(#b-x):not(#b-y):not(.v315-warn){color:var(--vive-theme-color,#665fe7)!important;-webkit-text-fill-color:var(--vive-theme-color,#665fe7)!important}

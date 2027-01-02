@@ -18,7 +18,7 @@ const open=require('../harness');
   const movil=w<791,aviso=p.locator(movil?'.v-salud':'#v-salud-aviso');await aviso.waitFor();
   assert.match(await aviso.innerText(),movil?/Dermatólogo[\s\S]*Es mañana[\s\S]*Dra\. Prueba/:/Dermatólogo[\s\S]*Es mañana/);
   assert.doesNotMatch(await aviso.innerText(),/Pago|Visa|RD\$/);
-  if(movil){assert.equal(await p.locator('#v-salud-aviso').count(),0,'en teléfono no flota');assert.equal(await p.locator('.v985-title h2').innerText(),'Salud')}
+  if(movil){assert.equal(await p.locator('.v985-grid').count(),0,'Salud toma el sitio del panorama');assert.equal(await p.locator('#v-salud-aviso').count(),0,'en teléfono no flota');assert.equal(await p.locator('.v985-title h2').innerText(),'Salud')}
   const caja=await aviso.boundingBox();assert.ok(caja.x>=0&&caja.x+caja.width<=w,'dentro de la pantalla');
   if(process.env.SALUD_FOTO)await p.waitForTimeout(600),await p.screenshot({path:process.env.SALUD_FOTO+'/salud-'+w+'.png'});
   await aviso.getByRole('button',{name:movil?'Listo por hoy':'Listo'}).click();
@@ -26,6 +26,12 @@ const open=require('../harness');
   await p.evaluate(()=>window.__T.conCitas([]));
   await p.evaluate(m=>window.__T.conCitas([{id:'s',datos:{cat:'health',name:'Dermatólogo',date:m,status:'planned'}}]),r.manana);
   assert.equal(await aviso.count(),0,'tras «Listo» no vuelve ese día');
+  if(movil){
+   await p.locator('.v985-grid').waitFor();assert.equal(await p.locator('.v985-title h2').innerText(),'Tu panorama','sin aviso vuelve «Tu panorama»');
+   const w=p.locator('[data-v105-widget=salud]');await w.waitFor();assert.match(await w.innerText(),/Dermatólogo/);
+   await p.evaluate(()=>window.__T.conCitas([]));await p.waitForTimeout(300);assert.match(await w.innerText(),/Anota tu primera cita/);
+   if(process.env.SALUD_FOTO){await w.scrollIntoViewIfNeeded();await p.screenshot({path:process.env.SALUD_FOTO+'/salud-widget.png'})}
+  }
   assert.deepEqual(errores,[]);await ctx.close();console.log('OK aviso de salud · '+w+'px');
  }
  await b.close()})().catch(e=>{console.error(e);process.exitCode=1});
