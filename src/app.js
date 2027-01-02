@@ -14851,8 +14851,9 @@ function v1500MirrorWidget(){
  }).join('');
  return `<section data-v105-widget="lifeMirror" class="v1500-card v1500-mirror v105-mobile-extra v273-overview-widget" aria-label="Tu espejo financiero">
   <header class="v1500-head"><div><small class="v1500-eyebrow">TU ESPEJO FINANCIERO</small><h2>¿Qué estás priorizando?</h2></div><button type="button" class="v1500-link" data-v1500-edit>Editar ↗</button></header>
+  <div class="v1500-insight">${detalle}</div>
   <div class="v1500-compares">${lines}</div>
-  <details class="v1500-detalle"><summary>Ver más detalle</summary><div class="v1500-insight">${detalle}</div><p class="v1500-note">El ahorro se compara por separado: no es un gasto.</p></details>
+  ${conMonto.some(x=>x[2]==='ahorro')?'<p class="v1500-note">El ahorro se compara por separado: no es un gasto.</p>':''}
  </section>`;
 }
 function v1500Editor(){

@@ -46251,9 +46251,3 @@ html body #app#app#app [data-v105-widget=patrimonyTrend] .v315-wealth-summary st
 html body #app#app .vpc-patrimonio .v315-wealth-value{font-size:12px}
 html body #app#app .vpc-patrimonio .v315-wealth-xtick{font-size:11px;font-weight:600;font-family:inherit}
 }
-
-/* Tu espejo: el texto queda guardado tras «Ver más detalle». */
-html body #app#app .v1500-detalle>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:var(--vive-theme-color,#665fe7)}
-html body #app#app .v1500-detalle>summary::-webkit-details-marker{display:none}
-html body #app#app .v1500-detalle>summary::after{content:'›';margin-left:6px;transition:transform .2s}
-html body #app#app .v1500-detalle[open]>summary::after{transform:rotate(90deg)}

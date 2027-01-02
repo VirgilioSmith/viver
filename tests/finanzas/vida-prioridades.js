@@ -79,7 +79,7 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
       return {
         fuera: document.querySelectorAll('[data-v105-widget=priorities],[data-v105-widget=spendingFingerprint],[data-v105-widget=futureCalendar],.vh-cal').length,
         compara: mi.querySelectorAll('.v1500-compare').length, iconos: mi.querySelectorAll('.v1500-mini svg').length, abren: mi.querySelectorAll('.v1500-compare[data-v1500-open]').length,
-        nombres: [...mi.querySelectorAll('.v1500-compare span')].map(s => s.innerText), montos: [...mi.querySelectorAll('.v1500-compare b')].slice(-4).map(b => +b.innerText.replace(/\D/g, '')), nota: mi.querySelector('.v1500-note').textContent, cerrado: !mi.querySelector('.v1500-detalle').open,
+        nombres: [...mi.querySelectorAll('.v1500-compare span')].map(s => s.innerText), montos: [...mi.querySelectorAll('.v1500-compare b')].slice(-4).map(b => +b.innerText.replace(/\D/g, '')), nota: mi.querySelector('.v1500-note').textContent, visible: mi.querySelector('.v1500-insight').offsetHeight > 0 && !mi.querySelector('details'),
         h: mi.querySelector('h2').innerText, frases: mi.querySelectorAll('.v1500-insight p').length, desborde: mi.scrollWidth > mi.clientWidth + 1,
       };
     });
@@ -87,7 +87,7 @@ const preparar = (p, { txs, accounts = true, certificates = [], schedules = [], 
     ok(dom.compara === 6 && dom.iconos === 6 && dom.abren === 4, tag + ' seis líneas con icono y cuatro que abren movimientos');
     ok(dom.nombres.join() === 'Ahorro,Tecnología,Mi salud,Ayudar al prójimo,Vivir la experiencia,Invertir en mí' && dom.montos.join() === [3500, 1699, 3250, 1500].join() && dom.h === '¿Qué estás priorizando?' && dom.frases <= 2 && /no es un gasto/.test(dom.nota), tag + ' espejo: ahorro, tecnología y las cuatro por su nombre, título, ≤2 frases y nota');
     ok(!dom.desborde, tag + ' sin desborde horizontal');
-    ok(dom.cerrado, tag + ' el texto queda guardado tras «Ver más detalle»');
+    ok(dom.visible, tag + ' el texto dinámico va a la vista, sin «Ver más detalle»');
 
     /* El texto del espejo sale de lo registrado: sitios repetidos, Uber frente a experiencias, sin plantilla fija */
     const relato = await p.evaluate(() => {
