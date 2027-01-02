@@ -46220,3 +46220,21 @@ html body #app#app .v315-wealth-chart .v315-wealth-value{font-size:11.5px;font-w
 #v-salud-aviso .v-salud-acc>*{min-width:66px;min-height:32px;display:grid;place-items:center;border-radius:999px;border:0;font:600 13px/1 inherit;text-decoration:none;cursor:pointer}
 #v-salud-aviso .v-salud-acc a{background:var(--vive-theme-color,#665fe7);color:#fff}
 #v-salud-aviso .v-salud-acc button{background:#eef0f7;color:#3d4866}
+
+/* Salud en el sitio de «Tu panorama» (teléfono). */
+html body #app#app .v985-title.v-sin-salud{justify-content:flex-end}
+html body #app#app .v-salud{padding:18px;border-radius:28px;background:#fff;color:#1c2a48;animation:vSalud .35s ease-out}
+html body #app#app .v-salud-top{display:flex;align-items:center;gap:12px}
+html body #app#app .v-salud .v-rec-ico{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:50%;background:#fdeaf0;color:#c0345a}
+html body #app#app .v-salud .v-rec-ico svg{width:23px;height:23px}
+html body #app#app .v-salud .v-rec-txt{display:flex;flex-direction:column;min-width:0}
+html body #app#app .v-salud .v-rec-txt small{font-size:13px;color:#5b6682}
+html body #app#app .v-salud .v-rec-txt b{font-size:18px;overflow-wrap:anywhere}
+html body #app#app .v-salud>strong{display:block;margin-top:14px;font-size:28px;line-height:1.15;letter-spacing:-.02em}
+html body #app#app .v-salud>p{margin:4px 0 0;font-size:13.5px;color:#5b6682}
+html body #app#app .v-salud-fila{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(40,50,90,.08);font-size:14px}
+html body #app#app .v-salud-fila em{font-style:normal;font-weight:700;flex:none;color:#3d4866}
+html body #app#app .v-salud-botones{display:flex;gap:10px;margin-top:16px}
+html body #app#app .v-salud-botones>*{flex:1;min-height:44px;display:grid;place-items:center;border:0;border-radius:999px;font:600 14px/1 inherit;text-decoration:none;cursor:pointer}
+html body #app#app .v-salud-botones a{background:var(--vive-theme-color,#665fe7);color:#fff}
+html body #app#app .v-salud-botones button{background:#eef0f7;color:#3d4866}

@@ -1278,51 +1278,20 @@ function v985PatrimonyMetrics(){
  return {assets,debt,net,history:series,previous,delta,variation,comparisonDate,comparisonLabel,method:"matriz-jobs-v1"};
 }
 function v985SimplificationWidget(asKpi){
- if(!asKpi)return ''; // La Matriz Jobs solo existe como estilo del KPI principal.
- const position=v985PatrimonyMetrics();
- const {assets,debt,net,history:series,variation:delta}=position;
- const deltaTxt=delta===null?'—':(delta>=0?'+':'')+delta.toLocaleString('es-DO',{maximumFractionDigits:1,minimumFractionDigits:1})+'%';
- let spark='';
- if(series.length>1&&series.every(Number.isFinite)){const mn=Math.min(...series),mx=Math.max(...series),span=mx-mn||1,W=240,H=60,pts=series.map((v,i)=>[6+i*(W-12)/(series.length-1),H-8-(v-mn)/span*(H-16)]);
-  const line=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
-  /* Línea de rayitas (guion, espacio, guion): sin área, trazo fino y extremos redondeados. */
-  spark=`<svg class="v985-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${line}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/></svg>`;}
- // Actuar: movimientos del mes seleccionado
- const period=ui.month||today().slice(0,7);
- let inc=0,exp=0,netM=0,paidM=0;
- try{const [y,mo]=period.split('-').map(Number),mt=vMonthFlow(period);inc=mt.income;exp=mt.expense;netM=mt.net;
-  /* Pagos = todo lo pagado en el mes: gastos pagados con cuenta, pagos de tarjeta, cuotas de préstamo y abonos a personas.
-     No es Gastos (consumo): los consumos con tarjeta se cuentan en Gastos al comprar y aquí aparecen cuando se pagan. */
-  for(const t of db.transactions){if(!String(t.date||'').startsWith(period))continue;
-   if(t.type==='expense'||t.type==='card_payment'||t.type==='loan_payment'||t.type==='personal_settlement'&&personalLoan(t.personalLoanId)?.direction==='borrowed')paidM+=txDop(t);}}catch(e){}
- // Anticipar / Decidir: mismo modelo que Capacidad de endeudamiento
- let d=null;try{d=v89DebtCapacity();}catch(e){}
- const sumKind=k=>d?d.lines.filter(x=>x.kind===k).reduce((t,x)=>t+v99MoneyInDop(x.amount,x.currency),0):0;
- const pending=d?d.monthly:0,full=d&&d.basis==='remaining'?d.fullMonthly:0;
- let paidShare=full>0?100*(1-Math.min(1,pending/full)):0;
- try{const rc=v560ReconcileCommitments(v99Period(period));if(rc&&rc.total>0)paidShare=100*Math.min(1,rc.paid/rc.total)}catch(e){}
- const ratio=d&&Number.isFinite(d.ratio)?d.ratio:null;
- const room=d&&d.balance!==null?d.balance:0;
- let budgetTxt=null;try{const bs=v290BudgetSnapshot(period);if(bs&&bs.allocated>0)budgetTxt=Math.round(bs.percent)+'% usado';}catch(e){}
- const mini=(ico,label,val,attrs,cls='')=>`<button type="button" class="v985-mini ${cls}" ${attrs} aria-label="${sanitize(label)}" title="${sanitize(label)}"><span class="v985-mini-ico">${v985Svg(V985_ICO[ico],22)}</span><strong>${sanitize(label)}</strong>${val===null?'':`<small>${typeof val==='string'?sanitize(val):money(val)}</small>`}</button>`;
- const head=(id,title,question,action)=>`<header class="v985-head"><h3 id="v985-${id}">${title}</h3><button type="button" class="v985-go" ${action} aria-label="Abrir ${title}">${v985Svg(V985_ICO.chev,16)}</button><p>${question}</p></header>`;
- const row=(ico,label,val,attrs)=>{const shortLabel=({Transferencias:"Transf.",Suscripciones:"Suscrip."})[label]||label;return `<button type="button" class="v985-row-item" ${attrs} title="${sanitize(label)}" aria-label="${sanitize(label+" "+money(val))}"><span class="v985-row-ico" aria-hidden="true">${v985Svg(V985_ICO[ico],20)}</span><span class="v985-row-lbl">${sanitize(shortLabel)}</span><strong>${money(val)}</strong></button>`;};
- const dotted=Math.round(paidShare);
- return `<section ${asKpi?'data-v1124-kpi="1"':'data-v105-widget="simplification"'} class="v985-matrix" aria-label="Tu panorama">
- <header class="v985-title"><h2>Tu panorama</h2><button type="button" class="v273-personalize-link" data-v273-open-personalization="1" aria-label="Personalizar estilo y secciones del Resumen"><span class="v309-personalize-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="8" height="8" rx="2"/><rect x="13.5" y="2.5" width="8" height="5.5" rx="1.6"/><rect x="2.5" y="13.5" width="8" height="8" rx="2"/><rect x="13.5" y="10.5" width="8" height="11" rx="2"/></svg></span>Personalizar</button></header>
- <div class="v985-grid">
-  <article class="v985-card v985-green" aria-labelledby="v985-understand">${head('understand','Entender','¿Dónde estoy?','data-act="v187WealthDetail" data-id="net"')}
-   <div class="v985-body"><div class="v985-figure"><strong>${money(net)}</strong></div>${delta===null?'':`<span class="v985-delta ${delta<0?'down':'up'}">${delta>=0?'▲ ':'▼ '}${deltaTxt}</span>`}${spark}</div>
-   <div class="v985-list v985-list-pos">${row('layers','Activos',assets,'data-act="v187WealthDetail" data-id="assets"')}${row('layers','Pasivos',debt,'data-act="v187WealthDetail" data-id="liabilities"')}</div></article>
-  <article class="v985-card v985-blue" aria-labelledby="v985-act">${head('act','Actuar','¿Qué hago hoy?','data-act="newTransaction"')}
-   <div class="v985-list">${row('plusC','Ingresos',inc,'data-act="newTransaction" data-type="income"')}${row('minusC','Gastos',exp,'data-act="newTransaction" data-type="expense"')}${row('trend','Neto',netM,'data-act="navigate" data-id="analytics"')}${row('card','Pagos',rnd(paidM),'data-act="navigate" data-id="pressure"')}</div></article>
-  <article class="v985-card v985-orange" aria-labelledby="v985-anticipate">${head('anticipate','Anticipar','¿Qué viene?','data-act="navigate" data-id="pressure"')}
-   <div class="v985-body"><div class="v985-figure"><strong>${money(pending)}</strong></div><div class="v985-barwrap"><div class="v985-barhead"><span>Pagado</span><b>${dotted}%</b></div><div class="v985-bar" role="img" aria-label="Compromisos pagados ${dotted}%"><i style="width:${Math.max(0,Math.min(100,dotted))}%"></i></div></div></div>
-   <div class="v985-list">${row('card','Tarjetas',sumKind('card'),'data-v1121-pay="card"')}${row('bank','Préstamos',sumKind('loan'),'data-v1121-pay="loan"')}${row('grid4','Suscripciones',sumKind('recurring'),'data-v1121-pay="recurring"')}${row('people','Personas',sumKind('personal'),'data-v1121-pay="personal"')}</div></article>
-  <article class="v985-card v985-purple" aria-labelledby="v985-decide">${head('decide','Decidir','¿Cuánto me queda?','data-act="navigate" data-id="analytics"')}
-   <div class="v985-body"><div class="v985-figure"><strong>${money(room)}</strong></div><div class="v985-duo"><div><small class="v985-cap">Endeudamiento</small>${ratio===null?'':`<span class="v985-delta up v985-soft">${ratio.toLocaleString('es-DO',{maximumFractionDigits:1})}% usado</span>`}</div></div></div>
-   <div class="v985-minis v985-minis-3 v985-flat">${mini('target','Presupuesto',budgetTxt,'data-act="navigate" data-id="budget"')}${mini('pie','Análisis',null,'data-act="navigate" data-id="analytics"')}${mini('trend','Recuperación',null,'data-act="navigate" data-id="settings" data-v985-pane="security"')}</div></article>
- </div></section>`;
+ if(!asKpi)return '';
+ // En el teléfono este sitio es de Salud: la tarjeta sale a ratos; el resto del tiempo solo queda «Personalizar».
+ citasSomaLeer();
+ const c=saludDeAhora();
+ const personalizar=`<button type="button" class="v273-personalize-link" data-v273-open-personalization="1" aria-label="Personalizar estilo y secciones del Resumen"><span class="v309-personalize-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="8" height="8" rx="2"/><rect x="13.5" y="2.5" width="8" height="5.5" rx="1.6"/><rect x="2.5" y="13.5" width="8" height="8" rx="2"/><rect x="13.5" y="10.5" width="8" height="11" rx="2"/></svg></span>Personalizar</button>`;
+ let card='';
+ if(c){
+  const otras=citasSoma.filas.map(x=>({...x,d:diasHasta(x.fecha)})).filter(x=>x.id!==c.id&&x.d>=0&&x.d<=60).slice(0,2);
+  card=`<article class="v-salud" aria-label="Recordatorio de salud"><div class="v-salud-top"><span class="v-rec-ico">${icon('heart2')}</span><span class="v-rec-txt"><small>${saludFrase()}</small><b>${sanitize(c.nombre)}</b></span></div>
+   <strong>${saludCuando(c.d)}</strong><p>${[prettyDate(c.fecha),c.hora,c.doctor].filter(Boolean).map(sanitize).join(' · ')}</p>
+   ${otras.map(x=>`<div class="v-salud-fila"><span>${sanitize(x.nombre)}</span><em>${saludCuando(x.d)}</em></div>`).join('')}
+   <div class="v-salud-botones"><a href="https://virgiliosmith.github.io/soma/" target="_blank" rel="noopener">Ver en soma</a><button type="button" data-salud-listo>Listo por hoy</button></div></article>`;
+ }
+ return `<section data-v1124-kpi="1" class="v985-matrix" aria-label="${c?'Salud':'Personalizar Inicio'}"><header class="v985-title${c?'':' v-sin-salud'}">${c?'<h2>Salud</h2>':''}${personalizar}</header>${card}</section>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-v985-pane]');if(b)v242SettingsPane=b.dataset.v985Pane;},true);
 /* V1121 · Anticipar: cada fila abre primero el selector de qué pagar y luego el flujo de pago existente. */
@@ -17087,7 +17056,7 @@ async function citasSomaLeer(){
   const r=await f33Api.from('soma_registros').select('id,datos').eq('user_id',uid).eq('tipo','events').eq('borrado',false).eq('datos->>cat','health');
   if(r.error||citasSoma.uid!==uid)return;
   const antes=JSON.stringify(citasSoma.filas);
-  citasSoma.filas=(r.data||[]).map(({id,datos:d})=>({id:String(id),nombre:String(d?.name||'').trim()||'Cita',fecha:String(d?.date||''),hora:String(d?.time||''),estado:String(d?.status||'')}))
+  citasSoma.filas=(r.data||[]).map(({id,datos:d})=>({id:String(id),nombre:String(d?.name||'').trim()||'Cita',fecha:String(d?.date||''),hora:String(d?.time||''),estado:String(d?.status||''),doctor:String(d?.doctor||'')}))
    .filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.fecha)&&!['done','cancelled'].includes(x.estado)).sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora));
   if(antes!==JSON.stringify(citasSoma.filas))saludAviso();
  }catch(err){console.warn('Citas de soma no disponibles:',err?.message||err)}
@@ -17104,20 +17073,30 @@ function saludTocaAhora(citas,dia,hora,quien){
  if(n%3===0||hora<7+(n>>>4)%14)return null;
  return cerca[(n>>>9)%cerca.length];
 }
-function saludAviso(){
- const dia=today(),previo=document.getElementById('v-salud-aviso');
- if(!f33User?.id||citasSoma.uid!==f33User.id){previo?.remove();return}
+const saludFrase=()=>['No lo dejes pasar','Tu salud primero','Tenlo presente','Un momento para ti'][azar(today())%4];
+const saludCuando=d=>d<0?'Quedó pendiente hace '+(-d)+(d===-1?' día':' días'):d===0?'Es hoy':d===1?'Es mañana':'Faltan '+d+' días';
+function saludDeAhora(){
+ if(!f33User?.id||citasSoma.uid!==f33User.id)return null;
  let visto='';try{visto=localStorage.getItem(SALUD_VISTO)||''}catch{}
- const c=visto===dia?null:saludTocaAhora(citasSoma.filas,dia,new Date().getHours(),f33User.id);
+ return visto===today()?null:saludTocaAhora(citasSoma.filas,today(),new Date().getHours(),f33User.id);
+}
+const saludListo=()=>{try{localStorage.setItem(SALUD_VISTO,today())}catch{}};
+let saludPintada='';
+function saludAviso(){
+ const previo=document.getElementById('v-salud-aviso'),c=saludDeAhora(),firma=c?JSON.stringify([c.id,c.fecha,c.nombre,c.d]):'';
+ if(window.matchMedia('(max-width:790px)').matches){
+  previo?.remove();
+  if(firma!==saludPintada){saludPintada=firma;if(ui.page==='overview'&&!document.querySelector('#modal-root')?.firstElementChild)render()}
+  return;
+ }
  if(!c){previo?.remove();return}
- if(previo?.dataset.cita===c.id+c.fecha)return;previo?.remove();
- const frases=['No lo dejes pasar','Tu salud primero','Tenlo presente','Un momento para ti'];
- const cuando=c.d<0?'Quedó pendiente hace '+(-c.d)+(c.d===-1?' día':' días'):c.d===0?'Es hoy':c.d===1?'Es mañana':'Faltan '+c.d+' días';
- const a=document.createElement('aside');a.id='v-salud-aviso';a.dataset.cita=c.id+c.fecha;a.setAttribute('role','status');
- a.innerHTML=`<span class="v-rec-ico">${icon('heart2')}</span><span class="v-rec-txt"><small>${frases[azar(dia)%frases.length]}</small><b>${sanitize(c.nombre)}</b><small>${cuando}${c.hora?' · '+sanitize(c.hora):''}</small></span><span class="v-salud-acc"><a href="https://virgiliosmith.github.io/soma/" target="_blank" rel="noopener">Ver</a><button type="button">Listo</button></span>`;
- a.querySelector('button').addEventListener('click',()=>{try{localStorage.setItem(SALUD_VISTO,dia)}catch{}a.remove()});
+ if(previo?.dataset.cita===firma)return;previo?.remove();
+ const a=document.createElement('aside');a.id='v-salud-aviso';a.dataset.cita=firma;a.setAttribute('role','status');
+ a.innerHTML=`<span class="v-rec-ico">${icon('heart2')}</span><span class="v-rec-txt"><small>${saludFrase()}</small><b>${sanitize(c.nombre)}</b><small>${saludCuando(c.d)}${c.hora?' · '+sanitize(c.hora):''}</small></span><span class="v-salud-acc"><a href="https://virgiliosmith.github.io/soma/" target="_blank" rel="noopener">Ver</a><button type="button">Listo</button></span>`;
+ a.querySelector('button').addEventListener('click',()=>{saludListo();a.remove()});
  document.body.append(a);
 }
+document.addEventListener('click',e=>{if(!e.target.closest?.('[data-salud-listo]'))return;saludListo();saludPintada='';render()});
 setInterval(()=>{if(!document.hidden){citasSomaLeer();saludAviso()}},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){citasSomaLeer();saludAviso()}});
 async function gastosSomaLeer(){

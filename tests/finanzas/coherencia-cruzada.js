@@ -179,7 +179,7 @@ function oracleCard(c,ccy,txs,today){const open=ccy==='USD'?+c.openingUSD||0:+c.
    if(mobile)process.env.TOUCH='1';else delete process.env.TOUCH;
    const {p:q,ctx:cq}=await open(b,mobile?390:1440,mobile?844:900,CLOCK);const e2=[];q.on('pageerror',e=>e2.push(e.message));
    const E=await q.evaluate(()=>{const x=window.__T.x,db=window.__T.dbg(),w=x.v134WealthSnapshot(x.today()),mt=x.monthlyTotals(2026,12),bu=x.v290BudgetSnapshot();return {net:w.net,liquid:w.liquid,cards:w.cards,loans:w.loans,inc:mt.income,exp:mt.expense,pct:bu.percent}});
-   const where=mobile?{net:['overview','banks','projection'],liquid:['banks','projection','analytics'],cards:['overview','banks','projection','analytics','wallet'],loans:['overview','banks','projection','analytics'],inc:['overview','mobilehub','income'],exp:['overview','mobilehub']}
+   const where=mobile?{net:['overview','banks','projection'],liquid:['banks','projection','analytics'],cards:['overview','banks','projection','analytics','wallet'],loans:['overview','banks','projection','analytics'],inc:['mobilehub','income'],exp:['mobilehub']}
     :{net:['overview','banks','projection'],liquid:['banks','projection','analytics'],cards:['overview','banks','projection','analytics'],loans:['overview','banks','projection','analytics'],inc:['overview','income'],exp:['overview']};
    const Y=await q.evaluate(()=>{const x=window.__T.x,db=window.__T.dbg();let inc=0,exp=0;for(let m=1;m<=12;m++){const t=x.monthlyTotals(2026,m);inc+=t.income;exp+=t.expense}return {inc,exp,bal:db.accounts.filter(a=>x.getAccountBalance(a)!==0).map(a=>[a.name,x.getAccountBalance(a)])}});
    /* Resumen anual existe solo en PC; en móvil se redirige a Inicio */
@@ -208,7 +208,7 @@ function oracleCard(c,ccy,txs,today){const open=ccy==='USD'?+c.openingUSD||0:+c.
    /* Cambio de mes: cada mes seleccionado muestra SUS totales (no los del mes actual) en Inicio y Explorar */
    for(const m of ['2026-06','2026-09','2026-10','2026-11','2026-12']){
     const T=await q.evaluate(m=>{const x=window.__T.x;const t=x.monthlyTotals(+m.slice(0,4),+m.slice(5,7));window.__T.ui().month=m;return {inc:t.income,exp:t.expense}},m);
-    for(const pg of mobile?['overview','mobilehub']:['overview']){await q.evaluate(g=>window.__T.go(g),pg);await q.waitForTimeout(350);const t=await q.evaluate(()=>document.body.innerText);
+    for(const pg of mobile?['mobilehub']:['overview']){await q.evaluate(g=>window.__T.go(g),pg);await q.waitForTimeout(350);const t=await q.evaluate(()=>document.body.innerText);
      ok(t.includes(fmt(T.inc))&&t.includes(fmt(T.exp)),`${mobile?'móvil':'PC'} · «${pg}» en ${m} muestra ingresos ${fmt(T.inc)} y egresos ${fmt(T.exp)} de ese mes`)}}
    ok(e2.length===0,'sin errores JS en vistas: '+e2.join('|'));await cq.close()}
  }finally{await b.close()}
