@@ -14830,11 +14830,16 @@ function v1500MirrorWidget(){
   const width=Math.max(0,Number(v)||0)/max*100;
   return `<div class="v1500-compare"${abre}><span><em class="v1500-mini">${v1500Svg(id)}</em>${name}</span><div class="v1500-track" role="img" aria-label="${name}"><i style="width:${width.toFixed(1)}%"></i></div><b>${money(v)}</b></div>`;
  }).join('');
+ let filas=lines;
+ if(!filas){
+  const por=new Map();for(const g of v1500Gastos(mes+'-01',mes+'-31'))por.set(g.categoria,(por.get(g.categoria)||0)+g.monto);
+  const top=[...por].filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,3),tope=top[0]?.[1]||1;
+  filas=top.map(([n,v])=>`<div class="v1500-compare"><span>${sanitize(n)}</span><div class="v1500-track" role="img" aria-label="${sanitize(n)}"><i style="width:${(v/tope*100).toFixed(1)}%"></i></div><b>${money(v)}</b></div>`).join('');
+ }
  return `<section data-v105-widget="lifeMirror" class="v1500-card v1500-mirror v105-mobile-extra v273-overview-widget" aria-label="Tu espejo financiero">
   <header class="v1500-head"><div><small class="v1500-eyebrow">TU ESPEJO FINANCIERO · ${nombreMes}</small><h2>¿Qué estás priorizando?</h2></div><button type="button" class="v1500-link" data-v1500-edit>Editar ↗</button></header>
   <div class="v1500-insight">${detalle}</div>
-  <div class="v1500-compares">${lines}</div>
-  ${conMonto.some(x=>x[2]==='ahorro')?'<p class="v1500-note">El ahorro se compara por separado: no es un gasto.</p>':''}
+  ${filas?`<details class="v1500-detalle"><summary>Ver más detalles</summary><div class="v1500-compares">${filas}</div>${conMonto.some(x=>x[2]==='ahorro')?'<p class="v1500-note">El ahorro se compara por separado: no es un gasto.</p>':''}</details>`:''}
  </section>`;
 }
 function v1500Editor(){

@@ -46286,3 +46286,9 @@ html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not
 html body #app#app#app#app .vive-mobile-brand:not(#b-x):not(#b-y){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body #app#app#app#app .vive-mobile-brand::before,html body #app#app#app#app .vive-mobile-brand::after{display:none!important}
 }
+
+/* Tu espejo: a la vista solo el texto; las cifras, tras «Ver más detalles». */
+html body #app#app .v1500-detalle>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:700;color:var(--vive-theme-color,#665fe7)}
+html body #app#app .v1500-detalle>summary::-webkit-details-marker{display:none}
+html body #app#app .v1500-detalle>summary::after{content:'›';transition:transform .2s}
+html body #app#app .v1500-detalle[open]>summary::after{transform:rotate(90deg)}
