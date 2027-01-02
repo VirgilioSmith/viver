@@ -14836,21 +14836,25 @@ function v1500Story(d,month=ui.month){
  if(!frases.length)frases.push(elige(4,['Vas parejo: nada se está disparando. ¿Qué quieres vivir con lo que te queda?','Mes tranquilo hasta ahora. Buen momento para darte algo a ti.']));
  return frases.slice(0,2);
 }
+const v1500Filas=d=>[['Ahorro',d.ahorro,'ahorro'],['Tecnología',d.tecnologia,'tecnologia'],...V1500_LIFE.map((x,i)=>[x.name,d.filas[i].monto,x.id])];
 function v1500MirrorWidget(){
- const d=v1500LifeData();
- const bars=[['Ahorro',d.ahorro,'ahorro'],['Tecnología',d.tecnologia,'tecnologia'],...V1500_LIFE.map((x,i)=>[x.name,d.filas[i].monto,x.id])];
+ // Con el mes todavía en cero (recién empezado) se usa el último mes que tenga algo, y se dice cuál es.
+ const actual=v99Period(ui.month);let mes=actual,d=v1500LifeData(mes);
+ for(let k=1;k<=6&&!v1500Filas(d).some(([,v])=>Number(v)>0);k++){const [y,m]=actual.split('-').map(Number),f=new Date(y,m-1-k,1),otro=f.getFullYear()+'-'+String(f.getMonth()+1).padStart(2,'0'),x=v1500LifeData(otro);if(v1500Filas(x).some(([,v])=>Number(v)>0)){mes=otro;d=x}}
+ const nombreMes=dateObj(mes+'-01').toLocaleDateString('es-DO',{month:'long'}).toUpperCase();
+ const bars=v1500Filas(d);
  const max=Math.max(1,...bars.map(([,v])=>Math.max(0,Number(v)||0)));
  // Solo salen las filas con monto; si todo está en cero, la tarjeta se quita.
  const conMonto=bars.map((b,i)=>[...b,i]).filter(([,v])=>Number(v)>0);
- if(!conMonto.length)return '';
- const detalle=v1500Story(d).map(t=>`<p>${t}</p>`).join('');
+ if(!conMonto.length)return `<section data-v105-widget="lifeMirror" class="v1500-card v1500-mirror v105-mobile-extra v273-overview-widget" aria-label="Tu espejo financiero"><header class="v1500-head"><div><small class="v1500-eyebrow">TU ESPEJO FINANCIERO</small><h2>¿Qué estás priorizando?</h2></div><button type="button" class="v1500-link" data-v1500-edit>Editar ↗</button></header><div class="v1500-insight"><p>Cuando anotes un gasto o un ahorro, aquí verás qué estás priorizando.</p></div></section>`;
+ const detalle=v1500Story(d,mes).map(t=>`<p>${t}</p>`).join('');
  const lines=conMonto.map(([name,v,id,i])=>{
   const abre=i>1?` data-v1500-open="${id}" role="button" tabindex="0" title="Ver los movimientos"`:'';
   const width=Math.max(0,Number(v)||0)/max*100;
   return `<div class="v1500-compare"${abre}><span><em class="v1500-mini">${v1500Svg(id)}</em>${name}</span><div class="v1500-track" role="img" aria-label="${name}"><i style="width:${width.toFixed(1)}%"></i></div><b>${money(v)}</b></div>`;
  }).join('');
  return `<section data-v105-widget="lifeMirror" class="v1500-card v1500-mirror v105-mobile-extra v273-overview-widget" aria-label="Tu espejo financiero">
-  <header class="v1500-head"><div><small class="v1500-eyebrow">TU ESPEJO FINANCIERO</small><h2>¿Qué estás priorizando?</h2></div><button type="button" class="v1500-link" data-v1500-edit>Editar ↗</button></header>
+  <header class="v1500-head"><div><small class="v1500-eyebrow">TU ESPEJO FINANCIERO${mes===actual?'':' · '+nombreMes}</small><h2>¿Qué estás priorizando?</h2></div><button type="button" class="v1500-link" data-v1500-edit>Editar ↗</button></header>
   <div class="v1500-insight">${detalle}</div>
   <div class="v1500-compares">${lines}</div>
   ${conMonto.some(x=>x[2]==='ahorro')?'<p class="v1500-note">El ahorro se compara por separado: no es un gasto.</p>':''}
@@ -18262,19 +18266,16 @@ function v309ExtraCharts(){
     A diferencia de una puntuación, más de 100% indica límite superado. */
  const budget=v290BudgetSnapshot();
  const bPct=budget.percent;
- const angle=bPct===null?0:Math.min(100,Math.max(0,bPct))*3.6;
- const bOver=bPct!==null&&bPct>100;
- const bWarn=bPct!==null&&bPct>=85;
- const bTone=bOver?'over':bWarn?'warn':'calm';
- const bPace=budget.pace===null?'Sin ritmo comparable':budget.pace>0?'Por encima del ritmo esperado':'Dentro del ritmo esperado';
- const bTop=budget.categories.filter(c=>c.limit>0).slice(0,3);
- const bRows=bTop.map(c=>`<div class="v316-budget-category"><div><span>${sanitize(c.name)}</span><b class="${c.percent>100?'v316-negative':''}">${pctText(c.percent)}</b></div><div class="v316-budget-track"><i class="${c.percent>100?'is-over':''}" style="width:${fill(c.percent)}%"></i></div></div>`).join('');
- const budgetSection=`<section class="v105-mobile-extra v273-overview-widget v309-graph-widget v315-chart-widget v316-chart-widget v316-budget" data-v105-widget="budgetPulse" aria-label="Cumplimiento del presupuesto y distribución por categoría">
-  <div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">PRESUPUESTO · ${vPeriodEyebrow(budget.month)}</span><h2>Tu pulso presupuestario</h2></div></div>
-  <div class="v316-budget-display"><div class="v316-budget-orbit ${bTone}" style="--v316-angle:${angle}deg" role="img" aria-label="Presupuesto utilizado: ${pctText(bPct)}"><div><small>UTILIZADO</small><strong>${pctText(bPct)}</strong><span>${budget.state}</span></div></div>
-   <div class="v316-budget-money"><div><small>ASIGNADO</small><strong>${displayMoney(budget.allocated)}</strong></div><div><small>EJECUTADO</small><strong>${displayMoney(budget.spent)}</strong></div><div><small>${budget.remaining<0?'EXCESO':'DISPONIBLE'}</small><strong class="${budget.remaining<0?'v316-negative':''}">${displayMoney(Math.abs(budget.remaining))}</strong></div></div></div>
-  <div class="v316-budget-pace"><span class="v316-pace-dot ${bTone}" aria-hidden="true"></span><span>${bPace}${budget.pace!==null?' · '+displayMoney(Math.abs(budget.pace))+' de diferencia':''}</span></div>
-  ${bRows?`<div class="v316-budget-categories"><div class="v316-mini-eyebrow">CATEGORÍAS CON MAYOR CONSUMO</div>${bRows}</div>`:'<p class="v315-empty">Define un presupuesto para ver cómo se distribuye tu gasto.</p>'}
+ const bOver=budget.remaining<0;
+ const bTone=bOver?'over':bPct!==null&&bPct>=85?'warn':'calm';
+ const bCuerpo=budget.allocated>0
+  ?`<button type="button" class="v-pres-cuerpo" data-v290-budget-open="execution" aria-label="Presupuesto: ${bOver?'excedido por':'disponible'} ${displayMoney(Math.abs(budget.remaining))}, ${pctText(bPct)} utilizado. Abrir ejecución">
+   <span class="v-pres-cifra ${bTone}">${displayMoney(Math.abs(budget.remaining))}</span><span class="v-pres-sub">${bOver?'por encima del presupuesto':'disponible este mes'}</span>
+   <span class="v-pres-barra ${bTone}"><i style="width:${fill(bPct)}%"></i></span><span class="v-pres-pct ${bTone}">${Math.round(bPct||0)}% utilizado</span>
+   <span class="v-pres-par"><span><small>Asignado</small><b>${displayMoney(budget.allocated)}</b></span><span><small>Ejecutado</small><b>${displayMoney(budget.spent)}</b></span></span></button>`
+  :`<button type="button" class="v-pres-cuerpo" data-v290-budget-open="execution"><span class="v-pres-sub">Aún no has asignado presupuesto este mes.</span><span class="v-pres-asignar">Asignar presupuesto</span></button>`;
+ const budgetSection=`<section class="v105-mobile-extra v273-overview-widget v-pres" data-v105-widget="budgetPulse" aria-label="Presupuesto del mes">
+  <div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">PRESUPUESTO · ${vPeriodEyebrow(budget.month)}</span><h2>Presupuesto</h2></div></div>${bCuerpo}
  </section>`;
  /* V317 · NUEVOS GRÁFICOS: radar de vencimientos y huella de gasto registrado.
     Se calculan en el dispositivo a partir de las mismas fuentes de la app. */
