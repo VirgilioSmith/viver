@@ -148,3 +148,11 @@ html body:is(.theme-dark,.theme-black) #app#app#app#app main:not(#w0):not(#w1):n
 html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) .vsa:not(#z1){gap:14px!important}
 html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) .vsa .vsa-head:not(#z1){margin:0!important;padding:0!important}
 html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) .vsa .vsa-head h2:not(#z1){font-size:clamp(24px,7vw,29px)}
+/* Desglose del radar: a la medida de su contenido, sin hueco al final. */
+html body .v361-pressure-overlay .v361-pressure-sheet.v1126-sheet:not(#vk-x):not(#vk-y){padding-bottom:0!important}
+html body .v361-pressure-overlay .v361-pressure-sheet.v1126-sheet:not(#vk-x):not(#vk-y) .v361-pressure-list{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
+html body .v361-pressure-overlay .v361-pressure-sheet.v1126-sheet:not(#vk-x):not(#vk-y) .v361-pressure-list article:last-child{border-bottom:0!important}
+html body .v361-pressure-overlay .v361-pressure-sheet.v1126-sheet:not(#vk-x):not(#vk-y) .v361-pressure-main{padding-top:8px!important;padding-bottom:6px!important}
+html body .v361-pressure-overlay .v361-pressure-sheet.v1126-sheet:not(#vk-x):not(#vk-y) .v361-pressure-item b i{font-style:normal;margin-left:8px;opacity:.45}
+/* La curva del mes anterior va en gris y punteada. */
+html body #app#app#app#app main:not(#w0):not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6):not(#w7):not(#p1):not(#p2) .vsa .vsa-chart path.vsa-avg:not(#l1){stroke-dasharray:5 6!important;stroke-width:2.5px!important;stroke:#a9a8b6!important}

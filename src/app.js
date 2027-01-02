@@ -1361,9 +1361,9 @@ function v1126OpenDueRange(i){
  const events=(v119Baseline(30).events||[]).filter(e=>e.type==='expense'&&num(e.amount)>0&&e.date>=from&&e.date<=end).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
  const total=events.reduce((t,e)=>t+num(e.amount),0);
  document.getElementById('v361-pressure-day-dialog')?.remove();
- const rows=events.map(e=>{const pay=v1127Target(e.key);return `<article class="v361-pressure-item${pay?' v1127-payable':''}" ${pay?`data-v1127-pay="${sanitize(e.key)}" role="button" tabindex="0"`:''}><div><strong>${sanitize(e.name||'Compromiso')}</strong><span>${sanitize(prettyDate(e.date))}${pay?' · Toca para pagar':''}</span></div><b>${v318Money(num(e.amount))}</b></article>`}).join('');
+ const rows=events.map(e=>{const pay=v1127Target(e.key);return `<article class="v361-pressure-item${pay?' v1127-payable':''}" ${pay?`data-v1127-pay="${sanitize(e.key)}" role="button" tabindex="0"`:''}><div><strong>${sanitize(e.name||'Compromiso')}</strong><span>${sanitize(prettyDate(e.date))}</span></div><b>${v318Money(num(e.amount))}${pay?'<i aria-hidden="true">›</i>':''}</b></article>`}).join('');
  const dialog=document.createElement('div');dialog.id='v361-pressure-day-dialog';dialog.className='v361-pressure-overlay';
- dialog.innerHTML=`<div class="v361-pressure-backdrop" data-v361-pressure-close="1"></div><section role="dialog" aria-modal="true" aria-labelledby="v361-pressure-title" class="v361-pressure-sheet"><header><div><small>RADAR DE VENCIMIENTOS · ${labels[i]}</small><h2 id="v361-pressure-title">${labels[i]}</h2></div><button type="button" data-v361-pressure-close="1" aria-label="Cerrar desglose">×</button></header><div class="v361-pressure-main"><span>Compromisos previstos</span><strong>${v318Money(total)}</strong><small>${events.length} ${events.length===1?'compromiso':'compromisos'} en este tramo</small></div><div class="v361-pressure-list">${rows||'<p class="v360-pressure-empty">No hay obligaciones en este tramo.</p>'}</div><footer><button type="button" data-v361-pressure-close="1">Cerrar</button></footer></section>`;
+ dialog.innerHTML=`<div class="v361-pressure-backdrop" data-v361-pressure-close="1"></div><section role="dialog" aria-modal="true" aria-labelledby="v361-pressure-title" class="v361-pressure-sheet v1126-sheet"><header><div><small>Vencimientos</small><h2 id="v361-pressure-title">${labels[i]}</h2></div><button type="button" data-v361-pressure-close="1" aria-label="Cerrar desglose">×</button></header><div class="v361-pressure-main"><strong>${v318Money(total)}</strong></div><div class="v361-pressure-list">${rows||'<p class="v360-pressure-empty">Nada en este tramo.</p>'}</div></section>`;
  document.body.appendChild(dialog);document.body.classList.add('v361-pressure-open');dialog.querySelector('.v361-pressure-sheet header button')?.focus();
 }
 document.addEventListener('click',e=>{const c=e.target.closest?.('[data-v1126-bucket]');if(!c)return;e.preventDefault();e.stopPropagation();v361PressureLastFocus=c;v1126OpenDueRange(Number(c.dataset.v1126Bucket))},true);
@@ -1516,6 +1516,14 @@ function vhDaily(m,kind){
   for(const r of v45PayrollHistoricalRows())if(String(r.date||'').startsWith(m)&&r.kind!=='savings'&&r.kind!=='capital')add(r.date,sign*fx(r.amount,r.currency))}
  let sum=0;return out.map(v=>sum=rnd(sum+v));
 }
+/* Mes anterior a día comparable (híbrido): 28 días atrás —lunes con lunes— mientras esas fechas caen completas dentro
+   del mes anterior (hasta el día 28); pasado ese punto, día calendario. Devuelve el acumulado, como vhDaily. */
+function vhComparable(prev,prevLength,day,length){
+ const at=d=>prev[Math.min(d,prevLength)-1];
+ if(day>28)return Array.from({length},(_,i)=>at(i+1));
+ const skip=prevLength>28?prev[prevLength-29]:0;
+ return Array.from({length},(_,i)=>{const d=i+1;return rnd(d<=28?prev[prevLength-29+d]-skip:prev[prevLength-1]-skip+at(d)-prev[27])});
+}
 const VH_KINDS=[['expense','Gastos','down'],['income','Ingresos','up'],['net','Ahorro','wallet']];
 /* Radar de 30 días de la vista Horizonte: mismos tramos que el Radar de vencimientos; tocar uno abre su desglose. */
 function vHorizonteRadar(){
@@ -1532,15 +1540,13 @@ function vHorizonteHome(liquid,commitments){
  const now=today(),month=v99Period(ui.month),[y,mm]=month.split('-').map(Number),current=month===now.slice(0,7);
  const length=new Date(y,mm,0).getDate(),day=current?Number(now.slice(8,10)):month<now.slice(0,7)?length:0;
  const back=n=>{const d=new Date(y,mm-1-n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
- const line=vhDaily(month,kind),past=[1,2,3].map(n=>vhDaily(back(n),kind)).filter(a=>a.some(v=>v!==0));
- const avg=past.length?Array.from({length},(_,i)=>past.reduce((a,x)=>a+x[i],0)/past.length):[];
- const value=day?line[day-1]:0,usual=day&&past.length?avg[day-1]:null;
+ const line=vhDaily(month,kind),prev=vhDaily(back(1),kind);
+ const avg=prev.some(v=>v!==0)?vhComparable(prev,new Date(y,mm-1,0).getDate(),day,length):[];
+ const value=day?line[day-1]:0,usual=day&&avg.length?avg[day-1]:null;
  const all=[0,...line.slice(0,day),...avg],min=Math.min(...all),max=Math.max(...all,min+1);
  const px=i=>(i/(length-1)*320).toFixed(1),py=v=>(112-(v-min)/(max-min)*100).toFixed(1);
  const path=a=>a.map((v,i)=>(i?'L':'M')+px(i)+' '+py(v)).join(' ');
- const noun=kind==='expense'?'gastos':kind==='income'?'ingresos':'ahorro';
  const diff=usual===null?0:value-usual,same=usual!==null&&Math.abs(diff)<=Math.max(1,Math.abs(usual)*.05);
- const story=usual===null?'Con un mes anterior registrado podrás compararte.':same?'Vas como de costumbre a esta fecha.':kind==='net'?(diff>0?'Llevas más ahorro que de costumbre a esta fecha.':'Llevas menos ahorro que de costumbre a esta fecha.'):`Llevas ${diff>0?'más':'menos'} ${noun} que de costumbre a esta fecha.`;
  const dir=usual===null?null:same?0:diff>0?1:-1;
  const headline=dir===null?'Tu mes en marcha':{expense:['Vas gastando menos','Tu gasto va a su ritmo','Estás gastando más'],income:['Ha entrado menos','Tus ingresos van como siempre','Ha entrado más dinero'],net:['Estás ahorrando menos','Tu ahorro va estable','Estás ahorrando más']}[kind][dir+1];
  const pick=m=>{const f=vMonthFlow(m);return kind==='expense'?f.expense:kind==='income'?f.income:f.net};
@@ -1552,11 +1558,10 @@ function vHorizonteHome(liquid,commitments){
   ${gastosSomaAviso()}${metasSomaAviso()}
   <header class="v985-title"><h2>Tu horizonte</h2><button type="button" class="v273-personalize-link" data-v273-open-personalization="1" aria-label="Personalizar estilo y secciones del Resumen"><span class="v309-personalize-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="8" height="8" rx="2"/><rect x="13.5" y="2.5" width="8" height="5.5" rx="1.6"/><rect x="2.5" y="13.5" width="8" height="8" rx="2"/><rect x="13.5" y="10.5" width="8" height="11" rx="2"/></svg></span>Personalizar</button></header>
   <div class="vsa-chips" role="group" aria-label="Qué quieres ver">${VH_KINDS.map(([id,t,g])=>`<button type="button" data-vhk="${id}" aria-pressed="${id===kind}"><b class="vsa-ring" style="--p:${ring(id)}" aria-hidden="true">${icon(g)}</b><span><small>${t}</small><strong>${money(totals[id])}</strong></span></button>`).join('')}</div>
-  <header class="vsa-head"><h2>${headline}</h2><p>${story}</p></header>
-  <section class="vsa-day" aria-label="${label} frente a tu promedio">
-   <div class="vsa-pair"><div class="is-now"><small>${current?'Hasta hoy':'En el mes'}</small><strong>${day?money(value):'—'}</strong></div><div><small>Promedio a esta fecha</small><strong>${usual===null?'—':money(usual)}</strong></div></div>
+  <header class="vsa-head"><h2>${headline}</h2></header>
+  <section class="vsa-day" aria-label="${label} frente al mes anterior, a día comparable">
+   <div class="vsa-pair"><div class="is-now"><small>${current?'Hoy':'En el mes'}</small><strong>${day?money(value):'—'}</strong></div><div><small>Mes anterior</small><strong>${usual===null?'—':money(usual)}</strong></div></div>
    <div class="vsa-chart"><svg viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">${avg.length?`<path class="vsa-avg" d="${path(avg)}"/>`:''}${day>1?`<path class="vsa-now" d="${path(line.slice(0,day))}"/>`:''}</svg>${day?`<i class="vsa-dot" style="left:${(day-1)/(length-1)*100}%;top:${py(value)/1.2}%"></i>`:''}</div>
-   <div class="vsa-axis" aria-hidden="true"><span>1</span><span>${Math.ceil(length/2)}</span><span>${length}</span></div>
   </section>
   ${vHorizonteRadar()}
  </div>`;

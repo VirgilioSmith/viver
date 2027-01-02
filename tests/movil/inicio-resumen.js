@@ -10,6 +10,13 @@ const assert=require('assert'),{chromium}=require('playwright'),open=require('..
    const got=await p.evaluate(()=>document.querySelector('.vsa-pair .is-now strong').textContent);
    assert.strictEqual(Math.round(Number(got.replace(/[^\d.-]/g,''))),Math.round(total),`[${theme}-${w}] ${kind}: la línea diaria suma lo mismo que el mes (${got} vs ${total})`);
   }
+  // Día comparable: hasta el día 28 el mes anterior se lee 28 días atrás; después, día calendario.
+  const leer=()=>p.evaluate(()=>{window.__T.dbg().settings.panorama='horizonte';window.__T.ui().month=window.__T.fn.today().slice(0,7);window.__T.ui().vhKind='expense';window.__T.go('overview');return Number(document.querySelector('.vsa-pair div:not(.is-now) strong').textContent.replace(/[^\d.-]/g,''))||0});
+  const antes=await leer();
+  await p.evaluate(()=>{const x=window.__T.dbg(),hoy=window.__T.fn.today(),[y,m,d]=hoy.split('-').map(Number);
+   const ref=d<=28?new Date(Date.UTC(y,m-1,d-28)):new Date(Date.UTC(y,m-2,d));
+   x.transactions.push({...x.transactions.find(t=>t.type==='expense'),id:'comparable-1',date:ref.toISOString().slice(0,10),amount:7000,currency:'DOP'})});
+  assert.strictEqual((await leer())-antes,7000,`[${theme}-${w}] mes anterior a día comparable`);
   assert.strictEqual(await p.locator('.vsa-stat').count(),0,'solo el ritmo y los próximos 30 días');
   assert.strictEqual(await p.locator('.vsa-view .vive-mobile-dues').count(),0,'sin lista de próximos pagos');
   assert.strictEqual(await p.locator('.vsa-view .vsa-radar .vsa-due-col').count(),3,'radar de 30 días');
