@@ -141,11 +141,11 @@ async function themeMatrix(browser,width,mode,activePalettes){
  if(evidence)fs.mkdirSync(evidence,{recursive:true});
  const browser=await chromium.launch();
  try{
-  for(const width of [390,1440])for(const mode of ['light','black'])await checkApplicationRoutes(browser,width,mode);
+  for(const width of [390,1440])for(const mode of ['light'])await checkApplicationRoutes(browser,width,mode);
   for(const width of [320,360,390,430,768,1024,1280,1440,1920]){
    const activePalettes=[390,1440].includes(width)?palettes:['ocean'];
-   for(const mode of ['light','black'])await themeMatrix(browser,width,mode,activePalettes);
+   for(const mode of ['light'])await themeMatrix(browser,width,mode,activePalettes);
   }
-  console.log('Apariencia: nueve anchos en Claro y Black, con cuatro acentos a 390 y 1440 px.');
+  console.log('Apariencia: nueve anchos en Claro, con cuatro acentos a 390 y 1440 px.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

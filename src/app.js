@@ -944,6 +944,9 @@ function vnBuildItems(){
    amount:o.amount>0?money2:'',note:(e.inflow?o.label:(kindName[o.kind]||'Compromiso')),warn:(warn+extra).slice(3),
    act:o.action?{act:o.action,id:String(o.ref||o.id),ccy:String(o.ccy||o.currency||'')}:null,ask:'Analiza mis próximos pagos y compromisos pendientes'});
  }
+ citasSomaLeer();
+ for(const c of (citasSoma.uid===f33User?.id?citasSoma.filas:[])){const d=diasHasta(c.fecha);if(d>7||d<-30)continue;const grp=vnGroup(d);
+  add({id:'soma:'+c.id+':'+c.fecha,tab:'alerts',grp,ic:'heart2',urgent:d<=0,sort:'0'+order.indexOf(grp)+'1'+'9999999999'+c.fecha,title:c.nombre,text:'Salud · soma'+(c.hora?' · '+c.hora:''),when:cuandoEs(d),ask:'¿Qué tengo pendiente de salud?'})}
  {const noCat=(db.transactions||[]).filter(t=>['income','expense','card_charge','card_refund'].includes(t.type)&&!String(t.category||'').trim()).length;
   if(noCat)add({id:'classify:'+now,tab:'alerts',grp:'intel',ic:'layers',sort:'2d'+now,title:'Movimientos por clasificar',text:noCat+(noCat===1?' movimiento sin categoría':' movimientos sin categoría')+' · Resumen de hoy',when:'Hoy',ask:'¿Qué movimientos tengo sin categoría?'})}
  for(const a of m.spending)add({id:'spend:'+a.category+':'+a.kind,tab:'alerts',grp:'intel',ic:'chart',sort:'2c'+now,title:a.category+' · '+(a.kind==='trend'?'Tendencia al alza':'Gasto elevado'),text:v123AlertText(a),when:'Este mes',
@@ -4251,7 +4254,6 @@ function settings(){let s=db.settings;return `<div class="settings-layout">
 <section class="settings-hero"><div class="summary-tag">viver / PREFERENCIAS</div><h2>viver</h2><p>Una navegación clara, tres temas y todas tus reglas financieras en un solo lugar. Tus datos se sincronizan con tu cuenta privada de Supabase.</p></section><nav class="v176-settings-jump" aria-label="Secciones de configuración"><a href="#v176-setting-00">Cuenta</a><a href="#v176-setting-01">Apariencia</a><a href="#v176-setting-02">Color</a><a href="#v176-setting-03">Fondo</a><a href="#v176-setting-04">Finanzas</a><a href="#v176-setting-05">Revisión</a><a href="#v176-setting-06">Privacidad</a></nav>
 <div class="settings-group-title" id="v176-setting-00"><div><span class="summary-tag">00 / CONEXIÓN PRIVADA</span><h3>Cuenta y sincronización</h3></div></div>${v212SettingsPanel()}
 <div class="settings-group-title" id="v176-setting-01"><div><h3>Tema</h3></div></div>
-<div class="theme-settings panel"><div class="theme-choice-row" role="group" aria-label="Elegir apariencia"><button class="theme-choice ${s.theme==='light'?'selected':''}" data-act="setTheme" data-id="light" aria-pressed="${s.theme==='light'}"><span class="theme-sun">☀</span> Claro</button><button class="theme-choice v200-black-choice ${s.theme==='black'?'selected':''}" data-act="setTheme" data-id="black" aria-pressed="${s.theme==='black'}"><span class="v200-black-mark">●</span> Oscuro</button></div></div>
 
 <div class="settings-group-title" id="v176-setting-02"><div><h3>Color de acento</h3></div></div>
 <div class="panel vive-palettes-panel v15-color-settings"><div class="vive-palettes-grid v15-three-choices">${[
@@ -7800,7 +7802,8 @@ function vRenderKeepChrome(parent,template,selector,rail=false){
 }
 let vRenderAppearanceSignature='';
 function vRenderAppearance(){
- if(db.settings.theme!=='light')db.settings.theme='black';
+ // La apariencia oscura se quitó: viver es siempre clara.
+ db.settings.theme='light';
  db.settings.visualDesign='claridad';
  const settings=db.settings;
  const signature=JSON.stringify([settings.theme,settings.paletteChoice,settings.paletteHex,settings.backgroundChoice,settings.backgroundHex]);
@@ -14632,6 +14635,7 @@ const V105_WIDGETS=[
  {id:'commitments',title:'Compromisos',hint:'Tarjetas, préstamos y obligaciones'},
  {id:'net',title:'Neto del mes',hint:'Ingresos menos egresos'},
  {id:'patrimonyTrend',title:'Tendencia de patrimonio',hint:'Evolución real de activos menos obligaciones por mes'},
+ {id:'reminders',title:'Recordatorios',hint:'Citas de salud de soma y pagos, juntos'},
  {id:'budgetPulse',title:'Cumplimiento de presupuesto · Pulso',hint:'Utilización, ritmo mensual, disponible y categorías'},
  {id:'cashPressure',title:'Radar de vencimientos · 30 días',hint:'Distribución de compromisos futuros en tramos de 7, 15 y 30 días'},
  {id:'lifeMirror',title:'Tu espejo financiero',hint:'Ahorro, tecnología, salud, prójimo, experiencias e inversión en ti'},
@@ -14648,7 +14652,7 @@ const V317_FEATURE_GRAPHS=[...V316_ESSENTIAL_GRAPHS,...V317_NEW_GRAPHS,...V318_N
 const V332_PERSONALIZATION_AREAS=[
  {key:'position',title:'01 · TU POSICIÓN FINANCIERA',label:'Posición financiera',ids:['applePayInbox','simplification','premiumCredit','patrimonyTrend','capacity','net','accounts','banks','certificates']},
  {key:'budget',title:'02 · INGRESOS Y PRESUPUESTO',label:'Ingresos y presupuesto',ids:['budgetPulse','spendingFingerprint','chart','activity']},
- {key:'future',title:'03 · COMPROMISOS Y PROYECCIONES',label:'Compromisos y proyecciones',ids:['futureCalendar','cashPressure','futureFlow','futureBubbles','commitments','payments','loans']},
+ {key:'future',title:'03 · COMPROMISOS Y PROYECCIONES',label:'Compromisos y proyecciones',ids:['reminders','futureCalendar','cashPressure','futureFlow','futureBubbles','commitments','payments','loans']},
  {key:'other',title:'04 · RELACIONES Y OTROS MÓDULOS',label:'Relaciones',ids:['people']},
  {key:'life',title:'05 · TU VIDA',label:'Tu vida',ids:['priorities','lifeMirror']}
 ];
@@ -14665,7 +14669,7 @@ function v332PersonalizationGroups(cfg){
 }
 
 
-const V1123_TOP=['applePayInbox','patrimonyTrend','capacity','commitments'];
+const V1123_TOP=['applePayInbox','patrimonyTrend','reminders','capacity','commitments'];
 const V1123_ORDER=[...V1123_TOP,'priorities','lifeMirror','budgetPulse','cashPressure','futureCalendar','spendingFingerprint','net','futureFlow','futureBubbles'];
 function v316OrderDefaults(ids){const pri=V1123_ORDER.filter(id=>ids.includes(id));return [...pri,...ids.filter(id=>!pri.includes(id))]}
 function v316VisibleDefaults(ids){
@@ -14688,6 +14692,13 @@ function v105Config(){
    db.settings.v105OverviewWidgets={order:order.slice(),visible:visible.slice()};
    cfg.order=order;cfg.visible=visible;
   }
+ }
+ // Recordatorios: entra una sola vez, tras la tendencia y visible, sin mover lo demás.
+ if(db.settings&&!db.settings.v1600Reminders){
+  db.settings.v1600Reminders=true;
+  const order=cfg.order.filter(id=>id!=='reminders');order.splice((order.indexOf('patrimonyTrend')+1)||order.length,0,'reminders');
+  cfg.order=order;cfg.visible=[...new Set([...cfg.visible,'reminders'])];
+  if(db.settings.v105OverviewWidgets)db.settings.v105OverviewWidgets={order:order.slice(),visible:cfg.visible.slice()};
  }
  // V1123: una sola vez, Apple Pay · Patrimonio · Capacidad · Compromisos primero y el resto en orden estratégico.
  if(db.settings&&!db.settings.v1123Order){
@@ -17075,6 +17086,34 @@ function v212Date(iso){
    el titular elige con qué pagó, los enlaza con un gasto que ya existe (p. ej. Apple Pay) o decide no registrarlos. */
 const SOMA_CATEGORIA={health:'Mi salud',give:'Ayudar al prójimo',live:'Vivir la experiencia'};
 const gastosSoma={uid:'',hasta:0,filas:[]};
+/* Citas de soma: Vive solo las lee, para juntar los recordatorios en un sitio. */
+const citasSoma={uid:'',hasta:0,filas:[]};
+async function citasSomaLeer(){
+ const uid=f33User?.id;if(!uid||!f33Api||(citasSoma.uid===uid&&Date.now()<citasSoma.hasta))return;
+ if(citasSoma.uid!==uid)Object.assign(citasSoma,{uid,filas:[]});citasSoma.hasta=Date.now()+60000;
+ try{
+  const r=await f33Api.from('soma_registros').select('id,datos').eq('user_id',uid).eq('tipo','events').eq('borrado',false);
+  if(r.error||citasSoma.uid!==uid)return;
+  const antes=JSON.stringify(citasSoma.filas);
+  citasSoma.filas=(r.data||[]).map(({id,datos:d})=>({id:String(id),nombre:String(d?.name||'').trim()||'Cita',fecha:String(d?.date||''),hora:String(d?.time||''),estado:String(d?.status||'')}))
+   .filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.fecha)&&!['done','cancelled'].includes(x.estado)).sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora));
+  if(antes!==JSON.stringify(citasSoma.filas)&&ui.page==='overview'&&!document.querySelector('#modal-root')?.firstElementChild)render();
+ }catch(err){console.warn('Citas de soma no disponibles:',err?.message||err)}
+}
+const diasHasta=f=>Math.round((Date.parse(f+'T00:00:00Z')-Date.parse(today()+'T00:00:00Z'))/864e5);
+const cuandoEs=d=>d<0?'Atrasada':d===0?'Hoy':d===1?'Mañana':'En '+d+' días';
+/* Salud (soma) y pagos (Vive) juntos, por fecha. */
+function recordatorios(){
+ citasSomaLeer();
+ const salud=(citasSoma.uid===f33User?.id?citasSoma.filas:[]).map(c=>({d:diasHasta(c.fecha),t:c.nombre,sub:'Salud'+(c.hora?' · '+c.hora:''),ico:'heart2',href:'https://virgiliosmith.github.io/soma/'}));
+ const pagos=vnDueModel(today()).filter(e=>!e.inflow).map(e=>({d:e.days,t:e.o.name,sub:'Pago'+(e.o.amount>0?' · '+money(e.o.amount,e.o.currency,0):''),ico:'card'}));
+ return [...salud,...pagos].filter(x=>x.d>=-30&&x.d<=30).sort((a,b)=>a.d-b.d);
+}
+function tarjetaRecordatorios(){
+ const l=recordatorios();
+ const fila=x=>{const dentro=`<span class="v-rec-ico">${icon(x.ico)}</span><span class="v-rec-txt"><b>${sanitize(x.t)}</b><small>${sanitize(x.sub)}</small></span><em${x.d<0?' class="tarde"':''}>${cuandoEs(x.d)}</em>`;return x.href?`<a class="v-rec" href="${x.href}" target="_blank" rel="noopener">${dentro}</a>`:`<button type="button" class="v-rec" data-v1125-pay="1">${dentro}</button>`};
+ return `<section class="v105-mobile-extra v273-overview-widget" data-v105-widget="reminders" aria-label="Recordatorios de salud y pagos"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">SALUD Y PAGOS</span><h2>Recordatorios</h2></div></div>${l.length?l.slice(0,5).map(fila).join(''):'<p class="v315-empty">Nada pendiente en los próximos 30 días.</p>'}</section>`;
+}
 async function gastosSomaLeer(){
  const uid=f33User?.id;if(!uid||!f33Api||(gastosSoma.uid===uid&&Date.now()<gastosSoma.hasta))return;
  if(gastosSoma.uid!==uid)Object.assign(gastosSoma,{uid,filas:[]});gastosSoma.hasta=Date.now()+60000;
@@ -17924,7 +17963,7 @@ function v443NavApply(raw){
 
 /* Personalización de Inicio: una sola lista en el orden real del Resumen; lo oculto va aparte.
    Guarda en db.settings.v105OverviewWidgets a través de v105Config/persist, sin estado paralelo. */
-const VPZ_ROWS={applePayInbox:['card','Apple Pay','Compras por clasificar'],patrimonyTrend:['landmark','Patrimonio','Tu avance mes a mes'],capacity:['shield','Endeudamiento','Cuánto puedes asumir'],commitments:['receipt','Compromisos','Tarjetas y préstamos'],priorities:['grid','Cuatro prioridades','Lo que más importa'],lifeMirror:['sparkles','Espejo financiero','Dinero y bienestar'],budgetPulse:['chart','Presupuesto','Tu ritmo del mes'],cashPressure:['clock','Vencimientos','Próximos 30 días'],futureCalendar:['calendar','Calendario','Días con más pagos'],spendingFingerprint:['analytics','Huella de gastos','Tus últimos 28 días'],net:['money','Neto del mes','Lo que te queda']};
+const VPZ_ROWS={reminders:['calendar','Recordatorios','Salud y pagos juntos'],applePayInbox:['card','Apple Pay','Compras por clasificar'],patrimonyTrend:['landmark','Patrimonio','Tu avance mes a mes'],capacity:['shield','Endeudamiento','Cuánto puedes asumir'],commitments:['receipt','Compromisos','Tarjetas y préstamos'],priorities:['grid','Cuatro prioridades','Lo que más importa'],lifeMirror:['sparkles','Espejo financiero','Dinero y bienestar'],budgetPulse:['chart','Presupuesto','Tu ritmo del mes'],cashPressure:['clock','Vencimientos','Próximos 30 días'],futureCalendar:['calendar','Calendario','Días con más pagos'],spendingFingerprint:['analytics','Huella de gastos','Tus últimos 28 días'],net:['money','Neto del mes','Lo que te queda']};
 function vPzSave(cfg){
  const prior=db.settings.v105OverviewWidgets;
  db.settings.v105OverviewWidgets={order:cfg.order.slice(),visible:cfg.visible.slice()};
@@ -17982,7 +18021,6 @@ document.addEventListener('click',e=>{
 function v300AppearancePane(){
  const s=db.settings;
  return `<div class="v300-appearance-pane" aria-label="Apariencia y colores"><div class="settings-group-title" id="v176-setting-01"><div><h3>Tema</h3></div></div>
-<div class="theme-settings panel"><div class="theme-choice-row" role="group" aria-label="Elegir apariencia"><button class="theme-choice ${s.theme==='light'?'selected':''}" data-act="setTheme" data-id="light" aria-pressed="${s.theme==='light'}"><span class="theme-sun">☀</span> Claro</button><button class="theme-choice v200-black-choice ${s.theme==='black'?'selected':''}" data-act="setTheme" data-id="black" aria-pressed="${s.theme==='black'}"><span class="v200-black-mark">●</span> Oscuro</button></div></div>
 
 
 <div class="settings-group-title" id="v176-setting-02"><div><h3>Color de acento</h3></div></div>
@@ -18152,10 +18190,8 @@ function v309ExtraCharts(){
   const percentage=delta!==null&&Math.abs(prev.snapshot.net)>.005?delta/Math.abs(prev.snapshot.net)*100:null;
   const vals=observed.map(x=>x.snapshot.net);
   const low=Math.min(...vals),high=Math.max(...vals),spread=Math.max(1,high-low);
-  const W=360,H=188,pl=42,pr=14,pt=16,pb=38;
-  const rawStep=Math.max(1,high-low)/4,mag=Math.pow(10,Math.floor(Math.log10(rawStep))),step=([1,2,2.5,5,10].find(k=>k*mag>=rawStep)||10)*mag;
-  const yMin=Math.floor(low/step)*step,yMax=Math.max(yMin+step*2,Math.ceil(high/step)*step),ticks=[];
-  for(let v=yMin;v<=yMax+step*.01;v+=step)ticks.push(v);
+  const W=360,H=180,pl=12,pr=12,pt=30,pb=32;
+  const yMin=low,yMax=low+spread;
   const short=v=>{const a=Math.abs(v),sign=v<0?'−':'',f=(n,u)=>sign+(Math.round(n*10)/10).toString().replace(/\.0$/,'')+u;return a>=1e6?f(a/1e6,'M'):a>=1e3?f(a/1e3,'K'):sign+Math.round(a)};
   const X=i=>pl+i*(W-pl-pr)/(series.length-1),Y=v=>pt+(yMax-v)/(yMax-yMin)*(H-pt-pb);
   const coords=series.map((r,i)=>r.snapshot&&Number.isFinite(r.snapshot.net)?{x:X(i),y:Y(r.snapshot.net)}:null);
@@ -18165,12 +18201,14 @@ function v309ExtraCharts(){
   if(current.length)runs.push(current);
   const smooth=run=>run.length<2?'':run.reduce((d,pt2,k)=>{if(!k)return 'M'+pt2.x.toFixed(1)+','+pt2.y.toFixed(1);const p0=run[k-2]||run[k-1],p1=run[k-1],p3=run[k+1]||pt2,c1x=p1.x+(pt2.x-p0.x)/6,c1y=p1.y+(pt2.y-p0.y)/6,c2x=pt2.x-(p3.x-p1.x)/6,c2y=pt2.y-(p3.y-p1.y)/6;return d+' C'+c1x.toFixed(1)+','+c1y.toFixed(1)+' '+c2x.toFixed(1)+','+c2y.toFixed(1)+' '+pt2.x.toFixed(1)+','+pt2.y.toFixed(1)},'');
   const path=runs.map(run=>`<path d="${smooth(run)}"/>`).join('');
-  const circles=coords.map((p,i)=>p?`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4"><title>${series[i].period}: ${pesos(displayMoney(series[i].snapshot.net))}</title></circle>`:'').join('');
-  const grid=ticks.map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="v315-wealth-grid"/><text x="${pl-8}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" class="v315-wealth-ytick">${short(v)}</text>`).join('');
-  const xl=series.map((r,i)=>`<text x="${X(i).toFixed(1)}" y="${H-18}" text-anchor="middle" class="v315-wealth-xtick">${r.label}</text>${i===0||r.january?`<text x="${X(i).toFixed(1)}" y="${H-5}" text-anchor="middle" class="v315-wealth-xtick">${r.year}</text>`:''}`).join('');
+  // Como en un tablero: solo unos meses rotulados, cada uno con su cifra en dinero. Sin eje aparte.
+  const n=series.length,marks=[...new Set([0,1,2,3].map(k=>Math.round(k*(n-1)/3)))].filter(i=>coords[i]);
+  const ancla=i=>i===0?'start':i===n-1?'end':'middle';
+  const circles=marks.map(i=>{const p=coords[i];return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4"><title>${series[i].period}: ${pesos(displayMoney(series[i].snapshot.net))}</title></circle><text x="${p.x.toFixed(1)}" y="${(p.y-11).toFixed(1)}" text-anchor="${ancla(i)}" class="v315-wealth-value">$${short(series[i].snapshot.net)}</text>`}).join('');
+  const xl=marks.map(i=>`<text x="${X(i).toFixed(1)}" y="${H-7}" text-anchor="${ancla(i)}" class="v315-wealth-xtick">${series[i].label} ${series[i].year}</text>`).join('');
   const dClass=delta===null?'':delta>=0?'v315-positive':'v315-negative';
   historyHTML=`<div class="v315-wealth-summary"><div><small>PATRIMONIO NETO · ${vPeriodEyebrow(last.period)}</small><strong class="${last.snapshot.net<0?'v315-warn':''}">${pesos(displayMoney(last.snapshot.net))}</strong></div><span class="v315-wealth-delta ${dClass}">${delta===null?'Sin comparación':(delta>0?'+':'')+pesos(displayMoney(delta))}${percentage===null?'':' · '+(percentage>0?'+':'')+pctText(percentage)}</span></div>
-  <div class="v315-wealth-chart" role="img" aria-label="Tendencia patrimonial de los últimos meses. Último patrimonio ${pesos(displayMoney(last.snapshot.net))}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><text x="2" y="9" class="v315-wealth-ytick v315-wealth-unit">$</text>${grid}${xl}<g class="v315-wealth-path">${path}</g><g class="v315-wealth-dots">${circles}</g></svg></div>`;
+  <div class="v315-wealth-chart" role="img" aria-label="Tendencia patrimonial de los últimos meses. Último patrimonio ${pesos(displayMoney(last.snapshot.net))}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><g class="v315-wealth-path">${path}</g><g class="v315-wealth-dots">${circles}</g>${xl}</svg></div>`;
  }
  const wealthSection=`<section class="v105-mobile-extra v273-overview-widget v309-graph-widget v315-chart-widget" data-v105-widget="patrimonyTrend" aria-label="Tendencia de patrimonio neto"><div class="vive-mobile-card-head"><div><span class="vive-mobile-eyebrow">PATRIMONIO · EVOLUCIÓN</span><h2>Tendencia de patrimonio</h2></div></div>${historyHTML}</section>`;
 
@@ -18212,7 +18250,7 @@ function v309ExtraCharts(){
   <div class="v317-due-chart" role="group" aria-label="Vencimientos previstos por periodos: ${v317Buckets.map(d=>d.label+' '+displayMoney(d.total)).join(', ')}">${v317DueBars}</div>
   ${v317Upcoming?`<div class="v317-next-pays"><span class="v316-mini-eyebrow">PRÓXIMOS VENCIMIENTOS</span>${v317Upcoming}</div>`:'<p class="v315-empty">No se han registrado obligaciones futuras en este periodo.</p>'}
  </section>`;
- return wealthSection+budgetSection+dueSection;
+ return wealthSection+tarjetaRecordatorios()+budgetSection+dueSection;
 }
 
 /* V318 · El costo de mañana — 10 visualizaciones analíticas vinculadas al motor real.

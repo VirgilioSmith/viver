@@ -46204,3 +46204,15 @@ html body #app#app#app .vpc-row .v291-budget-line:not(#b-x):not(#b-y){padding:6p
 html body #app#app#app .vpc-row .v291-budget-line strong:not(#b-x){font-size:17px!important}
 html body #app#app#app .vpc-row .vpc-bars{min-height:64px}
 }
+
+html body #app#app .v315-wealth-chart .v315-wealth-value{font-size:11.5px;font-weight:700;fill:#1c2a48;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+
+/* Recordatorios: salud y pagos en una sola lista. */
+html body #app#app .v-rec{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;border-top:1px solid rgba(40,50,90,.08);background:none;text-align:left;color:inherit;text-decoration:none;font:inherit}
+html body #app#app .v-rec-ico{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:color-mix(in srgb,var(--vive-theme-color,#665fe7) 12%,#fff);color:var(--vive-theme-color,#665fe7)}
+html body #app#app .v-rec-ico svg{width:19px;height:19px}
+html body #app#app .v-rec-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+html body #app#app .v-rec-txt b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #app#app .v-rec-txt small{font-size:12.5px;color:#5b6682}
+html body #app#app .v-rec em{font-style:normal;font-size:13px;font-weight:700;color:#3d4866;flex:none}
+html body #app#app .v-rec em.tarde{color:#b42348}
