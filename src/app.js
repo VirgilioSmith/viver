@@ -1547,9 +1547,6 @@ function vHorizonteHome(liquid,commitments){
  const months=[6,5,4,3,2,1,0].map(n=>{const m=back(n),d=dateObj(m+'-01');return {m,v:num(pick(m)),l:d.toLocaleDateString('es-DO',{month:'short'}).replace('.','').slice(0,3),name:d.toLocaleDateString('es-DO',{month:'long'})}});
  const flow=vMonthFlow(month),totals={expense:flow.expense,income:flow.income,net:flow.net};
  const ring=id=>{const base=id==='expense'?flow.income:id==='income'?Math.max(...months.map(x=>num(vFlowIncomeMonth(x.m))),1):flow.income,v=id==='income'?flow.income:id==='expense'?flow.expense:Math.max(0,flow.net);return base>0?Math.max(0,Math.min(100,Math.round(v/base*100))):0};
- const debt=totalCardDebt()+totalLoanDebt()+personalTotals().payable;
- const h=vHorizonte(liquid,commitments),alcanza=h.days===null?'—':h.days>=3653?'+10 años':h.days<60?vDias(h.days):Math.floor(h.days/30.44)+' meses';
- const stat=(page,t,v,foot)=>`<button type="button" class="vsa-stat" data-act="navigate" data-id="${page}"><span>${t} <i aria-hidden="true">›</i></span><strong>${v}</strong><small>${foot}</small></button>`;
  return `<div class="vive-mobile-home vive-mobile-home-essential vsa vsa-view">
   <div class="vive-mobile-greeting v51-executive-greeting"><div class="v732-heading-line v1302-home-controls"><label class="v732-period"><span>${sanitize(dateObj(month+'-01').toLocaleDateString('es-DO',{month:'long',year:'numeric'}))}</span><input id="monthFilter" type="month" value="${sanitize(month)}" aria-label="Período de análisis"></label></div></div>
   ${gastosSomaAviso()}${metasSomaAviso()}
@@ -1562,9 +1559,6 @@ function vHorizonteHome(liquid,commitments){
    <div class="vsa-axis" aria-hidden="true"><span>1</span><span>${Math.ceil(length/2)}</span><span>${length}</span></div>
   </section>
   ${vHorizonteRadar()}
-  <section class="vsa-story" aria-label="Tus cifras clave">
-   <div class="vsa-stats">${stat('patrimony','Disponible',money(liquid),'En tus cuentas')}${stat('pressure','Compromisos',money(v99MonthCommitments().total),'Del mes')}${stat('pressure','Deudas',money(debt),'Total pendiente')}${stat('patrimony','Te alcanza',alcanza,h.days===null?'Falta historial':'Sin ingresos nuevos')}</div>
-  </section>
  </div>`;
 }
 /* Panorama «Horizonte»: el dinero contado en tiempo. Solo lee cifras existentes. */

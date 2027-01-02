@@ -10,7 +10,7 @@ const assert=require('assert'),{chromium}=require('playwright'),open=require('..
    const got=await p.evaluate(()=>document.querySelector('.vsa-pair .is-now strong').textContent);
    assert.strictEqual(Math.round(Number(got.replace(/[^\d.-]/g,''))),Math.round(total),`[${theme}-${w}] ${kind}: la línea diaria suma lo mismo que el mes (${got} vs ${total})`);
   }
-  assert.strictEqual(await p.locator('.vsa-stat').count(),4);
+  assert.strictEqual(await p.locator('.vsa-stat').count(),0,'solo el ritmo y los próximos 30 días');
   assert.strictEqual(await p.locator('.vsa-view .vive-mobile-dues').count(),0,'sin lista de próximos pagos');
   assert.strictEqual(await p.locator('.vsa-view .vsa-radar .vsa-due-col').count(),3,'radar de 30 días');
   assert.strictEqual(await p.locator('.vsa-view .vsa-bars').count(),0,'sin mes a mes');
