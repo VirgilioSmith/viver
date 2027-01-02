@@ -14838,22 +14838,21 @@ function v1500Story(d,month=ui.month){
 }
 function v1500MirrorWidget(){
  const d=v1500LifeData();
- const insight=d.sinMovimientos
-  ?`<p>Aún no hay movimientos en este mes. <button type="button" class="v1500-inline" data-act="navigate" data-id="register">Registra tus gastos</button> y verás aquí cómo se reparte tu dinero.</p>`
-  :v1500Story(d).map(t=>`<p>${t}</p>`).join('');
  const bars=[['Ahorro',d.ahorro,'ahorro'],['Tecnología',d.tecnologia,'tecnologia'],...V1500_LIFE.map((x,i)=>[x.name,d.filas[i].monto,x.id])];
  const max=Math.max(1,...bars.map(([,v])=>Math.max(0,Number(v)||0)));
- const lines=bars.map(([name,v,id],i)=>{
+ // Solo salen las filas con monto; si todo está en cero, la tarjeta se quita.
+ const conMonto=bars.map((b,i)=>[...b,i]).filter(([,v])=>Number(v)>0);
+ if(!conMonto.length)return '';
+ const detalle=v1500Story(d).map(t=>`<p>${t}</p>`).join('');
+ const lines=conMonto.map(([name,v,id,i])=>{
   const abre=i>1?` data-v1500-open="${id}" role="button" tabindex="0" title="Ver los movimientos"`:'';
-  const pending=i===0&&v===null;
-  const width=pending?0:Math.max(0,Number(v)||0)/max*100;
-  return `<div class="v1500-compare"${abre}><span><em class="v1500-mini">${v1500Svg(id)}</em>${name}</span>${pending?'':`<div class="v1500-track" role="img" aria-label="${name}"><i style="width:${width.toFixed(1)}%"></i></div>`}${pending?'<button type="button" class="v1500-inline" data-v1500-edit>Elige tu cuenta de ahorro</button>':`<b>${money(v)}</b>`}</div>`;
+  const width=Math.max(0,Number(v)||0)/max*100;
+  return `<div class="v1500-compare"${abre}><span><em class="v1500-mini">${v1500Svg(id)}</em>${name}</span><div class="v1500-track" role="img" aria-label="${name}"><i style="width:${width.toFixed(1)}%"></i></div><b>${money(v)}</b></div>`;
  }).join('');
  return `<section data-v105-widget="lifeMirror" class="v1500-card v1500-mirror v105-mobile-extra v273-overview-widget" aria-label="Tu espejo financiero">
   <header class="v1500-head"><div><small class="v1500-eyebrow">TU ESPEJO FINANCIERO</small><h2>¿Qué estás priorizando?</h2></div><button type="button" class="v1500-link" data-v1500-edit>Editar ↗</button></header>
-  <div class="v1500-insight">${insight}</div>
   <div class="v1500-compares">${lines}</div>
-  <p class="v1500-note">El ahorro se compara por separado: no es un gasto.</p>
+  <details class="v1500-detalle"><summary>Ver más detalle</summary><div class="v1500-insight">${detalle}</div><p class="v1500-note">El ahorro se compara por separado: no es un gasto.</p></details>
  </section>`;
 }
 function v1500Editor(){
