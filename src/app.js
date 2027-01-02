@@ -4013,8 +4013,28 @@ function pesoSomaFila(year){
  return `<tr class="v27-balance-weight"><td title="Último peso de cada mes, registrado en soma">Peso (${u})</td>${v.map((x,i)=>`<td class="matrix-num">${celda(x,i)}</td>`).join('')}<td class="matrix-num">—</td><td class="matrix-num">${f(Math.round(con.reduce((a,b)=>a+b,0)/con.length*10)/10)}</td></tr>`;
 }
 
+/* Conocimiento: lo termina mentis (misma base y cuenta) y aquí solo se cuenta. Sin nada en el año, no hay fila. */
+const saberMentis={clave:'',hasta:0,filas:[]};
+async function saberMentisLeer(year){
+ const uid=f33User?.id,clave=uid+'|'+year;if(!uid||!f33Api||(saberMentis.clave===clave&&Date.now()<saberMentis.hasta))return;
+ if(saberMentis.clave!==clave)Object.assign(saberMentis,{clave,filas:[]});saberMentis.hasta=Date.now()+60000;
+ try{
+  const {data,error}=await f33Api.rpc('mentis_resumen',{p_anio:year});if(error||saberMentis.clave!==clave)return;
+  const antes=JSON.stringify(saberMentis.filas);saberMentis.filas=data||[];
+  if(antes!==JSON.stringify(saberMentis.filas)&&ui.page==='advanced'&&ui.year===year&&!document.querySelector('#modal-root')?.firstElementChild)render();
+ }catch(err){console.warn('Conocimiento de mentis no disponible:',err?.message||err)}
+}
+function saberMentisFilas(year){
+ saberMentisLeer(year);if(saberMentis.clave!==f33User?.id+'|'+year)return '';
+ return [['libros','Libros'],['cursos','Cursos'],['certificados','Certificados']].map(([tipo,nombre])=>{
+  const v=MON.map((_,i)=>saberMentis.filas.reduce((t,f)=>t+(f.tipo===tipo&&num(f.mes)===i+1?num(f.cantidad):0),0)),total=v.reduce((a,b)=>a+b,0);if(!total)return '';
+  const meses=Math.max(1,vAdvObserved(year),v.findLastIndex(x=>x)+1);
+  return `<tr class="v27-balance-weight"><td title="Terminados cada mes, registrados en mentis">${nombre}</td>${v.map((x,i)=>`<td class="matrix-num">${x?`<span title="${MON[i]} ${year} · ${x}">${x}</span>`:'<span class="quiet">—</span>'}</td>`).join('')}<td class="matrix-num">${total}</td><td class="matrix-num">${(Math.round(total/meses*10)/10).toLocaleString('en-US')}</td></tr>`;
+ }).join('');
+}
+
 function compactAnnualSummary(opts={}){
- const peso=pesoSomaFila(ui.year);
+ const conPeso=pesoSomaFila(ui.year),saber=saberMentisFilas(ui.year),peso=conPeso+saber;
  const data=vAdvYear(ui.year);
  const limit=vAdvObserved(ui.year);
  const liab=data.map((_,i)=>{if(i>=limit)return null;const v=v134WealthMonth(ui.year+'-'+String(i+1).padStart(2,'0')).snapshot?.liabilities;return Number.isFinite(v)?v:null});
@@ -4024,7 +4044,7 @@ function compactAnnualSummary(opts={}){
  const trend=(key,i)=>{if(!stock(key)||i<1||i>=limit)return null;const now=data[i][key],prev=data[i-1][key];if(now==null||prev==null||Math.abs(prev)<.005)return null;const d=(now-prev)/Math.abs(prev);if(Math.abs(d)<.01)return null;const up=d>0,good=key==='liabilities'?!up:up;return {up,tone:good?'is-good':'is-bad',text:(up?'+':'−')+Math.abs(d*100).toFixed(1)+' % vs. '+MON[i-1]}};
  const hint={payments:'Pagos del mes a tarjetas, cuotas de préstamos y deudas personales',liabilities:'Deuda total al cierre del mes: tarjetas, préstamos y deudas personales',ending:'Saldo de cuentas al cierre del mes'};
  const cell=(key,i)=>i>=limit||data[i][key]==null?'<span class="quiet">—</span>':`<span${Math.abs(num(data[i][key]))<.005?' class="is-zero"':num(data[i][key])<0?' class="is-neg"':''} title="${MON[i]} ${ui.year} · ${money(data[i][key])}${trend(key,i)?` · ${trend(key,i).text}`:''}">${opts.inAdvanced?v357AdvancedNumber(data[i][key]):matrixAmount(data[i][key])}</span>${trend(key,i)?`<i class="annual-trend ${trend(key,i).tone}" aria-hidden="true">${trend(key,i).up?'↑':'↓'}</i>`:''}`;
- return `<section class="summary-glass compact-balance refined-balance matrix-fit ${opts.inAdvanced?'v19-flat-summary':''}"><div class="summary-panel-header"><div><span class="summary-tag">BALANCE ANUAL · ${ui.year}</span><h2><span class="v20-table-currency" title="Valores en pesos dominicanos" aria-label="Pesos dominicanos">RD$</span> Un año, seis cifras${peso?' y tu peso':''}.</h2><p>Lectura mensual en <b>RD$</b> · Pasivos y Saldo final, al cierre de cada mes${peso?' · Peso, el último de cada mes':''}</p></div><div class="hstack">${opts.inAdvanced?'':'<button class="year-btn" data-act="prevYear" aria-label="Año anterior">‹</button>'}<strong class="year-label">${ui.year}</strong>${opts.inAdvanced?'':'<button class="year-btn" data-act="nextYear" aria-label="Año siguiente">›</button>'}${!opts.inAdvanced?`<button class="section-arrow" data-act="navigate" data-id="advanced" title="Desglose avanzado">${icon('arrow')}</button>`:''}</div></div>
+ return `<section class="summary-glass compact-balance refined-balance matrix-fit ${opts.inAdvanced?'v19-flat-summary':''}"><div class="summary-panel-header"><div><span class="summary-tag">BALANCE ANUAL · ${ui.year}</span><h2><span class="v20-table-currency" title="Valores en pesos dominicanos" aria-label="Pesos dominicanos">RD$</span> Un año, seis cifras${conPeso&&saber?', tu peso y lo aprendido':conPeso?' y tu peso':saber?' y lo aprendido':''}.</h2><p>Lectura mensual en <b>RD$</b> · Pasivos y Saldo final, al cierre de cada mes${conPeso?' · Peso, el último de cada mes':''}${saber?' · Libros, cursos y certificados, los terminados en el mes':''}</p></div><div class="hstack">${opts.inAdvanced?'':'<button class="year-btn" data-act="prevYear" aria-label="Año anterior">‹</button>'}<strong class="year-label">${ui.year}</strong>${opts.inAdvanced?'':'<button class="year-btn" data-act="nextYear" aria-label="Año siguiente">›</button>'}${!opts.inAdvanced?`<button class="section-arrow" data-act="navigate" data-id="advanced" title="Desglose avanzado">${icon('arrow')}</button>`:''}</div></div>
  <div class="table-wrap matrix-scroll refined-table-wrap"><table class="annual-table compact-grid matrix-numeric" aria-label="Resumen mensual en RD$"><colgroup><col class="matrix-name-col"/>${Array.from({length:12},()=>'<col/>').join('')}<col class="matrix-tail-col"/><col class="matrix-tail-col"/></colgroup><thead><tr><th>Concepto</th>${MON.map((m,i)=>`<th${ui.year===nowYear()&&i===nowMonth()-1?' class="is-current" aria-current="date"':''}>${m}</th>`).join('')}<th>Total</th><th>Prom.</th></tr></thead><tbody>${rows.map(([label,key])=>{const values=data.slice(0,limit).map(r=>r[key]).filter(v=>v!=null);const total=values.reduce((a,b)=>a+b,0);const average=values.length?total/values.length:0;return `<tr class="v27-balance-${key} ${key==='net'?'sum':key==='ending'?'ending':''}"><td${hint[key]?` title="${hint[key]}"`:''}>${label}</td>${data.map((_,i)=>`<td class="matrix-num">${cell(key,i)}</td>`).join('')}<td class="matrix-num">${stock(key)?'—':(opts.inAdvanced?v357AdvancedNumber(total):matrixAmount(total))}</td><td class="matrix-num">${opts.inAdvanced?v357AdvancedNumber(average):matrixAmount(average)}</td></tr>`}).join('')}${peso}</tbody></table></div><p class="matrix-footnote">Cifras compactas: K = miles, M = millones. Pasa el cursor o enfoca cada cifra para ver el importe completo. Flechas: cambio del cierre frente al mes anterior (verde, favorable; rojo, desfavorable).</p></section>`;
 }
 
